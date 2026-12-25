@@ -2,9 +2,9 @@
  "id": "cc12_bio",
  "lesson": "Biomolecules",
  "title": "Biomolecules",
- "sub": "carbohydrates, proteins, enzymes, nucleic acids",
- "read_min": 20,
- "paper_q": "",
+ "sub": "classification of carbohydrates, glucose and its structure, D and L configuration, ring structure and anomers, fructose, sucrose, maltose, lactose, starch, cellulose, glycogen, amino acids, zwitter ion, peptide bond, four levels of protein structure, denaturation, enzymes, nucleosides and nucleotides, DNA and RNA",
+ "read_min": 65,
+ "paper_q": "about 2 questions in the paper; glycosidic linkages, reducing sugars, reactions of glucose, essential amino acids, protein structure and DNA base pairs are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,28 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Carbohydrates: mono-, di-, polysaccharides"
+       "h": "14.2 Carbohydrates: classification"
       },
       {
-       "h": "Glucose and fructose structures"
+       "h": "14.2.3–14.2.7 Glucose"
       },
       {
-       "h": "Glycosidic linkage; sucrose, maltose, lactose; starch, cellulose"
+       "h": "14.2.8 Fructose"
       },
       {
-       "h": "Amino acids, peptide bond, protein structure"
+       "h": "14.2.9 Disaccharides"
       },
       {
-       "h": "Enzymes"
+       "h": "14.2.10 Polysaccharides"
       },
       {
-       "h": "Nucleic acids: DNA and RNA"
+       "h": "14.3 Amino acids, peptides, proteins"
+      },
+      {
+       "h": "14.3.5 Denaturation; 14.3.6 enzymes"
+      },
+      {
+       "h": "14.4 Nucleic acids; DNA double helix"
       }
      ]
     }
@@ -64,12 +70,17 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Glucose**: aldohexose; **fructose**: ketohexose.",
-      "**Glycosidic linkage**: C–O–C link joining two sugar units.",
-      "Sucrose → glucose + fructose; maltose → 2 glucose; lactose → glucose + galactose.",
-      "**Peptide bond**: –CO–NH– between amino acids.",
-      "**Enzymes**: protein catalysts of the body.",
-      "DNA: bases A, G, C, T and sugar 2-deoxyribose; RNA: A, G, C, U and ribose."
+      "**Carbohydrates**: polyhydroxy aldehydes or ketones, or compounds that give them on hydrolysis.",
+      "**Monosaccharide**: cannot be hydrolysed further. **Oligosaccharide**: gives 2 to 10 units. **Polysaccharide**: gives very many units.",
+      "**Glycosidic linkage**: C–O–C link between two sugar units.",
+      "**Anomers**: α and β ring forms that differ only at C-1 (glucose).",
+      "**Reducing sugar**: has a free hemiacetal or hemiketal group; reduces Tollens' and Fehling reagents.",
+      "**α-Amino acid**: –NH₂ and –COOH on the same carbon.",
+      "**Essential amino acid**: cannot be made in the human body; must come from food.",
+      "**Peptide bond**: –CO–NH– link between two amino acids.",
+      "**Denaturation**: loss of the shape of a protein without breaking peptide bonds.",
+      "**Enzyme**: biological catalyst; a protein.",
+      "**Nucleoside**: sugar + base. **Nucleotide**: sugar + base + phosphate."
      ]
     }
    ],
@@ -77,48 +88,51 @@
   },
   {
    "t": "step",
-   "title": "Sugars in one table",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "14.2 Classification of carbohydrates",
+   "goal": "by hydrolysis",
+   "min": 4,
    "blocks": [
     {
+     "t": "points",
+     "title": "14.2 Classification of carbohydrates",
+     "items": [
+      "**Aldose** has –CHO; **ketose** has C=O. Glucose is an **aldohexose**, fructose a **ketohexose**, ribose an aldopentose.",
+      "Many fit the formula C(x)(H₂O)(y)."
+     ]
+    },
+    {
      "t": "table",
-     "title": "Common carbohydrates",
+     "title": "Groups",
      "head": [
-      "Sugar",
-      "Kind",
-      "Gives on hydrolysis"
+      "Group",
+      "Units",
+      "Examples"
      ],
      "rows": [
       [
-       "Glucose",
-       "monosaccharide (aldohexose)",
-       "—"
+       "Monosaccharide",
+       "1",
+       "glucose, fructose, ribose, galactose"
       ],
       [
-       "Fructose",
-       "monosaccharide (ketohexose)",
-       "—"
+       "Disaccharide",
+       "2",
+       "sucrose, maltose, lactose"
       ],
       [
-       "Sucrose",
-       "disaccharide",
-       "glucose + fructose"
+       "Trisaccharide",
+       "3",
+       "raffinose"
       ],
       [
-       "Maltose",
-       "disaccharide",
-       "glucose + glucose"
+       "Tetrasaccharide",
+       "4",
+       "stachyose"
       ],
       [
-       "Lactose",
-       "disaccharide",
-       "glucose + galactose"
-      ],
-      [
-       "Starch, cellulose",
-       "polysaccharides",
-       "glucose"
+       "Polysaccharide",
+       "very many",
+       "starch, cellulose, glycogen"
       ]
      ]
     }
@@ -127,21 +141,432 @@
   },
   {
    "t": "step",
-   "title": "Proteins and nucleic acids",
-   "goal": "understand, then use",
+   "title": "14.2.3 Glucose: preparation",
+   "goal": "from sucrose or starch",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Proteins and nucleic acids",
+     "title": "14.2.3 Glucose: preparation",
      "items": [
-      "Primary structure = order of amino acids; secondary = α-helix or β-sheet (hydrogen bonds).",
-      "Denaturation destroys the shape but not the peptide bonds.",
-      "In DNA, A pairs with T and G pairs with C (double helix)."
+      "Sucrose + water, dilute acid, warm → glucose + fructose. Alcohol makes **glucose** crystallise first.",
+      "**Commercial**: starch + dilute H₂SO₄ at 393 K, 2 to 3 atm → glucose."
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "14.2.4 Structure of glucose",
+   "goal": "one reaction, one proof",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — glucose and its two acids",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"70\" y1=\"34\" x2=\"70\" y2=\"142\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"50\" y1=\"52\" x2=\"90\" y2=\"52\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"94\" y=\"56\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">OH</text><text x=\"46\" y=\"56\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><line x1=\"50\" y1=\"76\" x2=\"90\" y2=\"76\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"94\" y=\"80\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><text x=\"46\" y=\"80\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">HO</text><line x1=\"50\" y1=\"100\" x2=\"90\" y2=\"100\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"94\" y=\"104\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">OH</text><text x=\"46\" y=\"104\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><line x1=\"50\" y1=\"124\" x2=\"90\" y2=\"124\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"94\" y=\"128\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">OH</text><text x=\"46\" y=\"128\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><circle cx=\"70\" cy=\"28\" r=\"16.1\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"70\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">CHO</text><circle cx=\"70\" cy=\"148\" r=\"20.3\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"70\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">CH₂OH</text><text x=\"70\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">D-glucose</text><line x1=\"215\" y1=\"34\" x2=\"215\" y2=\"142\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"195\" y1=\"52\" x2=\"235\" y2=\"52\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"239\" y=\"56\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">OH</text><text x=\"191\" y=\"56\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><line x1=\"195\" y1=\"76\" x2=\"235\" y2=\"76\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"239\" y=\"80\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><text x=\"191\" y=\"80\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">HO</text><line x1=\"195\" y1=\"100\" x2=\"235\" y2=\"100\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"239\" y=\"104\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">OH</text><text x=\"191\" y=\"104\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><line x1=\"195\" y1=\"124\" x2=\"235\" y2=\"124\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"239\" y=\"128\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">OH</text><text x=\"191\" y=\"128\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><circle cx=\"215\" cy=\"28\" r=\"20.3\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"215\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">COOH</text><circle cx=\"215\" cy=\"148\" r=\"20.3\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"215\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">CH₂OH</text><text x=\"215\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">gluconic acid</text><line x1=\"360\" y1=\"34\" x2=\"360\" y2=\"142\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"340\" y1=\"52\" x2=\"380\" y2=\"52\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"384\" y=\"56\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">OH</text><text x=\"336\" y=\"56\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><line x1=\"340\" y1=\"76\" x2=\"380\" y2=\"76\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"384\" y=\"80\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><text x=\"336\" y=\"80\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">HO</text><line x1=\"340\" y1=\"100\" x2=\"380\" y2=\"100\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"384\" y=\"104\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">OH</text><text x=\"336\" y=\"104\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><line x1=\"340\" y1=\"124\" x2=\"380\" y2=\"124\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"384\" y=\"128\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">OH</text><text x=\"336\" y=\"128\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><circle cx=\"360\" cy=\"28\" r=\"20.3\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"360\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">COOH</text><circle cx=\"360\" cy=\"148\" r=\"20.3\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"360\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">COOH</text><text x=\"360\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">saccharic acid</text><text x=\"142\" y=\"92\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Br₂</text><text x=\"142\" y=\"106\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">water</text><text x=\"287\" y=\"92\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">dil.</text><text x=\"287\" y=\"106\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">HNO₃</text></svg>",
+       "say": "Bromine water changes only the aldehyde group. Dilute nitric acid changes both ends."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Proofs",
+     "head": [
+      "Reaction",
+      "Product",
+      "Shows"
+     ],
+     "rows": [
+      [
+       "HI, long heating",
+       "n-hexane",
+       "six C in a straight chain"
+      ],
+      [
+       "NH₂OH; HCN",
+       "oxime; cyanohydrin",
+       "a C=O group"
+      ],
+      [
+       "**Br₂ water**",
+       "**gluconic acid**",
+       "it is an aldehyde"
+      ],
+      [
+       "acetic anhydride",
+       "pentaacetate",
+       "five –OH on five carbons"
+      ],
+      [
+       "**dil. HNO₃**",
+       "**saccharic acid**",
+       "one –CH₂OH group"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "14.2.5 D and L configuration",
+   "goal": "lowest chiral carbon",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.2.5 D and L configuration",
+     "items": [
+      "Glucose has **4 chiral carbons** (C-2 to C-5). An aldohexose has 2⁴ = **16** optical isomers.",
+      "**D**: –OH of the lowest chiral carbon is on the **right**. **L**: on the left. The standard is glyceraldehyde.",
+      "D and L do **not** tell the sign of rotation. D-glucose is (+), D-fructose is (−).",
+      "Rotation: glucose **+52.7°** (dextrose); fructose **−92.4°** (laevulose)."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "14.2.6 Ring structure",
+   "goal": "α and β anomers",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — Haworth formulae",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"163\" y1=\"78\" x2=\"135\" y2=\"104\" stroke=\"#333\" stroke-width=\"4\"/><line x1=\"135\" y1=\"104\" x2=\"75\" y2=\"104\" stroke=\"#333\" stroke-width=\"4\"/><line x1=\"75\" y1=\"104\" x2=\"47\" y2=\"78\" stroke=\"#333\" stroke-width=\"4\"/><line x1=\"47\" y1=\"78\" x2=\"75\" y2=\"52\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"75\" y1=\"52\" x2=\"135\" y2=\"52\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"135\" y1=\"52\" x2=\"163\" y2=\"78\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"135\" cy=\"52\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"135\" y=\"57\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><line x1=\"163\" y1=\"78\" x2=\"163\" y2=\"98\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"163\" cy=\"106\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"163\" y=\"111\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">OH</text><line x1=\"135\" y1=\"104\" x2=\"135\" y2=\"124\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"135\" cy=\"132\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"135\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OH</text><line x1=\"75\" y1=\"104\" x2=\"75\" y2=\"84\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"76\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"75\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OH</text><line x1=\"47\" y1=\"78\" x2=\"47\" y2=\"98\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"47\" cy=\"106\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"47\" y=\"111\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OH</text><line x1=\"75\" y1=\"52\" x2=\"75\" y2=\"32\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"24\" r=\"20.3\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"75\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₂OH</text><text x=\"149\" y=\"82\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">1</text><text x=\"128\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">2</text><text x=\"82\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">3</text><text x=\"39\" y=\"76\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">4</text><text x=\"80\" y=\"64\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">5</text><line x1=\"373\" y1=\"78\" x2=\"345\" y2=\"104\" stroke=\"#333\" stroke-width=\"4\"/><line x1=\"345\" y1=\"104\" x2=\"285\" y2=\"104\" stroke=\"#333\" stroke-width=\"4\"/><line x1=\"285\" y1=\"104\" x2=\"257\" y2=\"78\" stroke=\"#333\" stroke-width=\"4\"/><line x1=\"257\" y1=\"78\" x2=\"285\" y2=\"52\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"285\" y1=\"52\" x2=\"345\" y2=\"52\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"345\" y1=\"52\" x2=\"373\" y2=\"78\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"52\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"345\" y=\"57\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><line x1=\"373\" y1=\"78\" x2=\"373\" y2=\"58\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"373\" cy=\"50\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"373\" y=\"55\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">OH</text><line x1=\"345\" y1=\"104\" x2=\"345\" y2=\"124\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"132\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"345\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OH</text><line x1=\"285\" y1=\"104\" x2=\"285\" y2=\"84\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"285\" cy=\"76\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"285\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OH</text><line x1=\"257\" y1=\"78\" x2=\"257\" y2=\"98\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"257\" cy=\"106\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"257\" y=\"111\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OH</text><line x1=\"285\" y1=\"52\" x2=\"285\" y2=\"32\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"285\" cy=\"24\" r=\"20.3\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"285\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₂OH</text><text x=\"359\" y=\"82\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">1</text><text x=\"338\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">2</text><text x=\"292\" y=\"98\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">3</text><text x=\"249\" y=\"76\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">4</text><text x=\"290\" y=\"64\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">5</text><text x=\"105\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">α-D-glucopyranose</text><text x=\"315\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">β-D-glucopyranose</text><text x=\"210\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"20\">⇌</text><text x=\"210\" y=\"172\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">only the OH on C-1 (blue) changes its side</text></svg>",
+       "say": "In the alpha form the O H on carbon one is below the ring. In the beta form it is above the ring."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "14.2.6 Ring structure",
+     "items": [
+      "The –CHO group joins with the –OH on **C-5** to form a **hemiacetal**.",
+      "C-1 becomes a new chiral centre, the **anomeric carbon**. The ring form has 5 chiral carbons.",
+      "Six-membered ring: **pyranose**. Five-membered ring: **furanose**.",
+      "Groups on the right in the Fischer formula go **below** the ring.",
+      "The hemiacetal opens to an aldehyde, so glucose is a **reducing sugar**.",
+      "Fructose is an α-hydroxy ketone and is reducing too. In sucrose it is a furanose ring."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "14.2.9 Disaccharides",
+   "goal": "units, link, reducing or not",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.2.9 Disaccharides",
+     "items": [
+      "In sucrose **both** anomeric carbons (C-1 of glucose, C-2 of fructose) are used in the link.",
+      "**Invert sugar**: sucrose is +66.5°. After hydrolysis the mixture is laevorotatory, since −92.4° is larger than +52.7°.",
+      "Enzymes: invertase for sucrose, maltase for maltose."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three common ones",
+     "head": [
+      "Sugar",
+      "Units",
+      "Linkage",
+      "Reducing"
+     ],
+     "rows": [
+      [
+       "**Sucrose**",
+       "α-glucose + β-fructose",
+       "α,β-1,2",
+       "**no**"
+      ],
+      [
+       "**Maltose**",
+       "2 α-glucose",
+       "α-1,4",
+       "yes"
+      ],
+      [
+       "**Lactose**",
+       "β-galactose + β-glucose",
+       "β-1,4",
+       "yes"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "14.2.10 Polysaccharides",
+   "goal": "α or β, straight or branched",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.2.10 Polysaccharides",
+     "items": [
+      "Amylose has 200 to 1000 glucose units.",
+      "Humans have no enzyme for the **β-1,4** link, so cellulose is only fibre in our food."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compare",
+     "head": [
+      "Substance",
+      "Unit and link",
+      "Chain"
+     ],
+     "rows": [
+      [
+       "**Amylose** (15 to 20% of starch)",
+       "α-glucose, α-1,4",
+       "straight; dissolves in water; blue with I₂"
+      ],
+      [
+       "**Amylopectin** (80 to 85%)",
+       "α-1,4 with α-1,6 at branches",
+       "branched; insoluble; blue-violet"
+      ],
+      [
+       "**Glycogen**",
+       "like amylopectin",
+       "more branched; animals: liver, muscle"
+      ],
+      [
+       "**Cellulose**",
+       "**β-glucose, β-1,4**",
+       "straight; plant cell walls"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "14.3.1 Amino acids",
+   "goal": "neutral, acidic, basic",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — alanine at three pH values",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"42\" y1=\"60\" x2=\"98\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"70\" y1=\"60\" x2=\"70\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"70\" y1=\"60\" x2=\"70\" y2=\"34\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"70\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><circle cx=\"70\" cy=\"30\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"70\" y=\"35\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"70\" cy=\"94\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"70\" y=\"99\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃</text><circle cx=\"30\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"30\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">H₃N⁺</text><circle cx=\"112\" cy=\"60\" r=\"20.3\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"112\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">COOH</text><text x=\"70\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">charge +1</text><text x=\"70\" y=\"138\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">pH below 2</text><line x1=\"187\" y1=\"60\" x2=\"243\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"215\" y1=\"60\" x2=\"215\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"215\" y1=\"60\" x2=\"215\" y2=\"34\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"215\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><circle cx=\"215\" cy=\"30\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"215\" y=\"35\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"215\" cy=\"94\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"215\" y=\"99\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃</text><circle cx=\"175\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"175\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">H₃N⁺</text><circle cx=\"257\" cy=\"60\" r=\"16.1\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"257\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">COO⁻</text><text x=\"215\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">zwitter ion, charge 0</text><text x=\"215\" y=\"138\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">pH about 6</text><line x1=\"332\" y1=\"60\" x2=\"388\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"360\" y1=\"60\" x2=\"360\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"360\" y1=\"60\" x2=\"360\" y2=\"34\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"360\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"360\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><circle cx=\"360\" cy=\"30\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"360\" y=\"35\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"360\" cy=\"94\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"360\" y=\"99\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃</text><circle cx=\"320\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"320\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">H₂N</text><circle cx=\"402\" cy=\"60\" r=\"16.1\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"402\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">COO⁻</text><text x=\"360\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">charge −1</text><text x=\"360\" y=\"138\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">pH above 10</text></svg>",
+       "say": "In acid the molecule is positive. In the middle it is a zwitter ion. In alkali it is negative."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "14.3.1 Amino acids",
+     "items": [
+      "About **20** amino acids build proteins. All are **L**, except **glycine**, which is not chiral.",
+      "**Acidic**: aspartic acid, glutamic acid. **Basic**: lysine, arginine, histidine. The rest are neutral.",
+      "**Essential (10)**: valine, leucine, isoleucine, threonine, methionine, phenylalanine, tryptophan, lysine, arginine, histidine.",
+      "**Cysteine and methionine** contain sulfur. Proline has a ring that includes N.",
+      "Zwitter ions explain **high melting points** and solubility in water."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "14.3.2 Peptide bond",
+   "goal": "–CO–NH–",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.3.2 Peptide bond",
+     "items": [
+      "Glycine + alanine − H₂O → **glycylalanine**, a dipeptide.",
+      "n amino acids in one chain → **n − 1** peptide bonds and n − 1 water molecules lost.",
+      "**N-terminal** (free –NH₂) is written on the left, **C-terminal** (free –COOH) on the right. So Gly–Ala and Ala–Gly are different.",
+      "More than ten units: polypeptide. More than a hundred: protein."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "14.3.3 Types and structure of proteins",
+   "goal": "four levels",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.3.3 Types and structure of proteins",
+     "items": [
+      "**Globular**: spherical, soluble; insulin, egg albumin. **Fibrous**: rod-like, insoluble; keratin, myosin.",
+      "**α-Helix**: right-handed, **3.6** amino acids per turn, each C=O bonded to the N–H of the fourth amino acid ahead.",
+      "**β-Sheet**: strands side by side; R groups above and below the plane.",
+      "Haemoglobin has **four** subunits."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four levels",
+     "head": [
+      "Level",
+      "What it is",
+      "Held by"
+     ],
+     "rows": [
+      [
+       "Primary",
+       "sequence of amino acids",
+       "peptide bonds"
+      ],
+      [
+       "Secondary",
+       "α-helix, β-pleated sheet",
+       "hydrogen bonds"
+      ],
+      [
+       "Tertiary",
+       "folding of the whole chain",
+       "H bonds, ionic, London forces, **disulfide** links"
+      ],
+      [
+       "Quaternary",
+       "two or more chains together",
+       "forces between chains"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "14.3.5 Denaturation and enzymes",
+   "goal": "shape matters",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — lock and key",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M20 60 H55 L70 85 L85 60 H120 V115 H20 Z\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M57 30 H83 L70 52 Z\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"2\"/><text x=\"70\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">enzyme + substrate</text><line x1=\"130\" y1=\"80\" x2=\"160\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><path d=\"M170 60 H205 L220 85 L235 60 H270 V115 H170 Z\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M205 60 H235 L220 85 Z\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"2\"/><text x=\"220\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">complex</text><line x1=\"280\" y1=\"80\" x2=\"310\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><path d=\"M320 60 H350 L365 85 L380 60 H415 V115 H320 Z\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M345 28 H362 V46 Z\" fill=\"#58d68d\" stroke=\"#1e8449\" stroke-width=\"2\"/><path d=\"M372 28 H389 L372 46 Z\" fill=\"#58d68d\" stroke=\"#1e8449\" stroke-width=\"2\"/><text x=\"367\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">enzyme + products</text><text x=\"70\" y=\"108\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">active site</text></svg>",
+       "say": "The substrate fits into the active site like a key in a lock. The products leave, and the enzyme is ready again."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "14.3.5 Denaturation and enzymes",
+     "items": [
+      "Heat, acid, base or shaking breaks the secondary, tertiary and quaternary structure. **Primary structure stays.** Boiled egg and curdled milk are examples.",
+      "Enzymes work at pH 7.4 and 37 °C and lower the activation energy. They are highly **specific**.",
+      "Amylase breaks starch; glucose isomerase makes fructose; proteases are used in detergents."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "14.4 Nucleic acids: the parts",
+   "goal": "sugar, base, phosphate",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.4 Nucleic acids: the parts",
+     "items": [
+      "**Purines** (two rings): adenine, guanine. **Pyrimidines** (one ring): cytosine, thymine, uracil.",
+      "The base joins C-1′ of sugar: N-1 of a pyrimidine or N-9 of a purine. Phosphate joins **C-5′**.",
+      "Nucleotides join through a **3′,5′ phosphodiester** link.",
+      "AMP: adenine with ribose. dAMP: adenine with deoxyribose."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "DNA and RNA",
+     "head": [
+      "Point",
+      "DNA",
+      "RNA"
+     ],
+     "rows": [
+      [
+       "Sugar",
+       "2-deoxy-D-ribose",
+       "D-ribose"
+      ],
+      [
+       "Bases",
+       "A, G, C, **T**",
+       "A, G, C, **U**"
+      ],
+      [
+       "Strands",
+       "double helix",
+       "single"
+      ],
+      [
+       "Place",
+       "nucleus",
+       "cytoplasm"
+      ],
+      [
+       "Work",
+       "stores genetic information",
+       "makes proteins from it"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "14.4.3 DNA double helix",
+   "goal": "A with T, G with C",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — a short piece of DNA, unwound",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"95\" y=\"24\" width=\"12\" height=\"150\" fill=\"#1e6bd6\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"243\" y=\"24\" width=\"12\" height=\"150\" fill=\"#1e6bd6\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"107\" y=\"28\" width=\"52\" height=\"18\" fill=\"#fdebd0\" stroke=\"#777\" stroke-width=\"2\"/><rect x=\"191\" y=\"28\" width=\"52\" height=\"18\" fill=\"#d6eaf8\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"133\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><text x=\"217\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">T</text><line x1=\"161\" y1=\"34\" x2=\"189\" y2=\"34\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"161\" y1=\"39\" x2=\"189\" y2=\"39\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"107\" y=\"52\" width=\"52\" height=\"18\" fill=\"#fadbd8\" stroke=\"#777\" stroke-width=\"2\"/><rect x=\"191\" y=\"52\" width=\"52\" height=\"18\" fill=\"#d5f5e3\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"133\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">C</text><text x=\"217\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">G</text><line x1=\"161\" y1=\"56\" x2=\"189\" y2=\"56\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"161\" y1=\"61\" x2=\"189\" y2=\"61\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"161\" y1=\"66\" x2=\"189\" y2=\"66\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"107\" y=\"76\" width=\"52\" height=\"18\" fill=\"#d5f5e3\" stroke=\"#777\" stroke-width=\"2\"/><rect x=\"191\" y=\"76\" width=\"52\" height=\"18\" fill=\"#fadbd8\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"133\" y=\"89\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">G</text><text x=\"217\" y=\"89\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">C</text><line x1=\"161\" y1=\"80\" x2=\"189\" y2=\"80\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"161\" y1=\"85\" x2=\"189\" y2=\"85\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"161\" y1=\"90\" x2=\"189\" y2=\"90\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"107\" y=\"100\" width=\"52\" height=\"18\" fill=\"#d6eaf8\" stroke=\"#777\" stroke-width=\"2\"/><rect x=\"191\" y=\"100\" width=\"52\" height=\"18\" fill=\"#fdebd0\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"133\" y=\"113\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">T</text><text x=\"217\" y=\"113\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><line x1=\"161\" y1=\"106\" x2=\"189\" y2=\"106\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"161\" y1=\"111\" x2=\"189\" y2=\"111\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"107\" y=\"124\" width=\"52\" height=\"18\" fill=\"#d5f5e3\" stroke=\"#777\" stroke-width=\"2\"/><rect x=\"191\" y=\"124\" width=\"52\" height=\"18\" fill=\"#fadbd8\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"133\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">G</text><text x=\"217\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">C</text><line x1=\"161\" y1=\"128\" x2=\"189\" y2=\"128\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"161\" y1=\"133\" x2=\"189\" y2=\"133\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"161\" y1=\"138\" x2=\"189\" y2=\"138\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"107\" y=\"148\" width=\"52\" height=\"18\" fill=\"#fdebd0\" stroke=\"#777\" stroke-width=\"2\"/><rect x=\"191\" y=\"148\" width=\"52\" height=\"18\" fill=\"#d6eaf8\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"133\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><text x=\"217\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">T</text><line x1=\"161\" y1=\"154\" x2=\"189\" y2=\"154\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"161\" y1=\"159\" x2=\"189\" y2=\"159\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"101\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">5′</text><text x=\"249\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">3′</text><text x=\"101\" y=\"192\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">3′</text><text x=\"249\" y=\"192\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">5′</text><text x=\"45\" y=\"95\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">sugar and</text><text x=\"45\" y=\"110\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">phosphate</text><text x=\"275\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A = T: 2 hydrogen bonds</text><text x=\"275\" y=\"74\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">G ≡ C: 3 hydrogen bonds</text><text x=\"275\" y=\"110\" fill=\"#222\" font-size=\"11\">the strands run in</text><text x=\"275\" y=\"126\" fill=\"#222\" font-size=\"11\">opposite directions</text></svg>",
+       "say": "Adenine pairs with thymine by two hydrogen bonds. Guanine pairs with cytosine by three. The two strands run in opposite directions."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "14.4.3 DNA double helix",
+     "items": [
+      "Model by **Watson and Crick**, 1953. Right-handed helix.",
+      "Sugar and phosphate are outside; bases are inside, at right angles to the axis.",
+      "So in DNA **A = T** and **G = C** in number.",
+      "To write the other strand: change A↔T, G↔C and write 3′ on the left."
+     ]
+    }
+   ],
+   "n": 15
   },
   {
    "t": "step",
@@ -159,24 +584,39 @@
      ],
      "rows": [
       [
-       "Glucose",
-       "C₆H₁₂O₆",
+       "Inversion of sucrose",
+       "C₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ + C₆H₁₂O₆",
        ""
       ],
       [
-       "Sucrose",
-       "C₁₂H₂₂O₁₁",
+       "Starch hydrolysis",
+       "(C₆H₁₀O₅)n + nH₂O → nC₆H₁₂O₆",
        ""
       ],
       [
-       "Peptide link",
-       "–CO–NH–",
+       "Optical isomers",
+       "2ⁿ",
+       "n chiral carbons"
+      ],
+      [
+       "Peptide bonds",
+       "n − 1",
+       "n amino acids in a chain"
+      ],
+      [
+       "Base rule in DNA",
+       "A = T, G = C, so A + G = 50%",
+       ""
+      ],
+      [
+       "Hydrogen bonds in DNA",
+       "2(A–T pairs) + 3(G–C pairs)",
        ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 16
   },
   {
    "t": "step",
@@ -194,24 +634,44 @@
      ],
      "rows": [
       [
-       "Kind of sugar",
-       "aldo- or keto-, mono- or di-",
-       "use the table"
-      ],
-      [
-       "Hydrolysis products",
-       "sucrose, maltose, lactose",
+       "Match sugar and linkage",
+       "disaccharide, polysaccharide",
        "table"
       ],
       [
-       "Bases of DNA / RNA",
-       "which base is missing",
-       "T in DNA, U in RNA"
+       "Reducing or not",
+       "sugar",
+       "free anomeric OH"
+      ],
+      [
+       "Product of glucose",
+       "reagent",
+       "Br₂ water or HNO₃"
+      ],
+      [
+       "Amino acid",
+       "acidic, basic, essential",
+       "recall lists"
+      ],
+      [
+       "Peptide",
+       "sequence",
+       "N-terminal left"
+      ],
+      [
+       "Complementary strand",
+       "sequence",
+       "A–T, G–C"
+      ],
+      [
+       "Base per cent",
+       "one base given",
+       "A = T, total 100"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 17
   },
   {
    "t": "step",
@@ -228,21 +688,81 @@
      ],
      "rows": [
       [
-       "Hydrolysis of maltose?",
-       "two glucose units."
+       "CH₂OH–CO–(CHOH)₄–CH₂OH is which type?",
+       "keto group, 7 carbons → **ketoheptose**."
       ],
       [
-       "Bond between amino acids?",
-       "peptide bond."
+       "Which group is absent in open-chain glucose: formyl, anomeric OH, primary OH, secondary OH?",
+       "**Anomeric OH**; it appears only in the ring."
       ],
       [
-       "Base pairing with adenine in DNA?",
-       "thymine."
+       "M rises from 90 to 174 on acetylation. –OH groups?",
+       "84/42 = **2**."
+      ],
+      [
+       "M of glucose pentaacetate?",
+       "180 + 5 × 42 = **390**."
+      ],
+      [
+       "Why does sucrose fail Tollens test while maltose passes?",
+       "Both anomeric carbons of sucrose are in the link; maltose has **one free hemiacetal**."
+      ],
+      [
+       "Specific rotation of invert sugar, taken as the mean?",
+       "(52.7 − 92.4)/2 = **−19.85°**."
+      ],
+      [
+       "Glucose from 1 mol raffinose?",
+       "one unit each of glucose, fructose, galactose → **1 mol**."
+      ],
+      [
+       "Which statement is wrong for glycine: neutral, L-amino acid, zwitter ion, natural?",
+       "It is not chiral → **\"L-amino acid\"**."
+      ],
+      [
+       "Peptide bonds in a chain of 6 amino acids?",
+       "**5**."
+      ],
+      [
+       "How many dipeptides from glycine, alanine and tyrosine (repeats allowed)?",
+       "3 × 3 = **9**."
+      ],
+      [
+       "Chymotrypsin cuts after Phe, Tyr, Trp. Pieces of Gly–Tyr–Gly–Ala–Phe–Val?",
+       "**Gly–Tyr, Gly–Ala–Phe, Val**."
+      ],
+      [
+       "M of glycylalanine (Gly 75, Ala 89)?",
+       "75 + 89 − 18 = **146**."
+      ],
+      [
+       "Disulfide links belong to which structure?",
+       "**Tertiary**."
+      ],
+      [
+       "Complementary strand of 5′–ACGTAC–3′?",
+       "**3′–TGCATG–5′**."
+      ],
+      [
+       "Complementary strand of 5′–CGTTTAAG–3′?",
+       "**3′–GCAAATTC–5′**."
+      ],
+      [
+       "A DNA has 30% adenine. Guanine?",
+       "T = 30; G + C = 40 → **20%**."
+      ],
+      [
+       "Hydrogen bonds in the DNA piece ACGTAC with its partner?",
+       "A–T pairs 3, G–C pairs 3 → 6 + 9 = **15**."
+      ],
+      [
+       "Why does boiled egg white turn solid and white?",
+       "Albumin is **denatured**; its water-hating parts come out."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 18
   },
   {
    "t": "step",
@@ -299,7 +819,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 19
   },
   {
    "t": "step",
@@ -309,16 +829,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Fructose is? [ketohexose]",
-      "Sugar in RNA? [ribose]",
-      "Link between sugars? [glycosidic]",
-      "Enzymes are chemically? [proteins]"
+      "Sugar in milk? [lactose]",
+      "Product of glucose with Br₂ water? [gluconic acid]",
+      "Product of glucose with HI? [n-hexane]",
+      "Chiral carbons in open-chain glucose? [4]",
+      "Anomeric carbon of glucose? [C-1]",
+      "Is D-fructose dextrorotatory? [no, laevorotatory]",
+      "Linkage in maltose? [α-1,4]",
+      "Linkage at branch points of amylopectin? [α-1,6]",
+      "Unit of cellulose? [β-glucose]",
+      "Amino acid that is not chiral? [glycine]",
+      "Two acidic amino acids? [aspartic and glutamic acid]",
+      "Residues per turn of α-helix? [3.6]",
+      "Bonds not broken in denaturation? [peptide bonds]",
+      "Shape model of enzyme action? [lock and key]",
+      "Base found only in RNA? [uracil]",
+      "Hydrogen bonds between G and C? [3]",
+      "Phosphate is on which carbon of the sugar? [5′]"
      ]
     }
    ],
-   "n": 9
+   "n": 20
   },
   {
    "t": "step",
@@ -330,14 +863,25 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Glucose aldo, fructose keto.",
-      "Sucrose = glucose + fructose.",
-      "Peptide –CO–NH–.",
-      "DNA A–T, G–C; RNA has U."
+      "Mono, oligo (2 to 10), poly.",
+      "Glucose aldohexose; fructose ketohexose.",
+      "Br₂ water gluconic; HNO₃ saccharic.",
+      "D: OH on the right of the lowest chiral carbon.",
+      "α: OH on C-1 below the ring.",
+      "Sucrose α,β-1,2: non-reducing.",
+      "Maltose α-1,4; lactose β-1,4.",
+      "Starch and glycogen α; cellulose β.",
+      "Glycine not chiral.",
+      "n amino acids: n − 1 peptide bonds.",
+      "Secondary: H bonds. Tertiary: also S–S.",
+      "Denaturation leaves the primary structure.",
+      "Nucleotide = sugar + base + phosphate.",
+      "A=T two, G≡C three hydrogen bonds.",
+      "RNA: ribose and U. DNA: deoxyribose and T."
      ]
     }
    ],
-   "n": 10
+   "n": 21
   },
   {
    "t": "step",
@@ -349,21 +893,45 @@
      "t": "trick",
      "items": [
       [
-       "DNA vs RNA",
-       "deoxyribose + T vs ribose + U."
+       "Base sum",
+       "A% + G% = 50 always in double-stranded DNA."
+      ],
+      [
+       "Essential amino acids",
+       "PVT TIM HALL: Phe, Val, Thr, Trp, Ile, Met, His, Arg, Leu, Lys."
+      ],
+      [
+       "Purine or pyrimidine",
+       "CUT the PYramid: C, U, T are pyrimidines."
+      ],
+      [
+       "Reducing sugars",
+       "every monosaccharide, maltose and lactose; not sucrose."
+      ],
+      [
+       "M of a peptide",
+       "add the masses, take away 18 for each peptide bond."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 22
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Giving RNA thymine.",
-    "Saying maltose gives fructose."
+    "Taking D as dextrorotatory.",
+    "Calling sucrose a reducing sugar.",
+    "Writing β-1,4 for starch.",
+    "Saying cellulose has α-glucose.",
+    "Mixing gluconic and saccharic acid.",
+    "Calling glycine an L-amino acid.",
+    "Counting n peptide bonds for n amino acids.",
+    "Thinking denaturation breaks peptide bonds.",
+    "Putting thymine in RNA.",
+    "Writing the complementary strand with 5′ on the left without turning it round."
    ]
   }
  ]

@@ -1159,6 +1159,95 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which group has the gorilla, chimpanzee and orangutan?",
+       "o": [
+        "Cercopithecidae",
+        "Hylobatidae",
+        "Hominidae only",
+        "Pongidae"
+       ],
+       "k": 3,
+       "steps": [
+        "The book keeps the great apes in the family Pongidae.",
+        "Gibbons are in Hylobatidae. Man is in Hominidae."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Darwin's finches are a good example of",
+       "o": [
+        "a connecting link",
+        "adaptive radiation",
+        "convergent evolution",
+        "industrial melanism"
+       ],
+       "k": 1,
+       "steps": [
+        "One ancestral finch gave many species on different islands.",
+        "Their beaks suit different food. This is adaptive radiation."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "The flippers of a penguin and a dolphin look alike. This is an example of",
+       "o": [
+        "convergent evolution",
+        "industrial melanism",
+        "natural selection only",
+        "adaptive radiation"
+       ],
+       "k": 0,
+       "steps": [
+        "A penguin is a bird and a dolphin is a mammal.",
+        "Different ancestors, same water life, similar organs: convergent evolution."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Which change did NOT take place in human evolution?",
+       "o": [
+        "larger cranial capacity",
+        "walking on two legs",
+        "longer forelimbs",
+        "broader pelvic girdle"
+       ],
+       "k": 2,
+       "steps": [
+        "The arms became shorter than the legs.",
+        "Long arms are found in tree-living apes."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Match Weismann, de Vries, Darwin and Oparin–Haldane with (a) origin of species, (b) chemical evolution, (c) continuity of germplasm, (d) mutation theory.",
+       "o": [
+        "d, b, a, c",
+        "c, d, a, b",
+        "a, d, b, c",
+        "c, a, d, b"
+       ],
+       "k": 1,
+       "steps": [
+        "Weismann: germplasm (c). De Vries: mutation (d).",
+        "Darwin: origin of species (a). Oparin–Haldane: chemical evolution (b)."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 31
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -1182,7 +1271,7 @@
      ]
     }
    ],
-   "n": 31
+   "n": 32
   },
   {
    "t": "step",
@@ -1206,7 +1295,7 @@
      ]
     }
    ],
-   "n": 32
+   "n": 33
   },
   {
    "t": "step",
@@ -1237,7 +1326,7 @@
     }
    ],
    "quick": 1,
-   "n": 33
+   "n": 34
   },
   {
    "t": "trap",

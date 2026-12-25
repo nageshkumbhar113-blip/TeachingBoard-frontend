@@ -2,9 +2,9 @@
  "id": "cc12_poly",
  "lesson": "Introduction to Polymer Chemistry",
  "title": "Introduction to Polymer Chemistry",
- "sub": "classification, addition and condensation polymers, rubber, common polymers and their monomers, biodegradable polymers",
- "read_min": 20,
- "paper_q": "",
+ "sub": "classification of polymers by source, structure, mode of polymerisation, forces, monomers and biodegradability, free radical mechanism, natural rubber and vulcanisation, polythene, teflon, polyacrylonitrile, nylons, terylene, bakelite, melamine resin, Buna-S, neoprene, viscose rayon, degree of polymerisation, biodegradable polymers",
+ "read_min": 55,
+ "paper_q": "about 1 to 2 questions in the paper; monomers of a polymer, addition or condensation, catalysts, copolymer and biodegradable polymers are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,28 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Monomer, polymer, degree of polymerisation"
+       "h": "15.2 Classification"
       },
       {
-       "h": "Classification by source, structure, forces"
+       "h": "15.2.3 Addition, condensation, ring opening"
       },
       {
-       "h": "Addition and condensation polymerisation"
+       "h": "15.2.4 Elastomers, fibres, plastics"
       },
       {
-       "h": "Thermoplastics, thermosetting polymers, elastomers, fibres"
+       "h": "15.3.1 Rubber and vulcanisation"
       },
       {
-       "h": "Natural and synthetic rubber; vulcanisation"
+       "h": "15.3.2–15.3.10 Important polymers"
       },
       {
-       "h": "Common polymers; biodegradable polymers"
+       "h": "15.4 Degree of polymerisation"
+      },
+      {
+       "h": "15.5 Biodegradable polymers"
+      },
+      {
+       "h": "15.6 Other commercial polymers"
       }
      ]
     }
@@ -64,12 +70,16 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Addition polymer**: monomers with C=C join with no by-product (polythene, PVC, Teflon).",
-      "**Condensation polymer**: monomers join with loss of a small molecule like H₂O (nylon, terylene, bakelite).",
-      "**Thermosetting**: hard on heating, cannot be re-softened (bakelite).",
-      "**Elastomer**: stretches and comes back (rubber, Buna-S, neoprene).",
-      "**Vulcanisation**: heating rubber with sulfur to cross-link it.",
-      "**Biodegradable**: broken down by microbes (PHBV)."
+      "**Polymer**: giant molecule (10³ to 10⁷ u) made of many repeating units.",
+      "**Monomer**: small molecule from which a polymer is made.",
+      "**Addition polymerisation**: monomers join without loss of any small molecule.",
+      "**Condensation polymerisation**: monomers join with loss of small molecules such as water.",
+      "**Homopolymer**: one type of repeating unit. **Copolymer**: two or more types.",
+      "**Elastomer**: polymer that stretches and comes back to its shape.",
+      "**Vulcanisation**: making cross links between rubber chains, usually with sulfur.",
+      "**Thermoplastic**: softens on heating again and again. **Thermosetting**: hardens for ever on heating.",
+      "**Degree of polymerisation** (DP): number of monomer units in one polymer molecule.",
+      "**Lactam**: cyclic amide. **Lactone**: cyclic ester."
      ]
     }
    ],
@@ -77,73 +87,473 @@
   },
   {
    "t": "step",
-   "title": "Monomers to remember",
-   "goal": "understand, then use",
+   "title": "15.2.1 By source",
+   "goal": "natural, semisynthetic, synthetic",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "15.2.1 By source",
+     "items": [
+      "Semisynthetic polymers come from **cellulose** and are also called regenerated fibres."
+     ]
+    },
+    {
      "t": "table",
-     "title": "Polymers",
+     "title": "Source",
      "head": [
-      "Polymer",
-      "Monomer(s)",
-      "Kind"
+      "Class",
+      "Examples"
      ],
      "rows": [
       [
-       "Polythene",
-       "ethene",
-       "addition"
+       "Natural: plant",
+       "cotton, linen, natural rubber, cellulose, starch"
       ],
       [
-       "PVC",
-       "vinyl chloride",
-       "addition"
+       "Natural: animal",
+       "wool, silk, proteins"
       ],
       [
-       "Teflon",
-       "tetrafluoroethene",
-       "addition"
+       "Semisynthetic",
+       "cellulose acetate rayon, cellulose nitrate, viscose rayon"
       ],
       [
-       "Natural rubber",
-       "isoprene",
-       "addition (elastomer)"
-      ],
-      [
-       "Neoprene",
-       "chloroprene",
-       "addition (elastomer)"
-      ],
-      [
-       "Buna-S",
-       "1,3-butadiene + styrene",
-       "addition copolymer"
-      ],
-      [
-       "Nylon 6,6",
-       "hexamethylenediamine + adipic acid",
-       "condensation"
-      ],
-      [
-       "Nylon 6",
-       "caprolactam",
-       "ring opening"
-      ],
-      [
-       "Terylene",
-       "ethylene glycol + terephthalic acid",
-       "condensation"
-      ],
-      [
-       "Bakelite",
-       "phenol + formaldehyde",
-       "condensation, thermosetting"
+       "Synthetic",
+       "nylon, terylene, neoprene, polythene"
       ]
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "15.2.2 By structure",
+   "goal": "shape of the chain",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — three kinds of chain",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M12 30 q10 -9 20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M12 52 q10 -9 20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M12 74 q10 -9 20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M12 96 q10 -9 20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text x=\"62\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">linear</text><text x=\"62\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">HDP, PVC, nylon</text><path d=\"M157 64 q10 -9 20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"180\" y1=\"60\" x2=\"170\" y2=\"32\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"205\" y1=\"66\" x2=\"215\" y2=\"98\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"230\" y1=\"60\" x2=\"240\" y2=\"34\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"212\" y1=\"86\" x2=\"232\" y2=\"90\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text x=\"207\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">branched</text><text x=\"207\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">LDP</text><path d=\"M302 30 q10 -9 20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M302 62 q10 -9 20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M302 94 q10 -9 20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"325\" y1=\"32\" x2=\"325\" y2=\"60\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"365\" y1=\"30\" x2=\"365\" y2=\"62\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"345\" y1=\"62\" x2=\"345\" y2=\"92\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"385\" y1=\"62\" x2=\"385\" y2=\"92\" stroke=\"#c0392b\" stroke-width=\"3\"/><text x=\"352\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">cross-linked</text><text x=\"352\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">bakelite, melamine</text></svg>",
+       "say": "Linear chains pack closely. Branched chains stay apart. Cross linked chains form a rigid net."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "15.2.2 By structure",
+     "items": [
+      "Bifunctional monomers give linear chains. Polyfunctional monomers give cross links."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "15.2.3 By mode of polymerisation",
+   "goal": "is anything lost?",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.2.3 By mode of polymerisation",
+     "items": [
+      "Addition: monomer has **C=C**; the repeating unit has the same composition as the monomer.",
+      "Condensation: monomers have two or more functional groups; H₂O, HCl, NH₃ or CH₃OH is lost."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three modes",
+     "head": [
+      "Mode",
+      "Also called",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "**Addition**",
+       "chain growth",
+       "polythene, PVC, teflon, polystyrene, Buna-S"
+      ],
+      [
+       "**Condensation**",
+       "step growth",
+       "terylene, nylon 6,6, bakelite, melamine resin"
+      ],
+      [
+       "**Ring opening**",
+       "",
+       "nylon 6 from ε-caprolactam"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Free radical mechanism",
+   "goal": "three steps",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — addition polymerisation",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"8\" y=\"24\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1. Initiation</text><text x=\"18\" y=\"46\" fill=\"#222\" font-size=\"13\">peroxide → R·</text><text x=\"170\" y=\"46\" fill=\"#222\" font-size=\"13\">R· + CH₂=CHY → R–CH₂–CHY·</text><text x=\"8\" y=\"76\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2. Propagation</text><text x=\"18\" y=\"98\" fill=\"#222\" font-size=\"13\">R–CH₂–CHY· + n CH₂=CHY → long chain radical</text><text x=\"8\" y=\"128\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">3. Termination</text><text x=\"18\" y=\"150\" fill=\"#222\" font-size=\"13\">two chain radicals join → polymer</text><text x=\"330\" y=\"128\" fill=\"#555\" font-size=\"11\">the dot (·) is one</text><text x=\"330\" y=\"144\" fill=\"#555\" font-size=\"11\">unpaired electron</text></svg>",
+       "say": "A peroxide gives a radical. The radical adds one monomer after another. At the end two radicals join and the chain stops."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Free radical mechanism",
+     "items": [
+      "**Initiators**: benzoyl peroxide, acetyl peroxide, tert-butyl peroxide.",
+      "Order: initiation, propagation, termination. Propagation is very fast."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "15.2.4 By forces between chains",
+   "goal": "weak to strong",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — four classes",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"8\" y=\"30\" width=\"96\" height=\"84\" fill=\"#fdebd0\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"56\" y=\"48\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Elastomers</text><text x=\"56\" y=\"64\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">weak forces</text><text x=\"56\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">few cross links</text><text x=\"56\" y=\"96\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">rubber, Buna-S</text><rect x=\"114\" y=\"30\" width=\"98\" height=\"84\" fill=\"#fef9e7\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"163\" y=\"48\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Thermoplastics</text><text x=\"163\" y=\"64\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">medium forces</text><text x=\"163\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">soften on heating</text><text x=\"163\" y=\"96\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">polythene, PVC</text><rect x=\"222\" y=\"30\" width=\"92\" height=\"84\" fill=\"#eaf4fb\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"268\" y=\"48\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Fibres</text><text x=\"268\" y=\"64\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">strong forces</text><text x=\"268\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">hydrogen bonds</text><text x=\"268\" y=\"96\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">nylon, terylene</text><rect x=\"324\" y=\"30\" width=\"98\" height=\"84\" fill=\"#f5eef8\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"373\" y=\"48\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Thermosetting</text><text x=\"373\" y=\"64\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">covalent links</text><text x=\"373\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">never soften</text><text x=\"373\" y=\"96\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">bakelite</text><line x1=\"20\" y1=\"135\" x2=\"410\" y2=\"135\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"215\" y=\"152\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">forces between chains become stronger</text><text x=\"215\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">classes by forces between chains</text></svg>",
+       "say": "Elastomers have the weakest forces. Fibres have hydrogen bonds. Thermosetting plastics have covalent cross links."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "15.2.4 By forces between chains",
+     "items": [
+      "Fibres have high tensile strength and are crystalline.",
+      "Bakelite, urea–formaldehyde and melamine resins **cannot be remoulded**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "15.2.5 Homopolymer or copolymer",
+   "goal": "count the repeating units",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.2.5 Homopolymer or copolymer",
+     "items": [
+      "**Homopolymers**: polythene, PVC, polyacrylonitrile, nylon 6.",
+      "**Nylon 6,6** is counted as a homopolymer in the book, because its salt gives **one** repeating unit.",
+      "**Copolymers**: **Buna-S**, **Buna-N**, PHBV, nylon 2–nylon 6."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "15.3.1 Rubber",
+   "goal": "cis chain and sulfur",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — natural and vulcanised rubber",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"60\" y1=\"62.6\" x2=\"104\" y2=\"62.6\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"57.4\" x2=\"104\" y2=\"57.4\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"60\" x2=\"34\" y2=\"38\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"60\" x2=\"34\" y2=\"82\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"104\" y1=\"60\" x2=\"130\" y2=\"38\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"104\" y1=\"60\" x2=\"130\" y2=\"82\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><circle cx=\"104\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"104\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><circle cx=\"26\" cy=\"34\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"26\" y=\"39\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃</text><circle cx=\"138\" cy=\"34\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"138\" y=\"39\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><text x=\"22\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">–CH₂</text><text x=\"142\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₂–</text><text x=\"82\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">cis-polyisoprene</text><text x=\"82\" y=\"144\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">both chain ends on one side</text>\n<path d=\"M247 45 q10 -9 20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M247 75 q10 -9 20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M247 105 q10 -9 20 0 t20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"265\" y1=\"47\" x2=\"265\" y2=\"73\" stroke=\"#c0392b\" stroke-width=\"3\"/><circle cx=\"265\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"265\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">S</text><line x1=\"305\" y1=\"45\" x2=\"305\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"3\"/><circle cx=\"305\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"305\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">S</text><line x1=\"285\" y1=\"77\" x2=\"285\" y2=\"103\" stroke=\"#c0392b\" stroke-width=\"3\"/><circle cx=\"285\" cy=\"90\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"285\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">S</text><line x1=\"325\" y1=\"77\" x2=\"325\" y2=\"103\" stroke=\"#c0392b\" stroke-width=\"3\"/><circle cx=\"325\" cy=\"90\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"325\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">S</text><text x=\"300\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">vulcanised rubber</text><text x=\"300\" y=\"144\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">sulfur bridges pull the chains back</text></svg>",
+       "say": "Natural rubber has the cis form. Sulfur makes bridges between the chains in vulcanisation."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "15.3.1 Rubber",
+     "items": [
+      "Monomer: **isoprene**, 2-methylbuta-1,3-diene. Polymer: **cis-1,4-polyisoprene**, 2000 to 5000 units.",
+      "Weak van der Waals forces and coiled chains make it elastic.",
+      "**Vulcanisation** (Goodyear, 1839): heat with sulfur at about 150 °C. Strength, stiffness and elasticity rise.",
+      "40 to 45% sulfur gives hard **ebonite**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "15.3.2 Polythene",
+   "goal": "LDP and HDP",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.3.2 Polythene",
+     "items": [
+      "Branches in LDP come from H-atom abstraction inside the chain."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compare",
+     "head": [
+      "Point",
+      "LDP",
+      "HDP"
+     ],
+     "rows": [
+      [
+       "Pressure",
+       "1000 to 2000 atm",
+       "6 to 7 atm"
+      ],
+      [
+       "Temperature",
+       "350 to 570 K",
+       "333 to 343 K"
+      ],
+      [
+       "Catalyst",
+       "traces of O₂ or peroxide",
+       "**Ziegler–Natta**: (C₂H₅)₃Al + TiCl₄"
+      ],
+      [
+       "Chain",
+       "branched",
+       "linear, close packed"
+      ],
+      [
+       "Melting point",
+       "110 °C",
+       "144 to 150 °C"
+      ],
+      [
+       "Use",
+       "films, bags, cable cover",
+       "buckets, dustbins, pipes"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "15.3.3 Teflon and polyacrylonitrile",
+   "goal": "two addition polymers",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.3.3 Teflon and polyacrylonitrile",
+     "items": [
+      "**Teflon**: monomer CF₂=CF₂, peroxide, high pressure. The **C–F bond** is very strong, so teflon resists heat and chemicals. Non-stick pans, gaskets.",
+      "**Polyacrylonitrile** (orlon, acrilan): monomer CH₂=CHCN. A substitute for **wool**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "15.3.5 Nylons",
+   "goal": "what the numbers mean",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.3.5 Nylons",
+     "items": [
+      "Nylons are **polyamides**; link **–CO–NH–**.",
+      "**Nylon 6,6**: adipic acid + hexamethylenediamine → nylon salt; 553 K, high pressure → polymer + water. Each monomer has 6 carbons.",
+      "**Nylon 6**: ε-caprolactam + water at 533 to 543 K. The ring has 6 carbon atoms and 1 nitrogen atom.",
+      "Uses: nylon 6,6 for bristles, sutures, textiles; nylon 6 for tyre cords and ropes."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "15.3.6 Terylene",
+   "goal": "a polyester",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.3.6 Terylene",
+     "items": [
+      "**Ethylene glycol + terephthalic acid** → terylene (dacron, PET) + water. Link **–CO–O–**.",
+      "Catalyst: zinc acetate + antimony trioxide, 420 to 460 K.",
+      "Uses: terycot, terywool, bottles, safety helmets."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "15.3.7 Bakelite and melamine",
+   "goal": "thermosetting",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.3.7 Bakelite and melamine",
+     "items": [
+      "**Bakelite**: phenol + formaldehyde, acid or base. First **novolac** (linear), then heating at 138 to 176 °C under pressure forms cross links.",
+      "Uses: switches, telephone sets, kitchenware handles.",
+      "**Melamine–formaldehyde resin**: table tops (formica) and unbreakable dinner sets."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "15.3.8 Synthetic rubbers and rayon",
+   "goal": "Buna-S, Buna-N, neoprene",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.3.8 Synthetic rubbers and rayon",
+     "items": [
+      "Bu = butadiene, Na = sodium (first catalyst), S = styrene, N = acrylonitrile.",
+      "**Viscose rayon**: cellulose + NaOH, then CS₂ → xanthate; dilute NaOH → viscose; pushed into an **acid bath** → regenerated cellulose."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Rubbers",
+     "head": [
+      "Rubber",
+      "Monomers",
+      "Point"
+     ],
+     "rows": [
+      [
+       "**Buna-S** (SBR)",
+       "butadiene 75% + styrene 25%",
+       "strong, resists rubbing: tyres"
+      ],
+      [
+       "**Buna-N**",
+       "butadiene + acrylonitrile",
+       "shoe soles, O-rings"
+      ],
+      [
+       "**Neoprene**",
+       "chloroprene",
+       "resists oil, light, heat; vulcanised with **MgO**"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "15.4 Molecular mass",
+   "goal": "average, DP",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.4 Molecular mass",
+     "items": [
+      "A polymer has chains of different length, so its molecular mass is an **average**.",
+      "**M = DP × mass of the repeating unit** (for one-monomer polymers).",
+      "A minimum DP is needed for useful strength. It is **low for nylon** (hydrogen bonds) and high for polythene (weak forces)."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "15.5 Biodegradable polymers",
+   "goal": "two names",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.5 Biodegradable polymers",
+     "items": [
+      "They have groups like those in proteins and fats, which microbes can break.",
+      "**PHBV**: 3-hydroxybutanoic acid + 3-hydroxypentanoic acid; an aliphatic **polyester**.",
+      "**Nylon 2–nylon 6**: glycine + ε-aminocaproic acid; a **polyamide**."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "15.6 Other polymers",
+   "goal": "monomer and use",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Learn",
+     "head": [
+      "Polymer",
+      "Monomer",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Perspex",
+       "methyl methacrylate",
+       "lenses, shatterproof glass"
+      ],
+      [
+       "PVC",
+       "vinyl chloride",
+       "pipes, raincoats, flooring"
+      ],
+      [
+       "Polyacrylamide",
+       "acrylamide",
+       "gel for electrophoresis"
+      ],
+      [
+       "Glyptal",
+       "ethylene glycol + phthalic acid",
+       "paints, lacquers"
+      ],
+      [
+       "Polycarbonate",
+       "bisphenol + phosgene",
+       "electrical goods, containers"
+      ],
+      [
+       "Thermocol",
+       "styrene",
+       "packing; not biodegradable"
+      ]
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -161,19 +571,39 @@
      ],
      "rows": [
       [
-       "Addition",
-       "n CH₂=CH₂ → –(CH₂–CH₂)ₙ–",
+       "Degree of polymerisation",
+       "DP = M(polymer)/M(repeating unit)",
        ""
       ],
       [
-       "Condensation",
-       "monomers → polymer + n H₂O",
+       "Teflon",
+       "n CF₂=CF₂ → (CF₂–CF₂)n",
        ""
+      ],
+      [
+       "PVC",
+       "n CH₂=CHCl → (CH₂–CHCl)n",
+       ""
+      ],
+      [
+       "Nylon 6",
+       "(NH–(CH₂)₅–CO)n",
+       "repeating unit 113 u"
+      ],
+      [
+       "Nylon 6,6",
+       "(CO–(CH₂)₄–CO–NH–(CH₂)₆–NH)n",
+       "repeating unit 226 u"
+      ],
+      [
+       "Terylene",
+       "(O–CH₂–CH₂–O–CO–C₆H₄–CO)n",
+       "repeating unit 192 u"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 19
   },
   {
    "t": "step",
@@ -192,23 +622,43 @@
      "rows": [
       [
        "Monomer of a polymer",
-       "name of polymer",
-       "use the table"
+       "name",
+       "recall tables"
       ],
       [
-       "Kind of polymer",
-       "addition or condensation",
-       "by-product formed?"
+       "Addition or condensation",
+       "monomer",
+       "C=C or two functional groups"
       ],
       [
-       "Property class",
-       "thermosetting, elastomer",
-       "definitions"
+       "Copolymer?",
+       "list",
+       "two kinds of units"
+      ],
+      [
+       "Catalyst or condition",
+       "LDP, HDP, terylene",
+       "table"
+      ],
+      [
+       "Class by force",
+       "property",
+       "elastomer to thermosetting"
+      ],
+      [
+       "DP or molar mass",
+       "numbers",
+       "M = DP × unit"
+      ],
+      [
+       "Odd one out",
+       "polyamide, polyester",
+       "link"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 20
   },
   {
    "t": "step",
@@ -225,21 +675,73 @@
      ],
      "rows": [
       [
-       "Monomers of nylon 6,6?",
-       "hexamethylenediamine and adipic acid."
+       "DP of polythene of M = 28000 u?",
+       "28000/28 = **1000**."
       ],
       [
-       "Monomer of Teflon?",
-       "tetrafluoroethene."
+       "M of PVC with DP 800 (unit 62.5)?",
+       "**50000 u**."
       ],
       [
-       "Kind of polymer bakelite?",
-       "thermosetting (condensation)."
+       "DP of teflon of M = 1 × 10⁵ u (unit 100)?",
+       "**1000**."
+      ],
+      [
+       "Nylon 6,6 of M = 22600 u. Number of repeating units?",
+       "22600/226 = **100**."
+      ],
+      [
+       "Identify: silk, dacron, nylon, rayon. Which is a polyamide made by man?",
+       "**Nylon**. Silk is a natural polyamide."
+      ],
+      [
+       "Number of carbon atoms in the ring of ε-caprolactam?",
+       "**6** (the ring has 7 members with N)."
+      ],
+      [
+       "Class of –(CH₂–CH(C₆H₅))n–?",
+       "Polystyrene: **addition**."
+      ],
+      [
+       "Class of –(CO(CH₂)₄CO–NH(CH₂)₆NH)n–?",
+       "Nylon 6,6: **condensation**."
+      ],
+      [
+       "Natural or synthetic: cellulose, orlon, starch, silicone, protein?",
+       "Natural: **cellulose, starch, protein**. Synthetic: **orlon, silicone**."
+      ],
+      [
+       "Thermoplastic or thermosetting: PET, urea resin, polythene, bakelite?",
+       "Thermoplastic: **PET, polythene**. Thermosetting: **urea resin, bakelite**."
+      ],
+      [
+       "Why is the critical DP lower for nylon 6 than for polythene?",
+       "Nylon chains are held by **hydrogen bonds**; polythene has only weak forces."
+      ],
+      [
+       "Novolac is made from which two compounds?",
+       "**Phenol and formaldehyde**."
+      ],
+      [
+       "Water lost when 10 mol of glycol and 10 mol of terephthalic acid fully condense?",
+       "two links per pair → nearly **20 mol**."
+      ],
+      [
+       "Role of benzoyl peroxide in polymerisation?",
+       "**Initiator**: it gives free radicals."
+      ],
+      [
+       "Vulcanising agents for natural rubber and neoprene?",
+       "**Sulfur** and **MgO**."
+      ],
+      [
+       "Styrene in 200 g of SBR made from 75 : 25 parts?",
+       "25% of 200 = **50 g**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -281,7 +783,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -291,16 +793,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
       "Monomer of natural rubber? [isoprene]",
-      "Biodegradable polymer example? [PHBV]",
-      "Monomers of Buna-S? [butadiene + styrene]",
-      "Vulcanisation uses? [sulfur]"
+      "Configuration of its chain? [cis]",
+      "Catalyst for HDP? [Ziegler–Natta]",
+      "Chain in LDP? [branched]",
+      "Monomer of teflon? [CF₂=CF₂]",
+      "Polymer used in place of wool? [polyacrylonitrile]",
+      "Link in polyesters? [–CO–O–]",
+      "Monomers of nylon 6,6? [adipic acid + hexamethylenediamine]",
+      "Type of polymerisation in nylon 6? [ring opening]",
+      "Linear polymer formed before bakelite? [novolac]",
+      "Monomers of Buna-N? [butadiene + acrylonitrile]",
+      "Which rubber resists petrol? [neoprene]",
+      "Rayon is regenerated what? [cellulose]",
+      "Second monomer of nylon 2–nylon 6 with glycine? [ε-aminocaproic acid]",
+      "PHBV is a polyamide or polyester? [polyester]",
+      "Monomer of perspex? [methyl methacrylate]",
+      "Hard rubber with 40% sulfur? [ebonite]"
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -312,14 +827,24 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Nylon 6,6 diamine + adipic acid; nylon 6 caprolactam.",
-      "Terylene glycol + terephthalic acid.",
-      "Bakelite phenol + formaldehyde.",
-      "PHBV biodegradable."
+      "Addition: C=C, nothing lost.",
+      "Condensation: water or HCl lost.",
+      "Linear HDP; branched LDP; cross-linked bakelite.",
+      "Forces: elastomer < thermoplastic < fibre < thermosetting.",
+      "Rubber: cis-polyisoprene; sulfur.",
+      "LDP high pressure; HDP Ziegler–Natta.",
+      "Teflon CF₂=CF₂; orlon CH₂=CHCN.",
+      "Nylon 6,6 two monomers; nylon 6 caprolactam.",
+      "Terylene: glycol + terephthalic acid.",
+      "Bakelite: phenol + formaldehyde.",
+      "Buna-S styrene; Buna-N acrylonitrile.",
+      "Neoprene: chloroprene, MgO.",
+      "Biodegradable: PHBV, nylon 2–nylon 6.",
+      "M = DP × unit mass."
      ]
     }
    ],
-   "n": 9
+   "n": 24
   },
   {
    "t": "step",
@@ -331,21 +856,45 @@
      "t": "trick",
      "items": [
       [
-       "Names",
-       "Buna = butadiene + Na catalyst; S = styrene."
+       "Name to monomer",
+       "poly + monomer: polystyrene from styrene."
+      ],
+      [
+       "Nylon numbers",
+       "first number: carbons of diamine; second: carbons of acid. One number: one monomer."
+      ],
+      [
+       "Find the monomer",
+       "two C in the unit with single bonds → put C=C; four C with C=C in the middle → a diene."
+      ],
+      [
+       "Formaldehyde family",
+       "phenol, urea, melamine with HCHO are all thermosetting."
+      ],
+      [
+       "Glycol pair",
+       "terephthalic acid gives terylene; phthalic acid gives glyptal."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Mixing nylon 6 and nylon 6,6 monomers.",
-    "Calling bakelite a thermoplastic."
+    "Calling nylon 6 a product of two monomers.",
+    "Saying natural rubber is the trans form.",
+    "Mixing the conditions of LDP and HDP.",
+    "Taking Buna-S as a homopolymer.",
+    "Using sulfur for neoprene in place of MgO.",
+    "Calling rayon fully synthetic.",
+    "Saying bakelite can be remoulded.",
+    "Mixing terephthalic and phthalic acid.",
+    "Taking the S of Buna-S as sulfur; it is styrene.",
+    "Counting 7 carbon atoms in the caprolactam ring."
    ]
   }
  ]

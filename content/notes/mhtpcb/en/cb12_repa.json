@@ -1510,6 +1510,111 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "The human embryo reaches the blastocyst stage by the end of about which day?",
+       "o": [
+        "5th",
+        "6th",
+        "7th",
+        "8th"
+       ],
+       "k": 0,
+       "steps": [
+        "Morula is formed on about the 4th day.",
+        "Fluid then enters it and a blastocyst is formed by the 5th day. Implantation starts later."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which covering of the testis comes from the peritoneum?",
+       "o": [
+        "tunica adventitia",
+        "tunica albuginea",
+        "tunica vaginalis",
+        "tunica vasculosa"
+       ],
+       "k": 2,
+       "steps": [
+        "From outside to inside: vaginalis, albuginea, vasculosa.",
+        "The outer one, tunica vaginalis, is a peritoneal layer."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Match: growth phase, spermiogenesis, making of spermatogonia, maturation phase — with (a) spermatid, (b) primary spermatocyte, (c) meiosis, (d) mitosis.",
+       "o": [
+        "b, c, d, a",
+        "b, a, d, c",
+        "a, b, c, d",
+        "c, a, d, b"
+       ],
+       "k": 1,
+       "steps": [
+        "Growth gives the primary spermatocyte (b).",
+        "Spermiogenesis changes a spermatid into a sperm (a).",
+        "Spermatogonia are made by mitosis (d). Maturation is meiosis (c)."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Which hormone contracts the uterus and fallopian tubes and so helps sperms to move towards the ampulla?",
+       "o": [
+        "LH",
+        "GnRH",
+        "estrogen",
+        "oxytocin"
+       ],
+       "k": 3,
+       "steps": [
+        "Oxytocin contracts smooth muscle of the uterus and fallopian tubes."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Which two cells have the same chromosome set?",
+       "o": [
+        "secondary oocyte and spermatid",
+        "first polar body and primary spermatocyte",
+        "second polar body and primary oocyte",
+        "secondary spermatocyte and spermatogonium"
+       ],
+       "k": 0,
+       "steps": [
+        "After meiosis I the cells are n. So the secondary oocyte is n.",
+        "A spermatid is also n.",
+        "Primary cells and spermatogonia are 2n."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Which extra-embryonic membrane is just around the embryo and protects it?",
+       "o": [
+        "chorion",
+        "amnion",
+        "yolk sac",
+        "trophoblast"
+       ],
+       "k": 1,
+       "steps": [
+        "The amnion encloses the embryo with amniotic fluid, a shock absorber.",
+        "The chorion is the outer one."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 36
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -1535,7 +1640,7 @@
      ]
     }
    ],
-   "n": 36
+   "n": 37
   },
   {
    "t": "step",
@@ -1559,7 +1664,7 @@
      ]
     }
    ],
-   "n": 37
+   "n": 38
   },
   {
    "t": "step",
@@ -1594,7 +1699,7 @@
     }
    ],
    "quick": 1,
-   "n": 38
+   "n": 39
   },
   {
    "t": "trap",

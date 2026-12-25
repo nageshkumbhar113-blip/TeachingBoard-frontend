@@ -2,9 +2,9 @@
  "id": "cm12_diff",
  "lesson": "Differentiation",
  "title": "Differentiation",
- "sub": "chain rule, inverse functions, implicit, parametric, logarithmic differentiation, higher derivatives",
- "read_min": 20,
- "paper_q": "",
+ "sub": "standard derivatives, chain rule, derivative of an inverse function, inverse trigonometric functions with substitution, logarithmic, implicit and parametric differentiation, one function with respect to another, higher order and nth derivatives",
+ "read_min": 75,
+ "paper_q": "about 2 questions in the paper; inverse trigonometric functions with substitution, implicit and logarithmic forms, parametric derivatives and relations with y₂ are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Standard derivatives"
+       "h": "Recall: standard derivatives"
       },
       {
-       "h": "Chain rule (composite functions)"
+       "h": "1.1 Chain rule"
       },
       {
-       "h": "Derivatives of inverse trigonometric functions"
+       "h": "1.2 Derivative of an inverse function"
       },
       {
-       "h": "Implicit and parametric functions"
+       "h": "Inverse trigonometric functions"
       },
       {
-       "h": "Logarithmic differentiation"
+       "h": "1.3 Logarithmic differentiation"
       },
       {
-       "h": "Second-order derivatives"
+       "h": "Implicit functions"
+      },
+      {
+       "h": "1.4 Parametric functions"
+      },
+      {
+       "h": "One function with respect to another"
+      },
+      {
+       "h": "1.5 Higher order derivatives"
+      },
+      {
+       "h": "nth derivatives"
       }
      ]
     }
@@ -64,12 +76,13 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "d/dx (xⁿ) = n xⁿ⁻¹; d/dx (eˣ) = eˣ; d/dx (log x) = 1/x.",
-      "d/dx (sin x) = cos x; d/dx (cos x) = −sin x; d/dx (tan x) = sec²x.",
-      "d/dx (sin⁻¹x) = 1/√(1 − x²); d/dx (tan⁻¹x) = 1/(1 + x²).",
-      "**Chain rule**: dy/dx = dy/du × du/dx.",
-      "**Parametric**: dy/dx = (dy/dt)/(dx/dt).",
-      "**Logarithmic**: for y = uᵛ take log on both sides first."
+      "**Derivative** dy/dx: the rate at which y changes with x. It is also the slope of the tangent.",
+      "**Composite function**: a function of a function, such as sin(x²).",
+      "**Implicit function**: x and y are mixed in one equation, such as x² + y² = 25.",
+      "**Parametric form**: x and y are both given in terms of a third letter t or θ.",
+      "**Second derivative** y₂: the derivative of dy/dx.",
+      "**nth derivative**: the result of differentiating n times.",
+      "**log x** in these notes means the natural logarithm, with base e."
      ]
     }
    ],
@@ -77,21 +90,610 @@
   },
   {
    "t": "step",
-   "title": "Product and quotient",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "Standard derivatives",
+   "goal": "Know these without thinking",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Product and quotient",
+     "title": "Standard derivatives",
      "items": [
-      "(uv)′ = u′v + uv′.",
-      "(u/v)′ = (u′v − uv′)/v².",
-      "Implicit: differentiate every term, treat y as a function of x, then collect dy/dx."
+      "Functions that begin with \"co\" get a minus sign.",
+      "log with base a: write logₐ x = log x/log a. Derivative 1/(x log a).",
+      "Product: (uv)′ = u′v + uv′. Quotient: (u/v)′ = (u′v − uv′)/v².",
+      "If f is differentiable at a point then it is continuous there. The converse is false, for example |x| at 0."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "f(x) and its derivative",
+     "head": [
+      "f(x)",
+      "f ′(x)",
+      "f(x)",
+      "f ′(x)"
+     ],
+     "rows": [
+      [
+       "xⁿ",
+       "n xⁿ⁻¹",
+       "√x",
+       "1/(2√x)"
+      ],
+      [
+       "eˣ",
+       "eˣ",
+       "aˣ",
+       "aˣ log a"
+      ],
+      [
+       "log x",
+       "1/x",
+       "1/x",
+       "−1/x²"
+      ],
+      [
+       "sin x",
+       "cos x",
+       "cos x",
+       "−sin x"
+      ],
+      [
+       "tan x",
+       "sec² x",
+       "cot x",
+       "−cosec² x"
+      ],
+      [
+       "sec x",
+       "sec x tan x",
+       "cosec x",
+       "−cosec x cot x"
+      ]
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Chain rule",
+   "goal": "Outside first, then inside",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "A chain of three functions",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"18\" y=\"58\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">x</text><line x1=\"32\" y1=\"53\" x2=\"62\" y2=\"53\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"66\" y=\"32\" width=\"88\" height=\"42\" fill=\"#eaf4fb\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"110\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">u = x² + 5</text><line x1=\"154\" y1=\"53\" x2=\"184\" y2=\"53\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"188\" y=\"32\" width=\"88\" height=\"42\" fill=\"#fdebd0\" stroke=\"#d68910\" stroke-width=\"2\"/><text x=\"232\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">v = sin u</text><line x1=\"276\" y1=\"53\" x2=\"306\" y2=\"53\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"310\" y=\"32\" width=\"80\" height=\"42\" fill=\"#e9f7ef\" stroke=\"#1e7e34\" stroke-width=\"2\"/><text x=\"350\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">y = v³</text><text x=\"110\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">2x</text><text x=\"232\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"14\">cos u</text><text x=\"350\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"14\">3v²</text><text x=\"172\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">×</text><text x=\"292\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">×</text><text x=\"215\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">y = sin³(x² + 5)</text><text x=\"215\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">dy/dx = 3 sin²(x² + 5) · cos(x² + 5) · 2x</text></svg>",
+       "say": "Each machine has its own derivative. Multiply all of them."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Chain rule",
+     "items": [
+      "**d/dx f(g(x)) = f ′(g(x)) · g ′(x)**.",
+      "Keep the inside unchanged while you differentiate the outside.",
+      "log(sin x) gives cos x/sin x = cot x.",
+      "√(x² + 5) gives x/√(x² + 5).",
+      "log(sec x + tan x) gives sec x.",
+      "log(x + √(x² + a²)) gives 1/√(x² + a²)."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Chain rule with a table of values",
+   "goal": "Read the right number",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Chain rule with a table of values",
+     "items": [
+      "h(x) = f(g(x)): h′(2) = f ′(g(2)) · g′(2).",
+      "Given g(2) = 3, g′(2) = 5, f ′(3) = −1: the value is −5.",
+      "For √([f(x)]² + [g(x)]²) the derivative is (f f ′ + g g′)/√(f² + g²).",
+      "With f(1) = 3, f ′(1) = −⅓, g(1) = −4, g′(1) = −8/3: (−1 + 32/3)/5 = 29/15."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Simplify before you differentiate",
+   "goal": "Use logarithm and trigonometry laws",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Simplify before you differentiate",
+     "items": [
+      "log of a product or power: open it first. log(x³ sin⁴ x) = 3 log x + 4 log(sin x).",
+      "e^(2 log x) = x². Also e^(log f(x)) = f(x).",
+      "log √((1 − cos x)/(1 + cos x)) = log tan(x/2). Derivative cosec x.",
+      "25^(log₅ sec x) = sec² x and 16^(log₄ tan x) = tan² x. Their difference is 1, so the derivative is 0."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Derivative of an inverse function",
+   "goal": "Take the reciprocal",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "A function and its inverse",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"33.4\" y1=\"165\" x2=\"213.4\" y2=\"165\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"55\" y1=\"186.6\" x2=\"55\" y2=\"10.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"209.4\" y=\"180\" fill=\"#222\" font-size=\"12\">X</text><text x=\"62\" y=\"20.2\" fill=\"#222\" font-size=\"12\">Y</text><path d=\"M55 165 L56.3 165 L57.6 164.9 L58.8 164.8 L60.1 164.6 L61.4 164.4 L62.7 164.2 L64 163.9 L65.3 163.5 L66.5 163.1 L67.8 162.7 L69.1 162.2 L70.4 161.7 L71.7 161.1 L73 160.5 L74.2 159.9 L75.5 159.2 L76.8 158.4 L78.1 157.6 L79.4 156.8 L80.7 155.9 L81.9 154.9 L83.2 153.9 L84.5 152.9 L85.8 151.8 L87.1 150.7 L88.3 149.6 L89.6 148.3 L90.9 147.1 L92.2 145.8 L93.5 144.4 L94.8 143 L96 141.6 L97.3 140.1 L98.6 138.6 L99.9 137 L101.2 135.4 L102.5 133.7 L103.7 132 L105 130.3 L106.3 128.4 L107.6 126.6 L108.9 124.7 L110.1 122.8 L111.4 120.8 L112.7 118.7 L114 116.7 L115.3 114.5 L116.6 112.4 L117.8 110.2 L119.1 107.9 L120.4 105.6 L121.7 103.2 L123 100.8 L124.3 98.4 L125.5 95.9 L126.8 93.4 L128.1 90.8 L129.4 88.2 L130.7 85.5 L132 82.8 L133.2 80 L134.5 77.2 L135.8 74.3 L137.1 71.4 L138.4 68.5 L139.6 65.5 L140.9 62.5 L142.2 59.4 L143.5 56.2 L144.8 53.1 L146.1 49.8 L147.3 46.6 L148.6 43.3 L149.9 39.9 L151.2 36.5 L152.5 33 L153.8 29.6 L155 26 L156.3 22.4 L157.6 18.8\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><path d=\"M55 165 L55 163.7 L55.1 162.4 L55.2 161.2 L55.4 159.9 L55.6 158.6 L55.8 157.3 L56.1 156 L56.5 154.7 L56.9 153.5 L57.3 152.2 L57.8 150.9 L58.3 149.6 L58.9 148.3 L59.5 147 L60.1 145.8 L60.8 144.5 L61.6 143.2 L62.4 141.9 L63.2 140.6 L64.1 139.4 L65.1 138.1 L66.1 136.8 L67.1 135.5 L68.2 134.2 L69.3 132.9 L70.4 131.7 L71.7 130.4 L72.9 129.1 L74.2 127.8 L75.6 126.5 L77 125.2 L78.4 124 L79.9 122.7 L81.4 121.4 L83 120.1 L84.6 118.8 L86.3 117.5 L88 116.3 L89.7 115 L91.6 113.7 L93.4 112.4 L95.3 111.1 L97.2 109.9 L99.2 108.6 L101.3 107.3 L103.3 106 L105.5 104.7 L107.6 103.4 L109.8 102.2 L112.1 100.9 L114.4 99.6 L116.8 98.3 L119.2 97 L121.6 95.7 L124.1 94.5 L126.6 93.2 L129.2 91.9 L131.8 90.6 L134.5 89.3 L137.2 88.1 L140 86.8 L142.8 85.5 L145.7 84.2 L148.6 82.9 L151.5 81.6 L154.5 80.4 L157.5 79.1 L160.6 77.8 L163.8 76.5 L166.9 75.2 L170.2 73.9 L173.4 72.7 L176.7 71.4 L180.1 70.1 L183.5 68.8 L187 67.5 L190.4 66.2 L194 65 L197.6 63.7 L201.2 62.4\" fill=\"none\" stroke=\"#1e7e34\" stroke-width=\"2.5\"/><line x1=\"40.6\" y1=\"179.4\" x2=\"199\" y2=\"21\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"91\" cy=\"147\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"73\" cy=\"129\" r=\"4\" fill=\"#1e7e34\" stroke=\"#1e7e34\" stroke-width=\"2\"/><line x1=\"65.8\" y1=\"172.2\" x2=\"127\" y2=\"111\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"47.8\" y1=\"154.2\" x2=\"109\" y2=\"93\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"132.8\" y=\"24.6\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">f</text><text x=\"195.4\" y=\"85.8\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"14\">f⁻¹</text><text x=\"183.4\" y=\"36.2\" fill=\"#555\" font-size=\"11\">y = x</text><text x=\"255\" y=\"45\" fill=\"#222\" font-size=\"12\">the inverse is the mirror</text><text x=\"255\" y=\"62\" fill=\"#222\" font-size=\"12\">image in the line y = x</text><text x=\"255\" y=\"95\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">slope m becomes 1/m</text><text x=\"255\" y=\"128\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">dx/dy = 1 ÷ (dy/dx)</text></svg>",
+       "say": "The graph of the inverse is a mirror image. A slope m becomes one over m."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Derivative of an inverse function",
+     "items": [
+      "**dx/dy = 1/(dy/dx)**, if dy/dx ≠ 0.",
+      "In other words, if g = f⁻¹ then **g′(b) = 1/f ′(a)** where f(a) = b.",
+      "Example: f(x) = x³ + x − 2. Find the derivative of f⁻¹ at 0. f(1) = 0 and f ′(1) = 4. Answer ¼.",
+      "If f ′(x) = 1/(1 + x⁷) and g is the inverse, then g′(x) = 1 + [g(x)]⁷."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Inverse trigonometric derivatives",
+   "goal": "Three to learn, three with a minus",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Inverse trigonometric derivatives",
+     "items": [
+      "sin⁻¹ and cos⁻¹: |x| < 1. sec⁻¹ and cosec⁻¹: |x| > 1.",
+      "With the chain: tan⁻¹(√x) gives 1/(2√x (1 + x)).",
+      "sin⁻¹(x/a) gives 1/√(a² − x²). tan⁻¹(x/a) gives a/(a² + x²)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Derivatives",
+     "head": [
+      "Function",
+      "Derivative",
+      "Co-function"
+     ],
+     "rows": [
+      [
+       "sin⁻¹ x",
+       "1/√(1 − x²)",
+       "cos⁻¹ x: minus the same"
+      ],
+      [
+       "tan⁻¹ x",
+       "1/(1 + x²)",
+       "cot⁻¹ x: minus the same"
+      ],
+      [
+       "sec⁻¹ x",
+       "1/(x√(x² − 1)), x > 1",
+       "cosec⁻¹ x: minus the same"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Substitution removes the hard part",
+   "goal": "Choose the right angle",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Substitution removes the hard part",
+     "items": [
+      "sin⁻¹(2x/(1 + x²)) = 2 tan⁻¹ x for |x| < 1. Derivative 2/(1 + x²).",
+      "cos⁻¹(4x³ − 3x) = 3 cos⁻¹ x for ½ < x < 1. Derivative −3/√(1 − x²).",
+      "sin⁻¹(2ˣ⁺¹/(1 + 4ˣ)): put 2ˣ = tan θ. Derivative 2 · 2ˣ log 2/(1 + 4ˣ)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Put and simplify",
+     "head": [
+      "Expression",
+      "Put",
+      "Becomes"
+     ],
+     "rows": [
+      [
+       "2x/(1 + x²), 2x/(1 − x²)",
+       "x = tan θ",
+       "sin 2θ, tan 2θ"
+      ],
+      [
+       "(1 − x²)/(1 + x²)",
+       "x = tan θ",
+       "cos 2θ"
+      ],
+      [
+       "2x√(1 − x²)",
+       "x = sin θ",
+       "sin 2θ"
+      ],
+      [
+       "1 − 2x² or 2x² − 1",
+       "x = sin θ or cos θ",
+       "cos 2θ"
+      ],
+      [
+       "3x − 4x³",
+       "x = sin θ",
+       "sin 3θ"
+      ],
+      [
+       "4x³ − 3x",
+       "x = cos θ",
+       "cos 3θ"
+      ],
+      [
+       "(3x − x³)/(1 − 3x²)",
+       "x = tan θ",
+       "tan 3θ"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Inverse tangents that split",
+   "goal": "Find a and b",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Inverse tangents that split",
+     "items": [
+      "Pattern: **tan⁻¹ [(a − b)/(1 + ab)] = tan⁻¹ a − tan⁻¹ b**. With + above and − below it is the sum.",
+      "tan⁻¹ [8x/(1 − 15x²)] = tan⁻¹ 5x + tan⁻¹ 3x. Derivative 5/(1 + 25x²) + 3/(1 + 9x²).",
+      "tan⁻¹ [(a + b tan x)/(b − a tan x)] = tan⁻¹(a/b) + x. Derivative 1.",
+      "tan⁻¹ [cos x/(1 + sin x)] = π/4 − x/2. Derivative −½.",
+      "tan⁻¹(cosec x + cot x) = π/2 − x/2. Derivative −½.",
+      "tan⁻¹ [(√(1 + x²) − 1)/x] = ½ tan⁻¹ x."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "a sin x + b cos x inside",
+   "goal": "One angle plus a constant",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "a sin x + b cos x inside",
+     "items": [
+      "If the number below is √(a² + b²), the whole becomes sin(x + α) or cos(x + α).",
+      "sin⁻¹ [(4 sin x + 5 cos x)/√41] = x + constant. Derivative 1.",
+      "cos⁻¹ [(3 cos 3x − 4 sin 3x)/5] = 3x + constant. Derivative 3.",
+      "sin⁻¹ [(cos √x + sin √x)/√2] = √x + π/4. Derivative 1/(2√x)."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Logarithmic differentiation",
+   "goal": "For powers with x above and below",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Logarithmic differentiation",
+     "items": [
+      "Take logs of both sides, then differentiate. At the end multiply by y.",
+      "xˣ: log y = x log x. **dy/dx = xˣ(1 + log x)**.",
+      "(sin x)ˣ: (sin x)ˣ [log sin x + x cot x].",
+      "x^(sin x): x^(sin x) [cos x log x + sin x/x].",
+      "Short rule: f to the power g gives **f^g [g′ log f + g f ′/f]**.",
+      "For a sum such as xˣ + (sin x)ˣ, treat each term apart. log(u + v) does not open.",
+      "Long products and quotients: y′ = y × (sum of the log derivatives)."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Implicit functions",
+   "goal": "Every y gives a dy/dx",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "The circle as an implicit function",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"18.2\" y1=\"100\" x2=\"208.6\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"110\" y1=\"188.4\" x2=\"110\" y2=\"8.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"204.6\" y=\"115\" fill=\"#222\" font-size=\"12\">X</text><text x=\"117\" y=\"18.2\" fill=\"#222\" font-size=\"12\">Y</text><circle cx=\"110\" cy=\"100\" r=\"68\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"110\" y1=\"100\" x2=\"164.4\" y2=\"59.2\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"133.8\" y1=\"18.4\" x2=\"195\" y2=\"100\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><circle cx=\"164.4\" cy=\"59.2\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"172.4\" y=\"57.2\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">(4, 3)</text><text x=\"235\" y=\"40\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">x² + y² = 25</text><text x=\"235\" y=\"68\" fill=\"#222\" font-size=\"13\">2x + 2y · dy/dx = 0</text><text x=\"235\" y=\"94\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">dy/dx = −x/y</text><text x=\"235\" y=\"124\" fill=\"#222\" font-size=\"12\">at (4, 3) the slope is −4/3</text><text x=\"235\" y=\"154\" fill=\"#555\" font-size=\"12\">radius slope 3/4,</text><text x=\"235\" y=\"171\" fill=\"#555\" font-size=\"12\">product −1: perpendicular</text></svg>",
+       "say": "Differentiate both sides. Whenever you differentiate y, write d y by d x with it."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Implicit functions",
+     "items": [
+      "Shortcut: if F(x, y) = 0 then **dy/dx = −(derivative with y fixed)/(derivative with x fixed)**.",
+      "√x + √y = √a: dy/dx = −√(y/x).",
+      "x³ + x²y + xy² + y³ = 81: dy/dx = −(3x² + 2xy + y²)/(x² + 2xy + 3y²).",
+      "eˣ + eʸ = eˣ⁺ʸ: divide to get e⁻ˣ + e⁻ʸ = 1. So dy/dx = −eʸ⁻ˣ.",
+      "If the equation is symmetric in x and y, the slope at a point with x = y is −1."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Famous implicit results",
+   "goal": "Recognise and write",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Famous implicit results",
+     "items": [
+      "Homogeneous equal to a constant: the ratio y/x is constant, so dy/dx = y/x at once.",
+      "tan⁻¹ [(3x² − 4y²)/(3x² + 4y²)] = a²: dy/dx = y/x."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Results",
+     "head": [
+      "Equation",
+      "dy/dx"
+     ],
+     "rows": [
+      [
+       "xᵐ yⁿ = (x + y)ᵐ⁺ⁿ",
+       "y/x, and y₂ = 0"
+      ],
+      [
+       "f(xⁿ/yⁿ) = constant",
+       "y/x"
+      ],
+      [
+       "xʸ = eˣ⁻ʸ",
+       "log x/(1 + log x)²"
+      ],
+      [
+       "xʸ = yˣ",
+       "y(y − x log y)/(x(x − y log x))"
+      ],
+      [
+       "sin y = x sin(a + y)",
+       "sin²(a + y)/sin a"
+      ],
+      [
+       "x√(1 + y) + y√(1 + x) = 0, x ≠ y",
+       "−1/(1 + x)²"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Endless expressions",
+   "goal": "The inside repeats",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Endless expressions",
+     "items": [
+      "y = √(f + √(f + …)): y² = f + y. So dy/dx = f ′/(2y − 1).",
+      "y = √(sin x + √(sin x + …)): dy/dx = cos x/(2y − 1).",
+      "y = x to the power (x to the power …): y = xʸ. So dy/dx = y²/(x(1 − y log x))."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Parametric functions",
+   "goal": "Divide the two rates",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "x and y through t",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><circle cx=\"60\" cy=\"85\" r=\"24\" fill=\"#eaf4fb\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"60\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">t</text><line x1=\"82\" y1=\"73\" x2=\"160\" y2=\"42\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"82\" y1=\"97\" x2=\"160\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"165\" y=\"22\" width=\"90\" height=\"36\" fill=\"#fdebd0\" stroke=\"#d68910\" stroke-width=\"2\"/><text x=\"210\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">x = at²</text><rect x=\"165\" y=\"115\" width=\"90\" height=\"36\" fill=\"#e9f7ef\" stroke=\"#1e7e34\" stroke-width=\"2\"/><text x=\"210\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">y = 2at</text><text x=\"265\" y=\"45\" fill=\"#222\" font-size=\"13\">dx/dt = 2at</text><text x=\"265\" y=\"138\" fill=\"#222\" font-size=\"13\">dy/dt = 2a</text><text x=\"265\" y=\"82\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">dy/dx = 2a/2at</text><text x=\"265\" y=\"102\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">= 1/t</text></svg>",
+       "say": "Both x and y depend on t. The common rate cancels out."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Parametric functions",
+     "items": [
+      "**dy/dx = (dy/dt)/(dx/dt)**, if dx/dt ≠ 0.",
+      "x = a cos³ θ, y = a sin³ θ: dy/dx = −tan θ. At π/3 it is −√3.",
+      "x = a(θ − sin θ), y = a(1 − cos θ): dy/dx = cot(θ/2).",
+      "x = cosec² θ, y = cot³ θ: dy/dx = (3/2) cot θ.",
+      "Sometimes it is easier to remove t. x = (t + 1)/(t − 1), y = (t − 1)/(t + 1) means xy = 1."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "u with respect to v",
+   "goal": "Treat x as the parameter",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "u with respect to v",
+     "items": [
+      "**du/dv = (du/dx)/(dv/dx)**.",
+      "x sin x with respect to tan x: (sin x + x cos x)/sec² x.",
+      "Let 0 < x < 1. Take u = sin⁻¹(2x/(1 + x²)). Take v = cos⁻¹((1 − x²)/(1 + x²)).",
+      "Both are 2 tan⁻¹ x, so du/dv = 1.",
+      "3ˣ with respect to log x (base 3): 3ˣ log 3 ÷ 1/(x log 3) = x 3ˣ (log 3)²."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Second derivative",
+   "goal": "Differentiate again",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Second derivative",
+     "items": [
+      "For a parametric function **y₂ = [d/dt (dy/dx)] ÷ dx/dt**. It is not the ratio of the second derivatives.",
+      "x = at², y = 2at: dy/dx = 1/t. y₂ = (−1/t²)/(2at) = −1/(2at³).",
+      "d²x/dy² = −y₂/(y₁)³.",
+      "x² + y² = a²: y₂ = −a²/y³.",
+      "x = a cos θ, y = b sin θ: y₂ = −b⁴/(a²y³)."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Relations with y₁ and y₂",
+   "goal": "Clear the root, differentiate again",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Relations with y₁ and y₂",
+     "items": [
+      "Method: √(1 − x²) y₁ = m cos(m sin⁻¹ x). Square: (1 − x²)y₁² = m²(1 − y²).",
+      "Differentiate and cancel 2y₁."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Standard results",
+     "head": [
+      "y",
+      "Relation"
+     ],
+     "rows": [
+      [
+       "A cos mx + B sin mx",
+       "y₂ + m²y = 0"
+      ],
+      [
+       "A eᵐˣ + B eⁿˣ",
+       "y₂ − (m + n)y₁ + mn y = 0"
+      ],
+      [
+       "a cos(log x) + b sin(log x)",
+       "x²y₂ + xy₁ + y = 0"
+      ],
+      [
+       "sin(m sin⁻¹ x)",
+       "(1 − x²)y₂ − xy₁ + m²y = 0"
+      ],
+      [
+       "e^(m tan⁻¹ x)",
+       "(1 + x²)y₂ + (2x − m)y₁ = 0"
+      ],
+      [
+       "(x + √(x² + 1))ᵐ",
+       "(x² + 1)y₂ + xy₁ − m²y = 0"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "nth derivatives",
+   "goal": "See the pattern",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "nth derivatives",
+     "items": [
+      "sin x: the derivatives repeat after four steps. The 50th derivative is the same as the 2nd: −sin x.",
+      "A polynomial of degree n has (n + 1)th derivative 0.",
+      "e^(ax) cos(bx + c): each step multiplies by √(a² + b²) and adds tan⁻¹(b/a) to the angle."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "nth derivative",
+     "head": [
+      "y",
+      "yₙ"
+     ],
+     "rows": [
+      [
+       "eᵃˣ",
+       "aⁿ eᵃˣ"
+      ],
+      [
+       "1/(ax + b)",
+       "(−1)ⁿ n! aⁿ/(ax + b)ⁿ⁺¹"
+      ],
+      [
+       "log(ax + b)",
+       "(−1)ⁿ⁻¹ (n − 1)! aⁿ/(ax + b)ⁿ"
+      ],
+      [
+       "sin(ax + b)",
+       "aⁿ sin(ax + b + nπ/2)"
+      ],
+      [
+       "cos(ax + b)",
+       "aⁿ cos(ax + b + nπ/2)"
+      ],
+      [
+       "xⁿ",
+       "n!"
+      ]
+     ]
+    }
+   ],
+   "n": 20
   },
   {
    "t": "step",
@@ -109,18 +711,38 @@
      ],
      "rows": [
       [
-       "Power",
-       "d(xⁿ)/dx = nxⁿ⁻¹",
-       ""
-      ],
-      [
-       "Exponential",
-       "d(aˣ)/dx = aˣ log a",
-       ""
-      ],
-      [
-       "Chain",
+       "Chain rule",
        "dy/dx = (dy/du)(du/dx)",
+       ""
+      ],
+      [
+       "Inverse function",
+       "dx/dy = 1/(dy/dx)",
+       ""
+      ],
+      [
+       "sin⁻¹ x",
+       "1/√(1 − x²)",
+       "|x| < 1"
+      ],
+      [
+       "tan⁻¹ x",
+       "1/(1 + x²)",
+       ""
+      ],
+      [
+       "sec⁻¹ x",
+       "1/(x√(x² − 1))",
+       "x > 1"
+      ],
+      [
+       "xˣ",
+       "xˣ(1 + log x)",
+       ""
+      ],
+      [
+       "Power of functions",
+       "f^g [g′ log f + g f ′/f]",
        ""
       ],
       [
@@ -129,19 +751,24 @@
        ""
       ],
       [
-       "Inverse sine",
-       "1/√(1 − x²)",
+       "Second, parametric",
+       "y₂ = d/dt(dy/dx) ÷ dx/dt",
        ""
       ],
       [
-       "Inverse tangent",
-       "1/(1 + x²)",
+       "Second of the inverse",
+       "d²x/dy² = −y₂/y₁³",
+       ""
+      ],
+      [
+       "xᵐyⁿ = (x + y)ᵐ⁺ⁿ",
+       "dy/dx = y/x",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 21
   },
   {
    "t": "step",
@@ -159,29 +786,54 @@
      ],
      "rows": [
       [
-       "Composite function",
-       "sin(x²), e^(3x)",
-       "chain rule"
+       "Chain rule",
+       "function inside function",
+       "multiply the rates"
       ],
       [
-       "Parametric",
-       "x = f(t), y = g(t)",
-       "divide the t-derivatives"
+       "Table of values",
+       "f, g, f ′, g′ given",
+       "read at g(x), not at x"
+      ],
+      [
+       "Inverse trig",
+       "an ugly bracket",
+       "substitute, simplify, then derive"
+      ],
+      [
+       "Power type",
+       "x above and below",
+       "take logs"
       ],
       [
        "Implicit",
-       "x² + y² = r²",
-       "differentiate both sides"
+       "x and y mixed",
+       "dy/dx with every y"
       ],
       [
-       "Variable power",
-       "xˣ",
-       "take log first"
+       "Parametric",
+       "t or θ",
+       "divide the rates"
+      ],
+      [
+       "u with respect to v",
+       "two functions of x",
+       "divide the derivatives"
+      ],
+      [
+       "Relation with y₂",
+       "prove or find k",
+       "clear the root, derive again"
+      ],
+      [
+       "nth derivative",
+       "pattern",
+       "standard result"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 22
   },
   {
    "t": "step",
@@ -198,21 +850,97 @@
      ],
      "rows": [
       [
-       "d/dx sin(x²)?",
-       "cos(x²) × 2x."
+       "Find dy/dx for y = cos²[log(x² + 7)].",
+       "2 cos u · (−sin u) · 2x/(x² + 7), u = log(x² + 7).\n= −2x sin[2 log(x² + 7)]/(x² + 7)."
       ],
       [
-       "x = t², y = 2t. dy/dx?",
-       "2/(2t) = 1/t."
+       "y = sec(tan⁻¹ x). Find dy/dx at x = 1.",
+       "y = √(1 + x²), dy/dx = x/√(1 + x²).\nAt 1: 1/√2."
       ],
       [
-       "y = xˣ. dy/dx?",
-       "xˣ(1 + log x)."
+       "y = sin(2 sin⁻¹ x). Find dy/dx.",
+       "y = 2x√(1 − x²).\ndy/dx = (2 − 4x²)/√(1 − x²)."
+      ],
+      [
+       "Find dy/dx for y = tan⁻¹ √((1 + cos x)/(1 − cos x)), 0 < x < π.",
+       "Inside = cot(x/2), so y = π/2 − x/2.\n−½."
+      ],
+      [
+       "Find dy/dx for y = cos⁻¹((1 − 9ˣ)/(1 + 9ˣ)).",
+       "Put 3ˣ = tan θ: y = 2 tan⁻¹(3ˣ).\n2 · 3ˣ log 3/(1 + 9ˣ)."
+      ],
+      [
+       "Find dy/dx for y = tan⁻¹(2√x/(1 + 3x)).",
+       "= tan⁻¹(3√x) − tan⁻¹(√x), since 3√x · √x = 3x.\n(1/(2√x)) [3/(1 + 9x) − 1/(1 + x)]."
+      ],
+      [
+       "f(x) = x³ + 2x² + 3x + 4. Find (f⁻¹)′(4).",
+       "f(0) = 4 and f ′(0) = 3.\n⅓."
+      ],
+      [
+       "y = (tan x)^(tan x). Find dy/dx at x = π/4.",
+       "y[sec² x log tan x + sec² x] = 1 × [0 + 2] = 2."
+      ],
+      [
+       "Find dy/dx for y = x^(tan⁻¹ x).",
+       "y [log x/(1 + x²) + tan⁻¹ x/x]."
+      ],
+      [
+       "y = (x + 1)²(x + 2)³(x + 3)⁴. Find y′(0).",
+       "y(0) = 1 × 8 × 81 = 648.\nSum of log derivatives: 2 + 3/2 + 4/3 = 29/6.\ny′(0) = 3132."
+      ],
+      [
+       "log(x + y) = 2xy. Find y′(0).",
+       "At x = 0: log y = 0, y = 1.\n(1 + y′)/(x + y) = 2y + 2xy′, so 1 + y′ = 2.\ny′(0) = 1."
+      ],
+      [
+       "If xʸ = eˣ⁻ʸ, find dy/dx at x = e.",
+       "y = x/(1 + log x).\ndy/dx = log x/(1 + log x)² = ¼."
+      ],
+      [
+       "If log₁₀[(x³ − y³)/(x³ + y³)] = 2, find dy/dx.",
+       "x³ − y³ = 100(x³ + y³), so 99x³ = −101y³.\ndy/dx = −99x²/(101y²), which equals y/x."
+      ],
+      [
+       "If x sin(a + y) + sin a cos(a + y) = 0, find dy/dx.",
+       "x = −sin a cot(a + y).\ndx/dy = sin a cosec²(a + y).\ndy/dx = sin²(a + y)/sin a."
+      ],
+      [
+       "x = t + 2 sin πt, y = 3t − cos πt. Find dy/dx at t = ½.",
+       "dy/dt = 3 + π, dx/dt = 1 + 2π cos(π/2) = 1.\n3 + π."
+      ],
+      [
+       "x = 2 cos t + cos 2t, y = 2 sin t − sin 2t. Find dy/dx at t = π/4.",
+       "(2 cos t − 2 cos 2t)/(−2 sin t − 2 sin 2t) = √2/(−√2 − 2).\n= 1 − √2."
+      ],
+      [
+       "x = a(cos θ + θ sin θ), y = a(sin θ − θ cos θ). Find y₂ at θ = π/4.",
+       "dy/dx = tan θ, dx/dθ = aθ cos θ.\ny₂ = sec³ θ/(aθ) = 2√2 × 4/(aπ) = 8√2/(aπ)."
+      ],
+      [
+       "u = tan⁻¹[(√(1 + x²) − 1)/x]. v = tan⁻¹[2x√(1 − x²)/(1 − 2x²)]. Find du/dv at x = 0.",
+       "First ½ tan⁻¹ x, second 2 sin⁻¹ x.\n[1/(2(1 + x²))] × √(1 − x²)/2 at 0 = ¼."
+      ],
+      [
+       "If y = log(log 2x), show xy₂ + y₁(1 + xy₁) = 0.",
+       "y₁ = 1/(x log 2x), so xy₁ = e⁻ʸ.\nDifferentiate: y₁ + xy₂ = −e⁻ʸ y₁ = −xy₁².\nBring all to one side."
+      ],
+      [
+       "If x² + 6xy + y² = 10, find y₂.",
+       "y₁ = −(x + 3y)/(3x + y).\nDifferentiate: y₂ = 8(x² + 6xy + y²)/(3x + y)³ = 80/(3x + y)³."
+      ],
+      [
+       "y² = a² cos² x + b² sin² x. Show y + y₂ = a²b²/y³.",
+       "2yy₁ = (b² − a²) sin 2x. Again: y₁² + yy₂ = (b² − a²) cos 2x.\nMultiply by y² and put y²y₁² = (b² − a²)² sin² x cos² x.\nThis simplifies to y³(y + y₂) = a²b²."
+      ],
+      [
+       "Find the nth derivative of 1/(3x − 5).",
+       "(−1)ⁿ n! 3ⁿ/(3x − 5)ⁿ⁺¹."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 23
   },
   {
    "t": "step",
@@ -241,7 +969,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 24
   },
   {
    "t": "step",
@@ -251,16 +979,30 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "18 questions — answers in brackets",
      "items": [
-      "d/dx (e^(2x))? [2e^(2x)]",
-      "d/dx (tan⁻¹ x)? [1/(1 + x²)]",
-      "d/dx (log sin x)? [cot x]",
-      "If x² + y² = 25, dy/dx? [−x/y]"
+      "d/dx of sin(log x)? [cos(log x)/x]",
+      "d/dx of log(cos x)? [−tan x]",
+      "d/dx of 5ˣ? [5ˣ log 5]",
+      "d/dx of e^(3 log x)? [3x²]",
+      "d/dx of cot⁻¹ x? [−1/(1 + x²)]",
+      "d/dx of tan⁻¹(2x/(1 − x²)), |x| < 1? [2/(1 + x²)]",
+      "d/dx of sin⁻¹ x + cos⁻¹ x? [0]",
+      "d/dx of tan⁻¹((1 − x)/(1 + x))? [−1/(1 + x²)]",
+      "dy/dx if xy = c²? [−y/x]",
+      "dy/dx if x⁷y⁵ = (x + y)¹²? [y/x]",
+      "dy/dx for x = at², y = 2at at t = 2? [½]",
+      "dy/dx for x = sin θ, y = tan θ? [sec³ θ]",
+      "Derivative of x⁶ with respect to x³? [2x³]",
+      "Derivative of xˣ at x = 1? [1]",
+      "y₂ for y = log x? [−1/x²]",
+      "y₂ + 9y for y = sin 3x? [0]",
+      "100th derivative of sin x? [sin x]",
+      "5th derivative of x⁵? [120]"
      ]
     }
    ],
-   "n": 8
+   "n": 25
   },
   {
    "t": "step",
@@ -272,13 +1014,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Chain: outer derivative × inner derivative.",
-      "Parametric: (dy/dt)/(dx/dt).",
-      "Variable power: logs first."
+      "Outside, then inside, and multiply.",
+      "Co-functions carry a minus sign.",
+      "Inverse trig: substitute first, differentiate last.",
+      "(a − b)/(1 + ab) splits into two inverse tangents.",
+      "x above and below: take logs.",
+      "Implicit: every y brings dy/dx.",
+      "Parametric: divide the rates. For y₂ divide once more by dx/dt.",
+      "f ⁻¹ at b: 1/f ′(a) with f(a) = b."
      ]
     }
    ],
-   "n": 9
+   "n": 26
   },
   {
    "t": "step",
@@ -290,21 +1037,43 @@
      "t": "trick",
      "items": [
       [
-       "Check",
-       "differentiate the outer function first, then multiply by the inner one."
+       "Homogeneous trick",
+       "If only the ratio of x and y matters, dy/dx = y/x."
+      ],
+      [
+       "Put a value",
+       "In long simplifications test the options at an easy x such as 0 or 1."
+      ],
+      [
+       "a sin x + b cos x over √(a² + b²)",
+       "Answer = ± the inner coefficient of x."
+      ],
+      [
+       "f^g",
+       "Add two parts: as if f were constant, and as if g were constant."
+      ],
+      [
+       "Parametric",
+       "See if t can be removed in one line."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 27
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Forgetting the inner derivative.",
-    "Writing d/dx (cos x) = sin x."
+    "Forgetting the derivative of the inside.",
+    "Using the power rule on aˣ.",
+    "Taking y₂ = (d²y/dt²)/(d²x/dt²).",
+    "Writing log(u + v) = log u + log v.",
+    "Reading f ′ at x in place of g(x).",
+    "Forgetting to multiply by y at the end of logarithmic differentiation.",
+    "Using sin⁻¹(2x/(1 + x²)) = 2 tan⁻¹ x outside |x| ≤ 1. For x > 1 the sign changes.",
+    "Treating y as a constant in an implicit equation."
    ]
   }
  ]

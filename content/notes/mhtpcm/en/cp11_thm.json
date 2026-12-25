@@ -2,9 +2,9 @@
  "id": "cp11_thm",
  "lesson": "Thermal Properties of Matter (Std XI)",
  "title": "Thermal Properties of Matter (Std XI)",
- "sub": "expansion, specific heat, calorimetry, latent heat, conduction, Newton's law of cooling",
- "read_min": 20,
- "paper_q": "",
+ "sub": "heat and temperature, zeroth law, thermometers and scales, absolute zero, Kelvin scale and triple point, gas laws, linear, areal and volume expansion, specific heat of solids, liquids and gases, heat capacity, calorimetry, change of state, sublimation, phase diagram, gas and vapour, latent heat, conduction, thermal conductivity and resistance, convection, radiation, Newton’s law of cooling",
+ "read_min": 40,
+ "paper_q": "about 1 question in the paper (Std XI part); expansion, calorimetry with latent heat, conduction and cooling are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Calorimetry, expansion, conduction, cooling",
+     "topic": "Thermal expansion relations, calorimetry and latent heat, conduction rate, Newton’s law of cooling, temperature scales",
      "form": "",
      "keys": [
       "cp_t11_heat"
@@ -32,22 +32,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Temperature scales"
+       "h": "7.2 Temperature and heat; states of matter"
       },
       {
-       "h": "Thermal expansion: linear, area, volume"
+       "h": "7.3 Zeroth law; fixed points; Celsius and Fahrenheit; thermometers"
       },
       {
-       "h": "Specific heat and calorimetry"
+       "h": "7.4 Absolute zero, Kelvin scale, triple point; gas laws and PV = nRT"
       },
       {
-       "h": "Change of state and latent heat"
+       "h": "7.5 Thermal expansion: linear, areal, volume; β = 2α, γ = 3α; anomalous water"
       },
       {
-       "h": "Conduction, convection, radiation"
+       "h": "7.6 Specific heat of solids, liquids and gases; heat capacity"
       },
       {
-       "h": "Newton's law of cooling"
+       "h": "7.7 Calorimetry — method of mixtures"
+      },
+      {
+       "h": "7.8 Change of state, evaporation, boiling, sublimation, phase diagram, gas vs vapour, latent heat"
+      },
+      {
+       "h": "7.9 Heat transfer: conduction (k, thermal resistance), convection, radiation"
+      },
+      {
+       "h": "7.10 Newton’s law of cooling"
       }
      ]
     }
@@ -64,12 +73,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Linear expansion** ΔL = L α ΔT; β = 2α, γ = 3α.",
-      "**Specific heat** c: heat to raise 1 kg by 1 K; Q = m c ΔT.",
-      "**Latent heat** L: Q = m L at constant temperature.",
-      "**Principle of calorimetry**: heat lost = heat gained.",
-      "**Conduction rate** Q/t = k A ΔT / x.",
-      "**Newton's law of cooling**: rate of cooling ∝ (T − T₀) for small differences."
+      "**Heat**: energy in transit because of a temperature difference. SI unit joule; 1 cal = 4.184 J; dimensions [L² M¹ T⁻²].",
+      "**Temperature**: the degree of hotness; a measure of the average kinetic energy of the particles; decides the direction of heat flow. SI unit kelvin.",
+      "**Thermal equilibrium**: no net heat flow between bodies in contact — they are at the same temperature.",
+      "**Zeroth law**: if A and B are each in thermal equilibrium with C, then A and B are in thermal equilibrium with each other.",
+      "**Coefficient of linear expansion α**: increase in length per unit original length per degree rise (unit K⁻¹). Similarly β (area) and γ (volume).",
+      "**Specific heat capacity s**: heat needed to raise unit mass by 1 K; Q = m s ΔT. **Heat capacity** of a body = m s (J/K).",
+      "**Latent heat L**: heat to change the state of unit mass without change of temperature; Q = m L.",
+      "**Coefficient of thermal conductivity k**: rate of heat flow per unit area per unit temperature gradient; unit W m⁻¹ K⁻¹."
      ]
     }
    ],
@@ -77,21 +88,464 @@
   },
   {
    "t": "step",
-   "title": "Scales and mixing",
-   "goal": "understand, then use",
+   "title": "7.2 Temperature, heat and the states of matter",
+   "goal": "what heating does to particles",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Scales and mixing",
+     "title": "7.2 Temperature, heat and the states of matter",
      "items": [
-      "F = 9C/5 + 32; K = C + 273.15.",
-      "−40 °C = −40 °F.",
-      "Water specific heat 4200 J kg⁻¹ K⁻¹; latent heat of ice 3.34 × 10⁵ J/kg."
+      "Heating a solid makes its particles vibrate faster → temperature rises (except at the melting point).",
+      "At melting, heat weakens the bonds; average KE does not change, so temperature stays constant. Liquids keep volume, not shape.",
+      "At boiling, particles break free; spacing grows a lot. An ideal gas has no forces between molecules.",
+      "Spacing: solids about 10⁻¹⁰ m, liquids about twice that, gases at NTP about 10⁻⁹ m.",
+      "Temperature tells **hotness**, not the amount of heat a body holds.",
+      "**Adiabatic wall**: allows no heat flow (ideal insulator). **Diathermic wall**: allows heat flow (thin copper sheet)."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "7.3 Fixed points, scales and thermometers",
+   "goal": "convert between scales",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.3 Fixed points, scales and thermometers",
+     "items": [
+      "Lower fixed point = **ice point** (pure ice melts at 1 atm); upper = **steam point** (pure water boils at 1 atm).",
+      "Celsius: 0 and 100, 100 divisions. Fahrenheit: 32 and 212, 180 divisions.",
+      "**TF = (9/5) TC + 32**; **TK = TC + 273.15**. Relation: (TC − 0)/100 = (TF − 32)/180 = (TK − 273.15)/100.",
+      "General thermometer: **T = (PT − P₀) / (P₁₀₀ − P₀) × 100 °C** (P = thermometric property: length, resistance, pressure).",
+      "A good thermometric property changes steadily and measurably over a wide range; the thermometer should be sensitive, accurate, reproducible and reach equilibrium quickly.",
+      "Mercury: freezes −39 °C, boils 357 °C. Alcohol: freezes −115 °C, boils 78 °C.",
+      "Others: constant-volume gas thermometer (accurate, bulky), resistance thermometer, thermocouple (emf between two junctions), thermistor (semiconductor resistance).",
+      "27 °C = 80.6 °F; 98.4 °F ≈ 36.9 °C. The same number on °C and °F: −40."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "7.4 Absolute zero, Kelvin scale and triple point",
+   "goal": "one fixed point scale",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.4 Absolute zero, Kelvin scale and triple point",
+     "items": [
+      "P–T (constant V) and V–T (constant P) graphs of all gases are straight lines; extended back they all meet the T axis at **−273.15 °C = absolute zero**.",
+      "Absolute zero cannot be reached; nothing can be colder.",
+      "Since 1954: a single fixed point — the **triple point of water** (ice, water, vapour together) = **273.16 K** at about 611 Pa (6.11 × 10⁻³ atm).",
+      "One kelvin = 1/273.16 of the interval from absolute zero to the triple point; the same size as 1 °C. Write K, not °K.",
+      "On the Celsius scale the triple point is 0.01 °C.",
+      "Same number on the Fahrenheit and Kelvin scales: 574.59."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Gas laws and the ideal gas equation",
+   "goal": "PV = nRT",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Gas laws and the ideal gas equation",
+     "items": [
+      "**Charles’ law**: V ∝ T at constant P (T in kelvin).",
+      "**Pressure (Gay-Lussac’s) law**: P ∝ T at constant V.",
+      "**Boyle’s law**: P V = constant at constant T.",
+      "Combined: P V / T = constant → for n moles **P V = n R T**, R = 8.31 J K⁻¹ mol⁻¹ (same for all gases).",
+      "Gas thermometer: PT / P(triple point) = T / 273.16. Steam point reading 1.367 × 10³ Pa gives P(triple point) = 1.000 × 10³ Pa."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "7.5 Linear and areal expansion",
+   "goal": "α and β",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.5 Linear and areal expansion",
+     "items": [
+      "Particles vibrate with larger amplitude and push farther apart → expansion. Gases expand most, then liquids, then solids.",
+      "**Linear**: Δl / l = α ΔT → l₂ = l₁ (1 + α ΔT). α is very small (about 10⁻⁵ K⁻¹).",
+      "Order of α: diamond 0.1, glass 0.85, iron 1.2, steel 1.3, copper 1.7, aluminium 2.5 (all × 10⁻⁵ K⁻¹).",
+      "**Areal**: ΔA / A = β ΔT → A₂ = A₁ (1 + β ΔT).",
+      "Example: aluminium plate 286 cm², β = 4.9 × 10⁻⁵ /°C, 20 °C → 180 °C: A₂ = 286 (1 + 0.00784) ≈ **288.24 cm²**.",
+      "Uses and effects: gaps in rails, sagging wires in summer, fitting a steel tyre on a wheel by heating it, loosening a tight metal lid with hot water."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Volume expansion and the relations",
+   "goal": "γ, and β = 2α, γ = 3α",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Volume expansion and the relations",
+     "items": [
+      "**Volume**: ΔV / V = γ ΔT → V₂ = V₁ (1 + γ ΔT). For fluids only volume expansion matters.",
+      "Square plate: A = l₀² (1 + αT)² ≈ A₀ (1 + 2αT) → **β = 2α**.",
+      "Cube: V = l₀³ (1 + αT)³ ≈ V₀ (1 + 3αT) → **γ = 3α**. So **α : β : γ = 1 : 2 : 3**.",
+      "Liquid in a container: apparent expansion = real expansion of liquid − expansion of the container.",
+      "Book example: 600 cm³ beaker filled at 0 °C, heated to 90 °C; γ(liquid) = 1.75 × 10⁻⁴, γ(glass) = 2.75 × 10⁻⁵ /°C.",
+      "Liquid expands 9.45 cm³, beaker 1.485 cm³ → overflow **7.965 cm³**.",
+      "Density falls on heating: ρ(T) = ρ₀ / (1 + γ ΔT) ≈ ρ₀ (1 − γ ΔT).",
+      "γ of liquids is about ten times that of solids; γ depends on temperature more than α does."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Anomalous expansion of water",
+   "goal": "why lakes freeze at the top",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Anomalous expansion of water",
+     "items": [
+      "Water **contracts** on heating from 0 °C to 4 °C, so it has its **maximum density at 4 °C**.",
+      "In winter the top layer cools to 4 °C and sinks; below 4 °C the colder, lighter water stays at the top and freezes first.",
+      "Ice (a poor conductor) floats and protects the water below, so fish survive.",
+      "Bismuth and antimony also expand on freezing; their solids float on their liquids."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "7.6 Specific heat capacity",
+   "goal": "solids, liquids, gases",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.6 Specific heat capacity",
+     "items": [
+      "**s = Q / (m ΔT)**; unit J kg⁻¹ K⁻¹. **Molar specific heat C = Q / (n ΔT)**, unit J mol⁻¹ K⁻¹.",
+      "Water has the **highest** specific heat of common substances (4186 J kg⁻¹ K⁻¹) → used in car radiators and hot-water bags; makes coastal climate mild.",
+      "Gases have two principal specific heats: **at constant volume (Sv)** and **at constant pressure (Sp)**.",
+      "At constant pressure the gas also does work in expanding, so **Sp > Sv** (and Cp > Cv).",
+      "Molar = molecular weight × principal: **Cp = M Sp**, **Cv = M Sv**.",
+      "**Heat equation**: Q = m s ΔT. Example: 4 kg, s = 300 J/kg °C, 20 → 30 °C: Q = 12000 J.",
+      "**Heat (thermal) capacity** = m s; copper block 0.2 kg × 290 = **58 J/°C**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "7.7 Calorimetry — method of mixtures",
+   "goal": "heat lost = heat gained",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.7 Calorimetry — method of mixtures",
+     "items": [
+      "A calorimeter: insulated copper or aluminium vessel with a stirrer and lid.",
+      "A hot sample (m₁, s₁, T₁) is dropped into water (m₃, s₃) in a calorimeter (m₂, s₂), both at T₂; final temperature T.",
+      "**m₁ s₁ (T₁ − T) = (m₂ s₂ + m₃ s₃)(T − T₂)** (no heat lost to the surroundings).",
+      "The sample must be denser than the liquid so it sinks.",
+      "Book example: aluminium 0.06 kg at 100 °C into a 0.12 kg copper calorimeter with 0.30 kg water at 25 °C; final 28 °C.",
+      "s(aluminium) = (0.12 × 387 + 0.30 × 4180) × 3 / (0.06 × 72) ≈ **903 J kg⁻¹ K⁻¹**.",
+      "Water equivalent of a calorimeter = m₂ s₂ / s(water) (mass of water with the same heat capacity)."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "7.8 Change of state — the heating curve",
+   "goal": "flat parts and sloping parts",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — temperature against heat supplied for water",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"190\" x2=\"360\" y2=\"190\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"190\" x2=\"40\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"300\" y=\"210\" fill=\"#222\" font-size=\"11\">heat supplied →</text><text x=\"8\" y=\"14\" fill=\"#222\" font-size=\"11\">T (°C)</text>\n<path d=\"M40 175 L70 150 L120 150 L170 70 L330 70 L360 40\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<text x=\"26\" y=\"154\" fill=\"#222\" font-size=\"11\">0</text><text x=\"18\" y=\"74\" fill=\"#222\" font-size=\"11\">100</text><line x1=\"40\" y1=\"150\" x2=\"70\" y2=\"150\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"40\" y1=\"70\" x2=\"170\" y2=\"70\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<text x=\"52\" y=\"178\" fill=\"#222\" font-size=\"10\">ice</text><text x=\"95\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">melting</text><text x=\"95\" y=\"166\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">Q = m Lf</text>\n<text x=\"150\" y=\"120\" fill=\"#222\" font-size=\"10\">water</text><text x=\"250\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">boiling</text><text x=\"250\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">Q = m Lv (longest)</text><text x=\"340\" y=\"36\" fill=\"#222\" font-size=\"10\">steam</text>\n<text x=\"200\" y=\"160\" fill=\"#555\" font-size=\"11\">flat parts: state changes, T constant</text><text x=\"200\" y=\"176\" fill=\"#555\" font-size=\"11\">sloping parts: Q = m s ΔT</text></svg>",
+       "say": "While ice melts and while water boils, the temperature stays fixed even though heat goes in. The boiling part is the longest because latent heat of vaporisation is the largest."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "7.8 Change of state — the heating curve",
+     "items": [
+      "**Melting** (solid → liquid) and **solidification**; **vaporisation** (liquid → vapour) and **condensation**.",
+      "During a change of state both states coexist and the temperature stays **constant**.",
+      "Melting and boiling points depend on pressure; values at 1 atm are the **normal** melting and boiling points.",
+      "Different slopes of the sloping parts show different specific heats of ice, water and steam.",
+      "Steam can be hotter than 100 °C (superheated) once all water has boiled."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Evaporation, boiling and pressure",
+   "goal": "differences and effects",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Evaporation, boiling and pressure",
+     "items": [
+      "Evaporation is faster with higher temperature and larger exposed area (unfolded clothes dry faster); spirit on the skin feels cool.",
+      "Boiling point **rises** with pressure (pressure cooker cooks faster) and **falls** with lower pressure (cooking is hard at high altitude).",
+      "Pouring cold water on a sealed flask of hot water lowers the vapour pressure and the water boils again below 100 °C."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Evaporation vs boiling",
+     "head": [
+      "Evaporation",
+      "Boiling"
+     ],
+     "rows": [
+      [
+       "at any temperature",
+       "at a fixed temperature for a given pressure"
+      ],
+      [
+       "from the surface only",
+       "throughout the liquid"
+      ],
+      [
+       "slow, causes cooling",
+       "fast, needs continuous heat"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Sublimation, phase diagram, gas and vapour",
+   "goal": "triple point and critical temperature",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — phase diagram of water (not to scale)",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"190\" x2=\"340\" y2=\"190\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"190\" x2=\"40\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"330\" y=\"208\" fill=\"#222\" font-size=\"12\">T</text><text x=\"30\" y=\"14\" fill=\"#222\" font-size=\"12\">P</text>\n<path d=\"M60 185 Q110 160 150 140\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"2.5\"/><path d=\"M150 140 Q230 110 320 40\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><path d=\"M150 140 L136 25\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2.5\"/>\n<circle cx=\"150\" cy=\"140\" r=\"5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"158\" y=\"156\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">triple point</text><text x=\"158\" y=\"170\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"10\">273.16 K, 611 Pa</text>\n<text x=\"70\" y=\"80\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">solid</text><text x=\"200\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">liquid</text><text x=\"250\" y=\"160\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">vapour</text>\n<text x=\"90\" y=\"34\" fill=\"#1e7d32\" font-size=\"10\">fusion (l–s): slopes left</text><text x=\"250\" y=\"100\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">l–v: boiling</text><text x=\"48\" y=\"176\" fill=\"#8e44ad\" font-size=\"10\">s–v</text></svg>",
+       "say": "Three curves meet at the triple point. For water the fusion curve leans to the left because water expands on freezing."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Sublimation, phase diagram, gas and vapour",
+     "items": [
+      "**Sublimation**: solid → vapour directly (camphor, dry ice, iodine). Most substances sublime at very low pressure.",
+      "Phase diagram (P–T): **l–v** curve = boiling point vs pressure; **l–s** = freezing point vs pressure; **s–v** = sublimation curve.",
+      "For water the fusion curve has a **negative slope** (it expands on freezing); for CO₂ it has a positive slope.",
+      "Water sublimes below about 0.006 atm. Dry ice sublimes at 1 atm at −78 °C. CO₂ triple point: −56.6 °C at about 5.1 atm.",
+      "**Critical temperature**: above it a gas cannot be liquefied by pressure alone.",
+      "**Gas** = gaseous phase above its critical temperature; **vapour** = below it (can be liquefied by pressure). Nitrogen must be cooled below −147 °C; CO₂ below 31.1 °C."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Latent heat",
+   "goal": "Q = m L",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Latent heat",
+     "items": [
+      "**Latent heat of fusion** Lf: solid → liquid at the melting point. Water: **3.33 × 10⁵ J/kg** (80 cal/g).",
+      "**Latent heat of vaporisation** Lv: liquid → vapour at the boiling point. Water: **22.6 × 10⁵ J/kg** (about 540 cal/g).",
+      "Lv is much larger than Lf: separating molecules completely needs more energy than breaking the rigid bonds, and the vapour does work against the atmosphere as it expands.",
+      "Steam at 100 °C burns worse than water at 100 °C — it gives an extra 22.6 × 10⁵ J/kg as it condenses.",
+      "Book example: 0.1 kg ice at 0 °C into 0.32 kg water at 35 °C; final 7.8 °C.",
+      "Heat lost by water = 0.32 × 4186 × 27.2 ≈ 36435 J; heat to warm melted ice = 3265 J; so 0.1 Lf ≈ 33170 J → **Lf ≈ 3.32 × 10⁵ J/kg**."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "7.9 Heat transfer — three ways",
+   "goal": "conduction, convection, radiation",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.9 Heat transfer — three ways",
+     "items": [
+      "Good conductors of heat (metals: silver, copper, aluminium) are usually good conductors of electricity; wood, cloth, air, paper are bad conductors."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Modes of heat transfer",
+     "head": [
+      "",
+      "Conduction",
+      "Convection",
+      "Radiation"
+     ],
+     "rows": [
+      [
+       "How",
+       "particle to particle, no bodily movement",
+       "bodily movement of heated fluid",
+       "electromagnetic waves"
+      ],
+      [
+       "Medium",
+       "needed (mainly solids)",
+       "needed (liquids, gases)",
+       "not needed"
+      ],
+      [
+       "Speed",
+       "slow",
+       "faster",
+       "fastest (3 × 10⁸ m/s)"
+      ],
+      [
+       "Example",
+       "metal rod in a flame",
+       "boiling water, sea breeze",
+       "heat of the Sun"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Conduction and thermal conductivity",
+   "goal": "Q / t = kA (T₁ − T₂) / x",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — conduction through a slab",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"110\" y=\"30\" width=\"140\" height=\"100\" fill=\"#f5e6d3\" stroke=\"#8b5a2b\" stroke-width=\"2\"/>\n<rect x=\"70\" y=\"30\" width=\"40\" height=\"100\" fill=\"#ffd6d6\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"90\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">T₁</text><rect x=\"250\" y=\"30\" width=\"40\" height=\"100\" fill=\"#d6ecff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"270\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">T₂</text>\n<line x1=\"125\" y1=\"80\" x2=\"235\" y2=\"80\" stroke=\"#c0392b\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"180\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">heat Q in time t</text>\n<line x1=\"110\" y1=\"145\" x2=\"250\" y2=\"145\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"180\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">thickness x, area A</text>\n<text x=\"300\" y=\"40\" fill=\"#222\" font-size=\"11\">T₁ > T₂</text><text x=\"20\" y=\"20\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Q / t = k A (T₁ − T₂) / x</text></svg>",
+       "say": "Heat flows from the hot face to the cold face. The rate is larger for a bigger area and temperature difference, and smaller for a thicker slab."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Conduction and thermal conductivity",
+     "items": [
+      "When a rod is heated at one end, temperatures first keep rising (variable state), then each section reaches a steady temperature (**steady state**), falling uniformly from hot to cold end.",
+      "**Temperature gradient** = (T₁ − T₂) / x.",
+      "In the steady state Q ∝ A, ∝ (T₁ − T₂), ∝ t, ∝ 1/x → **Q = k A (T₁ − T₂) t / x**.",
+      "Rate: **P = Q / t = k A (T₁ − T₂) / x** (watt); in calculus form Q/t = −kA dT/dx.",
+      "k: unit W m⁻¹ K⁻¹, dimensions [L¹ M¹ T⁻³ K⁻¹]. Silver and copper high; wood, air very low (air about 0.024).",
+      "Book example: glass window 5 mm, k = 1 W/m K, 25 °C inside, −20 °C outside: P/A = 1 × 45 / 0.005 = **9000 W/m²**.",
+      "Iron plate 2 cm thick with ΔT = 10 °C passes 600 kcal per minute per m², that is 10 kcal/s.",
+      "So k = 10 × 0.02 / 10 = **0.02 kcal s⁻¹ m⁻¹ °C⁻¹**."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Thermal resistance and uses of conductivity",
+   "goal": "R = x / kA",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Thermal resistance and uses of conductivity",
+     "items": [
+      "**Thermal resistance RT = (T₁ − T₂) / P = x / (k A)**, like V / I in electricity. Unit K s/J (or °C s/J); dimensions [M⁻¹ L⁻² T³ K¹].",
+      "Thermal resistivity = 1 / k (property of the material); resistance depends also on thickness and area.",
+      "Slabs in series add resistances: R = x₁/(k₁A) + x₂/(k₂A). In parallel, 1/R = 1/R₁ + 1/R₂.",
+      "Uses: metal pans with wooden handles; thick or hollow-brick walls for cold storage; ice wrapped in a gunny bag (trapped air insulates).",
+      "Drawback: hot water cracks thick glass — the inner surface expands before heat reaches the outer surface."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Convection and radiation",
+   "goal": "free and forced convection",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Convection and radiation",
+     "items": [
+      "Convection: heated fluid becomes lighter, rises; cooler fluid sinks → **convection currents**.",
+      "Uses: room heaters (warm air rises), air conditioners (reverse), transformer oil carries heat to the tank.",
+      "**Free (natural) convection**: air round a fire, land and sea breezes. **Forced convection**: a fan or pump drives the flow (car radiator).",
+      "Sea breeze by day (land heats faster, air over land rises); land breeze at night.",
+      "Radiation: all bodies above 0 K emit EM waves (thermal radiation); no medium needed; heat of the Sun reaches us this way.",
+      "It is a two-step process: heat → waves at the hot body, waves → heat at the body that absorbs them."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "7.10 Newton’s law of cooling",
+   "goal": "rate ∝ temperature excess",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.10 Newton’s law of cooling",
+     "items": [
+      "Cooling curve (T vs t): falls fast at first, then slower. Slope of the tangent = rate of cooling dT/dt.",
+      "A graph of dT/dt against (T − T₀) is a **straight line through the origin**.",
+      "**Law**: rate of loss of heat is proportional to the excess temperature over the surroundings, for small differences: **dT/dt = −C (T − T₀)**.",
+      "Book example: cooling 1.6 °C/min at 70 °C with surroundings at 30 °C → C = 1.6 / 40 = 0.04 per min.",
+      "At 40 °C: rate = 0.04 × 10 = **0.4 °C/min** (excess falls 4 times → rate falls 4 times).",
+      "Average-temperature form for intervals: (T₁ − T₂) / t = C ((T₁ + T₂)/2 − T₀)."
+     ]
+    }
+   ],
+   "n": 20
   },
   {
    "t": "step",
@@ -109,34 +563,74 @@
      ],
      "rows": [
       [
-       "Linear expansion",
-       "ΔL = LαΔT",
-       "m"
+       "Scales",
+       "TF = (9/5) TC + 32; TK = TC + 273.15",
+       "−40 °C = −40 °F"
       ],
       [
-       "Heat",
-       "Q = mcΔT",
-       "J"
+       "Thermometer",
+       "T = (PT − P₀) / (P₁₀₀ − P₀) × 100",
+       "°C"
+      ],
+      [
+       "Gas equation",
+       "PV = nRT",
+       "R = 8.31 J K⁻¹ mol⁻¹"
+      ],
+      [
+       "Linear",
+       "l₂ = l₁ (1 + α ΔT)",
+       ""
+      ],
+      [
+       "Areal",
+       "A₂ = A₁ (1 + β ΔT)",
+       "β = 2α"
+      ],
+      [
+       "Volume",
+       "V₂ = V₁ (1 + γ ΔT)",
+       "γ = 3α"
+      ],
+      [
+       "Specific heat",
+       "Q = m s ΔT",
+       "water 4186 J kg⁻¹ K⁻¹"
+      ],
+      [
+       "Molar / principal",
+       "Cp = M Sp, Cv = M Sv",
+       "Cp > Cv"
+      ],
+      [
+       "Mixtures",
+       "m₁s₁(T₁ − T) = (m₂s₂ + m₃s₃)(T − T₂)",
+       ""
       ],
       [
        "Latent heat",
-       "Q = mL",
-       "J"
+       "Q = m L",
+       "Lf 3.33 × 10⁵, Lv 22.6 × 10⁵ J/kg"
       ],
       [
        "Conduction",
-       "Q/t = kAΔT/x",
+       "Q / t = k A (T₁ − T₂) / x",
        "W"
       ],
       [
-       "Scales",
-       "C/5 = (F − 32)/9",
-       ""
+       "Thermal resistance",
+       "RT = x / (k A)",
+       "K s/J"
+      ],
+      [
+       "Newton’s cooling",
+       "dT/dt = −C (T − T₀)",
+       "small differences"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 21
   },
   {
    "t": "step",
@@ -154,24 +648,54 @@
      ],
      "rows": [
       [
-       "Final temperature of a mixture",
-       "hot and cold water mixed",
+       "Scale conversion",
+       "°C, °F, K; same value on two scales",
+       "linear relation"
+      ],
+      [
+       "Faulty / new thermometer",
+       "readings at fixed points given",
+       "T = (P − P₀)/(P₁₀₀ − P₀) × 100"
+      ],
+      [
+       "Expansion of rod / plate / vessel",
+       "α, β, γ, temperature change",
+       "Δ = original × coefficient × ΔT"
+      ],
+      [
+       "Overflow of a liquid",
+       "liquid and container both expand",
+       "difference of the two expansions"
+      ],
+      [
+       "Relation between α, β, γ",
+       "one given",
+       "1 : 2 : 3"
+      ],
+      [
+       "Mixing hot and cold",
+       "masses, specific heats, temperatures",
        "heat lost = heat gained"
       ],
       [
-       "Expansion",
-       "rod length and α",
-       "ΔL = LαΔT"
+       "Ice and water / steam",
+       "latent heat involved",
+       "check whether all ice melts first"
       ],
       [
-       "Scale change",
-       "°C to °F",
-       "F = 9C/5 + 32"
+       "Conduction",
+       "slab, rate, k",
+       "kAΔT / x; series slabs add x / kA"
+      ],
+      [
+       "Newton’s cooling",
+       "rates at two temperatures",
+       "rate ∝ (T − T₀)"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 22
   },
   {
    "t": "step",
@@ -188,21 +712,69 @@
      ],
      "rows": [
       [
-       "1 kg water at 80 °C + 1 kg at 20 °C. Final T?",
-       "50 °C (equal masses, same c)."
+       "Convert 27 °C to °F and K.",
+       "TF = 1.8 × 27 + 32 = **80.6 °F**; TK = **300.15 K**."
       ],
       [
-       "Steel rod 2 m, α = 1.2 × 10⁻⁵ /K, heated by 50 K. ΔL?",
-       "1.2 mm."
+       "At what temperature are the Fahrenheit and Kelvin readings equal?",
+       "y = 1.8 (y − 273.15) + 32 → 0.8y = 459.67 → **y = 574.59**."
       ],
       [
-       "100 °C in °F?",
-       "212 °F."
+       "A mercury column is 25 mm at the ice point and 180 mm at the steam point. Temperature when it is 60 mm?",
+       "T = (60 − 25) / (155) × 100 ≈ **22.6 °C**."
+      ],
+      [
+       "A resistance thermometer reads 95.2 Ω at 0 °C and 138.6 Ω at 100 °C. Resistance at 27 °C?",
+       "R = 95.2 + 0.27 × 43.4 = **106.92 Ω**."
+      ],
+      [
+       "A rod 4 cm long at 27 °C becomes 4.02 cm at 387 °C. Find α.",
+       "α = 0.02 / (4 × 360) ≈ **1.39 × 10⁻⁵ /°C**."
+      ],
+      [
+       "An iron rod is 4.256 m at 27 °C (α = 1.2 × 10⁻⁵ K⁻¹). At what temperature is it 4.268 m?",
+       "ΔT = 0.012 / (4.256 × 1.2 × 10⁻⁵) ≈ 235 → **T ≈ 262 °C**."
+      ],
+      [
+       "A brass sheet 50 cm × 8 cm at 0 °C has area 401.57 cm² at 100 °C. Find α.",
+       "β = 1.57 / (400 × 100) = 3.925 × 10⁻⁵ → **α = 1.96 × 10⁻⁵ /°C**."
+      ],
+      [
+       "A metal has α = 2 × 10⁻⁵ K⁻¹. Find β and γ.",
+       "**β = 4 × 10⁻⁵, γ = 6 × 10⁻⁵ K⁻¹**."
+      ],
+      [
+       "Heat to raise 2 kg of water from 20 °C to 70 °C?",
+       "Q = 2 × 4186 × 50 = **418,600 J**."
+      ],
+      [
+       "Heat to turn 10 g of ice at 0 °C into steam at 100 °C? (cal units)",
+       "10 × 80 + 10 × 1 × 100 + 10 × 540 = 800 + 1000 + 5400 = **7200 cal**."
+      ],
+      [
+       "50 g of water at 80 °C is mixed with 100 g of water at 20 °C. Final temperature?",
+       "50 (80 − T) = 100 (T − 20) → 4000 + 2000 = 150T → **T = 40 °C**."
+      ],
+      [
+       "Rate of heat loss through glass 1000 cm², 4 mm thick, 27 °C inside, −5 °C outside, k = 0.022 cal/s cm °C?",
+       "Q/t = 2.2 × 0.1 × 32 / 0.004 = **1760 cal/s = 1.76 kcal/s**."
+      ],
+      [
+       "Two slabs of the same area, thickness x and 2x, conductivities 2k and k, are joined. Effective conductivity of the 3x thick pair?",
+       "R = x/(2kA) + 2x/(kA) = 2.5x / (kA) = 3x / (k(effective) A) → **k(effective) = 1.2k**."
+      ],
+      [
+       "A body cools from 70 °C at 1.6 °C/min (surroundings 30 °C). Rate at 40 °C?",
+       "Rate ∝ excess: 1.6 × 10/40 = **0.4 °C/min**."
+      ],
+      [
+       "A body cools from 60 °C to 50 °C in 10 min (surroundings 25 °C). Time from 50 °C to 40 °C?",
+       "10/10 = C (55 − 25) → C = 1/30. 10/t = (1/30)(45 − 25) → **t = 15 min**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 23
   },
   {
    "t": "step",
@@ -231,7 +803,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 24
   },
   {
    "t": "step",
@@ -241,16 +813,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Temperature same on C and F scales? [−40]",
-      "β in terms of α? [2α]",
-      "Heat to melt 2 kg ice at 0 °C (L = 3.34 × 10⁵)? [6.68 × 10⁵ J]",
-      "Unit of thermal conductivity? [W m⁻¹ K⁻¹]"
+      "Law that makes thermometry possible? [zeroth law]",
+      "Kelvin value of the triple point of water? [273.16 K]",
+      "Temperature with the same value in °C and °F? [−40]",
+      "Relation between β and α? [β = 2α]",
+      "At what temperature is water densest? [4 °C]",
+      "Which is larger, Sp or Sv? [Sp]",
+      "Latent heat of fusion of ice in J/kg? [3.33 × 10⁵]",
+      "Why is steam burn worse? [extra latent heat]",
+      "Substance with negative slope of fusion curve? [water]",
+      "Can a vapour be liquefied by pressure alone? [yes — it is below its critical temperature]",
+      "SI unit of thermal conductivity? [W m⁻¹ K⁻¹]",
+      "Rate of cooling is proportional to? [temperature excess over surroundings]"
      ]
     }
    ],
-   "n": 8
+   "n": 25
   },
   {
    "t": "step",
@@ -262,13 +842,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Q = mcΔT; Q = mL.",
-      "β = 2α, γ = 3α.",
-      "Heat lost = heat gained."
+      "Heat = energy in transit; temperature = average KE; zeroth law.",
+      "TF = 1.8 TC + 32; TK = TC + 273.15; triple point 273.16 K.",
+      "PV = nRT; Charles, Boyle, pressure law.",
+      "α : β : γ = 1 : 2 : 3; l₂ = l₁(1 + αΔT); water densest at 4 °C.",
+      "Q = m s ΔT; Sp > Sv; Cp = M Sp; water s = 4186.",
+      "Mixtures: heat lost = heat gained.",
+      "Q = mL; Lf 3.33 × 10⁵, Lv 22.6 × 10⁵ J/kg; T constant during change of state.",
+      "Phase diagram: triple point; water fusion curve slopes left; gas above critical T, vapour below.",
+      "Q/t = kAΔT / x; RT = x / kA; convection currents; radiation needs no medium.",
+      "Newton: dT/dt ∝ (T − T₀)."
      ]
     }
    ],
-   "n": 9
+   "n": 26
   },
   {
    "t": "step",
@@ -280,21 +867,39 @@
      "t": "trick",
      "items": [
       [
-       "Equal masses of water",
-       "final temperature = average."
+       "Scale trick",
+       "(C)/5 = (F − 32)/9 = (K − 273)/5."
+      ],
+      [
+       "Ice-water mixing",
+       "first check if the hot water can supply m(ice) × 80 cal; if not, some ice stays and T = 0 °C."
+      ],
+      [
+       "Slabs in series",
+       "add x / k like resistors; the same heat current flows through each."
+      ],
+      [
+       "Cooling ratio",
+       "rate₁ / rate₂ = (T₁ − T₀) / (T₂ − T₀)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 27
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Forgetting latent heat when ice melts.",
-    "Using °C where kelvin differences are fine — a difference of 1 °C = 1 K."
+    "Writing °K — kelvin has no degree sign.",
+    "Taking the triple point as 0 °C — it is 0.01 °C.",
+    "Using γ = 2α or β = 3α.",
+    "Forgetting the container expands too in overflow problems.",
+    "Forgetting latent heat when ice melts or steam condenses.",
+    "Assuming all ice melts without checking the heat available.",
+    "Saying temperature rises during melting.",
+    "Using Newton’s law of cooling for large temperature differences."
    ]
   }
  ]

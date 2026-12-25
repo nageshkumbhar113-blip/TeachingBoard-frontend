@@ -2,9 +2,9 @@
  "id": "cp12_rot",
  "lesson": "Rotational Dynamics",
  "title": "Rotational Dynamics",
- "sub": "circular motion, banking, vertical circle, moment of inertia, angular momentum, rolling",
- "read_min": 20,
- "paper_q": "",
+ "sub": "kinematics of circular motion, centripetal and centrifugal force, horizontal and banked roads, well of death, conical pendulum, vertical circular motion, over-bridge, moment of inertia, radius of gyration, parallel and perpendicular axes theorems, angular momentum, torque, conservation of angular momentum, rolling motion",
+ "read_min": 50,
+ "paper_q": "about 3–4 questions in the paper; banking, vertical circle, moment of inertia, conservation of angular momentum and rolling are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -51,22 +51,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Uniform circular motion: centripetal force"
+       "h": "1.2 Circular motion: kinematics, uniform and non-uniform, centripetal and centrifugal force"
       },
       {
-       "h": "Banking of roads and the conical pendulum"
+       "h": "1.3 Applications: horizontal road, well of death, banked road, conical pendulum"
       },
       {
-       "h": "Vertical circle: speeds at top and bottom"
+       "h": "1.4 Vertical circular motion: string, rod, sphere of death, over-bridge"
       },
       {
-       "h": "Moment of inertia, parallel and perpendicular axes"
+       "h": "1.5 Moment of inertia; ring and disc"
       },
       {
-       "h": "Torque, angular momentum and its conservation"
+       "h": "1.6 Radius of gyration"
       },
       {
-       "h": "Rolling: kinetic energy shared between moving and turning"
+       "h": "1.7 Parallel and perpendicular axes theorems"
+      },
+      {
+       "h": "1.8–1.9 Angular momentum L = Iω and torque τ = Iα"
+      },
+      {
+       "h": "1.10 Conservation of angular momentum"
+      },
+      {
+       "h": "1.11 Rolling motion and rolling down an incline"
       }
      ]
     }
@@ -83,12 +92,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Centripetal force** = mv²/r, always towards the centre; it changes only the direction of velocity.",
-      "**Angular velocity** ω = θ/t (rad/s); v = rω.",
-      "**Moment of inertia** I = Σ m r² — how hard a body is to turn about an axis.",
-      "**Radius of gyration** K: I = M K²; K is the distance at which the whole mass could sit.",
-      "**Torque** τ = r F sin θ = I α — the turning effect of a force.",
-      "**Angular momentum** L = I ω; with no outside torque, L stays constant."
+      "**Revolution** is circular motion about a point outside the body; **rotation** is about an axis passing through the body.",
+      "**Angular velocity ω**: direction along the axis by the right-hand thumb rule; v = ω × r, so v = ωr. ω = 2π / T = 2πn.",
+      "**Centripetal force**: the resultant of the real forces, directed to the centre; magnitude m v² / r = m ω² r. It is a description, not a new kind of force.",
+      "**Centrifugal force**: a pseudo force m ω² r, outwards, felt only in the rotating frame.",
+      "**Moment of inertia I = Σ m r²** about an axis: the rotational analogue of mass; depends on mass and how it is spread around the axis.",
+      "**Radius of gyration K**: the distance at which the whole mass may be placed to give the same moment of inertia, I = M K².",
+      "**Angular momentum L = r × p**; for a rigid body about a fixed axis **L = I ω**.",
+      "**Rolling**: rotation about the centre of mass + translation of the centre of mass; for pure rolling v = ω R and static friction is needed."
      ]
     }
    ],
@@ -96,17 +107,21 @@
   },
   {
    "t": "step",
-   "title": "Banking and the conical pendulum",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "1.2 Kinematics of circular motion",
+   "goal": "uniform and non-uniform",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Banking and the conical pendulum",
+     "title": "1.2 Kinematics of circular motion",
      "items": [
-      "On a banked road with no friction, the normal force supplies the centripetal force: tan θ = v²/(r g).",
-      "With friction μ, the greatest safe speed is v² = r g (μ + tan θ)/(1 − μ tan θ).",
-      "Conical pendulum: the string makes angle θ with the vertical; tan θ = v²/(r g) and the period T = 2π√(L cos θ / g)."
+      "Circular motion is accelerated (direction of velocity changes) and periodic.",
+      "Analogues: θ ↔ s, ω = dθ/dt ↔ v, α = dω/dt ↔ a; **v = ω r**.",
+      "**Uniform circular motion**: speed constant; only centripetal (radial) acceleration a = ω² r = v² / r, towards the centre.",
+      "**Non-uniform circular motion** (fan switched on or off): radial acceleration plus a **tangential acceleration** aT = α r along or against the velocity.",
+      "α is along ω when the body speeds up and opposite when it slows down.",
+      "With constant axial α: ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ.",
+      "Book example: fan at 90 rpm (1.5 rps) stops after 21 rotations with constant friction torque. θ = 42π rad, so t = 2θ / ω₀ = 84π / 3π = **28 s**."
      ]
     }
    ],
@@ -114,27 +129,19 @@
   },
   {
    "t": "step",
-   "title": "The vertical circle",
-   "goal": "understand, then use",
+   "title": "Centripetal and centrifugal force",
+   "goal": "inertial vs rotating frame",
    "min": 3,
    "blocks": [
     {
-     "t": "show",
-     "title": "",
-     "frames": [
-      {
-       "svg": "<svg viewBox=\"0 0 260 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><circle cx=\"130\" cy=\"100\" r=\"70\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"30\" r=\"8\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"170\" r=\"8\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"145\" y=\"25\" fill=\"#222\">top: v² ≥ rg</text><text x=\"145\" y=\"190\" fill=\"#222\">bottom: v² ≥ 5rg</text><line x1=\"130\" y1=\"100\" x2=\"130\" y2=\"38\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"134\" y=\"70\" fill=\"#222\">r</text></svg>",
-       "say": "At the top gravity alone can give the centripetal force; at the bottom the string must also lift the weight."
-      }
-     ]
-    },
-    {
      "t": "points",
-     "title": "The vertical circle",
+     "title": "Centripetal and centrifugal force",
      "items": [
-      "Least speed at the top: v = √(r g) (tension just zero).",
-      "Least speed at the bottom: v = √(5 r g).",
-      "Tension at the bottom − tension at the top = 6 m g (for a whole circle)."
+      "In an inertial frame: the resultant real force towards the centre = m ω² r keeps the velocity tangential.",
+      "A force towards the centre alone does not guarantee circular motion — the right tangential speed is also needed (SHM also has a force towards the centre).",
+      "On a merry-go-round (rotating frame) you feel pushed outward: **centrifugal force** m ω² r, a pseudo force — measurable, but not one of the real forces.",
+      "In that frame it balances the resultant real force, so you seem to be at rest.",
+      "A spring balance whirled in a horizontal circle reads more than the weight hung on it."
      ]
     }
    ],
@@ -142,21 +149,181 @@
   },
   {
    "t": "step",
-   "title": "Moment of inertia and rolling",
-   "goal": "understand, then use",
+   "title": "1.3.1 Vehicle on a horizontal road",
+   "goal": "friction supplies the centripetal force",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Moment of inertia and rolling",
+     "title": "1.3.1 Vehicle on a horizontal road",
      "items": [
-      "Parallel axes: I = I(cm) + M h². Perpendicular axes (flat body): Iz = Ix + Iy.",
-      "Rolling KE = ½ m v² (1 + K²/R²). Down a slope: v² = 2 g h / (1 + K²/R²) — the smaller K²/R², the faster it rolls."
+      "Forces: weight mg down, normal force N up (N = mg), **static friction** f towards the centre.",
+      "f = m v² / r. Since f ≤ μs N = μs mg: **v(max) = √(μs r g)**.",
+      "It is static friction because it prevents sideways skidding.",
+      "A two-wheeler rider must lean inwards by θ with **tan θ = v² / (r g)** to avoid toppling.",
+      "Real vehicles may topple because the centrifugal force acts at the centre of mass above the road; keep the load low."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "1.3.2 Well of death",
+   "goal": "minimum speed on a vertical wall",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.3.2 Well of death",
+     "items": [
+      "Vertical cylindrical wall of radius r: normal force N (horizontal, towards the axis) is the centripetal force; static friction (upwards) balances mg.",
+      "N = m v² / r and f = mg ≤ μs N → **v(min) = √(r g / μs)**.",
+      "A wall is a road banked at 90° — it sets a **lower** speed limit; a flat road sets an **upper** limit.",
+      "Book example: r = 4 m, μs = 0.4, g = 10: v(min) = √(40 / 0.4) = **10 m/s**; frequency = 10 / (2π × 4) ≈ **0.4 rev/s**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "1.3.3 Banked road",
+   "goal": "safest speed and speed limits",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — forces on a car on a banked road",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M30 170 L330 170 L330 70 Z\" fill=\"#eee\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"300\" y=\"160\" fill=\"#222\" font-size=\"12\">θ</text>\n<path d=\"M190 116.7 L240 100 L233 79.1 L183 95.8 Z\" fill=\"#ffd27f\" stroke=\"#222\" stroke-width=\"2\"/>\n<line x1=\"211.5\" y1=\"97.9\" x2=\"211.5\" y2=\"170\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"218\" y=\"176\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">mg</text>\n<line x1=\"211.5\" y1=\"97.9\" x2=\"189\" y2=\"31\" stroke=\"#1e7d32\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"172\" y=\"30\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">N</text>\n<line x1=\"211.5\" y1=\"97.9\" x2=\"211.5\" y2=\"36\" stroke=\"#1e7d32\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"218\" y=\"48\" fill=\"#1e7d32\" font-size=\"11\">N cos θ = mg</text>\n<line x1=\"211.5\" y1=\"97.9\" x2=\"150\" y2=\"97.9\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"20\" y=\"92\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"11\">N sin θ = m v² / r</text><text x=\"40\" y=\"112\" fill=\"#8e44ad\" font-size=\"10\">(towards centre)</text></svg>",
+       "say": "On a banked road the normal force tilts towards the centre. Its vertical part balances the weight; its horizontal part gives the centripetal force."
+      }
      ]
     },
     {
+     "t": "points",
+     "title": "1.3.3 Banked road",
+     "items": [
+      "Without counting friction: N cos θ = mg and N sin θ = m v² / r.",
+      "**Safest speed v = √(r g tan θ)**; banking angle **θ = tan⁻¹(v² / r g)** — no help from friction needed.",
+      "Slower than this, friction acts up the slope; at the limit **v(min) = √(r g (tan θ − μs) / (1 + μs tan θ))**. If μs ≥ tan θ, v(min) = 0.",
+      "Faster, friction acts down the slope: **v(max) = √(r g (μs + tan θ) / (1 − μs tan θ))**. If μs tan θ ≥ 1 there is no upper limit (θ ≥ 45° with μs ≤ 1).",
+      "With μs = 0 both limits become √(r g tan θ).",
+      "Book example: r = 9.9 m, tan θ = 0.5, μs = 0.2, g = 10.",
+      "v(min) = √(99 × 0.3 / 1.1) ≈ 5.20 m/s; v(max) = √(99 × 0.7 / 0.9) ≈ 8.78 m/s. With a 10 % margin: about 5.7 to 7.9 m/s."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "1.3.4 Conical pendulum",
+   "goal": "period depends on θ",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.3.4 Conical pendulum",
+     "items": [
+      "Bob of mass m on a string of length L moving in a horizontal circle; string at angle θ with the vertical.",
+      "T₀ cos θ = mg and T₀ sin θ = m ω² r, with r = L sin θ → ω² = g / (L cos θ).",
+      "**Period = 2π √(L cos θ / g)**; frequency = (1 / 2π) √(g / (L cos θ)).",
+      "The string can **never be horizontal** (nothing would balance mg; tension and speed would be infinite).",
+      "Book example: merry-go-round, horizontal arm 2.1 m, hanging rod 1.5 m at 37° (sin 37° = 0.6), g = π².",
+      "r = 2.1 + 0.9 = 3.0 m; ω² = g tan θ / r = π² × 0.75 / 3 → ω = π/2 → n = **0.25 rev/s**.",
+      "Ball in a rotating funnel (semi-vertical angle 37°): v² = r g cot θ, so a top speed 2 m/s needs brim radius r = 4 × 0.75 / 10 = **0.3 m**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "1.4 Vertical circle — mass on a string",
+   "goal": "minimum speeds and tensions",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — vertical circular motion under gravity",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><circle cx=\"150\" cy=\"120\" r=\"90\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"120\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/>\n<circle cx=\"150\" cy=\"30\" r=\"7\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"166\" y=\"26\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">top: v ≥ √(rg), T = m v² / r − mg</text>\n<circle cx=\"240\" cy=\"120\" r=\"7\" fill=\"#e67e22\" stroke=\"#e67e22\" stroke-width=\"2\"/><text x=\"252\" y=\"114\" fill=\"#222\" font-size=\"11\">side: v ≥ √(3rg)</text><text x=\"252\" y=\"130\" fill=\"#222\" font-size=\"11\">T = m v² / r</text>\n<circle cx=\"150\" cy=\"210\" r=\"7\" fill=\"#1e7d32\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"166\" y=\"230\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">bottom: v ≥ √(5rg), T = m v² / r + mg</text>\n<line x1=\"150\" y1=\"120\" x2=\"150\" y2=\"37\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"126\" y=\"80\" fill=\"#222\" font-size=\"12\">r</text><text x=\"10\" y=\"120\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">T(bottom) − T(top)</text><text x=\"10\" y=\"136\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">= 6 mg</text></svg>",
+       "say": "At the top the weight and tension both point to the centre, so the speed must be at least root r g. At the bottom the speed must be at least root five r g. The tension at the bottom is six m g more than at the top."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "1.4 Vertical circle — mass on a string",
+     "items": [
+      "Only weight and tension act; the motion is **not uniform** — the tangential part of the weight changes the speed.",
+      "Top: TA + mg = m vA² / r → for the least speed (TA → 0) **v(top) = √(r g)**.",
+      "Energy from top to bottom: vB² = vA² + 4 g r → **v(bottom) ≥ √(5 r g)**.",
+      "String horizontal: tension alone is centripetal; **v(side) ≥ √(3 r g)**.",
+      "Bottom: TB − mg = m vB² / r. Subtracting: **T(bottom) − T(top) = 6 mg** (does not depend on v or r).",
+      "Since tension at the top cannot be exactly zero for a taut string, T(bottom) > 6 mg.",
+      "Accelerations are not constant, so the ordinary kinematic equations cannot be used; use energy."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Vertical circle — rod, sphere of death, over-bridge",
+   "goal": "other cases",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Vertical circle — rod, sphere of death, over-bridge",
+     "items": [
+      "**Rod** (rigid): the speed at the top may be zero → v(bottom) = √(4 r g) = 2√(r g), v(rod horizontal) = √(2 r g).",
+      "**Sphere of death**: same as a string, with the normal force N in place of tension.",
+      "**Convex over-bridge** (top): mg − N = m v² / r. Contact is lost when N = 0 → **v(max) = √(r g)**.",
+      "A fast vehicle on a speed breaker can lose contact; on a concave (dip) road N = mg + m v² / r is larger.",
+      "Book example: 20 g stone, string 1.8 m, speed 8 m/s with the string horizontal (g = 10).",
+      "v² at the top = 64 − 36 = 28 → KE(min) = **0.28 J**; at the bottom v² = 100 → KE(max) = **1 J**.",
+      "Tension equals the weight at about **148°** from the lowest point."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "1.5 Moment of inertia",
+   "goal": "I = Σ m r²",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.5 Moment of inertia",
+     "items": [
+      "Rotational KE = Σ ½ mᵢ (rᵢ ω)² = ½ (Σ mᵢ rᵢ²) ω² = **½ I ω²**, like ½ m v².",
+      "**I = Σ m r²** (particles) or **I = ∫ r² dm** (continuous body); SI unit kg m².",
+      "It depends on the mass, its distribution and the axis chosen; for a body with no symmetry it differs from axis to axis.",
+      "**Ring** about its own axis: all mass at R → **I = M R²**.",
+      "**Disc** about its own axis: rings of mass dm = 2πσ r dr, so I = ∫ 2πσ r³ dr from 0 to R = **½ M R²**.",
+      "If the mass distribution cannot be integrated, I is found by experiment."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Moments of inertia of common bodies",
+   "goal": "table to remember",
+   "min": 3,
+   "blocks": [
+    {
      "t": "table",
-     "title": "Moment of inertia of common bodies (about the axis named)",
+     "title": "Moment of inertia",
      "head": [
       "Body",
       "Axis",
@@ -164,14 +331,34 @@
      ],
      "rows": [
       [
-       "Thin ring",
-       "through centre, ⊥ plane",
+       "Thin ring / hollow cylinder",
+       "own (central) axis",
        "M R²"
       ],
       [
-       "Disc",
-       "through centre, ⊥ plane",
+       "Thin ring",
+       "diameter",
        "½ M R²"
+      ],
+      [
+       "Disc / solid cylinder",
+       "own axis",
+       "½ M R²"
+      ],
+      [
+       "Disc",
+       "diameter",
+       "¼ M R²"
+      ],
+      [
+       "Annular ring / thick hollow cylinder",
+       "own axis",
+       "½ M (R₁² + R₂²)"
+      ],
+      [
+       "Thin hollow sphere",
+       "diameter",
+       "⅔ M R²"
       ],
       [
        "Solid sphere",
@@ -179,24 +366,186 @@
        "2/5 M R²"
       ],
       [
-       "Hollow sphere",
-       "diameter",
-       "2/3 M R²"
+       "Thin rod, length L",
+       "through centre, perpendicular",
+       "M L² / 12"
       ],
       [
        "Thin rod",
-       "centre, ⊥ length",
-       "M L²/12"
+       "through one end, perpendicular",
+       "M L² / 3"
       ],
       [
-       "Thin rod",
-       "one end, ⊥ length",
-       "M L²/3"
+       "Rectangular plate (sides a, b)",
+       "through centre, perpendicular to plate",
+       "M (a² + b²) / 12"
+      ],
+      [
+       "Solid cone",
+       "own axis",
+       "3 M R² / 10"
+      ],
+      [
+       "Hollow cone",
+       "own axis",
+       "½ M R²"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "1.6 Radius of gyration",
+   "goal": "I = M K²",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.6 Radius of gyration",
+     "items": [
+      "**K = √(I / M)**: the mass is effectively at distance K from the axis; it shows only how the mass is spread.",
+      "Ring: K = R. Disc: K = R / √2, so K(disc) < K(ring).",
+      "For the same mass and radius, a **ring** has the largest K and the largest I.",
+      "If I = n M R², then K² / R² = n (useful in rolling).",
+      "K depends on the axis and the mass distribution, not on the total mass."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "1.7 Parallel and perpendicular axes theorems",
+   "goal": "shift or combine axes",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.7 Parallel and perpendicular axes theorems",
+     "items": [
+      "**Parallel axes**: **I(O) = I(C) + M h²**, where I(C) is about a parallel axis through the centre of mass and h is the distance between the axes.",
+      "Proof uses Σ (distance from the centre of mass) dm = 0.",
+      "Rod about one end: M L² / 12 + M (L/2)² = **M L² / 3**.",
+      "**Perpendicular axes** (laminar bodies only): **I(z) = I(x) + I(y)**, x and y in the plane, z perpendicular, all through one point.",
+      "Disc: I(diameter) = ½ × ½ M R² = ¼ M R²; ring: I(diameter) = ½ M R².",
+      "Disc about a tangent in its plane: ¼ M R² + M R² = **5/4 M R²**; ring about a tangent in its plane: **3/2 M R²**.",
+      "Book example: flywheel disc 20 kg, diameter 50 cm. About a tangent in its plane: 5/4 × 20 × 0.25² = **1.5625 kg m²**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "1.8–1.9 Angular momentum and torque",
+   "goal": "L = Iω, τ = Iα",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.8–1.9 Angular momentum and torque",
+     "items": [
+      "**L = r × p**; magnitude L = p r sin θ = momentum × perpendicular distance.",
+      "Each particle: Lᵢ = mᵢ rᵢ² ω, all along the axis → **L = I ω** (like p = m v). Unit kg m² s⁻¹ = J s.",
+      "Each particle: τᵢ = mᵢ rᵢ² α → **τ = I α** (like F = m a).",
+      "**τ = dL/dt**; work = τ θ; power = τ ω.",
+      "Flywheel example: disc 20 kg, R = 0.25 m, so I = 0.625 kg m², spinning at 1200 rpm (ω = 40π).",
+      "KE = ½ × 0.625 × 1600π² ≈ **4.9 kJ** (5000 J with π² = 10)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Translation and rotation",
+     "head": [
+      "Translation",
+      "Rotation"
+     ],
+     "rows": [
+      [
+       "s, v, a",
+       "θ, ω, α"
+      ],
+      [
+       "mass m",
+       "moment of inertia I"
+      ],
+      [
+       "p = m v",
+       "L = I ω"
+      ],
+      [
+       "F = m a",
+       "τ = I α"
+      ],
+      [
+       "KE = ½ m v²",
+       "KE = ½ I ω²"
+      ],
+      [
+       "W = F s, P = F v",
+       "W = τ θ, P = τ ω"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "1.10 Conservation of angular momentum",
+   "goal": "Iω = constant",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.10 Conservation of angular momentum",
+     "items": [
+      "From τ = dL/dt: if the external torque is zero, **L is constant**, i.e. **I₁ ω₁ = I₂ ω₂**.",
+      "Ice ballet: arms pulled in → I decreases → spins faster; arms out → slower.",
+      "Diver: curls up after leaving the board (small I, more turns), stretches out before entering water.",
+      "Kepler’s law of areas is the same principle for planets.",
+      "Book example: a water balloon spinning at 60 rpm loses 48.8 % of its water. Mass 0.512 → radius × 0.8 → I × 0.512 × 0.64 = 0.328.",
+      "So the new frequency = 1 / 0.328 ≈ **3.05 rev/s**.",
+      "A particle stuck on a turntable: I₁ω₁ = (I₁ + m x²) ω₂."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "1.11 Rolling motion",
+   "goal": "KE split and rolling down an incline",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — rolling down an incline",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M20 170 L340 170 L20 50 Z\" fill=\"#f4efe6\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"300\" y=\"162\" fill=\"#222\" font-size=\"12\">θ</text>\n<circle cx=\"120.9\" cy=\"66.9\" r=\"26\" fill=\"#d6ecff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"120.9\" cy=\"66.9\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"120.9\" y1=\"66.9\" x2=\"177\" y2=\"88\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"160\" y=\"74\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">v, a</text>\n<path d=\"M100 52 A26 26 0 0 1 140 50\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"100\" y=\"30\" fill=\"#1e7d32\" font-size=\"11\">ω = v / R</text>\n<text x=\"200\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">v² = 2gh / (1 + K²/R²)</text><text x=\"200\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">a = g sin θ / (1 + K²/R²)</text></svg>",
+       "say": "A rolling body both spins and moves forward. The bigger K squared over R squared, the slower it rolls down."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "1.11 Rolling motion",
+     "items": [
+      "Rolling = rotation about the centre of mass + translation of the centre of mass; **v = ω R** for pure rolling; static friction prevents slipping.",
+      "**KE = ½ M v² (1 + K² / R²)**.",
+      "Translational : rotational : total = **1 : K²/R² : (1 + K²/R²)**.",
+      "Rolling down a height h from rest: **v = √(2gh / (1 + K²/R²))**; along an incline θ: **a = g sin θ / (1 + K²/R²)**.",
+      "K²/R²: ring or hollow cylinder 1, disc or solid cylinder ½, hollow sphere ⅔, solid sphere 2/5.",
+      "Race down an incline: **solid sphere first**, then disc (solid cylinder), hollow sphere, ring last. Mass and radius do not matter.",
+      "A body sliding without friction reaches √(2gh) — faster than any rolling body.",
+      "Hollow sphere: 60 % of its KE is translational and 40 % rotational."
+     ]
+    }
+   ],
+   "n": 17
   },
   {
    "t": "step",
@@ -214,19 +563,49 @@
      ],
      "rows": [
       [
-       "Centripetal force",
-       "F = m v²/r = m r ω²",
-       "N"
+       "Circular motion",
+       "v = ωr, a = v²/r = ω²r, ω = 2πn",
+       ""
       ],
       [
-       "Banking (no friction)",
-       "tan θ = v²/(r g)",
-       "θ = banking angle"
+       "Rotational kinematics",
+       "ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ",
+       ""
       ],
       [
-       "Vertical circle",
-       "v(top) ≥ √(rg), v(bottom) ≥ √(5rg)",
-       "m/s"
+       "Flat road",
+       "v(max) = √(μs r g)",
+       "lean tan θ = v²/rg"
+      ],
+      [
+       "Well of death",
+       "v(min) = √(r g / μs)",
+       ""
+      ],
+      [
+       "Banked road",
+       "v = √(r g tan θ)",
+       "no friction"
+      ],
+      [
+       "Banked limits",
+       "v(min, max) = √(r g (tan θ ∓ μs)/(1 ± μs tan θ))",
+       ""
+      ],
+      [
+       "Conical pendulum",
+       "Period = 2π √(L cos θ / g)",
+       ""
+      ],
+      [
+       "Vertical circle (string)",
+       "top √(rg), side √(3rg), bottom √(5rg); T(b) − T(t) = 6mg",
+       ""
+      ],
+      [
+       "Over-bridge",
+       "v(max) = √(r g)",
+       ""
       ],
       [
        "Moment of inertia",
@@ -234,29 +613,39 @@
        "kg m²"
       ],
       [
-       "Torque",
-       "τ = I α",
-       "N m"
+       "Parallel axes",
+       "I = I(cm) + M h²",
+       ""
       ],
       [
-       "Angular momentum",
-       "L = I ω, I₁ω₁ = I₂ω₂",
-       "kg m²/s"
+       "Perpendicular axes",
+       "I(z) = I(x) + I(y)",
+       "laminar only"
       ],
       [
-       "Rotational KE",
-       "E = ½ I ω²",
-       "J"
+       "Angular momentum, torque",
+       "L = Iω, τ = Iα = dL/dt",
+       ""
       ],
       [
-       "Rolling KE",
-       "½ m v² (1 + K²/R²)",
-       "J"
+       "Rotational KE, power",
+       "KE = ½ I ω², P = τ ω",
+       ""
+      ],
+      [
+       "Conservation",
+       "I₁ω₁ = I₂ω₂",
+       "no external torque"
+      ],
+      [
+       "Rolling",
+       "KE = ½ M v² (1 + K²/R²); a = g sin θ / (1 + K²/R²)",
+       ""
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 18
   },
   {
    "t": "step",
@@ -274,34 +663,54 @@
      ],
      "rows": [
       [
-       "Safe speed on a banked road",
-       "angle of banking, radius, speed",
-       "tan θ = v²/rg"
+       "Fan / wheel slowing",
+       "rpm, number of turns",
+       "rotational kinematics"
       ],
       [
-       "Speed / tension in a vertical circle",
-       "string, top, bottom, just completes",
-       "√(rg) at top, √(5rg) at bottom"
+       "Flat curve, two-wheeler lean",
+       "μ, r, v",
+       "μ r g; tan θ = v²/rg"
       ],
       [
-       "Moment of inertia about another axis",
-       "about the end, tangent, edge",
-       "parallel / perpendicular axis theorem"
+       "Banking angle or speed limits",
+       "r, v, μ",
+       "tan θ = v²/rg; limit formulas"
       ],
       [
-       "Skater or turntable",
-       "arms pulled in, man walks to the centre",
+       "Well / sphere of death",
+       "μ or speeds",
+       "v(min) = √(rg/μ); vertical-circle rules"
+      ],
+      [
+       "Conical pendulum",
+       "L, θ, frequency",
+       "2π √(L cos θ / g)"
+      ],
+      [
+       "Vertical circle",
+       "speeds, tensions, KE",
+       "energy + top/bottom equations"
+      ],
+      [
+       "Moment of inertia",
+       "standard bodies, shifted axes",
+       "table + theorems"
+      ],
+      [
+       "Angular momentum conservation",
+       "shape change, mass added",
        "I₁ω₁ = I₂ω₂"
       ],
       [
-       "Which body reaches first",
-       "ring, disc, sphere rolling down",
-       "smaller K²/R² wins: solid sphere first"
+       "Rolling",
+       "which reaches first, speed, KE ratio",
+       "K²/R²"
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 19
   },
   {
    "t": "step",
@@ -318,21 +727,69 @@
      ],
      "rows": [
       [
-       "A road of radius 50 m is banked for 10 m/s (g = 10 m/s²). Angle?",
-       "tan θ = v²/rg = 100/500 = 0.2 → θ = tan⁻¹(0.2)."
+       "A fan at 90 rpm stops after 21 rotations (constant torque). Time to stop?",
+       "ω₀ = 3π rad/s, θ = 42π: t = 2θ / ω₀ = **28 s**."
       ],
       [
-       "A stone on a 1.6 m string just completes a vertical circle. Least speed at the top?",
-       "v = √(rg) = √(16) = 4 m/s."
+       "Maximum speed on a flat curve of radius 50 m with μs = 0.5 (g = 10)?",
+       "v = √(0.5 × 50 × 10) = **√250 ≈ 15.8 m/s**."
       ],
       [
-       "A skater spins at 2 rev/s; she halves her moment of inertia. New speed?",
-       "I₁ω₁ = I₂ω₂ → ω₂ = 2ω₁ = 4 rev/s."
+       "A curve of radius 72 m is to be safe at 216 km/h (60 m/s). Banking angle?",
+       "tan θ = 3600 / 720 = 5 → **θ = tan⁻¹ 5 ≈ 78.7°**."
+      ],
+      [
+       "Track r = 9.9 m, tan θ = 0.5, μs = 0.2 (g = 10). Speed limits?",
+       "v(min) = √(99 × 0.3/1.1) ≈ **5.2 m/s**; v(max) = √(99 × 0.7/0.9) ≈ **8.8 m/s**."
+      ],
+      [
+       "Well of death, r = 6.05 m, μs = 0.5 (g = 10). Minimum speed?",
+       "v = √(60.5 / 0.5) = **11 m/s**."
+      ],
+      [
+       "Conical pendulum, L = 20 cm, 75 rpm (g = π²). Angle with the vertical?",
+       "ω = 2.5π; cos θ = g / (L ω²) = π² / (0.2 × 6.25π²) = **0.8**."
+      ],
+      [
+       "Stone on a 1.2 m string in a vertical circle has 5 m/s at the top. Speed at the bottom? T(bottom) − T(top) for 1 kg?",
+       "v² = 25 + 4 × 10 × 1.2 = 73 → **≈ 8.5 m/s**; ΔT = 6mg = **60 N**."
+      ],
+      [
+       "Maximum speed over the top of a bridge of radius 40 m (g = 10)?",
+       "v = √(400) = **20 m/s**."
+      ],
+      [
+       "Sphere of death: speeds 6 m/s (top) and 10 m/s (bottom), g = 10. Diameter?",
+       "100 = 36 + 4gr → r = 1.6 m → **diameter 3.2 m**."
+      ],
+      [
+       "M.I. of a disc (20 kg, radius 0.25 m) about a tangent in its plane?",
+       "5/4 × 20 × 0.0625 = **1.5625 kg m²**."
+      ],
+      [
+       "A ring of 1 kg has I = 1 kg m² about a diameter. Melted into a disc of the same radius — I about its own axis?",
+       "½ M R² = 1 → M R² = 2; disc: ½ × 2 = **1 kg m²**."
+      ],
+      [
+       "A rod of 0.6 kg, 1 m long, rotates about one end. M.I. and radius of gyration?",
+       "I = 0.6 / 3 = **0.2 kg m²**; K = L/√3 ≈ **0.577 m**."
+      ],
+      [
+       "A potter’s wheel (disc 10 kg, R = 0.4 m) at 100 rpm; 1.6 kg of clay sticks at x and it slows to 80 rpm. x?",
+       "0.8 × 100 = (0.8 + 1.6x²) × 80 → 1.6x² = 0.2 → **x ≈ 0.35 m**."
+      ],
+      [
+       "A solid sphere rolls from rest down a height of 7 m (g = 10). Speed at the bottom?",
+       "v = √(2 × 10 × 7 / 1.4) = **10 m/s**."
+      ],
+      [
+       "Ratio of rotational to total KE for a rolling disc?",
+       "K²/R² = ½ → rotational : total = ½ : 1.5 = **1 : 3**."
       ]
      ]
     }
    ],
-   "n": 8
+   "n": 20
   },
   {
    "t": "step",
@@ -376,7 +833,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 21
   },
   {
    "t": "step",
@@ -386,17 +843,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "MI of a disc about a tangent in its plane, given ½MR² about its axis? [5/4 M R²]",
-      "Radius of gyration of a solid sphere about a diameter? [√(2/5) R]",
-      "Banking angle for v = 20 m/s, r = 40 m (g = 10)? [tan θ = 1, 45°]",
-      "Ratio of rotational to total KE of a rolling ring? [1 : 2]",
-      "Least speed at the bottom of a vertical circle of radius 2.5 m? [√125 ≈ 11.2 m/s]"
+      "Direction of ω for anticlockwise rotation seen from above? [upwards]",
+      "Is centrifugal force real? [pseudo, felt in the rotating frame]",
+      "Safest speed on a banked road? [√(r g tan θ)]",
+      "Can a conical pendulum string be horizontal? [never]",
+      "Minimum speed at the top of a vertical circle (string)? [√(rg)]",
+      "T(bottom) − T(top) in a vertical circle? [6mg]",
+      "M.I. of a solid sphere about a diameter? [2/5 M R²]",
+      "Which theorem is only for flat bodies? [perpendicular axes]",
+      "Analogue of force in rotation? [torque]",
+      "A skater pulls in her arms. What happens to ω? [increases]",
+      "Which reaches the bottom first: ring or solid sphere? [solid sphere]",
+      "K²/R² for a hollow sphere? [⅔]"
      ]
     }
    ],
-   "n": 10
+   "n": 22
   },
   {
    "t": "step",
@@ -408,15 +872,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "F = m v²/r towards the centre; banking tan θ = v²/rg.",
-      "Vertical circle: √(rg) at top, √(5rg) at bottom, T(bottom) − T(top) = 6mg.",
-      "I = Σmr²; ring MR², disc ½MR², solid sphere 2/5 MR².",
-      "No outside torque → I ω constant.",
-      "Rolling: v² = 2gh/(1 + K²/R²)."
+      "v = ωr; a = v²/r; tangential a = αr in non-uniform motion.",
+      "Centripetal = resultant real force; centrifugal = pseudo, rotating frame.",
+      "Flat road √(μrg); well √(rg/μ); banked √(rg tan θ) with limits.",
+      "Conical pendulum 2π √(L cos θ / g).",
+      "Vertical circle: √(rg), √(3rg), √(5rg); ΔT = 6mg; rod: 0 at top; bridge √(rg).",
+      "I = Σ m r²; ring MR², disc ½MR², solid sphere 2/5MR², hollow sphere ⅔MR², rod ML²/12 and ML²/3.",
+      "I = MK²; parallel I(cm) + Mh²; perpendicular Ix + Iy.",
+      "L = Iω, τ = Iα, KE ½Iω², P = τω.",
+      "No external torque → I₁ω₁ = I₂ω₂.",
+      "Rolling: KE ½Mv²(1 + K²/R²); a = g sin θ/(1 + K²/R²); solid sphere wins."
      ]
     }
    ],
-   "n": 11
+   "n": 23
   },
   {
    "t": "step",
@@ -428,27 +897,39 @@
      "t": "trick",
      "items": [
       [
-       "Who rolls down first?",
-       "solid sphere (0.4) → disc (0.5) → hollow sphere (0.67) → ring (1): smaller K²/R² first."
+       "Rolling race",
+       "smaller K²/R² wins: solid sphere (0.4) < disc (0.5) < hollow sphere (0.67) < ring (1)."
       ],
       [
-       "Rolling ring",
-       "half the KE is in turning."
+       "Tangent axes",
+       "disc in-plane tangent 5/4 MR²; ring in-plane tangent 3/2 MR²; disc perpendicular through edge 3/2 MR²; ring 2MR²."
+      ],
+      [
+       "Vertical circle",
+       "bottom speed² = top speed² + 4gr; side speed² = top speed² + 2gr."
+      ],
+      [
+       "Same density planet-free trick",
+       "if I halves with no torque, ω doubles and KE doubles."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 12
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using sin θ in place of tan θ for banking.",
-    "Using √(5rg) at the top of the circle.",
-    "Forgetting M h² in the parallel axis theorem.",
-    "Taking ω in rev/s inside ½Iω² — change to rad/s (× 2π)."
+    "Calling centripetal force a separate real force.",
+    "Using √(5rg) at the top or √(rg) at the bottom.",
+    "Using the perpendicular axes theorem for a 3-D body like a sphere.",
+    "Using the parallel axes theorem between two axes neither of which passes through the centre of mass.",
+    "Thinking a heavier sphere rolls down faster — mass and radius do not matter.",
+    "Forgetting rotational KE for a rolling body.",
+    "Assuming kinetic energy is conserved when I changes — only L is conserved (KE changes).",
+    "Saying v(max) exists on every banked road — not when μs tan θ ≥ 1."
    ]
   }
  ]

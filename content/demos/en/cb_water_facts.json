@@ -1,0 +1,86 @@
+{
+ "kind": "cb_water_facts",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Plant water relation: absorption, ascent of sap, transpiration, translocation",
+   "goal": "Capillary water is the useful water; cohesion-tension lifts it; guttation = drops through hydathodes.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The Casparian strips of the endodermis are made of",
+    "opts": {
+     "A": "suberin",
+     "B": "lignin only",
+     "C": "pectin",
+     "D": "cellulose"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Roots take water by osmosis and imbibition; transpiration pulls a continuous water column up the xylem; phloem carries food by mass flow."
+      ],
+      "again": "Capillary water is the useful water; cohesion-tension lifts it; guttation = drops through hydathodes."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "They force water to pass through the living cells."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, suberin.",
+    "trap": "Guttation (liquid, hydathodes) vs transpiration (vapour, stomata).",
+    "tip": "Questions ask \"which water / which theory / which tissue\" — learn the one-word answers."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Capillary water is the useful water; cohesion-tension lifts it; guttation = drops through hydathodes.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "Antitranspirants such as phenyl mercuric acetate",
+    "opts": {
+     "A": "close stomata and reduce transpiration",
+     "B": "stop photosynthesis completely",
+     "C": "raise root pressure",
+     "D": "open the stomata"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Used to cut water loss in transplanted seedlings."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, close stomata and reduce transpiration.",
+    "trap": "Guttation (liquid, hydathodes) vs transpiration (vapour, stomata)."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Capillary water is the useful water; cohesion-tension lifts it; guttation = drops through hydathodes.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "The most accepted theory of the ascent of sap is the",
+    "opts": {
+     "A": "cohesion-tension (transpiration pull) theory",
+     "B": "capillary theory",
+     "C": "root pressure theory",
+     "D": "vital force theory"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Given by Dixon and Joly."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, cohesion-tension (transpiration pull) theory.",
+    "trap": "Guttation (liquid, hydathodes) vs transpiration (vapour, stomata)."
+   }
+  }
+ ]
+}

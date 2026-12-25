@@ -2,9 +2,9 @@
  "id": "cp12_mfc",
  "lesson": "Magnetic Fields due to Electric Current",
  "title": "Magnetic Fields due to Electric Current",
- "sub": "Biot–Savart, Ampere, fields of wire, loop, solenoid, force on charges, cyclotron, moving coil galvanometer",
- "read_min": 20,
- "paper_q": "",
+ "sub": "Oersted and parallel currents, Lorentz force, unit tesla, circular motion of charges and the cyclotron formula, cyclotron accelerator, helical motion, force on a current-carrying wire, force on a closed loop, torque on a current loop, motor, moving coil galvanometer, magnetic dipole moment and its energy, Biot–Savart law, field of a long wire, force between parallel wires and the ampere, field of an arc and a circular loop, axial field, loop as a dipole, Ampere law, coaxial cable, solenoid and toroid",
+ "read_min": 50,
+ "paper_q": "about 3 questions in the paper; radius and frequency of charged particles, cyclotron energy, fields of wire, loop and solenoid, and force between wires are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -40,22 +40,43 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Magnetic force on a moving charge: F = q v B sin θ"
+       "h": "10.1 Oersted; parallel currents attract"
       },
       {
-       "h": "Circular path of a charge; cyclotron"
+       "h": "10.2 Lorentz force; tesla"
       },
       {
-       "h": "Force on a current-carrying wire"
+       "h": "10.3 Circular motion; cyclotron formula"
       },
       {
-       "h": "Biot–Savart law"
+       "h": "10.3.1 Cyclotron accelerator"
       },
       {
-       "h": "Fields: straight wire, circular loop, solenoid, toroid"
+       "h": "10.4 Helical motion"
       },
       {
-       "h": "Torque on a coil; moving coil galvanometer"
+       "h": "10.5–10.6 Force on a wire and on a closed loop"
+      },
+      {
+       "h": "10.7 Torque on a current loop; motor; galvanometer"
+      },
+      {
+       "h": "10.8–10.9 Magnetic dipole moment and its energy"
+      },
+      {
+       "h": "10.10 Biot–Savart law; long straight wire"
+      },
+      {
+       "h": "10.11 Force between parallel wires; ampere"
+      },
+      {
+       "h": "10.12–10.14 Arc, circular loop, axial field, loop as a dipole"
+      },
+      {
+       "h": "10.15 Ampere law; coaxial cable"
+      },
+      {
+       "h": "10.16 Solenoid and toroid"
       }
      ]
     }
@@ -72,12 +93,13 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Lorentz force** F = q(E + v × B).",
+      "**Lorentz force**: F = q(E + v × B), the total force on a charge in electric and magnetic fields.",
+      "**Tesla**: the field in which a 1 C charge moving at 1 m/s at right angles feels 1 N. 1 T = 10⁴ gauss.",
+      "**Cyclotron frequency**: f = qB/(2πm), the revolution frequency of a charge in a field; it does not depend on speed.",
+      "**Magnetic dipole moment** of a coil: μ = NIA, along the normal given by the right hand rule.",
       "**Biot–Savart law**: dB = (μ₀/4π) I dl sin θ / r².",
-      "**Ampere's law**: the line integral of B around a closed loop = μ₀ I.",
-      "**μ₀** = 4π × 10⁻⁷ T m/A.",
-      "**Magnetic dipole moment** of a coil m = N I A.",
-      "Parallel currents attract; opposite currents repel."
+      "**Ampere law**: the line integral of B round a closed loop = μ₀ × net current enclosed.",
+      "**Ampere** (older definition): the current that, in two long parallel wires 1 m apart in vacuum, gives a force of 2 × 10⁻⁷ N per metre."
      ]
     }
    ],
@@ -85,39 +107,19 @@
   },
   {
    "t": "step",
-   "title": "Fields to remember",
-   "goal": "understand, then use",
+   "title": "10.1 Currents and magnetic fields",
+   "goal": "Oersted and parallel wires",
    "min": 3,
    "blocks": [
     {
-     "t": "table",
-     "title": "Magnetic field B",
-     "head": [
-      "Source",
-      "Where",
-      "B"
-     ],
-     "rows": [
-      [
-       "Long straight wire",
-       "distance r",
-       "μ₀I/(2πr)"
-      ],
-      [
-       "Circular loop (N turns)",
-       "centre",
-       "μ₀NI/(2R)"
-      ],
-      [
-       "Solenoid",
-       "inside, n turns per metre",
-       "μ₀nI"
-      ],
-      [
-       "Toroid",
-       "inside, radius r",
-       "μ₀NI/(2πr)"
-      ]
+     "t": "points",
+     "title": "10.1 Currents and magnetic fields",
+     "items": [
+      "Oersted found that a current produces a magnetic field; Maxwell later tied electric and magnetic fields together.",
+      "**Right hand thumb rule**: hold the wire with the thumb along the current; the curled fingers give the field direction.",
+      "Two hanging wires with currents in the **same** direction attract; in **opposite** directions they repel.",
+      "This force is magnetic, not electrostatic — the wires stay neutral.",
+      "Power lines make strong fields; exposure is kept below about 0.5 milligauss near homes."
      ]
     }
    ],
@@ -125,31 +127,348 @@
   },
   {
    "t": "step",
-   "title": "Charges in a field",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "10.2 Lorentz force",
+   "goal": "F = q(E + v × B)",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.2 Lorentz force",
+     "items": [
+      "Magnetic force on a moving charge: **F = q(v × B)**, magnitude **qvB sin θ**.",
+      "Force is zero if the charge is at rest or moves parallel (or antiparallel) to B.",
+      "F is always perpendicular to v, so **magnetic force does no work**: it can change direction but not speed or kinetic energy.",
+      "With an electric field too: **F = qE + q(v × B)** — the Lorentz force.",
+      "Unit of B: N s/(C m) = **tesla**. 1 T = 10⁴ gauss. Earth’s field at the surface ≈ 3.6 × 10⁻⁵ T; MRI uses 1.5–7 T.",
+      "For a negative charge reverse the direction given by v × B.",
+      "Rod 1 m long with 15 A west to east on the equator, B = 1.3 × 10⁻⁴ T south to north.",
+      "F = ILB ≈ **2 × 10⁻³ N, upward** (east × north points up)."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "10.3 Circular motion of a charge",
+   "goal": "R = mv/qB",
+   "min": 5,
    "blocks": [
     {
      "t": "show",
-     "title": "",
+     "title": "Own drawing — a charge circling in a magnetic field",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"120\" cy=\"85\" r=\"60\" fill=\"none\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"85\" r=\"7\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"180\" y1=\"85\" x2=\"180\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"186\" y=\"55\" fill=\"#222\">v</text><line x1=\"172\" y1=\"85\" x2=\"135\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"140\" y=\"78\" fill=\"#222\">F</text><text x=\"20\" y=\"20\" fill=\"#222\">× × × B into page</text><text x=\"20\" y=\"165\" fill=\"#222\">r = mv/(qB)</text></svg>",
-       "say": "The magnetic force is always at right angles to the velocity, so the charge moves in a circle."
+       "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><circle cx=\"30\" cy=\"30\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"70\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"110\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"150\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"190\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"30\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"70\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"110\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"150\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"190\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"30\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"70\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"110\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"150\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"190\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"30\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"70\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"110\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"150\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"190\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"190\" cy=\"30\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"190\" cy=\"70\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"190\" cy=\"110\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"190\" cy=\"150\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"190\" cy=\"190\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"30\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"70\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"110\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"150\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"190\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"110\" r=\"70\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"40\" r=\"8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"136\" y=\"44\" font-weight=\"bold\" fill=\"#fff\" font-size=\"11\">+</text>\n<line x1=\"148\" y1=\"40\" x2=\"200\" y2=\"40\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"204\" y=\"44\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">v</text><line x1=\"140\" y1=\"48\" x2=\"140\" y2=\"92\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"146\" y=\"80\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">F = qvB</text>\n<line x1=\"140\" y1=\"110\" x2=\"190\" y2=\"160\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"170\" y=\"132\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">R</text>\n<text x=\"270\" y=\"50\" fill=\"#222\" font-size=\"11\">• = B out of the page</text><text x=\"270\" y=\"80\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">R = mv / qB</text><text x=\"270\" y=\"104\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">T = 2πm / qB</text><text x=\"270\" y=\"128\" fill=\"#222\" font-size=\"11\">(same for all speeds)</text>\n<text x=\"270\" y=\"160\" fill=\"#222\" font-size=\"11\">F is always at 90° to v:</text><text x=\"270\" y=\"176\" fill=\"#222\" font-size=\"11\">no work, speed constant</text></svg>",
+       "say": "The field points out of the page. A positive charge moving to the right feels a force towards the centre, so it moves in a circle. The radius is m v over q B, and the time for one turn does not depend on the speed."
       }
      ]
     },
     {
      "t": "points",
-     "title": "Charges in a field",
+     "title": "10.3 Circular motion of a charge",
      "items": [
-      "Radius r = mv/(qB); period T = 2πm/(qB) — independent of speed.",
-      "Cyclotron frequency f = qB/(2πm).",
-      "Force on a wire F = B I L sin θ; between two wires F/L = μ₀ I₁ I₂ /(2π d)."
+      "Velocity perpendicular to B: the magnetic force supplies the centripetal force: qvB = mv²/R.",
+      "**R = mv/(qB) = p/(qB)** — the cyclotron formula. Faster or heavier particles make bigger circles.",
+      "Period **T = 2πm/(qB)** and frequency **f = qB/(2πm)** — independent of speed and radius.",
+      "R in terms of kinetic energy: R = √(2mK)/(qB); through a potential V: R = √(2mV/q)/B.",
+      "Electron at 3.2 × 10⁷ m/s in 6 × 10⁻⁴ T: R = mv/(eB) ≈ **0.30 m**.",
+      "Its f = eB/(2πm) ≈ **16.8 MHz** and KE = ½mv² ≈ **2.9 keV**.",
+      "A particle crossing a strip of field of width L rises by s: (R − s)² + L² = R² → R = (s² + L²)/(2s), p = qBR."
      ]
     }
    ],
-   "n": 4
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "10.3.1 Cyclotron",
+   "goal": "crossed fields accelerate ions",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — cyclotron dees and the spiral path",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M190 20 A90 90 0 0 0 190 200 Z\" fill=\"#e8f1fb\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M210 20 A90 90 0 0 1 210 200 Z\" fill=\"#fdecea\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<text x=\"120\" y=\"115\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">D₁</text><text x=\"266\" y=\"115\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">D₂</text>\n<path d=\"M200 110 A10 10 0 0 1 220 110 A18 18 0 0 1 184 110 A26 26 0 0 1 236 110 A34 34 0 0 1 168 110 A42 42 0 0 1 252 110 A50 50 0 0 1 152 110 A58 58 0 0 1 268 110 A66 66 0 0 1 136 110\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"200\" cy=\"110\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"136\" y1=\"110\" x2=\"136\" y2=\"214\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"142\" y=\"214\" fill=\"#222\" font-size=\"11\">exit</text>\n<text x=\"300\" y=\"30\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">B across dees</text><text x=\"300\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">AC across gap</text><text x=\"300\" y=\"76\" fill=\"#222\" font-size=\"11\">f(c) = qB / 2πm</text><text x=\"300\" y=\"96\" fill=\"#222\" font-size=\"11\">KE = q²B²R² / 2m</text></svg>",
+       "say": "Two hollow D shaped boxes sit in a magnetic field. An alternating voltage across the gap pushes the ion each time it crosses, so it spirals outwards with more energy until it leaves."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "10.3.1 Cyclotron",
+     "items": [
+      "Invented by Lawrence and Livingston (1934) to study nuclei; gives MeV beams, also used for treating some tumours.",
+      "Two hollow semicircular **dees** D₁, D₂ in a vacuum, with a strong field B (up to about 1.5 T) perpendicular to them.",
+      "A high-frequency voltage (about 10⁴ V, about 10 MHz) across the gap. Inside a dee there is no electric field; the ion just turns.",
+      "Half a turn takes T/2 = πm/(qB). The gap voltage is reversed in this time: **resonance f(a) = f(c) = qB/(2πm)**.",
+      "Each crossing adds qV of energy; the radius grows and the path is a spiral.",
+      "At the exit radius R: v = qBR/m and **KE = q²B²R²/(2m)** — proportional to R² and B².",
+      "Protons with dee radius 60 cm and 10 MHz: v = 2πfR → KE = ½m(2πfR)² ≈ **7.42 MeV**.",
+      "Protons in 1.4 T: time to reverse the field = T/2 = πm/(eB) ≈ **2.34 × 10⁻⁸ s**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "10.4 Helical motion",
+   "goal": "velocity at an angle to B",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.4 Helical motion",
+     "items": [
+      "Split v into v(parallel) along B and v(perpendicular) across B.",
+      "v(parallel) feels no force and stays the same; v(perpendicular) gives a circle of radius m v(perp)/(qB).",
+      "Together: a **helix** along B. Pitch = v(parallel) × T = 2πm v cos θ/(qB).",
+      "India has many accelerators: a 2 GeV electron synchrotron at RRCAT, Indore, and an 8–10 MeV microtron at Savitribai Phule Pune University."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "10.5–10.6 Force on a current-carrying wire",
+   "goal": "F = I L × B",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.5–10.6 Force on a current-carrying wire",
+     "items": [
+      "Charge q = It drifts through length L in time t = L/v(d), so q v(d) = IL.",
+      "Force **F = I(L × B)**, magnitude **ILB sin θ**; ILB when the wire is perpendicular to B.",
+      "Any shape: F = I ∫ dl × B. In a uniform field the force equals that on the straight line joining the ends.",
+      "For a **closed loop** in a uniform field the net force is **zero** (the dl vectors add to zero) — but there can be a torque.",
+      "Wire of 20 g and 1 m with 1 A, levitated: B = mg/(IL) = **0.196 T**.",
+      "Square loop with one side a in the field holding up a mass m: IBa = mg → I = mg/(Ba)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "10.7 Torque on a current loop; motor",
+   "goal": "τ = NIAB sin θ",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.7 Torque on a current loop; motor",
+     "items": [
+      "Rectangular loop (sides l₁, l₂) in a uniform field. Forces on the two sides parallel to the axis are equal and opposite and act along one line — they cancel.",
+      "Forces Il₁B on the other two sides form a couple with arm l₂ sin θ (θ = angle between the normal and B).",
+      "**τ = NIAB sin θ** for N turns of area A — true for any flat coil shape.",
+      "Maximum when the plane of the coil is parallel to B (θ = 90°); zero when the plane is perpendicular to B.",
+      "In a motor a **commutator** with carbon brushes reverses the current every half turn so the torque keeps the same sense."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "10.7.1 Moving coil galvanometer",
+   "goal": "φ = (NAB/K) I",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.7.1 Moving coil galvanometer",
+     "items": [
+      "A coil of N turns, pivoted or hung in a **radial** field made by concave poles and a soft iron core.",
+      "Radial field keeps the coil plane always along B, so sin θ = 1 and τ = NIAB at every angle.",
+      "A spring gives restoring torque Kφ. At rest: Kφ = NIAB → **φ = (NAB/K) I** — deflection proportional to current (linear scale).",
+      "Current sensitivity φ/I = NAB/K: more turns, bigger area, stronger field or weaker spring.",
+      "Coil of 50 turns, 5 cm × 3 cm, in 0.05 T, spring K = 1.5 × 10⁻⁹ N m per degree.",
+      "For φ = 30°: I = Kφ/(NAB) = **1.2 × 10⁻⁵ A**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "10.8–10.9 Magnetic dipole moment and energy",
+   "goal": "μ = NIA, U = −μ·B",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.8–10.9 Magnetic dipole moment and energy",
+     "items": [
+      "A current coil is a magnetic dipole with **μ = NIA** (A m² or J/T), along the normal by the right hand rule.",
+      "Torque **τ = μ × B** — just like τ = p × E for an electric dipole.",
+      "Potential energy **U = −μ · B = −μB cos θ**: minimum −μB when μ is along B (stable); maximum +μB opposite (unstable).",
+      "Work to turn from θ₁ to θ₂: μB(cos θ₁ − cos θ₂).",
+      "500 turns, area 1.26 × 10⁻⁴ m², 100 μA: μ = **6.3 × 10⁻⁶ A m²**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "10.10 Biot–Savart law; long straight wire",
+   "goal": "B = μ₀I/2πR",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.10 Biot–Savart law; long straight wire",
+     "items": [
+      "**dB = (μ₀/4π) I dl sin θ / r²**; in vector form dB = (μ₀/4π) I dl × r / r³. Direction by dl × r.",
+      "**μ₀ = 4π × 10⁻⁷ T m/A** ≈ 1.26 × 10⁻⁶ T m/A (permeability of free space).",
+      "It plays the part in magnetism that Coulomb’s law plays in electrostatics.",
+      "Long straight wire, point at distance R: integrating with l = R tan θ gives **B = μ₀I/(2πR)**. Semi-infinite wire (point opposite one end): **μ₀I/(4πR)**.",
+      "5 A at 2 cm: B = 2 × 10⁻⁷ × 5/0.02 = **5 × 10⁻⁵ T**.",
+      "5.2 A at 3.1 cm: B = 2 × 10⁻⁷ × 5.2/0.031 ≈ **3.36 × 10⁻⁵ T**.",
+      "16 μT at 2.4 cm: I = 2πRB/μ₀ = **1.92 A**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "10.11 Force between parallel wires",
+   "goal": "F/L = μ₀I₁I₂/2πd",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — parallel and antiparallel currents",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"80\" y1=\"20\" x2=\"80\" y2=\"180\" stroke=\"#222\" stroke-width=\"4\"/><line x1=\"160\" y1=\"20\" x2=\"160\" y2=\"180\" stroke=\"#222\" stroke-width=\"4\"/><line x1=\"70\" y1=\"40\" x2=\"70\" y2=\"70\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"170\" y1=\"40\" x2=\"170\" y2=\"70\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<text x=\"58\" y=\"32\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">I₁</text><text x=\"174\" y=\"32\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">I₂</text><line x1=\"84\" y1=\"110\" x2=\"112\" y2=\"110\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"156\" y1=\"110\" x2=\"128\" y2=\"110\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/>\n<text x=\"90\" y=\"136\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">attract</text><line x1=\"80\" y1=\"160\" x2=\"160\" y2=\"160\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"160\" y1=\"160\" x2=\"80\" y2=\"160\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"116\" y=\"176\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">d</text>\n<line x1=\"260\" y1=\"20\" x2=\"260\" y2=\"180\" stroke=\"#222\" stroke-width=\"4\"/><line x1=\"340\" y1=\"20\" x2=\"340\" y2=\"180\" stroke=\"#222\" stroke-width=\"4\"/><line x1=\"250\" y1=\"40\" x2=\"250\" y2=\"70\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"350\" y1=\"70\" x2=\"350\" y2=\"40\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<line x1=\"256\" y1=\"110\" x2=\"228\" y2=\"110\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"344\" y1=\"110\" x2=\"372\" y2=\"110\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"276\" y=\"136\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">repel</text>\n<text x=\"150\" y=\"196\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">F / L = μ₀ I₁ I₂ / 2πd</text></svg>",
+       "say": "Two long wires with currents in the same direction pull towards each other. With opposite currents they push apart. The force per metre is mu nought I one I two over two pi d."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "10.11 Force between parallel wires",
+     "items": [
+      "Field of wire 1 at wire 2: μ₀I₁/(2πd). Force on a length L of wire 2: I₂BL.",
+      "**F/L = μ₀I₁I₂/(2πd)**. Parallel currents **attract**; antiparallel currents **repel**. F₂₁ = −F₁₂ (Newton’s third law).",
+      "Old definition of the **ampere**: 1 A in each of two long wires 1 m apart gives 2 × 10⁻⁷ N per metre.",
+      "Equal currents 1.35 cm apart with 4.76 × 10⁻² N/m: I² = (F/L) d / (2 × 10⁻⁷) → I ≈ **56.7 A**.",
+      "Wires 8 mm apart with 10 A in opposite directions: B = 2.5 × 10⁻⁴ T; on 22 cm, F = **5.5 × 10⁻⁴ N, repulsive**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "10.12 Field of a circular arc",
+   "goal": "B = μ₀Iθ/4πR",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.12 Field of a circular arc",
+     "items": [
+      "Every element of the arc is at distance R and perpendicular to the radius, so dB = μ₀I dl/(4πR²).",
+      "Arc subtending θ (radians) at the centre: **B = μ₀Iθ/(4πR)**.",
+      "Full circle (θ = 2π): **B = μ₀I/(2R)**; semicircle: μ₀I/(4R).",
+      "Straight leads pointing towards (or away from) the centre add nothing: dl and r are along one line.",
+      "So a semicircle with two radial straight leads gives **μ₀I/(4R)** at the centre."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "10.13–10.14 Circular loop: axial field",
+   "goal": "B = μ₀IR²/2(R² + z²)^(3/2)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.13–10.14 Circular loop: axial field",
+     "items": [
+      "Components perpendicular to the axis cancel in pairs; only the axial parts add.",
+      "**B = μ₀IR² / [2(R² + z²)^(3/2)]** on the axis at distance z; N turns multiply by N.",
+      "At the centre (z = 0): **B = μ₀NI/(2R)**. 1000 turns, R = 1 m, 10 A: B ≈ **6.28 × 10⁻³ T**.",
+      "100 turns, R = 8 cm, 0.40 A: B ≈ **3.14 × 10⁻⁴ T**.",
+      "Loop of radius 9.7 cm with 2.3 A: centre **1.49 × 10⁻⁵ T**; on the axis at z = R it is 1/(2√2) of that ≈ **5.27 × 10⁻⁶ T**.",
+      "Field lines look like those of a bar magnet: one face acts as N, the other as S (right hand: fingers with current, thumb gives N).",
+      "Far away (z much larger than R): B = μ₀(2μ)/(4πz³) with μ = IπR² — same form as the axial field of an electric dipole.",
+      "Loop of radius 12.3 cm with 6.4 μT at the centre: I = 2RB/μ₀ ≈ 1.25 A → μ = IπR² ≈ **5.95 × 10⁻² A m²**."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "10.15 Ampere law",
+   "goal": "∫B·dl = μ₀ I(enclosed)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.15 Ampere law",
+     "items": [
+      "**Line integral of B round a closed (Amperian) loop = μ₀ × net current through it.** It follows from the Biot–Savart law.",
+      "Sign: curl the right hand along the loop; currents along the thumb are positive, opposite ones negative. Currents outside the loop add nothing to the integral.",
+      "Long straight wire: circle of radius r: B × 2πr = μ₀I → B = μ₀I/(2πr), as before.",
+      "It plays the part that Gauss law plays in electrostatics; useful when the current has high symmetry.",
+      "**Coaxial cable** (core radius a, outer conductor b, equal opposite currents): for a < r < b, B = μ₀I/(2πr); outside (r > b) **B = 0**.",
+      "Inside a solid wire of radius a with uniform current density J: B = μ₀Jr/2 (B ∝ r).",
+      "With J = J₀ r/a: enclosed current = 2πJ₀r³/(3a) → **B = μ₀J₀r²/(3a)**."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "10.16 Solenoid",
+   "goal": "B = μ₀ni",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.16 Solenoid",
+     "items": [
+      "A long, closely wound coil: inside the field is strong, uniform and along the axis; outside it is very weak (zero for an ideal solenoid).",
+      "Rectangular Amperian loop of length L with one side inside: BL = μ₀(nL)i → **B = μ₀ni** (n = turns per metre).",
+      "Valid in the middle of a real solenoid, not near its ends (about half there).",
+      "250 turns on 25 cm with 3 A: n = 1000 per m → B ≈ **3.77 × 10⁻³ T**.",
+      "π m long, 1000 turns, 5 A: n = 1000/π → B = 4π × 10⁻⁷ × (1000/π) × 5 = **2 × 10⁻³ T**."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "10.16 Toroid",
+   "goal": "B = μ₀Ni/2πR",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.16 Toroid",
+     "items": [
+      "A solenoid bent into a ring (like a tyre tube). Field lines are circles inside the core.",
+      "Circular Amperian loop of radius R: B × 2πR = μ₀Ni → **B = μ₀Ni/(2πR)**.",
+      "B varies as 1/R across the core, so it is not exactly uniform; outside an ideal toroid B = 0.",
+      "Toroid of radius 10 cm with 1000 turns, B = 5 × 10⁻² T: i = 2πRB/(μ₀N) = **25 A**."
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -167,44 +486,69 @@
      ],
      "rows": [
       [
-       "Force on charge",
-       "F = qvB sin θ",
-       "N"
+       "Lorentz force",
+       "F = q(E + v × B); qvB sin θ",
+       "no work by magnetic force"
       ],
       [
-       "Radius of path",
-       "r = mv/qB",
-       "m"
+       "Circular motion",
+       "R = mv/qB; T = 2πm/qB",
+       "f independent of speed"
       ],
       [
-       "Cyclotron frequency",
-       "f = qB/2πm",
-       "Hz"
+       "Cyclotron",
+       "f = qB/2πm; KE = q²B²R²/2m",
+       ""
       ],
       [
-       "Straight wire",
-       "B = μ₀I/2πr",
-       "T"
-      ],
-      [
-       "Loop centre",
-       "B = μ₀NI/2R",
-       "T"
-      ],
-      [
-       "Solenoid",
-       "B = μ₀nI",
-       "T"
+       "Force on wire",
+       "F = I L × B = ILB sin θ",
+       "closed loop in uniform B: F = 0"
       ],
       [
        "Torque on coil",
-       "τ = NIAB sin θ",
-       "N m"
+       "τ = NIAB sin θ = μ × B",
+       "μ = NIA"
+      ],
+      [
+       "Galvanometer",
+       "φ = (NAB/K) I",
+       ""
+      ],
+      [
+       "Dipole energy",
+       "U = −μB cos θ",
+       ""
+      ],
+      [
+       "Biot–Savart",
+       "dB = μ₀I dl sin θ/4πr²",
+       "μ₀ = 4π × 10⁻⁷ T m/A"
+      ],
+      [
+       "Long wire",
+       "B = μ₀I/2πR",
+       "semi-infinite μ₀I/4πR"
+      ],
+      [
+       "Parallel wires",
+       "F/L = μ₀I₁I₂/2πd",
+       "like currents attract"
+      ],
+      [
+       "Arc / loop",
+       "B = μ₀Iθ/4πR; centre μ₀NI/2R",
+       "axis μ₀IR²/2(R² + z²)^(3/2)"
+      ],
+      [
+       "Solenoid / toroid",
+       "B = μ₀ni; B = μ₀Ni/2πR",
+       ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 19
   },
   {
    "t": "step",
@@ -222,29 +566,54 @@
      ],
      "rows": [
       [
-       "Field of wire / loop / solenoid",
-       "distance, turns, current",
-       "use the table"
+       "Direction of force",
+       "v, B, sign of q",
+       "v × B, reverse for negative"
       ],
       [
-       "Radius or period of a charge",
-       "proton, electron in B",
-       "r = mv/qB, T = 2πm/qB"
+       "Radius, period, frequency",
+       "m, q, v, B",
+       "mv/qB, 2πm/qB"
       ],
       [
-       "Force between parallel wires",
-       "two currents, separation",
-       "μ₀I₁I₂/2πd per metre"
+       "Cyclotron energy",
+       "B and R or f and R",
+       "q²B²R²/2m"
       ],
       [
-       "Torque on a coil",
-       "area, turns, angle",
-       "NIAB sin θ"
+       "Force on wire / levitation",
+       "I, L, B, mass",
+       "ILB = mg"
+      ],
+      [
+       "Torque and galvanometer",
+       "N, A, B, K",
+       "NIAB = Kφ"
+      ],
+      [
+       "Field of wires and loops",
+       "I, R, turns, angle",
+       "standard results"
+      ],
+      [
+       "Force between wires",
+       "I₁, I₂, d",
+       "μ₀I₁I₂/2πd"
+      ],
+      [
+       "Ampere law",
+       "symmetric current",
+       "B × path = μ₀ I(enclosed)"
+      ],
+      [
+       "Solenoid / toroid",
+       "turns, length, radius",
+       "μ₀ni; μ₀Ni/2πR"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -261,21 +630,65 @@
      ],
      "rows": [
       [
-       "Field 10 cm from a long wire with 5 A?",
-       "B = 2 × 10⁻⁷ × 5/0.1 = 10⁻⁵ T."
+       "20 g wire, 1 m long, 1 A. Field to levitate it?",
+       "B = mg/IL = **0.196 T**."
       ],
       [
-       "Solenoid with 1000 turns/m and 2 A?",
-       "B = 4π × 10⁻⁷ × 1000 × 2 ≈ 2.5 × 10⁻³ T."
+       "Long wire, 5 A, field at 2 cm?",
+       "**5 × 10⁻⁵ T**."
       ],
       [
-       "Speed of a charge doubles in a uniform B. Radius? Period?",
-       "radius doubles; period unchanged."
+       "Electron 3.2 × 10⁷ m/s in 6 × 10⁻⁴ T. Radius and frequency?",
+       "R ≈ **0.30 m**; f ≈ **16.8 MHz**."
+      ],
+      [
+       "Wires 8 mm apart, 10 A opposite, 22 cm section. Force?",
+       "**5.5 × 10⁻⁴ N**, repulsive."
+      ],
+      [
+       "Equal currents 1.35 cm apart, 4.76 × 10⁻² N/m. Current?",
+       "**≈ 56.7 A**."
+      ],
+      [
+       "16 μT at 2.4 cm from a long wire. Current?",
+       "**1.92 A**."
+      ],
+      [
+       "Loop radius 9.7 cm, 2.3 A. Field at centre and at z = R?",
+       "**1.49 × 10⁻⁵ T**; **5.27 × 10⁻⁶ T**."
+      ],
+      [
+       "100 turns of radius 8 cm, 0.40 A. Field at centre?",
+       "**3.14 × 10⁻⁴ T**."
+      ],
+      [
+       "Proton cyclotron with B = 1.4 T. Time between field reversals?",
+       "πm/eB ≈ **2.34 × 10⁻⁸ s**."
+      ],
+      [
+       "Cyclotron, dee radius 60 cm, 10 MHz. Proton energy?",
+       "**≈ 7.42 MeV**."
+      ],
+      [
+       "Galvanometer 50 turns, 15 cm², 0.05 T, K = 1.5 × 10⁻⁹ N m/degree. Current for 30°?",
+       "**1.2 × 10⁻⁵ A**."
+      ],
+      [
+       "Solenoid 25 cm, 250 turns, 3 A. Field inside?",
+       "**3.77 × 10⁻³ T**."
+      ],
+      [
+       "Toroid R = 10 cm, 1000 turns, B = 0.05 T. Current?",
+       "**25 A**."
+      ],
+      [
+       "Wire with J = J₀r/a. Field inside at r?",
+       "**B = μ₀J₀r²/(3a)**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -320,7 +733,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -330,17 +743,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Field at the centre of a loop when the radius doubles? [halves]",
-      "Work done by the magnetic force on a charge? [zero]",
+      "Work done by a magnetic force on a moving charge? [zero]",
       "Force on a charge moving along B? [zero]",
-      "Two parallel wires with currents in the same direction? [attract]",
-      "Unit of μ₀? [T m/A]"
+      "Does the cyclotron period depend on speed? [no]",
+      "Path of a charge entering B at an angle? [helix]",
+      "Net force on a closed loop in uniform B? [zero]",
+      "Why is the galvanometer field radial? [torque NIAB at all angles, linear scale]",
+      "Energy of a dipole along B? [−μB]",
+      "Field of a long wire varies as? [1/R]",
+      "Parallel currents attract or repel? [attract]",
+      "Field at the centre of a coil of N turns? [μ₀NI/2R]",
+      "Field outside a coaxial cable? [zero]",
+      "Field inside a long solenoid? [μ₀ni]"
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -352,13 +772,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "F = qvB sin θ ⊥ v (no work).",
-      "r = mv/qB; T = 2πm/qB.",
-      "Wire μ₀I/2πr; loop μ₀NI/2R; solenoid μ₀nI."
+      "F = q(v × B); no work; tesla = N s/C m.",
+      "R = mv/qB; f = qB/2πm (speed independent).",
+      "Cyclotron: dees, resonance, KE = q²B²R²/2m.",
+      "Helix: parallel part unchanged, perpendicular part circles.",
+      "Wire: F = ILB sin θ; closed loop F = 0.",
+      "Coil: τ = NIAB sin θ; μ = NIA; U = −μB cos θ.",
+      "Galvanometer: radial field, φ = NAB I/K.",
+      "Biot–Savart: long wire μ₀I/2πR; arc μ₀Iθ/4πR; centre μ₀I/2R.",
+      "Parallel wires F/L = μ₀I₁I₂/2πd; ampere definition.",
+      "Ampere law: solenoid μ₀ni, toroid μ₀Ni/2πR, coax outside 0."
      ]
     }
    ],
-   "n": 10
+   "n": 24
   },
   {
    "t": "step",
@@ -370,26 +797,39 @@
      "t": "trick",
      "items": [
       [
-       "μ₀/2π",
-       "= 2 × 10⁻⁷ — use it for wires."
+       "Same KE, different particles",
+       "R ∝ √m / q."
       ],
       [
-       "Speed and period",
-       "faster charge, bigger circle, same period."
+       "Same momentum",
+       "R ∝ 1/q."
+      ],
+      [
+       "Loop at z = R",
+       "field = centre field / (2√2) ≈ 0.354 × centre field."
+      ],
+      [
+       "Solenoid ends",
+       "field at an end of a long solenoid ≈ half the middle value."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using 2πr for a loop (that is the straight wire formula).",
-    "Thinking the magnetic force speeds up a charge.",
-    "Using diameter in place of radius at the loop centre."
+    "Saying a magnetic field speeds up a charge.",
+    "Forgetting to reverse the force for a negative charge.",
+    "Using the full period instead of half for field reversal in a cyclotron.",
+    "Taking sin θ with θ between the coil plane and B instead of the normal.",
+    "Adding fields of radial straight leads at the centre of an arc.",
+    "Thinking antiparallel currents attract.",
+    "Using B = μ₀ni near the ends of a solenoid.",
+    "Forgetting N in μ₀NI/2R."
    ]
   }
  ]

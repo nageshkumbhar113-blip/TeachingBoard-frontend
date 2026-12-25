@@ -2,9 +2,9 @@
  "id": "cp12_cur",
  "lesson": "Current Electricity",
  "title": "Current Electricity",
- "sub": "Kirchhoff laws, Wheatstone bridge, metre bridge, potentiometer, galvanometer as ammeter / voltmeter",
- "read_min": 20,
- "paper_q": "",
+ "sub": "junction, loop and branch, Kirchhoff current and voltage laws with sign rules, solving networks, Wheatstone bridge and its balance, metre bridge, Kelvin method for galvanometer resistance, post office box, strain gauge, potentiometer principle and potential gradient, comparing emfs, internal resistance, uses and merits, galvanometer, conversion to ammeter and voltmeter, thermoelectricity",
+ "read_min": 45,
+ "paper_q": "about 2–3 questions in the paper; Kirchhoff networks, bridge balance, potentiometer gradient and internal resistance, shunt and series resistance are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -27,7 +27,7 @@
      ]
     },
     {
-     "stars": 3,
+     "stars": 2,
      "topic": "Shunt and series resistance",
      "form": "",
      "keys": [
@@ -48,22 +48,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Kirchhoff's current and voltage laws"
+       "h": "9.2 Junction, loop, branch; Kirchhoff current law"
       },
       {
-       "h": "Wheatstone bridge and its balance"
+       "h": "9.2.2 Kirchhoff voltage law and sign rules"
       },
       {
-       "h": "Metre bridge: unknown resistance"
+       "h": "Solving networks with Kirchhoff laws"
       },
       {
-       "h": "Potentiometer: emf comparison, internal resistance"
+       "h": "9.3 Wheatstone bridge: balance condition"
       },
       {
-       "h": "Galvanometer → ammeter (shunt) and voltmeter (series R)"
+       "h": "9.3.1 Metre bridge; errors; Kelvin method; post office box; strain gauge"
       },
       {
-       "h": "Cells in series and parallel"
+       "h": "9.4 Potentiometer principle; potential gradient"
+      },
+      {
+       "h": "9.4.2 Comparing emfs; internal resistance; voltage divider"
+      },
+      {
+       "h": "9.4.3 Potentiometer vs voltmeter"
+      },
+      {
+       "h": "9.5 Galvanometer; conversion to ammeter and voltmeter"
+      },
+      {
+       "h": "Thermoelectricity: Seebeck effect"
       }
      ]
     }
@@ -80,12 +92,13 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Kirchhoff current law**: the currents entering a junction = the currents leaving it (charge is conserved).",
-      "**Kirchhoff voltage law**: around any closed loop Σ IR = Σ emf (energy is conserved).",
-      "**Balanced Wheatstone bridge**: no current in the galvanometer when P/Q = R/S.",
-      "**Potential gradient** k = V/L of the potentiometer wire.",
-      "**Shunt**: a small resistance in parallel with a galvanometer.",
-      "**Internal resistance** r: the resistance of the cell itself."
+      "**Junction**: a point where two or more conductors meet. **Loop**: any closed conducting path. **Branch**: part of a network between two junctions.",
+      "**Kirchhoff current law**: the algebraic sum of currents at a junction is zero (charge is conserved).",
+      "**Kirchhoff voltage law**: around any closed loop the algebraic sum of IR drops and emfs is zero (energy is conserved).",
+      "**Balanced Wheatstone bridge**: no current through the galvanometer; then P/Q = S/R.",
+      "**Potential gradient K**: potential difference per unit length of the potentiometer wire (V/m).",
+      "**Shunt**: a low resistance joined in parallel with a galvanometer to make an ammeter.",
+      "**Seebeck effect**: two different metals joined in a loop with junctions at different temperatures produce an emf (thermo emf)."
      ]
     }
    ],
@@ -93,26 +106,18 @@
   },
   {
    "t": "step",
-   "title": "Wheatstone bridge",
-   "goal": "understand, then use",
+   "title": "9.2.1 Kirchhoff current law",
+   "goal": "ΣI = 0 at a junction",
    "min": 3,
    "blocks": [
     {
-     "t": "show",
-     "title": "",
-     "frames": [
-      {
-       "svg": "<svg viewBox=\"0 0 260 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M130 20 L40 100 L130 180 L220 100 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"100\" r=\"14\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"124\" y=\"105\" fill=\"#222\">G</text><line x1=\"40\" y1=\"100\" x2=\"116\" y2=\"100\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"144\" y1=\"100\" x2=\"220\" y2=\"100\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"70\" y=\"55\" fill=\"#222\">P</text><text x=\"180\" y=\"55\" fill=\"#222\">Q</text><text x=\"70\" y=\"155\" fill=\"#222\">R</text><text x=\"180\" y=\"155\" fill=\"#222\">S</text><line x1=\"130\" y1=\"20\" x2=\"130\" y2=\"8\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"130\" y1=\"180\" x2=\"130\" y2=\"195\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"140\" y=\"15\" fill=\"#222\">cell</text></svg>",
-       "say": "When P over Q equals R over S, no current flows through the galvanometer."
-      }
-     ]
-    },
-    {
      "t": "points",
-     "title": "Wheatstone bridge",
+     "title": "9.2.1 Kirchhoff current law",
      "items": [
-      "Balance: P/Q = R/S.",
-      "Metre bridge: X/R = l/(100 − l), l measured in cm from the end next to X."
+      "Currents **arriving** at a junction are taken positive; currents **leaving** are negative.",
+      "Six wires at a junction: I₁ − I₂ + I₃ + I₄ − I₅ − I₆ = 0, i.e. total current in = total current out.",
+      "It follows from **conservation of charge**: charge cannot pile up at a junction.",
+      "Use it first to cut down the number of unknown currents."
      ]
     }
    ],
@@ -120,18 +125,20 @@
   },
   {
    "t": "step",
-   "title": "Potentiometer",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "9.2.2 Kirchhoff voltage law",
+   "goal": "Σ IR + Σ ε = 0 round a loop",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Potentiometer",
+     "title": "9.2.2 Kirchhoff voltage law",
      "items": [
-      "V = k l: the balancing length is proportional to the voltage.",
-      "Comparing two cells: E₁/E₂ = l₁/l₂.",
-      "Internal resistance: r = R (l₁ − l₂)/l₂.",
-      "It draws no current at balance, so it measures true emf (better than a voltmeter)."
+      "Going through a resistor **along** the assumed current: −IR. **Against** it: +IR.",
+      "Going through a cell from − to + terminal: +ε. From + to −: −ε.",
+      "It follows from **conservation of energy**: energy given by cells per unit charge appears as drops across the elements.",
+      "Steps: choose current directions; use the current law; pick independent loops; write the voltage law for each; solve together.",
+      "A negative answer means the real current flows opposite to the direction you assumed — the working is still correct.",
+      "Kirchhoff laws hold for DC and, with instantaneous values, for AC as well."
      ]
     }
    ],
@@ -139,21 +146,363 @@
   },
   {
    "t": "step",
-   "title": "Galvanometer conversions",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "Network examples",
+   "goal": "two batteries in parallel",
+   "min": 5,
    "blocks": [
     {
      "t": "points",
-     "title": "Galvanometer conversions",
+     "title": "Network examples",
      "items": [
-      "Into an ammeter: shunt S = Ig G / (I − Ig) in parallel.",
-      "Into a voltmeter: series R = V/Ig − G.",
-      "An ideal ammeter has zero resistance; an ideal voltmeter infinite."
+      "7 V (1 Ω) and 13 V (2 Ω) in parallel across 12 Ω. Let V be the voltage across 12 Ω.",
+      "(7 − V)/1 + (13 − V)/2 = V/12 → V ≈ **8.53 V**; current in 12 Ω ≈ **0.711 A**.",
+      "Current from the 13 V battery ≈ 2.237 A; the 7 V battery gets −1.526 A — it is actually being **charged**.",
+      "4 V (1 Ω) and 1 V (1 Ω) in parallel, like poles together, across 2 Ω.",
+      "Equivalent emf = (4 + 1)/2 = 2.5 V and resistance 0.5 Ω, so I = 2.5/2.5 = **1 A**.",
+      "1.5 V (1 Ω) and 2 V (2 Ω) in parallel across 5 Ω: emf = (1.5 + 1)/(1 + 0.5) = 5/3 V, r = 2/3 Ω → I = **5/17 A**.",
+      "Parallel cells in general: ε(eq) = (ε₁/r₁ + ε₂/r₂)/(1/r₁ + 1/r₂).",
+      "Their internal resistance: r(eq) = r₁r₂/(r₁ + r₂)."
      ]
     }
    ],
    "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Quick circuit facts",
+   "goal": "voltmeter loading and combinations",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Quick circuit facts",
+     "items": [
+      "A real voltmeter draws current: across a cell of 2 V and r = 10 Ω, a 30 Ω voltmeter reads 2 × 30/40 = **1.5 V**.",
+      "Same cell with r = 20 Ω and a 100 Ω meter: 2 × 100/120 ≈ **1.67 V**. An ideal voltmeter (infinite resistance) would read 2 V.",
+      "10, 12 and 15 Ω in parallel give 4 Ω; in series with the same three (37 Ω) the total is **41 Ω**; with 4.1 V, I = **0.1 A**.",
+      "A ring of 40 Ω fed at two points a quarter apart: 10 Ω in parallel with 30 Ω = 7.5 Ω.",
+      "With 24 V and r = 0.5 Ω: I = 24/8 = **3 A**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "9.3 Wheatstone bridge",
+   "goal": "P/Q = S/R",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — Wheatstone bridge",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"60\" y1=\"110\" x2=\"160\" y2=\"30\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"160\" y1=\"30\" x2=\"260\" y2=\"110\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"260\" y1=\"110\" x2=\"160\" y2=\"190\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"160\" y1=\"190\" x2=\"60\" y2=\"110\" stroke=\"#222\" stroke-width=\"2\"/>\n<rect x=\"95\" y=\"60\" width=\"26\" height=\"14\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"199\" y=\"60\" width=\"26\" height=\"14\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"199\" y=\"146\" width=\"26\" height=\"14\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"95\" y=\"146\" width=\"26\" height=\"14\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<text x=\"84\" y=\"54\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">P</text><text x=\"232\" y=\"54\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Q</text><text x=\"232\" y=\"176\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">R</text><text x=\"84\" y=\"176\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">S</text>\n<line x1=\"160\" y1=\"30\" x2=\"160\" y2=\"92\" stroke=\"#222\" stroke-width=\"1.5\"/><circle cx=\"160\" cy=\"110\" r=\"18\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"154\" y=\"115\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">G</text><line x1=\"160\" y1=\"128\" x2=\"160\" y2=\"190\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"44\" y=\"114\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><text x=\"268\" y=\"114\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">C</text><text x=\"156\" y=\"22\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">B</text><text x=\"156\" y=\"208\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">D</text>\n<line x1=\"60\" y1=\"110\" x2=\"60\" y2=\"222\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"222\" x2=\"150\" y2=\"222\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"212\" x2=\"150\" y2=\"230\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"158\" y1=\"216\" x2=\"158\" y2=\"228\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"158\" y1=\"222\" x2=\"260\" y2=\"222\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"260\" y1=\"222\" x2=\"260\" y2=\"110\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"286\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Balanced when</text><text x=\"286\" y=\"78\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Ig = 0:</text><text x=\"286\" y=\"100\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">P / Q = S / R</text></svg>",
+       "say": "Four resistances P, Q, R and S form a loop with a galvanometer across the middle. When no current flows in the galvanometer, P by Q equals S by R."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "9.3 Wheatstone bridge",
+     "items": [
+      "P, Q, R, S form a quadrilateral ABCD; the cell is across A and C, the galvanometer G across B and D.",
+      "Loop ABDA: −I₁P − I(g)G + I₂S = 0. Loop BCDB: −(I₁ − I(g))Q + (I₂ + I(g))R + I(g)G = 0.",
+      "Balanced (I(g) = 0): I₁P = I₂S and I₁Q = I₂R → **P/Q = S/R**.",
+      "At balance B and D are at the same potential; the galvanometer branch can be removed and the bridge solved as two series paths in parallel.",
+      "Balance does not depend on the cell emf or on G; cell and galvanometer may be interchanged.",
+      "Bridge of 10, 10, 10 and 15 Ω: shunt S across 15 Ω so that 15S/(15 + S) = 10 → **S = 30 Ω**.",
+      "Used for resistances from tens to hundreds of ohms and for calibrating meters."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "9.3.1 Metre bridge",
+   "goal": "X = R l(X) / l(R)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.3.1 Metre bridge",
+     "items": [
+      "A uniform 1 m wire on a scale, with two gaps: unknown X in the left gap, resistance box R in the right.",
+      "Galvanometer from the central strip to a **jockey** touched on the wire. At the null point: X/R = l(X)/l(R) → **X = R l(X)/(100 − l(X))**.",
+      "Gold bangle (two halves in parallel) in the left gap, 4 Ω in the right, null at 20 cm: measured 1 Ω = R(bangle)/4 → bangle **4 Ω**.",
+      "With 2 Ω and 3 Ω in the gaps the bridge wire (1.49 Ω) is in parallel with 5 Ω: 1.15 Ω; a 2 V cell gives about **1.74 A**.",
+      "Same wire, 1 m long and 0.12 cm thick: ρ = Rπr²/l ≈ **1.69 × 10⁻⁶ Ω m**.",
+      "**Errors**: non-uniform wire, contact resistance at the soldered ends (end errors), reading errors.",
+      "To reduce them: get the null point in the **middle third** (about 34–66 cm), repeat with X and R interchanged, and **tap** the jockey instead of sliding it."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Kelvin method, PO box, strain gauge",
+   "goal": "bridge in practice",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Kelvin method, PO box, strain gauge",
+     "items": [
+      "**Kelvin method**: the galvanometer itself sits in the left gap, R in the right. Find a point where touching the jockey does **not change** the deflection.",
+      "Then the two points are at the same potential: **G = R l(g)/(100 − l(g))**.",
+      "**Post office box**: ratio arms P and Q (10, 100, 1000 Ω) and arm R (1–5000 Ω) with two tap keys. At balance **X = QR/P**.",
+      "For a wire of length L and radius r: ρ = Xπr²/L.",
+      "**Strain gauge** in one arm: the bridge is balanced at zero strain; stretching or squeezing changes its resistance.",
+      "The bridge then goes out of balance and the meter reading measures the strain."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "9.4 Potentiometer principle",
+   "goal": "V ∝ length",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — potentiometer comparing emfs",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"120\" x2=\"370\" y2=\"120\" stroke=\"#555\" stroke-width=\"4\"/><text x=\"22\" y=\"140\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><text x=\"366\" y=\"140\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">B</text>\n<line x1=\"30\" y1=\"120\" x2=\"30\" y2=\"40\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"40\" x2=\"180\" y2=\"40\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"28\" x2=\"180\" y2=\"52\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"190\" y1=\"33\" x2=\"190\" y2=\"47\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"190\" y1=\"40\" x2=\"370\" y2=\"40\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"370\" y1=\"40\" x2=\"370\" y2=\"120\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"150\" y=\"26\" fill=\"#222\" font-size=\"11\">driver cell (steady current)</text>\n<line x1=\"30\" y1=\"120\" x2=\"30\" y2=\"175\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"175\" x2=\"90\" y2=\"175\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"165\" x2=\"90\" y2=\"185\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"98\" y1=\"169\" x2=\"98\" y2=\"181\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"98\" y1=\"175\" x2=\"150\" y2=\"175\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"170\" cy=\"175\" r=\"14\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"165\" y=\"180\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">G</text><line x1=\"184\" y1=\"175\" x2=\"240\" y2=\"175\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"240\" y1=\"175\" x2=\"240\" y2=\"126\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<text x=\"82\" y=\"160\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ε₁</text><text x=\"246\" y=\"160\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">jockey (null point)</text>\n<line x1=\"30\" y1=\"98\" x2=\"240\" y2=\"98\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"240\" y1=\"98\" x2=\"30\" y2=\"98\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"120\" y=\"92\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">l₁</text>\n<text x=\"270\" y=\"70\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ε = K l</text><text x=\"270\" y=\"88\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">ε₁ / ε₂ = l₁ / l₂</text></svg>",
+       "say": "A driver cell sends a steady current along the long uniform wire A B. The test cell is joined through a galvanometer to a jockey. At the null point no current flows from the test cell, and its emf equals the potential gradient times the balancing length."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "9.4 Potentiometer principle",
+     "items": [
+      "A long uniform wire AB (length L, resistance R) carries a steady current from a driver cell of emf ε and internal resistance r.",
+      "I = ε/(R + r + any rheostat), so V(AB) = IR and **K = V(AB)/L** — the potential gradient.",
+      "For a length l from A: **V = K l**, provided the wire is uniform, the current is steady and the temperature constant.",
+      "At the null point **no current** is drawn from the cell under test, so the potentiometer measures the true emf — an ideal voltmeter.",
+      "Wire of 1.5 m and 10 Ω with a 4 V cell of r = 5 Ω: I = 4/15 A, V(AB) = 2.67 V → K ≈ **0.0178 V/cm**.",
+      "8 m wire of 8 Ω with a 2 V cell: for K = 1 μV/mm (10⁻³ V/m), V(AB) = 8 mV and I = 1 mA.",
+      "Total resistance 2000 Ω, so the box needs **1992 Ω**.",
+      "Smaller K (larger series resistance, longer wire) means higher sensitivity."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "9.4.2 Comparing emfs",
+   "goal": "individual and sum–difference methods",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.4.2 Comparing emfs",
+     "items": [
+      "**Individual method**: each cell in turn through a two-way key: ε₁ = Kl₁, ε₂ = Kl₂ → **ε₁/ε₂ = l₁/l₂**.",
+      "Positive terminals of the cells must go to the high-potential end A, and the driver emf must exceed each cell emf, or no null point is found.",
+      "**Sum and difference method**: cells aiding give l₁ for ε₁ + ε₂; opposing give l₂ for ε₁ − ε₂.",
+      "**ε₁/ε₂ = (l₁ + l₂)/(l₁ − l₂)**. Balancing lengths 2.7 m and 0.3 m → 3.0/2.4 = **1.25**.",
+      "The difference connection is not a parallel connection — the two cells are in series but facing each other.",
+      "K = 5 × 10⁻³ V/m and balance at 216 cm → ε = **0.0108 V**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "9.4.2 Internal resistance of a cell",
+   "goal": "r = R(l₁ − l₂)/l₂",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.4.2 Internal resistance of a cell",
+     "items": [
+      "Open circuit (K₂ open): the cell balances at l₁ → ε = Kl₁.",
+      "Cell shunted by a resistance R: it now sends current, the terminal voltage V balances at a shorter l₂ → V = Kl₂.",
+      "ε = I(R + r) and V = IR → ε/V = (R + r)/R = l₁/l₂ → **r = R(l₁ − l₂)/l₂**.",
+      "1.5 V cell, l₁ = 76.3 cm, l₂ = 64.8 cm with R = 9.5 Ω: r = 9.5 × 11.5/64.8 ≈ **1.69 Ω**.",
+      "Balance 120 cm, then 100 cm when shunted by 10 Ω: r = 10 × 20/100 = **2 Ω**.",
+      "Internal resistance grows with the distance between electrodes and falls with larger electrode area; it also depends on the electrolyte and its concentration."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "9.4.3 Potentiometer vs voltmeter; uses",
+   "goal": "merits and demerits",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.4.3 Potentiometer vs voltmeter; uses",
+     "items": [
+      "A potentiometer draws **no current** at balance, so it measures emf; a voltmeter draws current and shows only the terminal voltage.",
+      "It is more sensitive and accurate; it can measure about 10⁻⁶ V.",
+      "Demerits: not portable, and it gives no direct reading — a null point must be found.",
+      "Increasing the current in the potentiometer wire raises K, so the null point moves **towards A** (shorter length); decreasing the current moves it away.",
+      "Practical uses: **voltage divider** (slider gives a variable output), audio volume and tone knobs and faders, and **motion sensors** in machines."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "9.5 Galvanometer",
+   "goal": "detects small currents",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.5 Galvanometer",
+     "items": [
+      "A coil pivoted between concave poles of a strong horseshoe magnet; the deflection is proportional to the current.",
+      "Typical coil resistance about 100 Ω; full-scale current about 1 mA or less.",
+      "With a suitable resistance added it becomes an ammeter or a voltmeter."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "9.5.1 Galvanometer as an ammeter",
+   "goal": "shunt in parallel",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — converting a galvanometer",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"50\" x2=\"80\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"50\" r=\"18\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"95\" y=\"55\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">G</text><line x1=\"118\" y1=\"50\" x2=\"180\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/>\n<line x1=\"60\" y1=\"50\" x2=\"60\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"140\" y1=\"50\" x2=\"140\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"85\" x2=\"85\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"85\" y=\"78\" width=\"30\" height=\"14\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"115\" y1=\"85\" x2=\"140\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"94\" y=\"108\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">S</text><text x=\"200\" y=\"44\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Ammeter: low shunt S in parallel</text><text x=\"200\" y=\"62\" fill=\"#222\" font-size=\"11\">S = Ig G / (I − Ig) = G / (n − 1)</text>\n<line x1=\"20\" y1=\"150\" x2=\"70\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"150\" r=\"18\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"85\" y=\"155\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">G</text><line x1=\"108\" y1=\"150\" x2=\"125\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\"/>\n<rect x=\"125\" y=\"143\" width=\"40\" height=\"14\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"165\" y1=\"150\" x2=\"185\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"140\" y=\"176\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">X</text>\n<text x=\"200\" y=\"144\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Voltmeter: high X in series</text><text x=\"200\" y=\"162\" fill=\"#222\" font-size=\"11\">X = V/Ig − G = G (n − 1)</text></svg>",
+       "say": "For an ammeter a small shunt is joined in parallel with the galvanometer. For a voltmeter a large resistance is joined in series."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "9.5.1 Galvanometer as an ammeter",
+     "items": [
+      "An ammeter goes **in series** and should have nearly zero resistance; it must also carry a large current safely.",
+      "A low resistance **shunt S** in parallel: I(g)G = (I − I(g))S → **S = I(g)G/(I − I(g))**.",
+      "For n times the range (I = nI(g)): **S = G/(n − 1)**. Fraction of current through the shunt: I(s)/I = G/(G + S).",
+      "Ammeter resistance R(A) = GS/(G + S), smaller than S.",
+      "G = 100 Ω, I(g) = 100 μA, range 10 mA: n = 100 → S = 100/99 ≈ **1.01 Ω**.",
+      "Only 20 % of the current through a 99 Ω galvanometer: S = 0.2 × 99/0.8 = **24.75 Ω**.",
+      "G = 40 Ω, I(g) = 4 mA, range 0.4 A: S = 0.004 × 40/0.396 ≈ **0.404 Ω**."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "9.5.2 Galvanometer as a voltmeter",
+   "goal": "high resistance in series",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.5.2 Galvanometer as a voltmeter",
+     "items": [
+      "A voltmeter goes **in parallel** and should have nearly infinite resistance so that it hardly disturbs the circuit.",
+      "A high resistance **X in series**: V = I(g)(G + X) → **X = V/I(g) − G**. For n times the range: **X = G(n − 1)**.",
+      "Voltmeter resistance R(V) = G + X.",
+      "G = 25 Ω, I(g) = 25 μA, range 10 V: X = 4 × 10⁵ − 25 = **399,975 Ω**.",
+      "G = 40 Ω, I(g) = 4 mA, range 0.5 V: X = 125 − 40 = **85 Ω**."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Ammeter vs voltmeter",
+   "goal": "side by side",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Ammeter vs voltmeter",
+     "items": [
+      "Connecting an ammeter in parallel across a source can burn it out; a voltmeter in series shows nearly the full emf but almost no current flows."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Ammeter and voltmeter",
+     "head": [
+      "Point",
+      "Ammeter",
+      "Voltmeter"
+     ],
+     "rows": [
+      [
+       "Measures",
+       "current",
+       "potential difference"
+      ],
+      [
+       "Connected",
+       "in series",
+       "in parallel"
+      ],
+      [
+       "Made by",
+       "low shunt in parallel with G",
+       "high resistance in series with G"
+      ],
+      [
+       "Ideal resistance",
+       "zero",
+       "infinite"
+      ],
+      [
+       "Resistance",
+       "GS/(G + S)",
+       "G + X"
+      ],
+      [
+       "Bigger range needs",
+       "smaller shunt",
+       "larger series resistance"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Thermoelectricity",
+   "goal": "Seebeck effect",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Thermoelectricity",
+     "items": [
+      "Heat can be turned directly into electrical energy: two different metals joined in a loop with junctions at different temperatures give a small **thermo emf**.",
+      "This is the **Seebeck effect**; the pair is a **thermocouple**.",
+      "Antimony–bismuth: current flows from antimony to bismuth at the **cold** junction. Copper–iron: from copper to iron at the **hot** junction.",
+      "The effect is reversible: swapping the hot and cold junctions reverses the current.",
+      "With the cold junction at 0 °C and the hot one at T: **ε = αT + ½βT²** (α, β thermoelectric constants), so the ε–T graph is a **parabola**."
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -171,44 +520,64 @@
      ],
      "rows": [
       [
-       "Ohm",
-       "V = IR",
-       "V"
+       "Current law",
+       "ΣI = 0 at a junction",
+       "charge conservation"
       ],
       [
-       "Bridge balance",
-       "P/Q = R/S",
+       "Voltage law",
+       "ΣIR + Σε = 0 round a loop",
+       "energy conservation"
+      ],
+      [
+       "Wheatstone balance",
+       "P/Q = S/R",
        ""
       ],
       [
        "Metre bridge",
-       "X = R l /(100 − l)",
-       "Ω"
+       "X = R l(X)/(100 − l(X))",
+       "Kelvin: G = R l(g)/(100 − l(g))"
       ],
       [
-       "Potentiometer",
-       "E₁/E₂ = l₁/l₂",
+       "Potential gradient",
+       "K = V(AB)/L = IR/L",
+       "V = K l"
+      ],
+      [
+       "Compare emfs",
+       "ε₁/ε₂ = l₁/l₂; (l₁ + l₂)/(l₁ − l₂)",
        ""
       ],
       [
        "Internal resistance",
        "r = R(l₁ − l₂)/l₂",
-       "Ω"
+       ""
       ],
       [
        "Shunt",
-       "S = IgG/(I − Ig)",
-       "Ω"
+       "S = I(g)G/(I − I(g)) = G/(n − 1)",
+       "R(A) = GS/(G + S)"
       ],
       [
-       "Voltmeter series R",
-       "R = V/Ig − G",
-       "Ω"
+       "Series resistance",
+       "X = V/I(g) − G = G(n − 1)",
+       "R(V) = G + X"
+      ],
+      [
+       "Parallel cells",
+       "ε = (ε₁/r₁ + ε₂/r₂)/(1/r₁ + 1/r₂)",
+       ""
+      ],
+      [
+       "Thermo emf",
+       "ε = αT + ½βT²",
+       ""
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 19
   },
   {
    "t": "step",
@@ -226,29 +595,54 @@
      ],
      "rows": [
       [
-       "Unknown resistance",
-       "balance point at l cm",
+       "Kirchhoff network",
+       "two or three loops",
+       "node voltage or loop equations"
+      ],
+      [
+       "Cells in parallel",
+       "two emfs and resistances",
+       "equivalent emf and r"
+      ],
+      [
+       "Bridge balance",
+       "find fourth arm or shunt",
+       "P/Q = S/R"
+      ],
+      [
+       "Metre bridge",
+       "balancing length",
        "X/R = l/(100 − l)"
       ],
       [
-       "Ratio of emfs",
-       "balancing lengths",
-       "E₁/E₂ = l₁/l₂"
+       "Potential gradient",
+       "wire, driver cell, series R",
+       "K = IR/L"
       ],
       [
-       "Shunt for an ammeter",
-       "galvanometer resistance, full-scale current",
-       "S = IgG/(I − Ig)"
+       "Compare emfs",
+       "two lengths",
+       "ratio or sum–difference"
       ],
       [
-       "Resistance for a voltmeter",
-       "range V",
-       "R = V/Ig − G"
+       "Internal resistance",
+       "open and shunted lengths",
+       "R(l₁ − l₂)/l₂"
+      ],
+      [
+       "Ammeter / voltmeter",
+       "G, I(g), range",
+       "shunt or series resistance"
+      ],
+      [
+       "Voltmeter loading",
+       "meter across a cell with r",
+       "ε R(V)/(R(V) + r)"
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 20
   },
   {
    "t": "step",
@@ -265,21 +659,65 @@
      ],
      "rows": [
       [
-       "Metre bridge balances at 40 cm with R = 6 Ω in the right gap. X?",
-       "X = 6 × 40/60 = 4 Ω."
+       "7 V (1 Ω) and 13 V (2 Ω) in parallel across 12 Ω. Current in 12 Ω?",
+       "V ≈ 8.53 V → **0.711 A** (the 7 V cell is charged at 1.526 A)."
       ],
       [
-       "Cells balance at 300 cm and 200 cm. E₁/E₂?",
-       "3 : 2."
+       "4 V (1 Ω) and 1 V (1 Ω) in parallel across 2 Ω. Current?",
+       "**1 A**."
       ],
       [
-       "G = 99 Ω, Ig = 10 mA, needed range 1 A. Shunt?",
-       "S = 0.01 × 99/0.99 = 1 Ω."
+       "1.5 V (1 Ω) and 2 V (2 Ω) in parallel across 5 Ω. Current?",
+       "**5/17 A**."
+      ],
+      [
+       "30 Ω voltmeter across 2 V cell with r = 10 Ω. Reading?",
+       "**1.5 V**."
+      ],
+      [
+       "Bridge 10, 10, 10, 15 Ω. Shunt across 15 Ω for balance?",
+       "**30 Ω**."
+      ],
+      [
+       "Bangle in the left gap, 4 Ω right, null at 20 cm. Bangle resistance?",
+       "Measured 1 Ω = R/4 → **4 Ω**."
+      ],
+      [
+       "Wire 1.5 m, 10 Ω; driver 4 V with r = 5 Ω. K?",
+       "**0.0178 V/cm**."
+      ],
+      [
+       "8 m, 8 Ω wire, 2 V cell; want 1 μV/mm. Series resistance?",
+       "**1992 Ω**."
+      ],
+      [
+       "Aiding 2.7 m, opposing 0.3 m. ε₁/ε₂?",
+       "**1.25**."
+      ],
+      [
+       "l₁ = 76.3 cm, l₂ = 64.8 cm with R = 9.5 Ω. r?",
+       "**≈ 1.69 Ω**."
+      ],
+      [
+       "Balance 120 cm; 100 cm when shunted by 10 Ω. r?",
+       "**2 Ω**."
+      ],
+      [
+       "G = 100 Ω, I(g) = 100 μA → ammeter 0–10 mA. Shunt?",
+       "**100/99 ≈ 1.01 Ω**."
+      ],
+      [
+       "G = 25 Ω, I(g) = 25 μA → voltmeter 0–10 V. Series resistance?",
+       "**399,975 Ω**."
+      ],
+      [
+       "G = 40 Ω, I(g) = 4 mA. Ammeter 0.4 A and voltmeter 0.5 V?",
+       "Shunt **≈ 0.404 Ω**; series **85 Ω**."
       ]
      ]
     }
    ],
-   "n": 8
+   "n": 21
   },
   {
    "t": "step",
@@ -323,7 +761,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 22
   },
   {
    "t": "step",
@@ -333,17 +771,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Bridge P = 2, Q = 4, R = 3 Ω. S for balance? [6 Ω]",
-      "Balance length 60 cm with R = 10 Ω on the right. X? [15 Ω]",
-      "Ideal voltmeter resistance? [infinite]",
-      "G = 50 Ω, Ig = 2 mA, voltmeter of 10 V. Series R? [4950 Ω]",
-      "Why is a potentiometer better than a voltmeter for emf? [no current at balance]"
+      "Kirchhoff current law is based on? [conservation of charge]",
+      "Voltage law is based on? [conservation of energy]",
+      "Meaning of a negative current in the answer? [flows opposite to the assumed direction]",
+      "Balance condition of a Wheatstone bridge? [P/Q = S/R]",
+      "Why keep the null point in the middle third? [smaller percentage error]",
+      "Why tap, not slide, the jockey? [sliding scrapes the wire and spoils uniformity]",
+      "Current drawn from the test cell at balance? [none]",
+      "Effect of more current in the potentiometer wire on the null point? [moves nearer A]",
+      "Shunt for n times range? [G/(n − 1)]",
+      "Series resistance for n times voltage range? [G(n − 1)]",
+      "Ideal ammeter resistance? [zero]",
+      "Shape of the thermo emf vs temperature graph? [parabola]"
      ]
     }
    ],
-   "n": 10
+   "n": 23
   },
   {
    "t": "step",
@@ -355,14 +800,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Junction law (charge), loop law (energy).",
-      "Bridge P/Q = R/S; metre bridge X/R = l/(100 − l).",
-      "Potentiometer V ∝ l.",
-      "Ammeter: small shunt in parallel; voltmeter: big R in series."
+      "ΣI = 0 at a junction; ΣIR + Σε = 0 round a loop.",
+      "Signs: along current −IR; − to + through a cell +ε.",
+      "Bridge balanced: P/Q = S/R; G branch can be dropped.",
+      "Metre bridge X = R l/(100 − l); middle third; interchange; tap.",
+      "Kelvin: G = R l(g)/(100 − l(g)); PO box X = QR/P.",
+      "Potentiometer: K = IR/L; V = Kl; no current at null.",
+      "ε₁/ε₂ = l₁/l₂ or (l₁ + l₂)/(l₁ − l₂); r = R(l₁ − l₂)/l₂.",
+      "Ammeter: shunt S = G/(n − 1) in parallel.",
+      "Voltmeter: X = G(n − 1) in series.",
+      "Seebeck: ε = αT + ½βT²."
      ]
     }
    ],
-   "n": 11
+   "n": 24
   },
   {
    "t": "step",
@@ -374,26 +825,39 @@
      "t": "trick",
      "items": [
       [
-       "Metre bridge",
-       "measure l from the side of the unknown resistance."
+       "Balanced bridge shortcut",
+       "if P/Q = S/R, delete the middle resistor and add the two paths in parallel."
       ],
       [
-       "Shunt",
-       "most of the current goes through the small shunt."
+       "Null point move",
+       "larger K → shorter balancing length for the same emf."
+      ],
+      [
+       "Infinite ladder",
+       "set the whole ladder equal to x, write x in terms of itself and solve the quadratic."
+      ],
+      [
+       "Meter ranges",
+       "shunt fraction: I(g)/I = S/(G + S)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 12
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Measuring l from the wrong end of the metre bridge.",
-    "Putting the shunt in series.",
-    "Using a voltmeter reading as the emf."
+    "Taking signs of IR drops the same in both loop directions.",
+    "Thinking a balanced bridge depends on the cell emf.",
+    "Sliding the jockey along the wire.",
+    "Joining a test cell with its negative terminal to the high-potential end.",
+    "Saying a voltmeter measures emf exactly — it reads the terminal voltage.",
+    "Putting the shunt in series or the voltmeter resistance in parallel.",
+    "Forgetting that the 100 cm wire is split as l and (100 − l).",
+    "Thinking two opposing cells in the difference method are in parallel."
    ]
   }
  ]

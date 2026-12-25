@@ -698,6 +698,108 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Read an S-shaped growth curve from its start. What are the phases?",
+       "o": [
+        "log, lag, stationary",
+        "lag, exponential, stationary",
+        "stationary, log, lag",
+        "lag, stationary, exponential"
+       ],
+       "k": 1,
+       "steps": [
+        "Slow start (lag), then fast growth (exponential).",
+        "Near the carrying capacity K the growth stops (stationary)."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Flamingos and the resident fishes of a lake eat the same zooplankton. This is",
+       "o": [
+        "mutualism",
+        "competition",
+        "amensalism",
+        "predation"
+       ],
+       "k": 1,
+       "steps": [
+        "Two different species need the same food.",
+        "So unrelated species can also compete."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Which statement about competition is wrong?",
+       "o": [
+        "resources need not always be limited",
+        "only closely related species compete",
+        "one species may lower the feeding of another by interference",
+        "the fitness of one species is lower when the other is present"
+       ],
+       "k": 1,
+       "steps": [
+        "Unrelated species also compete, as flamingos and fishes do."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "The living together of a clown fish and a sea anemone is",
+       "o": [
+        "mutualism",
+        "amensalism",
+        "commensalism",
+        "parasitism"
+       ],
+       "k": 2,
+       "steps": [
+        "The fish is protected by the stinging tentacles.",
+        "The anemone gets no clear benefit or harm: + and 0."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "The place, with its conditions, where an organism lives and to which it is adapted is its",
+       "o": [
+        "niche",
+        "ecosystem",
+        "habitat",
+        "biome"
+       ],
+       "k": 2,
+       "steps": [
+        "Habitat is the address. Niche is the role of the organism."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "The age pyramid of a population has a very broad base. What does it show?",
+       "o": [
+        "rapid growth",
+        "zero growth",
+        "slow growth",
+        "negative growth"
+       ],
+       "k": 0,
+       "steps": [
+        "A broad base means many young people.",
+        "They will reproduce, so the population grows fast."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -721,7 +823,7 @@
      ]
     }
    ],
-   "n": 22
+   "n": 23
   },
   {
    "t": "step",
@@ -743,7 +845,7 @@
      ]
     }
    ],
-   "n": 23
+   "n": 24
   },
   {
    "t": "step",
@@ -774,7 +876,7 @@
     }
    ],
    "quick": 1,
-   "n": 24
+   "n": 25
   },
   {
    "t": "trap",

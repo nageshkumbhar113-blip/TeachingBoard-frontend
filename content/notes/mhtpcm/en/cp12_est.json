@@ -2,9 +2,9 @@
  "id": "cp12_est",
  "lesson": "Electrostatics",
  "title": "Electrostatics",
- "sub": "Gauss's law, potential, capacitors, energy, dielectrics",
- "read_min": 20,
- "paper_q": "",
+ "sub": "Gauss law and its use for a charged shell, a line charge and a plane sheet, electric potential and potential energy, potential of a point charge, a dipole and a system of charges, potential gradient, equipotential surfaces, energy of charges and dipoles in fields, conductors, shielding, free and bound charges, dielectrics and polarisation, capacitors in series and parallel, parallel plate capacitor with dielectric and conducting slabs, displacement current, energy stored, Van de Graaff generator",
+ "read_min": 50,
+ "paper_q": "about 3 questions in the paper; capacitor combinations and energy, dielectric with battery on or off, potential of charges and dipoles are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -40,22 +40,43 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Electric flux and Gauss's law"
+       "h": "8.1 Gauss law: method"
       },
       {
-       "h": "Fields of a sphere, line charge and sheet"
+       "h": "8.2 Fields of a charged shell, an infinite line and an infinite sheet"
       },
       {
-       "h": "Potential and potential energy"
+       "h": "8.3 Potential energy and potential; E = −dV/dx"
       },
       {
-       "h": "Capacitors and capacitance"
+       "h": "8.4 Potential of a point charge, a dipole and a system of charges"
       },
       {
-       "h": "Series and parallel combinations"
+       "h": "8.5 Equipotential surfaces"
       },
       {
-       "h": "Energy stored; effect of a dielectric"
+       "h": "8.6 Potential energy of charges and of a dipole in a field"
+      },
+      {
+       "h": "8.7 Conductors, shielding, free and bound charges"
+      },
+      {
+       "h": "8.8 Dielectrics: polar and non-polar, polarisation"
+      },
+      {
+       "h": "8.9 Capacitors; series and parallel"
+      },
+      {
+       "h": "8.10 Parallel plate capacitor with dielectric"
+      },
+      {
+       "h": "8.11 Displacement current"
+      },
+      {
+       "h": "8.12 Energy stored in a capacitor"
+      },
+      {
+       "h": "8.13 Van de Graaff generator"
       }
      ]
     }
@@ -72,12 +93,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Electric flux** Φ = E A cos θ.",
-      "**Gauss's law**: total flux through a closed surface = q/ε₀.",
-      "**Potential** V = W/q₀; V = kq/r for a point charge.",
-      "**Capacitance** C = Q/V; unit farad.",
-      "**Dielectric constant** k = C(with dielectric)/C(air).",
-      "**Equipotential surface**: no work is done moving a charge on it."
+      "**Gauss law**: total electric flux through any closed surface = (charge enclosed)/ε₀.",
+      "**Electric potential** at a point: work done per unit positive charge in bringing it from infinity to that point (V = W/q, unit volt).",
+      "**Potential difference**: work done per unit charge in moving it from one point to the other.",
+      "**Electron volt**: energy gained by an electron crossing 1 V; 1 eV = 1.6 × 10⁻¹⁹ J.",
+      "**Equipotential surface**: a surface on which the potential is the same everywhere.",
+      "**Capacitance**: C = Q/V; one farad when 1 C raises the potential difference by 1 V.",
+      "**Dielectric**: an insulator in which an electric field produces dipoles (polarisation); dielectric constant k = C/C₀.",
+      "**Polarisation P**: dipole moment per unit volume; P = χ E (χ = electric susceptibility)."
      ]
     }
    ],
@@ -85,26 +108,20 @@
   },
   {
    "t": "step",
-   "title": "Parallel plate capacitor",
-   "goal": "understand, then use",
+   "title": "8.1 Using Gauss law",
+   "goal": "five steps",
    "min": 3,
    "blocks": [
     {
-     "t": "show",
-     "title": "",
-     "frames": [
-      {
-       "svg": "<svg viewBox=\"0 0 240 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"70\" y1=\"20\" x2=\"70\" y2=\"130\" stroke=\"#222\" stroke-width=\"5\"/><line x1=\"170\" y1=\"20\" x2=\"170\" y2=\"130\" stroke=\"#222\" stroke-width=\"5\"/><text x=\"36\" y=\"75\" fill=\"#222\">+Q</text><text x=\"178\" y=\"75\" fill=\"#222\">−Q</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"80\" y1=\"45\" x2=\"160\" y2=\"45\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"80\" y1=\"75\" x2=\"160\" y2=\"75\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"80\" y1=\"105\" x2=\"160\" y2=\"105\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"120\" y=\"145\" text-anchor=\"middle\" fill=\"#222\">d</text><text x=\"100\" y=\"15\" fill=\"#222\">area A</text></svg>",
-       "say": "Equal and opposite charges on two plates give a uniform field between them."
-      }
-     ]
-    },
-    {
      "t": "points",
-     "title": "Parallel plate capacitor",
+     "title": "8.1 Using Gauss law",
      "items": [
-      "C = ε₀ A / d; with a dielectric filling the gap, C = k ε₀ A / d.",
-      "Field between plates E = σ/ε₀ = V/d."
+      "Gauss law: **Φ = ∫ E · ds = q/ε₀** over the closed surface, where q is the charge inside it.",
+      "Step 1: see the shape of the charge (spherical, line, plane). Step 2: choose a Gaussian surface with the same symmetry.",
+      "Step 3: flux from Gauss law = q/ε₀. Step 4: flux from the geometry with E as unknown (E constant on the surface).",
+      "Step 5: equate the two and solve for E.",
+      "Charges outside the surface give zero net flux. A charge q at the centre of a cube sends q/6ε₀ through each face.",
+      "Charges −4Q at (2a, 0) and +2Q at (5a, 0): a sphere of radius 4a about the origin encloses only −4Q, so Φ = **−4Q/ε₀**."
      ]
     }
    ],
@@ -112,18 +129,20 @@
   },
   {
    "t": "step",
-   "title": "Combinations and energy",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "8.2 Field of a charged spherical shell",
+   "goal": "outside like a point charge, inside zero",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Combinations and energy",
+     "title": "8.2 Field of a charged spherical shell",
      "items": [
-      "Series: 1/C = 1/C₁ + 1/C₂ (same charge on each).",
-      "Parallel: C = C₁ + C₂ (same voltage).",
-      "Energy U = ½ C V² = Q²/(2C) = ½ Q V.",
-      "Battery kept on: inserting a dielectric raises C, Q and U k times. Battery removed: Q fixed, V and U fall k times."
+      "Shell of radius R with surface charge density σ: q = 4πR²σ. Take a concentric Gaussian sphere of radius r.",
+      "Outside (r > R): E × 4πr² = q/ε₀ → **E = q/(4πε₀ r²) = σR²/(ε₀ r²)**.",
+      "So outside, the shell acts as if all its charge were at the centre.",
+      "At the surface (r = R): **E = σ/ε₀**.",
+      "Inside (r < R): no charge is enclosed → **E = 0**.",
+      "In a medium of dielectric constant k, replace ε₀ by kε₀."
      ]
     }
    ],
@@ -131,21 +150,500 @@
   },
   {
    "t": "step",
-   "title": "Fields from Gauss's law",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "8.2 Infinite line and infinite sheet",
+   "goal": "E = λ/2πε₀r and σ/2ε₀",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Fields from Gauss's law",
+     "title": "8.2 Infinite line and infinite sheet",
      "items": [
-      "Charged spherical shell: E = kq/r² outside, 0 inside.",
-      "Long line charge: E = λ/(2πε₀ r).",
-      "Infinite sheet: E = σ/(2ε₀), independent of distance."
+      "Long straight wire with charge λ per metre: Gaussian cylinder of radius r and length l. Flux only through the curved surface.",
+      "E × 2πrl = λl/ε₀ → **E = λ/(2πε₀ r)**, outward for positive λ. E ∝ 1/r.",
+      "Wire 2 m long with 3 μC: λ = 1.5 × 10⁻⁶ C/m; at 1.5 m, E ≈ **1.8 × 10⁴ N/C**.",
+      "Infinite plane sheet with σ: Gaussian cylinder through the sheet with end caps of area A on both sides. Flux = 2EA = σA/ε₀.",
+      "**E = σ/(2ε₀)**, the same at all distances (uniform field).",
+      "σ = 3 μC/m²: E = 3 × 10⁻⁶ / (2 × 8.85 × 10⁻¹²) ≈ **1.7 × 10⁵ N/C**.",
+      "Between two oppositely charged parallel sheets the fields add: σ/ε₀ inside, zero outside."
      ]
     }
    ],
    "n": 5
+  },
+  {
+   "t": "step",
+   "title": "8.3 Potential energy and potential",
+   "goal": "work against the field",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.3 Potential energy and potential",
+     "items": [
+      "Work done against the electric force is stored as potential energy; the change depends only on the end points (conservative force).",
+      "Two charges q₁ and q₂ a distance r apart, zero at infinity: **U = q₁q₂/(4πε₀ r)**. Positive for like charges, negative for unlike.",
+      "Potential V = U/q. Potential difference V(B) − V(A) = W(AB)/q.",
+      "Example: V = 4 × 10⁵ V at a point. Bringing 3 μC from infinity needs **1.2 J**, by any path.",
+      "120 μJ moves 6 μC from 10 V to a point at V: V − 10 = 120/6 = 20 → **V = 30 V**.",
+      "1 eV = 1.6 × 10⁻¹⁹ J; 1 keV = 1.6 × 10⁻¹⁶ J; 1 MeV = 1.6 × 10⁻¹³ J."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "8.3 Field from potential",
+   "goal": "E = −dV/dx",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.3 Field from potential",
+     "items": [
+      "Moving a unit charge a small distance dx against the field: dV = −E dx → **E = −dV/dx**.",
+      "The field is the negative **potential gradient**: it points from high potential to low potential.",
+      "Unit of E: V/m = N/C.",
+      "Zero of potential is our choice: infinity for charges, the earth for circuits. Only differences matter.",
+      "V can be zero where E is not (midpoint of a dipole), and E can be zero where V is not (midpoint of two equal like charges)."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "8.4 Potential of a point charge and a system",
+   "goal": "V = q/4πε₀r, add as scalars",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.4 Potential of a point charge and a system",
+     "items": [
+      "Integrating the work from infinity to r: **V = q/(4πε₀ r)**; positive for a positive charge, negative for a negative one.",
+      "V ∝ 1/r while E ∝ 1/r². V is the same in all directions at distance r (spherically symmetric).",
+      "Charge 250 μC spread on a ring of radius 10 cm: every bit is 10 cm from the centre.",
+      "So V = 9 × 10⁹ × 250 × 10⁻⁶ / 0.1 = **2.25 × 10⁷ V**.",
+      "Several charges: **V = Σ qᵢ/(4πε₀ rᵢ)** — plain algebraic addition, no directions.",
+      "Charges 6 μC at the origin and −5 μC at (0, 6 m). At P(8 m, 0): V = 6750 − 4500 = **2250 V**.",
+      "Bringing a proton from infinity to P needs W = eV = **3.6 × 10⁻¹⁶ J**; positive means an outside agent does the work."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "8.4 Points of zero potential",
+   "goal": "two unlike charges",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.4 Points of zero potential",
+     "items": [
+      "5 × 10⁻⁸ C at the origin and −3 × 10⁻⁸ C at 16 cm.",
+      "Between them: 5/x = 3/(0.16 − x) → **x = 10 cm**.",
+      "Beyond the negative charge: 5/x = 3/(x − 0.16) → **x = 40 cm**.",
+      "No zero on the far side of the larger charge — there it always wins."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "8.4 Potential of a dipole",
+   "goal": "V = p cos θ / 4πε₀r²",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.4 Potential of a dipole",
+     "items": [
+      "Dipole: +q and −q separated by 2l; **p = q × 2l**, from −q to +q.",
+      "At distance r and angle θ from the axis, for a short dipole (r much larger than l): **V = p cos θ / (4πε₀ r²)**.",
+      "On the axis (θ = 0): V = p/(4πε₀ r²), the largest value. On the equator (θ = 90°): **V = 0**.",
+      "So the perpendicular bisector plane is an equipotential of zero; moving a charge in it needs no work.",
+      "p = 10⁻⁹ C m at 0.3 m: axial **100 V**, equatorial **0**, at 60° **50 V**.",
+      "Dipole potential falls as 1/r², faster than a single charge (1/r)."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "8.5 Equipotential surfaces",
+   "goal": "always perpendicular to E",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — equipotentials and field lines of a point charge",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><circle cx=\"130\" cy=\"110\" r=\"40\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"130\" cy=\"110\" r=\"65\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"130\" cy=\"110\" r=\"90\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"148\" y1=\"110\" x2=\"225\" y2=\"110\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"142.72792206135784\" y1=\"122.72792206135786\" x2=\"197.17514421272202\" y2=\"177.175144212722\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"130\" y1=\"128\" x2=\"130\" y2=\"205\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"117.27207793864214\" y1=\"122.72792206135786\" x2=\"62.824855787278\" y2=\"177.17514421272202\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"112\" y1=\"110\" x2=\"35\" y2=\"110.00000000000001\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"117.27207793864214\" y1=\"97.27207793864214\" x2=\"62.82485578727797\" y2=\"42.824855787278\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"130\" y1=\"92\" x2=\"129.99999999999997\" y2=\"15\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"142.72792206135784\" y1=\"97.27207793864214\" x2=\"197.175144212722\" y2=\"42.82485578727797\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/>\n<circle cx=\"130\" cy=\"110\" r=\"12\" fill=\"#ffd27f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"124\" y=\"115\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">+q</text>\n<text x=\"250\" y=\"50\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">Blue circles: equipotential</text><text x=\"250\" y=\"66\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">surfaces (V = kq/r)</text>\n<text x=\"250\" y=\"100\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Red arrows: field lines,</text><text x=\"250\" y=\"116\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">always at 90° to them</text>\n<text x=\"250\" y=\"150\" fill=\"#222\" font-size=\"11\">No work is done moving</text><text x=\"250\" y=\"166\" fill=\"#222\" font-size=\"11\">a charge along one surface</text></svg>",
+       "say": "Around a point charge the equipotential surfaces are spheres centred on the charge. Field lines run outwards along the radii, cutting every surface at right angles."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "8.5 Equipotential surfaces",
+     "items": [
+      "Point charge: concentric **spheres**. Line charge: coaxial **cylinders**. Uniform field: parallel **planes** perpendicular to E.",
+      "No work is needed to move a charge along an equipotential surface.",
+      "So E has no component along the surface: **E is normal to the equipotential surface** at every point.",
+      "Two equipotential surfaces never intersect — at the crossing E would have two directions.",
+      "Closer equipotentials (for equal steps of V) mean a stronger field.",
+      "A charged drop balanced between plates 10 cm apart at 4000 V: E = 4 × 10⁴ V/m.",
+      "With q = 1.6 × 10⁻¹⁹ C, m = qE/g ≈ **6.5 × 10⁻¹⁶ kg**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "8.6 Potential energy of a system of charges",
+   "goal": "sum over pairs",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.6 Potential energy of a system of charges",
+     "items": [
+      "Bringing q₁ costs nothing; bringing q₂ costs q₂ × V(q₁) = q₁q₂/(4πε₀ r₁₂).",
+      "For many charges: **U = Σ (all pairs) qⱼqₖ / (4πε₀ rⱼₖ)** — count each pair once.",
+      "5 nC and −2 nC 18 cm apart: U = 9 × 10⁹ × (−10 × 10⁻¹⁸)/0.18 = **−0.5 μJ**.",
+      "Two charges of 3 × 10⁻⁵ C are brought from infinity to 30 cm apart.",
+      "U = 9 × 10⁹ × 9 × 10⁻¹⁰ / 0.3 = **27 J**.",
+      "−q, +Q, −q equally spaced a apart on a line with U = 0: −2qQ/a + q²/2a = 0 → **Q : q = 1 : 4**.",
+      "In an external potential V: U = qV(r). Two charges in it: U = q₁V(r₁) + q₂V(r₂) + q₁q₂/(4πε₀ r₁₂)."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "8.6 Dipole in a uniform field",
+   "goal": "torque and energy",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.6 Dipole in a uniform field",
+     "items": [
+      "Torque **τ = p × E**, magnitude pE sin θ; it turns the dipole towards the field. Net force in a uniform field is zero.",
+      "Work to turn from θ₀ to θ: **W = pE (cos θ₀ − cos θ)**.",
+      "Taking U = 0 at θ = 90°: **U = −pE cos θ = −p · E**. Lowest (−pE) along the field (stable); highest (+pE) opposite (unstable).",
+      "Dipole of 1 μC charges 2 cm apart in 10⁵ N/C: p = 2 × 10⁻⁸ C m; maximum torque **2 × 10⁻³ N m**.",
+      "Turning it from 0° to 180° needs pE(1 + 1) = **4 × 10⁻³ J**.",
+      "10²¹ water molecules (p = 6.3 × 10⁻³⁰ C m each) sit in a field of 2.5 × 10⁵ N/C.",
+      "Turning all of them from 0° to 90° needs W = NpE = **1.575 × 10⁻³ J**.",
+      "Dipole with charges at (0, ±b, 0) in a field along x: τ = pE = **2bqE**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "8.7 Conductors and shielding",
+   "goal": "E = 0 inside",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.7 Conductors and shielding",
+     "items": [
+      "Conductors have many free electrons; insulators have none free (all charges bound).",
+      "In electrostatic equilibrium: **E = 0 inside** a conductor; the whole conductor is at one potential.",
+      "Any extra charge sits on the **outer surface**; the field just outside is **perpendicular** to the surface (E = σ/ε₀).",
+      "Surface charge density is larger at sharp points (used in lightning conductors and Van de Graaff brushes).",
+      "**Electrostatic shielding**: inside a hollow conductor E = 0, so delicate instruments are kept in metal cases.",
+      "In lightning a car is safer than standing under a tree: the metal body acts as a shield (Faraday cage).",
+      "MRI rooms are shielded so outside radio signals do not disturb the scanner.",
+      "Free charges move under a field (electrons in metals, ions in electrolytes); bound charges (nuclei, inner electrons) stay in place."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "8.8 Dielectrics and polarisation",
+   "goal": "polar and non-polar",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.8 Dielectrics and polarisation",
+     "items": [
+      "**Non-polar** molecules: centres of positive and negative charge coincide (H₂, N₂, O₂, CO₂, benzene, methane); no dipole moment by themselves.",
+      "In a field the centres separate: **induced dipoles** form along the field.",
+      "**Polar** molecules have permanent dipoles about 10⁻³⁰ C m (HCl, water, alcohol, NH₃). Water is bent at about 105° with p ≈ 6.1 × 10⁻³⁰ C m.",
+      "Without a field polar dipoles point at random (thermal motion); a field partly lines them up.",
+      "Either way the dielectric gets a net dipole moment: **polarisation P = χE**; χ = 0 for vacuum.",
+      "Bound surface charges on the slab set up a field E(p) opposite to the applied field: **E(net) = E₀ − E(p) = E₀/k**.",
+      "A very strong field breaks the insulator down; the field it can bear is its **dielectric strength**.",
+      "Induced dipoles explain why a charged comb picks up bits of paper.",
+      "Typical k: air 1, paper 1.5–3, rubber 2–4, mica 4–9, glass 3.8–14.5, water about 80; for a metal k is infinite."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "8.9 Capacitor principle",
+   "goal": "why a second earthed plate helps",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.9 Capacitor principle",
+     "items": [
+      "A capacitor stores charge and energy: two conductors with equal and opposite charges, separated by an insulator.",
+      "C = Q/V depends only on size, shape, separation and the medium. Dimensions [M⁻¹ L⁻² T⁴ A²].",
+      "A farad is huge; we use μF (10⁻⁶), nF (10⁻⁹) and pF (10⁻¹²).",
+      "An earthed plate brought near a charged plate gets an induced negative charge that lowers the first plate’s potential.",
+      "Same Q at lower V means a larger C.",
+      "Transferring 10⁸ electrons (Q = 1.6 × 10⁻¹¹ C) gives 10 V: C = **1.6 pF**."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "8.9 Series and parallel",
+   "goal": "combining capacitors",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — capacitors in series and parallel",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"50\" x2=\"70\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"70\" y1=\"30\" x2=\"70\" y2=\"70\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"80\" y1=\"30\" x2=\"80\" y2=\"70\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"80\" y1=\"50\" x2=\"150\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/>\n<line x1=\"150\" y1=\"30\" x2=\"150\" y2=\"70\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"160\" y1=\"30\" x2=\"160\" y2=\"70\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"160\" y1=\"50\" x2=\"210\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"62\" y=\"88\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">C₁</text><text x=\"142\" y=\"88\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">C₂</text>\n<text x=\"230\" y=\"44\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Series: same Q</text><text x=\"230\" y=\"62\" fill=\"#222\" font-size=\"11\">1/C = 1/C₁ + 1/C₂</text>\n<line x1=\"20\" y1=\"140\" x2=\"60\" y2=\"140\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"115\" x2=\"60\" y2=\"165\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"115\" x2=\"105\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"165\" x2=\"105\" y2=\"165\" stroke=\"#222\" stroke-width=\"2\"/>\n<line x1=\"105\" y1=\"102\" x2=\"105\" y2=\"128\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"115\" y1=\"102\" x2=\"115\" y2=\"128\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"105\" y1=\"152\" x2=\"105\" y2=\"178\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"115\" y1=\"152\" x2=\"115\" y2=\"178\" stroke=\"#222\" stroke-width=\"3\"/>\n<line x1=\"115\" y1=\"115\" x2=\"160\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"115\" y1=\"165\" x2=\"160\" y2=\"165\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"160\" y1=\"115\" x2=\"160\" y2=\"165\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"160\" y1=\"140\" x2=\"210\" y2=\"140\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"124\" y=\"110\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">C₁</text><text x=\"124\" y=\"160\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">C₂</text><text x=\"230\" y=\"134\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Parallel: same V</text><text x=\"230\" y=\"152\" fill=\"#222\" font-size=\"11\">C = C₁ + C₂</text></svg>",
+       "say": "In series the same charge sits on every capacitor and the voltages add. In parallel every capacitor gets the same voltage and the charges add."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "8.9 Series and parallel",
+     "items": [
+      "**Series**: same charge Q on each; V = V₁ + V₂ + … → **1/C = 1/C₁ + 1/C₂ + …**. n equal capacitors: C/n.",
+      "In series the smallest capacitor gets the largest voltage (V = Q/C). Series is used to share a high voltage.",
+      "**Parallel**: same V across each; Q = Q₁ + Q₂ + … → **C = C₁ + C₂ + …**. n equal: nC.",
+      "Parallel is used to get a large capacitance at low voltage.",
+      "Network: C₄ = C₅ = 4 μF in parallel give 8 μF; in series with 1 μF this is 8/9 μF.",
+      "That is in parallel with 8 and 4 μF in series (8/3 μF), giving 32/9 μF.",
+      "In series with C to give 1 μF: 1/C = 1 − 9/32 → **C = 32/23 ≈ 1.39 μF**.",
+      "C₁ : C₂ = 1 : 2, same energy stored in parallel and in series: V(p)² × 3C = V(s)² × (2C/3) → **V(p) : V(s) = √2 : 3**."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "8.10 Parallel plate capacitor",
+   "goal": "C = ε₀A/d",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.10 Parallel plate capacitor",
+     "items": [
+      "Plates of area A, separation d, charges ±Q: outside the fields of the two plates cancel; between them they add: **E = σ/ε₀ = Q/(ε₀A)**.",
+      "V = Ed = Qd/(ε₀A) → **C = ε₀A/d**.",
+      "A = 4 cm², d = 2 mm: C = **1.77 pF**; filled with k = 6.7: **11.86 pF**.",
+      "Circular plates of radius 8 cm, 1 mm apart, at 100 V: C ≈ 1.78 × 10⁻¹⁰ F → Q ≈ **1.78 × 10⁻⁸ C**.",
+      "n parallel plates joined alternately: (n − 1) capacitors in parallel, C = (n − 1)ε₀A/d.",
+      "Spherical capacitor (radii a < b): C = 4πε₀ ab/(b − a); a bigger gap b − a gives a smaller C.",
+      "Cylindrical capacitor of length l: C = 2πε₀ l / ln(b/a)."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "8.10 Dielectric slab and special cases",
+   "goal": "C = ε₀A/(d − t + t/k)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — dielectric slab in a parallel plate capacitor",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"60\" y=\"20\" width=\"10\" height=\"160\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"300\" y=\"20\" width=\"10\" height=\"160\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<text x=\"52\" y=\"200\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">+Q</text><text x=\"294\" y=\"200\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">−Q</text><rect x=\"150\" y=\"30\" width=\"80\" height=\"140\" fill=\"#fde9c4\" stroke=\"#b9770e\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"60\" x2=\"140\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"80\" y1=\"140\" x2=\"140\" y2=\"140\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"240\" y1=\"60\" x2=\"292\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"240\" y1=\"140\" x2=\"292\" y2=\"140\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<line x1=\"165\" y1=\"100\" x2=\"205\" y2=\"100\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"92\" y=\"52\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">E₀</text><text x=\"252\" y=\"52\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">E₀</text><text x=\"160\" y=\"92\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">E₀ / k</text>\n<text x=\"155\" y=\"160\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">− bound</text><text x=\"196\" y=\"46\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"10\">+ bound</text><text x=\"170\" y=\"186\" font-weight=\"bold\" fill=\"#b9770e\" font-size=\"11\">slab t, k</text>\n<text x=\"80\" y=\"16\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">C = ε₀A / (d − t + t/k)</text></svg>",
+       "say": "A slab of thickness t and dielectric constant k lies between the plates. Bound charges on its faces weaken the field inside it to E nought by k. The field in the air gaps stays E nought."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "8.10 Dielectric slab and special cases",
+     "items": [
+      "Field in air E₀ = σ/ε₀; inside the slab E₀/k. V = E₀(d − t) + (E₀/k)t.",
+      "**C = ε₀A / (d − t + t/k)**.",
+      "Slab fills the gap (t = d): **C = kC₀**, so k = C/C₀.",
+      "Several slabs filling the gap one after another act like capacitors **in series**: C = ε₀A / (t₁/k₁ + t₂/k₂ + …).",
+      "Slabs side by side (each spanning d, areas A₁, A₂…) act **in parallel**: C = ε₀(A₁k₁ + A₂k₂ + …)/d.",
+      "A **metal slab** (k infinite) of thickness t: C = ε₀A/(d − t) = C₀ d/(d − t) — larger.",
+      "20 μF, d = 2 mm, slab 1 mm with k = 2: C = 20 × 2/(1 + 0.5) = **26.67 μF**.",
+      "Plates 6 × 10⁻³ m², 2 mm apart: C = 2.655 × 10⁻¹¹ F; at 100 V, Q = 2.655 × 10⁻⁹ C.",
+      "Filled with mica (k = 6) with the supply on: Q = **1.593 × 10⁻⁸ C**."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Battery connected or removed",
+   "goal": "what stays fixed",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Battery connected or removed",
+     "items": [
+      "Isolated charged capacitor, plates pulled apart: Q constant, C falls, V rises, energy rises (work is done by you).",
+      "Dielectric removed after the battery is disconnected: C falls, V, E and energy rise, Q stays.",
+      "Air capacitor 3 nF at 400 V (battery on), k = 3 slab inserted: energy rises from 24 × 10⁻⁵ J to 72 × 10⁻⁵ J.",
+      "So removing the slab changes the energy by **48 × 10⁻⁵ J**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Effect of putting in a dielectric k",
+     "head": [
+      "Quantity",
+      "Battery kept on (V fixed)",
+      "Battery removed (Q fixed)"
+     ],
+     "rows": [
+      [
+       "C",
+       "k times",
+       "k times"
+      ],
+      [
+       "V",
+       "same",
+       "1/k times"
+      ],
+      [
+       "Q",
+       "k times",
+       "same"
+      ],
+      [
+       "E between plates",
+       "same",
+       "1/k times"
+      ],
+      [
+       "Energy U",
+       "k times",
+       "1/k times"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "8.11 Displacement current",
+   "goal": "current through the gap",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.11 Displacement current",
+     "items": [
+      "While a capacitor charges, a current flows in the wires but no free charge crosses the dielectric.",
+      "The changing field polarises the dielectric; the motion of bound charges is the **displacement current**.",
+      "From q = Akε₀E: **i(d) = Akε₀ dE/dt**, equal to the conduction current in the wires. In air i(d) = ε₀A dE/dt.",
+      "A displacement current exists wherever the electric field changes with time, not only inside capacitors (Maxwell’s idea)."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "8.12 Energy stored in a capacitor",
+   "goal": "U = ½CV²",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.12 Energy stored in a capacitor",
+     "items": [
+      "Moving a small charge dq at potential q/C needs dW = (q/C) dq. Adding up from 0 to Q: W = Q²/2C.",
+      "**U = Q²/(2C) = ½CV² = ½QV**. The energy is stored in the electric field between the plates.",
+      "The battery gives QV, the capacitor keeps ½QV and the other half is lost as heat in the wires: stored : lost = **1 : 1**.",
+      "10 μF at 100 V: U = ½ × 10⁻⁵ × 10⁴ = **0.05 J**.",
+      "6 μF at 300 V (0.27 J) joined to an empty 3 μF: common V = 1800/9 = 200 V, energy 0.18 J.",
+      "Lost as heat and radiation: **0.09 J**.",
+      "When two capacitors share charge, energy is always lost unless they were at the same potential."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Charged drops and expanding shells",
+   "goal": "potential and work",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Charged drops and expanding shells",
+     "items": [
+      "125 drops, each 0.5 μC and 0.1 m in diameter (r = 0.05 m), merge. Big radius R = 5r = 0.25 m; Q = 62.5 μC.",
+      "V = 9 × 10⁹ × 62.5 × 10⁻⁶ / 0.25 = **2.25 × 10⁶ V**.",
+      "That is n^(2/3) = 25 times the potential of one drop.",
+      "A shell of charge Q expanding from radius b to a: work by the electric forces = (Q²/8πε₀)(1/b − 1/a).",
+      "A charge moved from one point to another in the equatorial plane of a dipole: both points are at V = 0, so **no work** is done."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "8.13 Van de Graaff generator",
+   "goal": "millions of volts",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.13 Van de Graaff generator",
+     "items": [
+      "Designed by Van de Graaff in 1931 to reach about 10⁷ V and accelerate charged particles.",
+      "Principles: **action of sharp points** (corona discharge), charge given to a hollow conductor goes to its **outer surface**, and steady supply of charge keeps raising its potential.",
+      "An insulating belt (rubber or silk) runs over two pulleys. A spray brush at high positive voltage puts charge on the belt.",
+      "At the top a collector brush passes the charge to a large hollow metal **dome**, whose potential keeps rising.",
+      "The machine sits in a steel vessel filled with nitrogen (with some freon) at high pressure to stop charge leaking away.",
+      "Positive ions (protons, deuterons) enter an evacuated tube connected to the dome and are accelerated to about 10 MeV.",
+      "Uses: breaking up nuclei, making radioactive isotopes, studying nuclear structure and reactions, sterilising food with fast electrons."
+     ]
+    }
+   ],
+   "n": 24
   },
   {
    "t": "step",
@@ -163,39 +661,69 @@
      ],
      "rows": [
       [
-       "Gauss",
+       "Gauss law",
        "Φ = q/ε₀",
-       "N m²/C"
-      ],
-      [
-       "Point charge potential",
-       "V = kq/r",
-       "V"
-      ],
-      [
-       "Parallel plate",
-       "C = kε₀A/d",
-       "F"
-      ],
-      [
-       "Series",
-       "1/C = Σ 1/Cᵢ",
        ""
       ],
       [
-       "Parallel",
-       "C = Σ Cᵢ",
+       "Shell",
+       "E = q/(4πε₀r²) outside, σ/ε₀ at surface, 0 inside",
+       ""
+      ],
+      [
+       "Line / sheet",
+       "E = λ/(2πε₀r); E = σ/(2ε₀)",
+       ""
+      ],
+      [
+       "Potential",
+       "V = q/(4πε₀r); E = −dV/dx",
+       ""
+      ],
+      [
+       "Dipole potential",
+       "V = p cos θ/(4πε₀r²)",
+       "zero on the equator"
+      ],
+      [
+       "Potential energy",
+       "U = q₁q₂/(4πε₀r), sum over pairs",
+       ""
+      ],
+      [
+       "Dipole in field",
+       "τ = pE sin θ; U = −pE cos θ",
+       "W = pE(cos θ₀ − cos θ)"
+      ],
+      [
+       "Capacitance",
+       "C = Q/V; C = ε₀A/d",
+       "with slab ε₀A/(d − t + t/k)"
+      ],
+      [
+       "Combinations",
+       "series 1/C = Σ 1/Cᵢ; parallel C = Σ Cᵢ",
+       ""
+      ],
+      [
+       "Spherical / cylindrical",
+       "4πε₀ab/(b − a); 2πε₀l/ln(b/a)",
        ""
       ],
       [
        "Energy",
-       "U = ½CV² = Q²/2C",
-       "J"
+       "U = ½CV² = Q²/2C = ½QV",
+       "half lost while charging"
+      ],
+      [
+       "Displacement current",
+       "i(d) = kε₀A dE/dt",
+       ""
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 25
   },
   {
    "t": "step",
@@ -213,29 +741,59 @@
      ],
      "rows": [
       [
-       "Equivalent capacitance",
-       "series, parallel, network",
-       "combine step by step"
+       "Gauss law flux",
+       "charges inside a closed surface",
+       "Φ = q(inside)/ε₀"
       ],
       [
-       "Energy stored",
-       "charged to V",
-       "½CV²"
+       "Field of shell, line, sheet",
+       "σ, λ, r",
+       "standard results"
       ],
       [
-       "Dielectric inserted",
-       "battery on / off",
-       "on: V fixed; off: Q fixed"
+       "Potential of charges",
+       "several point charges",
+       "scalar sum"
       ],
       [
-       "Flux through a surface",
-       "charge inside a cube / sphere",
-       "q/ε₀ (one face: q/6ε₀)"
+       "Zero-potential points",
+       "two unlike charges",
+       "between and beyond the smaller"
+      ],
+      [
+       "Dipole potential / energy",
+       "p, r, θ, E",
+       "p cos θ/4πε₀r²; −pE cos θ"
+      ],
+      [
+       "System energy",
+       "three or four charges",
+       "sum over pairs"
+      ],
+      [
+       "Capacitor networks",
+       "series and parallel",
+       "reduce step by step"
+      ],
+      [
+       "Dielectric / metal slab",
+       "t, k, d",
+       "d − t + t/k"
+      ],
+      [
+       "Battery on or off",
+       "what changes",
+       "V fixed or Q fixed"
+      ],
+      [
+       "Charge sharing",
+       "two capacitors joined",
+       "common V, energy lost"
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 26
   },
   {
    "t": "step",
@@ -252,21 +810,65 @@
      ],
      "rows": [
       [
-       "Two 6 μF capacitors in series?",
-       "1/C = 1/6 + 1/6 → C = 3 μF."
+       "Wire 2 m long carries 3 μC. Field at 1.5 m?",
+       "λ = 1.5 × 10⁻⁶ C/m → E ≈ **1.8 × 10⁴ N/C**."
       ],
       [
-       "A 10 μF capacitor at 100 V. Energy?",
-       "½ × 10⁻⁵ × 10⁴ = 0.05 J."
+       "Sheet with σ = 3 μC/m². Field near it?",
+       "σ/2ε₀ ≈ **1.7 × 10⁵ N/C**."
       ],
       [
-       "A charge q at the centre of a cube. Flux through one face?",
-       "q/(6ε₀)."
+       "120 μJ carries 6 μC from 10 V to a point. Its potential?",
+       "**30 V**."
+      ],
+      [
+       "5 × 10⁻⁸ C and −3 × 10⁻⁸ C, 16 cm apart. Zero-potential points?",
+       "**10 cm** and **40 cm** from the positive charge."
+      ],
+      [
+       "Short dipole p = 10⁻⁹ C m, r = 0.3 m. V on axis and at 60°?",
+       "**100 V** and **50 V** (zero on the equator)."
+      ],
+      [
+       "Charges 3 × 10⁻⁵ C each brought to 30 cm. Increase in energy?",
+       "**27 J**."
+      ],
+      [
+       "−q, +Q, −q equally spaced; total U = 0. Q : q?",
+       "**1 : 4**."
+      ],
+      [
+       "Dipole p = 2 × 10⁻⁸ C m in 10⁵ N/C. Maximum torque; work to turn 0° → 180°?",
+       "**2 × 10⁻³ N m**; **4 × 10⁻³ J**."
+      ],
+      [
+       "Network gives 1 μF with C in series with 32/9 μF. C?",
+       "**32/23 ≈ 1.39 μF**."
+      ],
+      [
+       "20 μF, d = 2 mm, slab 1 mm with k = 2. New C?",
+       "**26.67 μF**."
+      ],
+      [
+       "3 nF at 400 V with battery on, k = 3 slab removed. Change in energy?",
+       "72 → 24 × 10⁻⁵ J: **48 × 10⁻⁵ J** less."
+      ],
+      [
+       "6 μF at 300 V joined to empty 3 μF. Energy lost?",
+       "0.27 → 0.18 J: **0.09 J**."
+      ],
+      [
+       "125 drops, each 0.5 μC, diameter 0.1 m, merge. Potential of the big drop?",
+       "**2.25 × 10⁶ V**."
+      ],
+      [
+       "C₁ : C₂ = 1 : 2. V(p) : V(s) for equal energy?",
+       "**√2 : 3**."
       ]
      ]
     }
    ],
-   "n": 8
+   "n": 27
   },
   {
    "t": "step",
@@ -295,7 +897,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 28
   },
   {
    "t": "step",
@@ -305,17 +907,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
+      "Field inside a charged conducting shell? [zero]",
+      "Field of an infinite sheet at distance r? [σ/2ε₀, independent of r]",
+      "Potential on the equator of a dipole? [zero]",
+      "Angle between E and an equipotential surface? [90°]",
+      "Can two equipotentials cross? [no]",
+      "Energy of a dipole along the field? [−pE, minimum]",
+      "Three 3 μF in series? [1 μF]",
       "Three 3 μF in parallel? [9 μF]",
-      "Field inside a charged conducting sphere? [zero]",
-      "Dielectric k = 4 put in with the battery removed; energy? [falls to ¼]",
-      "Field of an infinite sheet? [σ/2ε₀]",
-      "Plate gap doubled; C? [halved]"
+      "Dielectric inserted with the battery removed — energy? [falls to 1/k]",
+      "C with a metal slab of thickness t? [ε₀A/(d − t)]",
+      "Ratio of energy stored to energy lost when charging? [1 : 1]",
+      "Main principle of a Van de Graaff? [action of points, charge on outer surface]"
      ]
     }
    ],
-   "n": 10
+   "n": 29
   },
   {
    "t": "step",
@@ -327,13 +936,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Φ = q/ε₀; shell field 0 inside.",
-      "C = kε₀A/d; series reciprocal, parallel add.",
-      "U = ½CV²; battery on → V fixed, off → Q fixed."
+      "Gauss: Φ = q/ε₀; shell like a point outside, zero inside.",
+      "Line λ/2πε₀r; sheet σ/2ε₀; conductor surface σ/ε₀.",
+      "V = q/4πε₀r; scalars add; E = −dV/dx.",
+      "Dipole V = p cos θ/4πε₀r²; τ = pE sin θ; U = −pE cos θ.",
+      "Equipotentials perpendicular to E; never cross.",
+      "U = Σ qq/4πε₀r over pairs.",
+      "Conductor: E = 0 inside, charge on surface, shielding.",
+      "Dielectric: E reduced to E₀/k; C becomes kC₀.",
+      "C = ε₀A/(d − t + t/k); series reciprocals, parallel add.",
+      "U = ½CV²; battery on → V fixed, off → Q fixed; charge sharing loses energy."
      ]
     }
    ],
-   "n": 11
+   "n": 30
   },
   {
    "t": "step",
@@ -349,22 +965,35 @@
        "n in series: C/n; n in parallel: nC."
       ],
       [
+       "Charge sharing loss",
+       "ΔU = C₁C₂(V₁ − V₂)² / 2(C₁ + C₂)."
+      ],
+      [
+       "Merged drops",
+       "n drops: charge n times, radius n^(1/3), potential n^(2/3), energy n^(5/3)."
+      ],
+      [
        "Cube face",
-       "charge at centre → each face q/6ε₀."
+       "charge at the centre → each face q/6ε₀; at a corner → q/8ε₀ through the whole cube, q/24ε₀ through each far face."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 12
+   "n": 31
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Adding capacitors in series directly (that is for parallel).",
+    "Adding capacitors in series directly — that is for parallel.",
     "Forgetting whether the battery stays connected when a dielectric goes in.",
-    "Using μF without × 10⁻⁶ in the energy."
+    "Using μF without × 10⁻⁶ in the energy.",
+    "Adding potentials as vectors.",
+    "Thinking V = 0 means E = 0.",
+    "Using E = σ/ε₀ for a single isolated sheet (it is σ/2ε₀).",
+    "Counting a pair twice in the system energy.",
+    "Saying the battery’s whole energy QV is stored."
    ]
   }
  ]

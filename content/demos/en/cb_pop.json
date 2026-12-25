@@ -1,0 +1,104 @@
+{
+ "kind": "cb_pop",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Populations: density, natality, mortality, growth rate, interactions, adaptations",
+   "goal": "New number = old number + B + I − D − E. Rates = number ÷ population. Signs: mutualism ++, commensalism +0, amensalism −0, parasitism +−.",
+   "demo": {
+    "title": "Solved example",
+    "q": "40 plants of a species grow in a plot of 10 m². The population density is",
+    "opts": {
+     "A": "4 plants per m²",
+     "B": "0.25 plants per m²",
+     "C": "40 plants per m²",
+     "D": "400 plants per m²"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A population grows by births and immigration and falls by deaths and emigration; species living together gain (+), lose (−) or are not affected (0)."
+      ],
+      "again": "New number = old number + B + I − D − E. Rates = number ÷ population. Signs: mutualism ++, commensalism +0, amensalism −0, parasitism +−."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Density = number ÷ area."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "40 ÷ 10 = 4 per m²."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 4 plants per m².",
+    "trap": "Adding emigrants instead of taking them away.",
+    "tip": "For an interaction, write the two signs first — the name follows."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "New number = old number + B + I − D − E. Rates = number ÷ population. Signs: mutualism ++, commensalism +0, amensalism −0, parasitism +−.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "A pond has 60 frogs. In a year, 8 new frogs are born. The birth rate is",
+    "opts": {
+     "A": "0.13 per frog per year",
+     "B": "8 per frog per year",
+     "C": "0.27 per frog per year",
+     "D": "7.5 per frog per year"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "Birth rate (natality) = births ÷ population."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "8 ÷ 60 = 0.13."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 0.13 per frog per year.",
+    "trap": "Adding emigrants instead of taking them away."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "New number = old number + B + I − D − E. Rates = number ÷ population. Signs: mutualism ++, commensalism +0, amensalism −0, parasitism +−.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "A population of 300 has, in one year, 80 births, 20 deaths, 20 immigrants and 10 emigrants. The population after the year is",
+    "opts": {
+     "A": "350",
+     "B": "430",
+     "C": "370",
+     "D": "360"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "New number = old number + (B + I) − (D + E)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "300 + 80 + 20 − 20 − 10 = 370."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 370.",
+    "trap": "Adding emigrants instead of taking them away."
+   }
+  }
+ ]
+}

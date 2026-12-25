@@ -2,9 +2,9 @@
  "id": "cp12_emi",
  "lesson": "Electromagnetic Induction",
  "title": "Electromagnetic Induction",
- "sub": "Faraday and Lenz laws, motional emf, self and mutual induction, energy in an inductor, generator, transformer",
- "read_min": 20,
- "paper_q": "",
+ "sub": "Faraday experiments, Faraday laws and the flux rule, Lenz law and energy conservation, magnetic flux, motional emf of a sliding rod and a rotating rod, induced emf from a swinging magnet, AC generator, back emf, induction and energy transfer, eddy currents, self-inductance, inductance of a solenoid and toroid, energy in a magnetic field and energy density, mutual inductance and coupling coefficient, transformer",
+ "read_min": 50,
+ "paper_q": "about 2–3 questions in the paper; flux rule and motional emf, rotating rod, self and mutual inductance, energy stored and transformer ratios are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,46 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Magnetic flux Φ = BA cos θ"
+       "h": "12.1 Faraday’s experiments"
       },
       {
-       "h": "Faraday's law and Lenz's law"
+       "h": "12.2 Faraday’s laws; flux rule"
       },
       {
-       "h": "Motional emf e = Blv"
+       "h": "12.3 Lenz law; energy conservation"
       },
       {
-       "h": "Eddy currents"
+       "h": "12.4 Magnetic flux"
       },
       {
-       "h": "Self and mutual inductance; energy ½LI²"
+       "h": "12.5 Motional emf: sliding rod, rotating rod"
       },
       {
-       "h": "AC generator and transformer"
+       "h": "12.6 Swinging magnet through a coil"
+      },
+      {
+       "h": "12.7 Generators"
+      },
+      {
+       "h": "12.8 Back emf"
+      },
+      {
+       "h": "12.9 Induction and energy transfer"
+      },
+      {
+       "h": "12.10 Eddy currents"
+      },
+      {
+       "h": "12.11 Self-inductance; solenoid, toroid"
+      },
+      {
+       "h": "12.12–12.13 Magnetic energy and energy density"
+      },
+      {
+       "h": "12.14 Mutual inductance; coupling coefficient"
+      },
+      {
+       "h": "12.15 Transformer"
       }
      ]
     }
@@ -64,12 +88,13 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Flux** Φ = B A cos θ, unit weber.",
-      "**Faraday**: e = −N dΦ/dt.",
-      "**Lenz**: the induced current opposes the change that makes it (energy is conserved).",
-      "**Self inductance** L: e = −L dI/dt; unit henry.",
-      "**Mutual inductance** M: e₂ = −M dI₁/dt.",
-      "**Transformer**: Vs/Vp = Ns/Np = Ip/Is (ideal)."
+      "**Magnetic flux** through an area: Φ = ∫ B · da = BA cos θ for a uniform field; unit weber (Wb).",
+      "**Faraday law (flux rule)**: induced emf e = −N dΦ/dt.",
+      "**Lenz law**: the induced current flows so as to oppose the change in flux that produces it.",
+      "**Self-inductance L**: flux linkage per unit current (NΦ = Li); also the emf per unit rate of change of current. Unit henry.",
+      "**Mutual inductance M**: flux linked with one coil per unit current in the other; e₂ = −M di₁/dt.",
+      "**Eddy currents**: swirling currents induced in a bulk conductor by a changing flux.",
+      "**Back emf**: the emf a running motor produces as a generator, opposing the supply."
      ]
     }
    ],
@@ -77,27 +102,19 @@
   },
   {
    "t": "step",
-   "title": "Motional emf",
-   "goal": "understand, then use",
+   "title": "12.1 Faraday’s experiments",
+   "goal": "changing flux gives current",
    "min": 3,
    "blocks": [
     {
-     "t": "show",
-     "title": "",
-     "frames": [
-      {
-       "svg": "<svg viewBox=\"0 0 260 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"30\" y1=\"30\" x2=\"230\" y2=\"30\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"30\" y1=\"130\" x2=\"230\" y2=\"130\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"130\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"160\" y1=\"25\" x2=\"160\" y2=\"135\" stroke=\"#c0392b\" stroke-width=\"5\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"165\" y1=\"80\" x2=\"215\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"205\" y=\"72\" fill=\"#222\">v</text><text x=\"150\" y=\"150\" fill=\"#222\">rod, length l</text><text x=\"60\" y=\"85\" fill=\"#222\">× × B ×</text></svg>",
-       "say": "A rod sliding on rails cuts the field lines; the emf is B l v."
-      }
-     ]
-    },
-    {
      "t": "points",
-     "title": "Motional emf",
+     "title": "12.1 Faraday’s experiments",
      "items": [
-      "e = B l v; the current I = Blv/R and the force needed to keep it moving F = B²l²v/R.",
-      "Rotating rod: e = ½ B ω l².",
-      "Coil of N turns rotating at ω: e₀ = N B A ω."
+      "A magnet moved towards a coil joined to a galvanometer gives a current; moved away, a current the other way.",
+      "Moving the coil instead of the magnet does the same; reversing the magnet’s pole reverses the current.",
+      "Faster motion or more turns give a bigger current; it lasts only while there is relative motion.",
+      "Two coils: switching the primary on or off, moving one coil, or changing the primary current with a rheostat makes a momentary current in the secondary.",
+      "Conclusion: an emf is induced **whenever the flux linked with a circuit changes**."
      ]
     }
    ],
@@ -105,21 +122,405 @@
   },
   {
    "t": "step",
-   "title": "Inductors and transformers",
-   "goal": "understand, then use",
+   "title": "12.2 Faraday’s laws",
+   "goal": "e = −N dΦ/dt",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Inductors and transformers",
+     "title": "12.2 Faraday’s laws",
      "items": [
-      "Solenoid L = μ₀ N² A / l.",
-      "Energy stored U = ½ L I².",
-      "Transformer: step-up has Ns > Np; losses come from eddy currents (reduce with laminated cores), hysteresis and copper resistance."
+      "**First law** (qualitative): a change of flux in a circuit, or a conductor cutting field lines, induces an emf.",
+      "**Second law** (quantitative): the induced emf is proportional to the rate of change of flux linkage.",
+      "In SI: **e = −dΦ/dt**, and for N turns **e = −N dΦ/dt** (the minus sign is Lenz law).",
+      "Units: e in volt, Φ in weber, dΦ/dt in Wb/s.",
+      "Flux can change because B changes, the area changes, or the angle changes."
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "12.2 Flux-change examples",
+   "goal": "average emf",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.2 Flux-change examples",
+     "items": [
+      "400 turns of 20 cm squares; B rises 0 → 0.5 T in 0.8 s: e = NAΔB/Δt = 400 × 0.04 × 0.5/0.8 = **10 V**.",
+      "Loop of 1 m² with B falling 3 → 1 T in 0.5 s: e = 2/0.5 = **4 V**.",
+      "Search coil of 2000 turns, 1.5 cm², pulled out of 0.6 T in 0.2 s: e = 2000 × 1.5 × 10⁻⁴ × 0.6/0.2 = **0.9 V**.",
+      "Solenoid 200 turns/cm, 1.4 A, falling to zero in 20 ms; a coaxial coil of 100 turns, 2 cm across, inside.",
+      "B = μ₀ni ≈ 0.0352 T; e = NBA/Δt = 100 × 0.0352 × 3.14 × 10⁻⁴ / 0.02 ≈ **55 mV**.",
+      "Solenoid 1500 turns/m, 3 A: B ≈ 5.66 × 10⁻³ T; a 150-turn coil of 25 cm² links 2.12 × 10⁻³ Wb.",
+      "Reversing the current in 0.5 s changes it by twice that: e ≈ **8.5 × 10⁻³ V**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "12.3 Lenz law",
+   "goal": "opposes the change",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — Lenz law with an approaching magnet",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"20\" y=\"75\" width=\"110\" height=\"40\" fill=\"#fdecea\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"20\" y=\"75\" width=\"55\" height=\"40\" fill=\"#e8f1fb\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"40\" y=\"100\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">S</text><text x=\"98\" y=\"100\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">N</text>\n<line x1=\"140\" y1=\"95\" x2=\"185\" y2=\"95\" stroke=\"#222\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"140\" y=\"84\" fill=\"#222\" font-size=\"11\">moving in</text>\n<path d=\"M240 30 C215 30 215 160 240 160 C265 160 265 30 240 30\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"218\" y1=\"70\" x2=\"214\" y2=\"90\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<text x=\"205\" y=\"182\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">N face (repels)</text><text x=\"286\" y=\"70\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">induced current</text><text x=\"286\" y=\"86\" fill=\"#222\" font-size=\"11\">anticlockwise as</text><text x=\"286\" y=\"102\" fill=\"#222\" font-size=\"11\">seen from magnet</text>\n<text x=\"286\" y=\"140\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">It opposes the change</text><text x=\"286\" y=\"156\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">that causes it</text></svg>",
+       "say": "When the north pole of a magnet moves towards a loop, the induced current makes the near face of the loop a north pole, which pushes the magnet back. The induction opposes the change."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "12.3 Lenz law",
+     "items": [
+      "The induced current sets up a field that **opposes the change in flux** (not the flux itself).",
+      "North pole approaching: the loop face towards it becomes **N** (repels) — current anticlockwise as seen from the magnet.",
+      "North pole receding: the face becomes **S** (attracts back) — current clockwise.",
+      "Increasing field: induced field is opposite to it inside the loop. Decreasing field: induced field is along it.",
+      "**Jumping ring**: a metal ring on an iron core flies up when the coil is switched on — the induced current is opposite to the coil current, and opposite currents repel.",
+      "For an open wire, imagine it closed to find the current direction, then read off which end is positive."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "12.3 Lenz law and energy",
+   "goal": "no free energy",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.3 Lenz law and energy",
+     "items": [
+      "If the induced current helped the change, it would grow by itself and give heat for nothing — a perpetual machine.",
+      "So Lenz law follows from **conservation of energy**: we must do work against the opposing force, and that work becomes electrical energy.",
+      "General form: every effect of induction opposes the cause that produces it.",
+      "The minus sign in e = −dΦ/dt puts Lenz law into Faraday’s law: with B rising along the area vector, the emf is negative (opposite sense of circulation)."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "12.4 Magnetic flux",
+   "goal": "Φ = ∫ B · da",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.4 Magnetic flux",
+     "items": [
+      "A small area da gets a direction by the right-handed screw rule from the sense of its boundary.",
+      "dΦ = B · da = B da cos θ. Over a surface: **Φ = ∫ B · da** (B can vary from point to point).",
+      "Uniform field: **Φ = BA cos θ**; for N turns the **flux linkage** is NΦ.",
+      "100 turns of 1 m² perpendicular to 1 T: linkage = **100 Wb**.",
+      "A changing magnetic field produces an **electric field** in space; this field drives the charges in a stationary loop."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "12.5 Motional emf: sliding rod",
+   "goal": "e = Blv",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — rod sliding on rails",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><circle cx=\"60\" cy=\"50\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"90\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"130\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"170\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"50\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"90\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"130\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"170\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"50\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"90\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"130\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"170\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"50\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"90\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"130\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"170\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"220\" cy=\"50\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"220\" cy=\"90\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"220\" cy=\"130\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"220\" cy=\"170\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"260\" cy=\"50\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"260\" cy=\"90\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"260\" cy=\"130\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"260\" cy=\"170\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"50\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"90\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"130\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"170\" r=\"2.5\" fill=\"#aaa\" stroke=\"#aaa\" stroke-width=\"2\"/><line x1=\"40\" y1=\"30\" x2=\"340\" y2=\"30\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"40\" y1=\"190\" x2=\"340\" y2=\"190\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"40\" y1=\"30\" x2=\"40\" y2=\"190\" stroke=\"#222\" stroke-width=\"3\"/>\n<rect x=\"30\" y=\"95\" width=\"20\" height=\"30\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"8\" y=\"114\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">R</text>\n<line x1=\"230\" y1=\"24\" x2=\"230\" y2=\"196\" stroke=\"#1e6bd6\" stroke-width=\"6\"/><line x1=\"236\" y1=\"110\" x2=\"300\" y2=\"110\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"304\" y=\"114\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">v</text>\n<line x1=\"40\" y1=\"206\" x2=\"230\" y2=\"206\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"230\" y1=\"206\" x2=\"40\" y2=\"206\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"130\" y=\"220\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">x</text><text x=\"240\" y=\"80\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">l</text>\n<text x=\"348\" y=\"60\" fill=\"#222\" font-size=\"11\">• B out</text><text x=\"348\" y=\"90\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">e = Blv</text><text x=\"348\" y=\"112\" fill=\"#222\" font-size=\"11\">i = Blv/R</text><text x=\"348\" y=\"134\" fill=\"#222\" font-size=\"11\">F = B²l²v/R</text></svg>",
+       "say": "A rod of length l slides along two rails with speed v in a field coming out of the page. The area of the circuit grows, so the flux grows and an emf B l v appears. The current through R causes a force that opposes the motion."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "12.5 Motional emf: sliding rod",
+     "items": [
+      "Rod of length l slides on a U-frame in a uniform B. Area = lx, flux Φ = Blx.",
+      "e = dΦ/dt = Bl dx/dt = **Blv**.",
+      "Same from Lorentz force: each charge feels qvB along the rod; work over length l per unit charge = **Blv sin θ**, maximum Blv.",
+      "Wire 20 m long falling at 10 m/s across 0.5 × 10⁻⁴ T: e = **10 mV**.",
+      "Aircraft wings 50 m apart at 400 m/s in a vertical field of 6 × 10⁻⁵ T: e = **1.2 V**.",
+      "Railway axle 1.75 m at 50 km/h (13.9 m/s) with B(V) = 5 × 10⁻⁵ T: e ≈ **1.2 mV**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "12.5 Rotating rod and disc",
+   "goal": "e = ½Bωl²",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.5 Rotating rod and disc",
+     "items": [
+      "A rod of length l spins about one end with angular speed ω in a field along the axis of spin.",
+      "A piece dr at radius r moves at v = ωr, giving de = Bωr dr. Adding all pieces in series: **e = ½ Bωl²**.",
+      "A **Faraday disc** of radius R gives the same between rim and axle: e = ½BωR².",
+      "Disc of radius 30 cm at 20 rev/s in 0.2 T: area swept per second = πR² × 20 ≈ 5.65 m².",
+      "Flux cut per second ≈ 1.13 Wb/s, so e ≈ **1.13 V**.",
+      "A semicircular wire of radius R turned about its diameter at f rev/s: e₀ = BAω = B(πR²/2)(2πf) = **π²BR²f**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "12.6 Magnet swinging through a coil",
+   "goal": "two pulses per pass",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.6 Magnet swinging through a coil",
+     "items": [
+      "A bar magnet on a swinging arc passes through a coil of about 10,000 turns.",
+      "Flux is small far away, peaks when the magnet is inside, then falls; the emf follows the **slope** of the flux curve.",
+      "So each pass gives one negative pulse (flux rising) and one positive pulse (flux falling).",
+      "A diode lets only one sign charge a capacitor; after a few swings it reaches the peak emf.",
+      "Peak emf ∝ (dΦ/dθ) × (2πθ₀/T): proportional to the angular amplitude and inversely to the period."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "12.7 AC generator",
+   "goal": "e = NBAω sin ωt",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.7 AC generator",
+     "items": [
+      "A coil is turned in a field by an outside agent; its sides cut field lines and an emf appears.",
+      "With θ = ωt between B and the area vector: Φ = BA cos ωt per turn.",
+      "e = −N dΦ/dt = **NBAω sin ωt = e₀ sin ωt**, with **e₀ = NBAω**.",
+      "e is maximum when the plane of the coil is **parallel** to B (flux zero but changing fastest); zero when the plane is perpendicular to B.",
+      "The polarity reverses every half turn: alternating current (50 cycles per second in Indian homes).",
+      "A **commutator** reverses the connections every half turn to give pulsating DC (for charging batteries).",
+      "Rectangular armature, side 10 cm, 4 cm from the axis, 1500 rpm in 0.5 T: v = ωr ≈ 6.28 m/s → e = Blv ≈ **0.314 V**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "12.8 Back emf",
+   "goal": "why motors draw big starting current",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.8 Back emf",
+     "items": [
+      "A motor and a generator are built the same; a running motor also acts as a generator.",
+      "Its induced emf opposes the supply (Lenz law): the **back emf**. Current I = (V − e(back))/R.",
+      "At start the coil is still, back emf is zero and the current is large; as speed rises, back emf rises and the current falls.",
+      "Other sources of emf: cells (chemical), piezo crystals (pressure), thermocouples (temperature difference), photocells (light), Van de Graaff (belt).",
+      "Hybrid cars use the motor as a generator while braking to charge the battery."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "12.9 Induction and energy transfer",
+   "goal": "work becomes heat",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.9 Induction and energy transfer",
+     "items": [
+      "A loop of width L pulled out of a field at constant speed v: flux BLx falls, e = BLv, i = BLv/R.",
+      "The side still in the field feels F = iLB = **B²L²v/R** opposing the pull; the other two forces cancel.",
+      "Power you supply: P = Fv = **B²L²v²/R**.",
+      "Heat produced: i²R = (BLv/R)²R = **B²L²v²/R** — exactly equal. All the work becomes heat in the loop."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "12.10 Eddy currents",
+   "goal": "induced currents in bulk metal",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.10 Eddy currents",
+     "items": [
+      "A solid metal plate moving in a field (or in a changing field) gets currents that swirl like eddies in water.",
+      "They oppose the motion and turn mechanical energy into heat.",
+      "A copper plate swinging like a pendulum between magnet poles stops quickly — its energy becomes heat in the plate.",
+      "Cutting slots in the plate (or using thin insulated sheets) breaks the current paths and reduces eddy currents.",
+      "So transformer and motor cores are **laminated** to cut eddy-current loss.",
+      "Useful applications include electromagnetic braking, induction furnaces and cookers, and damping of galvanometer needles."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "12.11 Self-inductance",
+   "goal": "NΦ = Li, e = −L di/dt",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.11 Self-inductance",
+     "items": [
+      "A changing current in a coil changes its own flux and induces an emf in itself: **self-induction**.",
+      "Flux linkage NΦ = **Li**; L depends only on the coil’s shape, size, turns and core.",
+      "**e = −L di/dt**. 1 henry: 1 V induced when the current changes at 1 A/s.",
+      "10 mH with current 0 → 1 A in 0.1 s: e = 0.01 × 10 = **0.1 V**.",
+      "Work to build current i₀: W = ∫ Li di = **½Li₀²**; numerically L = 2W for unit current.",
+      "L acts as **electrical inertia**, like mass in ½mv².",
+      "Inductors in series: L = L₁ + L₂ + … (10 mH + 20 mH = **30 mH**). In parallel: 1/L = 1/L₁ + 1/L₂ + … (smaller than either).",
+      "Coil of 200 turns, L = 10 mH, 4 mA: total linkage 4 × 10⁻⁵ Wb, flux per turn **2 × 10⁻⁷ Wb**."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Inductance of solenoid, toroid, coax",
+   "goal": "L = μ₀n²Al",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Inductance of solenoid, toroid, coax",
+     "items": [
+      "Long solenoid: NΦ = (nl)(μ₀ni)A → **L = μ₀n²Al = μ₀N²A/l**. L ∝ n², L ∝ d². μ₀ can be written in H/m.",
+      "N = 200, l = 20 cm, A = 5 cm²: L ≈ **0.126 mH**; current falling at 60 A/s gives e ≈ **7.5 mV**.",
+      "Toroid (N turns, section radius r, major radius R much larger): B = μ₀Ni/(2πR), Φ = Bπr² → **L = μ₀N²r²/(2R)**.",
+      "N = 1200, r = 2 cm, R = 15 cm: L ≈ **2.41 × 10⁻³ H**.",
+      "Rod 1 m long, 1 cm across, 100 turns per cm, 1 A: B = μ₀ni ≈ 1.26 × 10⁻² T; L = μ₀n²Al ≈ **9.87 mH**.",
+      "Coaxial cable: energy in the gap gives **L = (μ₀l/2π) ln(b/a)**."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "12.12–12.13 Energy in a magnetic field",
+   "goal": "U = ½LI², u = B²/2μ₀",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.12–12.13 Energy in a magnetic field",
+     "items": [
+      "Building a current against the induced emf needs work; it is stored in the field: **U = ½LI²** (like ½CV² for a capacitor).",
+      "20 mH at 1 A: U = **10 mJ**.",
+      "For a solenoid: u = U/(Al) = ½μ₀n²I² = **B²/(2μ₀)** per unit volume.",
+      "This energy density holds for any magnetic field, as ½ε₀E² does for electric fields."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "12.14 Mutual inductance",
+   "goal": "Φ₂ = MI₁, e₂ = −M dI₁/dt",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.14 Mutual inductance",
+     "items": [
+      "Current I₁ in coil 1 sends flux through coil 2: **Φ₂₁ = M₂₁ I₁**. By symmetry M₂₁ = M₁₂ = M.",
+      "e₂ = −M dI₁/dt: M is the emf in one coil per unit rate of change of current in the other. Unit henry (= ohm second).",
+      "M = 1.5 H, current 0 → 10 A in 0.2 s: change of linkage **15 Wb**, emf **75 V**.",
+      "M = 10 mH, current 5 → 1 A in 0.2 s: e = 0.01 × 20 = **0.2 V**.",
+      "96 mV induced when the other current rises at 1.20 A/s: M = **80 mH**.",
+      "Long solenoid (N₁ turns, length l, area A) with N₂ turns round its middle: **M = μ₀N₁N₂A/l** (e.g. a wireless phone or toothbrush charger)."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Coefficient of coupling",
+   "goal": "M = K√(L₁L₂)",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Coefficient of coupling",
+     "items": [
+      "Only part of the flux of one coil reaches the other: **M = K√(L₁L₂)**, 0 ≤ K ≤ 1.",
+      "K = 1: perfect coupling (common iron core). K above 0.5: tight; below 0.5: loose. Radio coils: 0.001–0.05.",
+      "K is largest when the coils are coaxial and close; smallest when their axes are at right angles.",
+      "L₁ = 75 mH, L₂ = 55 mH, K = 0.75: M ≈ **48.2 mH**. M = 1.5 H with L₁ = 5 H, L₂ = 4 H: K ≈ **0.335**.",
+      "Transformer windings of 200 μH each with M = 4 μH: K = 4/200 = **2 %** of the flux links.",
+      "Heaters such as clothes dryers use counter-wound coils to keep M with the metal case small, for safety."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "12.15 Transformer",
+   "goal": "es/ep = Ns/Np",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — transformer",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"110\" y=\"30\" width=\"180\" height=\"140\" fill=\"#eee\" stroke=\"#555\" stroke-width=\"2\"/>\n<line x1=\"70\" y1=\"60\" x2=\"110\" y2=\"60\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"140\" x2=\"110\" y2=\"140\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<path d=\"M110 60 C90 66 90 74 110 80 C90 86 90 94 110 100 C90 106 90 114 110 120 C90 126 90 134 110 140\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<path d=\"M290 50 C310 55 310 61 290 66 C310 71 310 77 290 82 C310 87 310 93 290 98 C310 103 310 109 290 114 C310 119 310 125 290 130 C310 135 310 141 290 146 C310 151 310 157 290 150\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/>\n<line x1=\"290\" y1=\"50\" x2=\"330\" y2=\"50\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"290\" y1=\"150\" x2=\"330\" y2=\"150\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"20\" y=\"104\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">AC in</text><text x=\"340\" y=\"104\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">out</text><text x=\"60\" y=\"186\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">primary Np</text><text x=\"270\" y=\"186\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">secondary Ns</text>\n<text x=\"150\" y=\"20\" fill=\"#222\" font-size=\"11\">laminated soft iron core</text><text x=\"150\" y=\"104\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">es / ep = Ns / Np</text><text x=\"160\" y=\"124\" fill=\"#222\" font-size=\"11\">is / ip = Np / Ns</text></svg>",
+       "say": "Two coils are wound on one laminated soft iron core. Alternating current in the primary makes a changing flux that links the secondary. The voltage ratio equals the turns ratio."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "12.15 Transformer",
+     "items": [
+      "Works on **mutual induction**; only with AC (or changing current).",
+      "Same flux per turn Φ links both coils: ep = −Np dΦ/dt, es = −Ns dΦ/dt → **es/ep = Ns/Np** (turns ratio).",
+      "Ideal transformer: power in = power out → ep ip = es is → **is/ip = Np/Ns**.",
+      "**Step-up** (Ns > Np): voltage rises, current falls. **Step-down** (Ns < Np): voltage falls, current rises.",
+      "Core of laminated soft iron: high permeability, low hysteresis loss, laminations cut eddy currents.",
+      "Faraday’s law is also behind electric guitar pickups, hard drives, smart cards and microphones."
+     ]
+    }
+   ],
+   "n": 21
   },
   {
    "t": "step",
@@ -137,44 +538,69 @@
      ],
      "rows": [
       [
-       "Faraday",
+       "Flux",
+       "Φ = BA cos θ; linkage NΦ",
+       ""
+      ],
+      [
+       "Faraday–Lenz",
        "e = −N dΦ/dt",
-       "V"
+       ""
       ],
       [
-       "Motional",
-       "e = Blv",
-       "V"
+       "Sliding rod",
+       "e = Blv; F = B²l²v/R; P = B²l²v²/R",
+       ""
       ],
       [
-       "Rotating rod",
+       "Rotating rod / disc",
        "e = ½Bωl²",
-       "V"
+       ""
       ],
       [
-       "Self induction",
-       "e = −L dI/dt",
-       "V"
+       "Generator",
+       "e = NBAω sin ωt",
+       "e₀ = NBAω"
+      ],
+      [
+       "Self-inductance",
+       "NΦ = Li; e = −L di/dt",
+       ""
+      ],
+      [
+       "Solenoid / toroid",
+       "L = μ₀n²Al; L = μ₀N²r²/2R",
+       ""
       ],
       [
        "Energy",
-       "U = ½LI²",
-       "J"
+       "U = ½LI²; u = B²/2μ₀",
+       ""
       ],
       [
-       "Generator peak",
-       "e₀ = NBAω",
-       "V"
+       "Mutual inductance",
+       "Φ₂ = MI₁; e₂ = −M dI₁/dt",
+       "M = μ₀N₁N₂A/l"
+      ],
+      [
+       "Coupling",
+       "M = K√(L₁L₂)",
+       ""
+      ],
+      [
+       "Combinations",
+       "series L₁ + L₂; parallel 1/L = 1/L₁ + 1/L₂",
+       ""
       ],
       [
        "Transformer",
-       "Vs/Vp = Ns/Np",
+       "es/ep = Ns/Np = ip/is",
        ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 22
   },
   {
    "t": "step",
@@ -192,29 +618,54 @@
      ],
      "rows": [
       [
-       "emf from a flux change",
-       "flux changes from Φ₁ to Φ₂ in t",
-       "N ΔΦ/Δt"
+       "Average emf from flux change",
+       "N, A, ΔB, Δt",
+       "NAΔB/Δt"
       ],
       [
-       "Rod on rails",
-       "B, length, speed",
+       "Direction by Lenz",
+       "pole approaching or leaving",
+       "induced pole opposes"
+      ],
+      [
+       "Motional emf",
+       "l, v, B",
        "Blv"
       ],
       [
-       "Energy in a coil",
-       "L and I",
-       "½LI²"
+       "Rotating rod / disc",
+       "l, ω or f",
+       "½Bωl²"
       ],
       [
-       "Transformer turns / current",
-       "step up / step down",
-       "V ∝ N, I ∝ 1/N"
+       "Generator peak emf",
+       "N, B, A, ω",
+       "NBAω"
+      ],
+      [
+       "Self / mutual emf",
+       "L or M, di/dt",
+       "L di/dt, M di/dt"
+      ],
+      [
+       "Inductance of coils",
+       "turns, area, length",
+       "μ₀N²A/l"
+      ],
+      [
+       "Magnetic energy",
+       "L, I or B",
+       "½LI², B²/2μ₀"
+      ],
+      [
+       "Transformer",
+       "turns, voltage, current",
+       "ratios"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 23
   },
   {
    "t": "step",
@@ -231,21 +682,65 @@
      ],
      "rows": [
       [
-       "Flux in a 100-turn coil falls from 0.5 to 0.1 Wb in 0.2 s. emf?",
-       "e = 100 × 0.4/0.2 = 200 V."
+       "400 turns, 20 cm square, B 0 → 0.5 T in 0.8 s. emf?",
+       "**10 V**."
       ],
       [
-       "Rod 0.5 m moves at 4 m/s across 0.2 T. emf?",
-       "e = 0.2 × 0.5 × 4 = 0.4 V."
+       "Wire 20 m falling at 10 m/s across 0.5 × 10⁻⁴ T. emf?",
+       "**10 mV**."
       ],
       [
-       "L = 2 H, I = 3 A. Energy?",
-       "½ × 2 × 9 = 9 J."
+       "Wingspan 50 m, 400 m/s, B = 6 × 10⁻⁵ T. emf?",
+       "**1.2 V**."
+      ],
+      [
+       "Disc of 30 cm radius at 20 rev/s in 0.2 T. emf?",
+       "½BωR² ≈ **1.13 V**."
+      ],
+      [
+       "Search coil 2000 turns, 1.5 cm², out of 0.6 T in 0.2 s. emf?",
+       "**0.9 V**."
+      ],
+      [
+       "Armature side 10 cm at 4 cm radius, 1500 rpm, 0.5 T. emf?",
+       "**≈ 0.314 V**."
+      ],
+      [
+       "L = 10 mH, current 0 → 1 A in 0.1 s. emf?",
+       "**0.1 V**."
+      ],
+      [
+       "Solenoid N = 200, l = 20 cm, A = 5 cm². L, and emf at 60 A/s?",
+       "**0.126 mH**; **7.5 mV**."
+      ],
+      [
+       "Toroid N = 1200, r = 2 cm, R = 15 cm. L?",
+       "**≈ 2.41 mH**."
+      ],
+      [
+       "Energy in 20 mH at 1 A?",
+       "**10 mJ**."
+      ],
+      [
+       "M = 10 mH, current 5 → 1 A in 0.2 s. emf in the other coil?",
+       "**0.2 V**."
+      ],
+      [
+       "96 mV at 1.20 A/s. M?",
+       "**80 mH**."
+      ],
+      [
+       "L₁ = 75 mH, L₂ = 55 mH, K = 0.75. M?",
+       "**≈ 48.2 mH**."
+      ],
+      [
+       "Windings 200 μH each, M = 4 μH. Fraction of flux linked?",
+       "**2 %**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 24
   },
   {
    "t": "step",
@@ -274,7 +769,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 25
   },
   {
    "t": "step",
@@ -284,17 +779,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
+      "Sign in e = −dΦ/dt comes from? [Lenz law]",
+      "Lenz law is a form of? [conservation of energy]",
+      "emf of a rod sliding on rails? [Blv]",
+      "emf of a rod spinning about one end? [½Bωl²]",
+      "Generator emf is maximum when the coil plane is? [parallel to B]",
+      "Why is the starting current of a motor large? [no back emf yet]",
+      "Why are cores laminated? [to reduce eddy currents]",
       "Unit of inductance? [henry]",
-      "Law that gives the direction of induced current? [Lenz]",
-      "Step-up transformer 1:10 with 220 V in; output? [2200 V]",
-      "Why laminate a transformer core? [to cut eddy currents]",
-      "Current doubles in a coil; stored energy? [4 times]"
+      "Energy stored in an inductor? [½LI²]",
+      "Energy density of a magnetic field? [B²/2μ₀]",
+      "Maximum coupling coefficient? [1]",
+      "Step-up transformer current in the secondary? [less than primary]"
      ]
     }
    ],
-   "n": 9
+   "n": 26
   },
   {
    "t": "step",
@@ -306,14 +808,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "e = −N dΦ/dt; Lenz gives the direction.",
-      "e = Blv; ½Bωl² for a rotating rod.",
-      "U = ½LI².",
-      "Vs/Vp = Ns/Np = Ip/Is."
+      "Changing flux → emf; e = −N dΦ/dt.",
+      "Lenz: opposes the change; energy conservation.",
+      "Φ = BA cos θ; linkage NΦ.",
+      "Sliding rod Blv; rotating rod ½Bωl².",
+      "Generator e = NBAω sin ωt; commutator → DC.",
+      "Back emf grows with speed.",
+      "Pulled loop: work = heat = B²L²v²/R.",
+      "Eddy currents: braking, heating; laminations reduce them.",
+      "L = NΦ/i; solenoid μ₀n²Al; U = ½LI²; u = B²/2μ₀.",
+      "M = K√(L₁L₂); transformer es/ep = Ns/Np."
      ]
     }
    ],
-   "n": 10
+   "n": 27
   },
   {
    "t": "step",
@@ -325,26 +833,39 @@
      "t": "trick",
      "items": [
       [
-       "Lenz",
-       "the induced current always fights the change."
+       "Charge through a coil",
+       "q = NΔΦ/R — independent of how fast the flux changes."
       ],
       [
-       "Transformer",
-       "voltage up means current down by the same ratio."
+       "Reversal",
+       "reversing a field or current changes the flux by 2Φ."
+      ],
+      [
+       "Inductor energy vs capacitor",
+       "½LI² ↔ ½CV²; L like mass, C like 1/spring constant."
+      ],
+      [
+       "Induced E field",
+       "inside a circular region of radius s: E × 2πs = πs² dB/dt → E = (s/2) dB/dt."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 28
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Forgetting N in Faraday's law.",
-    "Thinking a transformer works on DC.",
-    "Writing ½LI (forgetting the square)."
+    "Saying a steady large flux induces an emf.",
+    "Thinking the induced current opposes the flux itself rather than its change.",
+    "Using Blv when v is along the rod or along B (emf zero).",
+    "Forgetting N in the flux linkage.",
+    "Taking generator emf maximum when the coil faces the field.",
+    "Adding inductances in parallel directly.",
+    "Using a transformer with steady DC.",
+    "Forgetting that reversal doubles the change of flux."
    ]
   }
  ]

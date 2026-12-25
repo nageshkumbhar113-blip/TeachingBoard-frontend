@@ -2,9 +2,9 @@
  "id": "cc12_green",
  "lesson": "Green Chemistry and Nanochemistry",
  "title": "Green Chemistry and Nanochemistry",
- "sub": "principles of green chemistry, atom economy, nanoscale, properties and uses of nanomaterials",
- "read_min": 20,
- "paper_q": "",
+ "sub": "green chemistry, sustainable development, twelve principles, atom economy, nanoscience, nanomaterials and their dimensions, properties at the nanoscale, top-down and bottom-up synthesis, sol–gel process, instruments, applications, advantages and risks",
+ "read_min": 45,
+ "paper_q": "about 1 question in the paper; per cent atom economy, principles of green chemistry, nanoscale, instruments and uses of nanoparticles are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Why green chemistry"
+       "h": "16.1–16.2 Green chemistry, sustainable development"
       },
       {
-       "h": "The principles: prevent waste, atom economy, safer solvents …"
+       "h": "16.3 Twelve principles"
       },
       {
-       "h": "Calculating % atom economy"
+       "h": "Atom economy"
       },
       {
-       "h": "Nanoscale and nanomaterials"
+       "h": "16.4 Role of green chemistry"
       },
       {
-       "h": "Properties that change at the nanoscale"
+       "h": "16.5 Nanochemistry; dimensions"
       },
       {
-       "h": "Uses and risks of nanomaterials"
+       "h": "16.6 Properties of nanoparticles"
+      },
+      {
+       "h": "16.7 Synthesis and study"
+      },
+      {
+       "h": "16.8 History"
+      },
+      {
+       "h": "16.9 Applications"
+      },
+      {
+       "h": "16.10 Advantages and risks"
       }
      ]
     }
@@ -64,12 +76,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Green chemistry**: designing products and processes that reduce or remove hazardous substances (term by Paul T. Anastas).",
-      "**Atom economy** = formula weight of the desired product ÷ sum of formula weights of all reactants × 100.",
-      "Addition reactions have 100% atom economy.",
-      "Safer solvents: water, supercritical CO₂ in place of CH₂Cl₂, CHCl₃, CCl₄.",
-      "**Nanoscale**: 1–100 nm (1 nm = 10⁻⁹ m).",
-      "Nanoparticles have a very large surface area for their volume."
+      "**Green chemistry**: design of chemical products and processes that reduce or remove hazardous substances.",
+      "**Sustainable development**: meets the needs of the present without harming the needs of future generations.",
+      "**Atom economy**: share of the reactant atoms that go into the useful product.",
+      "**Nanoscale**: 1 to 100 nm. 1 nm = 10⁻⁹ m.",
+      "**Nanomaterial**: material with at least one dimension between 1 and 100 nm.",
+      "**Nanoscience**: study of matter at the atomic and molecular scale. **Nanotechnology**: design and use of devices at this scale.",
+      "**Nanochemistry**: chemistry joined with nanoscience; making materials of nanosize.",
+      "**Sol**: colloidal solid particles in a liquid. **Gel**: rigid network with very small pores."
      ]
     }
    ],
@@ -77,21 +91,396 @@
   },
   {
    "t": "step",
-   "title": "Atom economy worked out",
-   "goal": "understand, then use",
+   "title": "16.1 Green chemistry",
+   "goal": "prevent, do not clean later",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Atom economy worked out",
+     "title": "16.1 Green chemistry",
      "items": [
-      "Butan-1-ol + NaBr + H₂SO₄ → 1-bromobutane + NaHSO₄ + H₂O.",
-      "Product 137; reactants 74 + 103 + 98 = 275.",
-      "% atom economy = 137/275 × 100 ≈ 49.8% — half the atoms are wasted."
+      "Idea and the 12 principles: **Paul T. Anastas**, called the father of green chemistry.",
+      "Aim: highest efficiency with the least harm to health and environment."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "16.3 Principles 1 to 6",
+   "goal": "one example each",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.3 Principles 1 to 6",
+     "items": [
+      "Benzene is carcinogenic and volatile. The glucose route was developed by Draths and Frost.",
+      "γ-BHC is called **gammexane or lindane**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "First six",
+     "head": [
+      "Principle",
+      "Example"
+     ],
+     "rows": [
+      [
+       "1. Prevent waste",
+       "bottom ash of power stations used for cement and bricks"
+      ],
+      [
+       "2. Atom economy",
+       "most atoms go into the product"
+      ],
+      [
+       "3. Less hazardous synthesis",
+       "DDT was replaced, as it harms living things"
+      ],
+      [
+       "4. Safer chemicals",
+       "**adipic acid from glucose** by enzymes, not from benzene"
+      ],
+      [
+       "5. Safer solvents",
+       "**water, supercritical CO₂** in place of CH₂Cl₂, CHCl₃, CCl₄"
+      ],
+      [
+       "6. Energy efficiency",
+       "room temperature, catalysts, microwave heating"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Principles 7 to 12",
+   "goal": "the other half",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Principles 7 to 12",
+     "items": [
+      "Catalysts to remember: Ni (hardening of oil), Fe–Mo (ammonia), Ziegler–Natta (HDP), V₂O₅ or Pt (SO₃), Co–Th (gasoline)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Next six",
+     "head": [
+      "Principle",
+      "Example"
+     ],
+     "rows": [
+      [
+       "7. Renewable feedstock",
+       "plant material in place of crude oil"
+      ],
+      [
+       "8. Reduce derivatives",
+       "avoid protecting groups and extra steps"
+      ],
+      [
+       "9. Catalysis",
+       "faster, more selective, less waste"
+      ],
+      [
+       "10. Design for degradation",
+       "biodegradable polymers and pesticides"
+      ],
+      [
+       "11. Real-time analysis",
+       "watch the process and stop pollution at the start"
+      ],
+      [
+       "12. Accident prevention",
+       "liquids and solids are safer than gases"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Atom economy",
+   "goal": "desired mass over all reactants",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Atom economy",
+     "items": [
+      "**% atom economy = (formula mass of desired product ÷ sum of formula masses of all reactants) × 100.** Use the coefficients of the equation.",
+      "C₄H₉OH + NaBr + H₂SO₄ → C₄H₉Br + NaHSO₄ + H₂O: 137/275 × 100 = **49.8%**.",
+      "By reaction type: **addition and rearrangement 100%**; substitution and elimination less.",
+      "It differs from **yield**: a reaction can have 100% yield and yet a poor atom economy."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "16.5 The nanoscale",
+   "goal": "1 to 100 nm",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — where the nanoscale lies",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"85\" x2=\"415\" y2=\"85\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"118\" y=\"72\" width=\"118\" height=\"26\" fill=\"#d5f5e3\" stroke=\"#1e8449\" stroke-width=\"2\"/><text x=\"177\" y=\"90\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"11\">NANOSCALE</text><line x1=\"59\" y1=\"76\" x2=\"59\" y2=\"94\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"59\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">atom</text><text x=\"59\" y=\"65\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">0.1</text><line x1=\"118\" y1=\"76\" x2=\"118\" y2=\"94\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"118\" y=\"112\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">1</text><line x1=\"140\" y1=\"76\" x2=\"140\" y2=\"94\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"140\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">DNA</text><text x=\"140\" y=\"65\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">2 to 12</text><line x1=\"236\" y1=\"76\" x2=\"236\" y2=\"94\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"236\" y=\"112\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">100</text><line x1=\"285\" y1=\"76\" x2=\"285\" y2=\"94\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"285\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">bacterium</text><text x=\"285\" y=\"65\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">1000</text><line x1=\"325\" y1=\"76\" x2=\"325\" y2=\"94\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"325\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">red blood cell</text><text x=\"325\" y=\"112\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">5000</text><line x1=\"390\" y1=\"76\" x2=\"390\" y2=\"94\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"390\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">hair</text><text x=\"390\" y=\"65\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">50000</text><text x=\"20\" y=\"24\" fill=\"#222\" font-size=\"11\">size in nm (the scale is only a sketch)</text><text x=\"177\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1 to 100 nm</text></svg>",
+       "say": "Atoms are smaller than the nanoscale. Bacteria and blood cells are larger than it."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "16.5 The nanoscale",
+     "items": [
+      "\"Nano\" is a Greek word for **dwarf**. 1 nm is one billionth of a metre.",
+      "DNA is 2 to 12 nm wide; a carbon nanotube is about 2 nm; a red blood cell is 2 to 5 μm."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Dimensions of nanomaterials",
+   "goal": "0, 1 and 2 dimensional",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — three kinds of nanomaterial",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"65\" cy=\"55\" r=\"14\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"70\" r=\"9\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"2\"/><circle cx=\"92\" cy=\"75\" r=\"10\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"2\"/><text x=\"65\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">0-D: nanoparticle</text><text x=\"65\" y=\"130\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">all 3 sides below 100 nm</text><line x1=\"165\" y1=\"80\" x2=\"265\" y2=\"40\" stroke=\"#1e6bd6\" stroke-width=\"8\"/><text x=\"215\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1-D: nanowire</text><text x=\"215\" y=\"130\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">2 sides below 100 nm</text><path d=\"M310 75 L340 45 H415 L385 75 Z\" fill=\"#a9dfbf\" stroke=\"#1e8449\" stroke-width=\"2\"/><text x=\"362\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2-D: thin film</text><text x=\"362\" y=\"130\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">1 side below 100 nm</text></svg>",
+       "say": "Count how many sides are in the nanoscale. Three for a particle, two for a wire, one for a film."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds",
+     "head": [
+      "Kind",
+      "Sides in nanoscale",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "0-D",
+       "3",
+       "nanoparticles, quantum dots, nanoshells"
+      ],
+      [
+       "1-D",
+       "2",
+       "nanowires, nanorods, nanotubes"
+      ],
+      [
+       "2-D",
+       "1",
+       "thin films, layers, coatings"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "16.6 Properties",
+   "goal": "size changes them",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — surface area of cut cubes",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"30\" y=\"35\" width=\"60\" height=\"60\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"30\" y1=\"35\" x2=\"30\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"30\" y1=\"35\" x2=\"90\" y2=\"35\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"30\" y1=\"35\" x2=\"51\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"90\" y1=\"35\" x2=\"111\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"30\" y1=\"35\" x2=\"90\" y2=\"35\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"90\" y1=\"35\" x2=\"90\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"90\" y1=\"35\" x2=\"90\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"30\" y1=\"95\" x2=\"90\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"90\" y1=\"35\" x2=\"111\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"90\" y1=\"95\" x2=\"111\" y2=\"74\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"51\" y1=\"14\" x2=\"111\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"111\" y1=\"14\" x2=\"111\" y2=\"74\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"68\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1 cube</text><text x=\"68\" y=\"136\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">area 6 m²</text><rect x=\"175\" y=\"35\" width=\"60\" height=\"60\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"175\" y1=\"35\" x2=\"175\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"175\" y1=\"35\" x2=\"235\" y2=\"35\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"175\" y1=\"35\" x2=\"196\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"235\" y1=\"35\" x2=\"256\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"175\" y1=\"35\" x2=\"235\" y2=\"35\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"235\" y1=\"35\" x2=\"235\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"205\" y1=\"35\" x2=\"205\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"175\" y1=\"65\" x2=\"235\" y2=\"65\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"205\" y1=\"35\" x2=\"226\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"235\" y1=\"65\" x2=\"256\" y2=\"44\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"185.5\" y1=\"24.5\" x2=\"245.5\" y2=\"24.5\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"245.5\" y1=\"24.5\" x2=\"245.5\" y2=\"84.5\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"235\" y1=\"35\" x2=\"235\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"175\" y1=\"95\" x2=\"235\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"235\" y1=\"35\" x2=\"256\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"235\" y1=\"95\" x2=\"256\" y2=\"74\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"196\" y1=\"14\" x2=\"256\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"256\" y1=\"14\" x2=\"256\" y2=\"74\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"213\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">8 cubes</text><text x=\"213\" y=\"136\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">area 12 m²</text><rect x=\"320\" y=\"35\" width=\"60\" height=\"60\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"320\" y1=\"35\" x2=\"320\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"320\" y1=\"35\" x2=\"380\" y2=\"35\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"320\" y1=\"35\" x2=\"341\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"380\" y1=\"35\" x2=\"401\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"320\" y1=\"35\" x2=\"380\" y2=\"35\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"380\" y1=\"35\" x2=\"380\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"340\" y1=\"35\" x2=\"340\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"320\" y1=\"55\" x2=\"380\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"340\" y1=\"35\" x2=\"361\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"380\" y1=\"55\" x2=\"401\" y2=\"34\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"327\" y1=\"28\" x2=\"387\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"387\" y1=\"28\" x2=\"387\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"360\" y1=\"35\" x2=\"360\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"320\" y1=\"75\" x2=\"380\" y2=\"75\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"360\" y1=\"35\" x2=\"381\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"380\" y1=\"75\" x2=\"401\" y2=\"54\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"334\" y1=\"21\" x2=\"394\" y2=\"21\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"394\" y1=\"21\" x2=\"394\" y2=\"81\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"380\" y1=\"35\" x2=\"380\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"320\" y1=\"95\" x2=\"380\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"380\" y1=\"35\" x2=\"401\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"380\" y1=\"95\" x2=\"401\" y2=\"74\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"341\" y1=\"14\" x2=\"401\" y2=\"14\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"401\" y1=\"14\" x2=\"401\" y2=\"74\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"358\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">27 cubes</text><text x=\"358\" y=\"136\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">area 18 m²</text><text x=\"215\" y=\"155\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">the total volume stays 1 m³</text></svg>",
+       "say": "When one cube is cut into smaller cubes, the volume is the same but the surface area grows."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "16.6 Properties",
+     "items": [
+      "**Surface area**: side cut into n parts → area becomes **n times**. More sites, faster reactions.",
+      "**Colour**: gold is yellow in bulk, but red as nanoparticles.",
+      "**Catalysis**: Pd and Pt for hydrogenation; TiO₂ and ZnO in photocatalysis. Bulk gold is inactive, nanogold is a good catalyst.",
+      "**Melting point falls**: sodium cluster of 1000 atoms 288 K, 10000 atoms 303 K, bulk 371 K.",
+      "**Hardness**: Cu and Pd clusters of 5 to 7 nm can be up to 500% harder.",
+      "**Conductivity**: a carbon nanotube can be a conductor or a semiconductor."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "16.7 Synthesis",
+   "goal": "top-down, bottom-up, sol–gel",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — making nanoparticles",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"8\" y=\"20\" width=\"88\" height=\"34\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"52\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">M–OR + water</text><line x1=\"96\" y1=\"37\" x2=\"118\" y2=\"37\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"121\" y=\"20\" width=\"78\" height=\"34\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"160\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">sol: M–OH</text><line x1=\"199\" y1=\"37\" x2=\"221\" y2=\"37\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"224\" y=\"20\" width=\"92\" height=\"34\" fill=\"#e9f7ef\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"270\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">gel: M–O–M</text><line x1=\"316\" y1=\"37\" x2=\"338\" y2=\"37\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"341\" y=\"20\" width=\"82\" height=\"34\" fill=\"#fdebd0\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"382\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">dry and heat</text><text x=\"52\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">hydrolysis</text><text x=\"270\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">polycondensation</text><text x=\"382\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">up to 800 °C</text><text x=\"215\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">sol–gel process (bottom-up)</text><rect x=\"30\" y=\"118\" width=\"46\" height=\"46\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"84\" y1=\"141\" x2=\"120\" y2=\"141\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"130\" y=\"128\" width=\"9\" height=\"9\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"144\" y=\"128\" width=\"9\" height=\"9\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"158\" y=\"128\" width=\"9\" height=\"9\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"130\" y=\"142\" width=\"9\" height=\"9\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"144\" y=\"142\" width=\"9\" height=\"9\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"158\" y=\"142\" width=\"9\" height=\"9\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"100\" y=\"180\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">top-down: break the bulk</text><circle cx=\"250\" cy=\"130\" r=\"4\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"2\"/><circle cx=\"265\" cy=\"130\" r=\"4\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"2\"/><circle cx=\"280\" cy=\"130\" r=\"4\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"148\" r=\"4\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"2\"/><circle cx=\"265\" cy=\"148\" r=\"4\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"2\"/><circle cx=\"280\" cy=\"148\" r=\"4\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"2\"/><line x1=\"296\" y1=\"141\" x2=\"332\" y2=\"141\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><circle cx=\"358\" cy=\"141\" r=\"14\" fill=\"#f5b041\" stroke=\"#a04000\" stroke-width=\"2\"/><text x=\"310\" y=\"180\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">bottom-up: join atoms</text></svg>",
+       "say": "The metal alkoxide first reacts with water and gives a sol. The sol joins into a gel. The gel is dried and heated."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "16.7 Synthesis",
+     "items": [
+      "**Top-down**: break the bulk solid. **Bottom-up**: build from atoms and molecules, such as colloidal dispersion.",
+      "Sol–gel: **M–OR + H₂O → M–OH + ROH**, then **M–OH + RO–M → M–O–M + ROH**.",
+      "Order: hydrolysis, gelation, ageing, drying, dehydration by heat. It is used for **oxides**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "16.7.3 Instruments",
+   "goal": "which one tells what",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Tools",
+     "head": [
+      "Technique",
+      "Tells"
+     ],
+     "rows": [
+      [
+       "UV–visible spectroscopy",
+       "first sign that nanoparticles have formed"
+      ],
+      [
+       "**XRD** (X-ray diffraction)",
+       "particle size, crystal structure"
+      ],
+      [
+       "**SEM** (scanning electron microscope)",
+       "structure of the **surface**"
+      ],
+      [
+       "**TEM** (transmission electron microscope)",
+       "particle size"
+      ],
+      [
+       "**FTIR** (Fourier transform infrared)",
+       "**functional groups**, binding"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "16.8 History",
+   "goal": "old uses, new names",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.8 History",
+     "items": [
+      "Ruby red glass of old paintings has gold and silver nanoparticles.",
+      "**Carbon black** in tyres makes them last longer.",
+      "The word \"nanotechnology\": **Norio Taniguchi**, 1974. Scanning tunnelling microscope, about 1980; then fullerenes and carbon nanotubes.",
+      "Richard Feynman spoke of the idea in 1959."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "16.9 Applications",
+   "goal": "match",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.9 Applications",
+     "items": [
+      "Lotus leaves are superhydrophobic: water rolls off and takes the dirt along."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Uses",
+     "head": [
+      "Material",
+      "Use"
+     ],
+     "rows": [
+      [
+       "ZnO and TiO₂",
+       "sunscreen; stop UV rays"
+      ],
+      [
+       "Silver",
+       "water purifiers; kills E. coli"
+      ],
+      [
+       "Carbon black",
+       "tyres"
+      ],
+      [
+       "Fumed silica",
+       "silicone rubber, coatings, adhesives"
+      ],
+      [
+       "Magnetic layers",
+       "MRAM memory"
+      ],
+      [
+       "Water-repelling coats",
+       "self-cleaning glass: the **lotus** effect"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "16.10 Advantages and risks",
+   "goal": "both sides",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.10 Advantages and risks",
+     "items": [
+      "Good: faster electronics, cheaper solar power, smart medicines.",
+      "Risk: **nanopollution**. Inhaled particles settle in the **lungs**. Harm depends on size, shape and composition."
+     ]
+    }
+   ],
+   "n": 14
   },
   {
    "t": "step",
@@ -109,19 +498,34 @@
      ],
      "rows": [
       [
-       "% atom economy",
-       "(FW of desired product / Σ FW of reactants) × 100",
+       "Atom economy",
+       "(mass of desired product/total mass of reactants) × 100",
        "%"
       ],
       [
-       "Nanoscale",
-       "1–100 nm",
-       "nm"
+       "Nanometre",
+       "1 nm = 10⁻⁹ m = 10⁻⁷ cm = 10 Å",
+       ""
+      ],
+      [
+       "Cube cut into n³ parts",
+       "area = n × first area",
+       ""
+      ],
+      [
+       "Surface to volume, cube",
+       "6/a",
+       "a = side"
+      ],
+      [
+       "Surface to volume, sphere",
+       "3/r",
+       ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 15
   },
   {
    "t": "step",
@@ -139,24 +543,39 @@
      ],
      "rows": [
       [
-       "% atom economy",
-       "equation with formula weights",
-       "product ÷ all reactants"
+       "Per cent atom economy",
+       "equation",
+       "formula masses with coefficients"
       ],
       [
-       "Green principle",
-       "safer solvent, prevent waste",
-       "match the principle"
+       "Which principle",
+       "example",
+       "recall the table"
       ],
       [
-       "Nanoscale facts",
-       "size range",
-       "1–100 nm"
+       "Dimension of nanomaterial",
+       "wire, film, particle",
+       "count sides below 100 nm"
+      ],
+      [
+       "Instrument",
+       "information",
+       "SEM surface; FTIR groups"
+      ],
+      [
+       "Surface area",
+       "cube cut",
+       "n times"
+      ],
+      [
+       "Use",
+       "nanoparticle",
+       "ZnO, Ag, carbon black"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 16
   },
   {
    "t": "step",
@@ -173,21 +592,69 @@
      ],
      "rows": [
       [
-       "CaCO₃ → CaO + CO₂, CaO wanted?",
-       "56/100 = 56%."
+       "Atom economy for C₄H₉OH + NaBr + H₂SO₄ → C₄H₉Br + …?",
+       "74 + 103 + 98 = 275; 137/275 = **49.8%**."
       ],
       [
-       "Ethene + H₂ → ethane?",
-       "100%."
+       "Atom economy of C₂H₄ + H₂ → C₂H₆?",
+       "all atoms used → **100%**."
       ],
       [
-       "Size of the nanoscale?",
-       "1–100 nm."
+       "Atom economy for CH₄ in CH₃COONa + NaOH → CH₄ + Na₂CO₃?",
+       "16/(82 + 40) = **13.1%**."
+      ],
+      [
+       "Atom economy for ethene from C₂H₅OH → C₂H₄ + H₂O?",
+       "28/46 = **60.9%**."
+      ],
+      [
+       "Atom economy for iron in Fe₂O₃ + 3CO → 2Fe + 3CO₂?",
+       "112/(160 + 84) = **45.9%**."
+      ],
+      [
+       "Atom economy for C₂H₅Cl from C₂H₆ + Cl₂?",
+       "64.5/(30 + 71) = **63.9%**."
+      ],
+      [
+       "A cube of side 1 cm is cut into cubes of side 1 nm. Total area?",
+       "n = 10⁷; 6 cm² × 10⁷ = 6 × 10⁷ cm² = **6000 m²**."
+      ],
+      [
+       "Surface to volume ratio of a cube of side 10 nm?",
+       "6/10 = **0.6 nm⁻¹**."
+      ],
+      [
+       "A particle of diameter 50 nm. Express it in metres and in Å.",
+       "**5 × 10⁻⁸ m; 500 Å**."
+      ],
+      [
+       "How many gold atoms of diameter 0.29 nm fit in a line of 29 nm?",
+       "29/0.29 = **100**."
+      ],
+      [
+       "Which tool shows the surface structure of a material?",
+       "**SEM**."
+      ],
+      [
+       "FTIR gives which information?",
+       "**Functional groups** by absorption."
+      ],
+      [
+       "Nanorod: how many dimensions are in the nanoscale?",
+       "**Two**, so it is 1-D."
+      ],
+      [
+       "Using water in place of CCl₄ follows which principle?",
+       "**Safer solvents**, the fifth."
+      ],
+      [
+       "Avoiding protection and deprotection steps follows which principle?",
+       "**Reduce derivatives**, the eighth."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 17
   },
   {
    "t": "step",
@@ -215,7 +682,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 18
   },
   {
    "t": "step",
@@ -225,16 +692,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Who coined green chemistry? [Paul T. Anastas]",
-      "Atom economy of an addition reaction? [100%]",
-      "A green solvent? [water or supercritical CO₂]",
-      "1 nm in metres? [10⁻⁹ m]"
+      "Who gave the 12 principles of green chemistry? [Paul T. Anastas]",
+      "Number of principles? [12]",
+      "Atom economy of any addition reaction? [100%]",
+      "Green starting material for adipic acid? [glucose]",
+      "A green solvent besides water? [supercritical CO₂]",
+      "Common name of γ-BHC? [lindane or gammexane]",
+      "Range of the nanoscale? [1 to 100 nm]",
+      "1 nm in metres? [10⁻⁹ m]",
+      "Thin film is which type? [2-D]",
+      "Colour of gold nanoparticles? [red]",
+      "Does the melting point rise or fall at nanosize? [falls]",
+      "Building from atoms is called? [bottom-up]",
+      "First step of the sol–gel process? [hydrolysis]",
+      "Nanomaterials in sunscreen? [ZnO and TiO₂]",
+      "Nanoparticles in water purifiers? [silver]",
+      "Nanomaterial in tyres? [carbon black]",
+      "Plant that shows self-cleaning? [lotus]"
      ]
     }
    ],
-   "n": 8
+   "n": 19
   },
   {
    "t": "step",
@@ -246,13 +726,22 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "% AE = product/all reactants × 100.",
-      "Additions 100%.",
-      "Nanoscale 1–100 nm."
+      "Green chemistry: prevent waste and hazard.",
+      "Atom economy = product/all reactants × 100.",
+      "Addition: 100%.",
+      "Adipic acid from glucose; water or CO₂ as solvent.",
+      "1 to 100 nm; nano = dwarf.",
+      "0-D particle, 1-D wire, 2-D film.",
+      "Smaller size: more surface, lower m.p., new colour.",
+      "Top-down breaks; bottom-up builds.",
+      "Sol–gel: hydrolysis, gel, ageing, drying, heating.",
+      "XRD structure, SEM surface, TEM size, FTIR groups.",
+      "ZnO, TiO₂ sunscreen; Ag water; carbon black tyres.",
+      "Risk: lungs, nanopollution."
      ]
     }
    ],
-   "n": 9
+   "n": 20
   },
   {
    "t": "step",
@@ -264,21 +753,39 @@
      "t": "trick",
      "items": [
       [
-       "Reactants",
-       "add every reactant, even the reagents."
+       "One product",
+       "if the equation has a single product, atom economy is 100%."
+      ],
+      [
+       "Reactant sum",
+       "add the products if easier; both sides have the same mass."
+      ],
+      [
+       "D number",
+       "D number = 3 − number of sides in the nanoscale."
+      ],
+      [
+       "SEM or TEM",
+       "S for surface, T for through: size of particles."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 21
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Dividing by the products in place of the reactants.",
-    "Confusing yield with atom economy."
+    "Using only one reactant in the atom economy.",
+    "Forgetting coefficients in the equation.",
+    "Mixing atom economy with per cent yield.",
+    "Calling a nanowire 2-D because two sides are small.",
+    "Writing 1 nm = 10⁻⁷ m.",
+    "Saying the melting point rises at nanosize.",
+    "Taking volume as larger after cutting; only the area grows.",
+    "Crediting the word \"nanotechnology\" to Anastas."
    ]
   }
  ]

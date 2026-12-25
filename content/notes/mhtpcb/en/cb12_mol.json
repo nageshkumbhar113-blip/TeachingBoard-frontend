@@ -1052,6 +1052,95 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "How long is the core DNA of a nucleosome?",
+       "o": [
+        "126 base pairs",
+        "146 base pairs",
+        "176 base pairs",
+        "200 base pairs"
+       ],
+       "k": 1,
+       "steps": [
+        "146 bp wind round the histone octamer.",
+        "With the linker DNA the unit is about 200 bp."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "GGA codes for glycine in a bacterium. For what does it code in a eukaryotic cell?",
+       "o": [
+        "leucine",
+        "valine",
+        "glycine",
+        "alanine"
+       ],
+       "k": 2,
+       "steps": [
+        "The genetic code is universal.",
+        "One codon means the same amino acid in nearly all organisms."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which kind of mutation causes sickle cell anaemia?",
+       "o": [
+        "inversion",
+        "duplication",
+        "frame-shift",
+        "point"
+       ],
+       "k": 3,
+       "steps": [
+        "One base changes: GAG becomes GUG in mRNA.",
+        "Glutamic acid is replaced by valine. A change of one base is a point mutation."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "The DNA between two nucleosomes is called",
+       "o": [
+        "cDNA",
+        "tandem repeats",
+        "linker DNA",
+        "recombination nodule"
+       ],
+       "k": 2,
+       "steps": [
+        "It links two beads of the string.",
+        "Histone H1 is attached to it."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "A codon of mRNA and the anticodon of its tRNA are",
+       "o": [
+        "triplets of the same nucleotides",
+        "triplets of complementary nucleotides",
+        "two complementary bases",
+        "two similar nucleotides"
+       ],
+       "k": 1,
+       "steps": [
+        "Both have three bases.",
+        "They pair by the A–U and G–C rule, so they are complementary."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -1075,7 +1164,7 @@
      ]
     }
    ],
-   "n": 26
+   "n": 27
   },
   {
    "t": "step",
@@ -1099,7 +1188,7 @@
      ]
     }
    ],
-   "n": 27
+   "n": 28
   },
   {
    "t": "step",
@@ -1130,7 +1219,7 @@
     }
    ],
    "quick": 1,
-   "n": 28
+   "n": 29
   },
   {
    "t": "trap",

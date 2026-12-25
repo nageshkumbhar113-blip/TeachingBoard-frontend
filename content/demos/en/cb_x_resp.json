@@ -1,0 +1,104 @@
+{
+ "kind": "cb_x_resp",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Respiration and energy transfer (Std XI): glycolysis, Krebs cycle, ETS, ATP count, RQ, fermentation",
+   "goal": "38 ATP per glucose (textbook). RQ = CO₂ ÷ O₂: sugar 1, fat 0.7, protein 0.9, acids > 1.",
+   "demo": {
+    "title": "Solved example",
+    "q": "2C₅₁H₉₈O₆ + 145O₂ → 102CO₂ + 98H₂O. The respiratory quotient (RQ) of tripalmitin (a fat) is",
+    "opts": {
+     "A": "0.7",
+     "B": "1",
+     "C": "0",
+     "D": "1.42"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Glucose is broken step by step: glycolysis (cytoplasm) → link reaction → Krebs cycle (matrix) → ETS (inner membrane), making ATP."
+      ],
+      "again": "38 ATP per glucose (textbook). RQ = CO₂ ÷ O₂: sugar 1, fat 0.7, protein 0.9, acids > 1."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "RQ = volume of CO₂ given out ÷ volume of O₂ taken in."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "102 ÷ 145 = 0.7."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 0.7.",
+    "trap": "Writing RQ as O₂ ÷ CO₂.",
+    "tip": "For RQ, read the coefficients of CO₂ and O₂ from the equation and divide."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "38 ATP per glucose (textbook). RQ = CO₂ ÷ O₂: sugar 1, fat 0.7, protein 0.9, acids > 1.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "C₄H₆O₅ + 3O₂ → 4CO₂ + 3H₂O. The respiratory quotient (RQ) of malic acid is",
+    "opts": {
+     "A": "0",
+     "B": "1.33",
+     "C": "1.63",
+     "D": "0.75"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "RQ = volume of CO₂ given out ÷ volume of O₂ taken in."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "4 ÷ 3 = 1.33."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 1.33.",
+    "trap": "Writing RQ as O₂ ÷ CO₂."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "38 ATP per glucose (textbook). RQ = CO₂ ÷ O₂: sugar 1, fat 0.7, protein 0.9, acids > 1.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "2(COOH)₂ + O₂ → 4CO₂ + 2H₂O. The respiratory quotient (RQ) of oxalic acid is",
+    "opts": {
+     "A": "4",
+     "B": "0.25",
+     "C": "4.3",
+     "D": "0"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "RQ = volume of CO₂ given out ÷ volume of O₂ taken in."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "4 ÷ 1 = 4."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, 4.",
+    "trap": "Writing RQ as O₂ ÷ CO₂."
+   }
+  }
+ ]
+}

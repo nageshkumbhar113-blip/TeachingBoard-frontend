@@ -1,0 +1,104 @@
+{
+ "kind": "cb_circ_num",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Respiration and circulation numbers: cardiac output, pulse pressure, lung volumes, cardiac cycle",
+   "goal": "CO = SV × HR (70 × 72 ≈ 5 L/min). Pulse pressure = 120 − 80 = 40. VC = TV + IRV + ERV.",
+   "demo": {
+    "title": "Solved example",
+    "q": "If the heart beats 120 times a minute, the duration of one cardiac cycle is",
+    "opts": {
+     "A": "1 s",
+     "B": "2 s",
+     "C": "0.5 s",
+     "D": "0.25 s"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The heart pumps a stroke volume each beat; the lungs hold volumes that add up to capacities."
+      ],
+      "again": "CO = SV × HR (70 × 72 ≈ 5 L/min). Pulse pressure = 120 − 80 = 40. VC = TV + IRV + ERV."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "One cycle = 60 s ÷ beats per minute."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "60 ÷ 120 = 0.5 s (0.8 s at 72 per minute)."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 0.5 s.",
+    "trap": "Adding residual volume to vital capacity — RV cannot be breathed out.",
+    "tip": "Write the formula, put the numbers; the wrong options are the sum, the average or ÷ 60."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "CO = SV × HR (70 × 72 ≈ 5 L/min). Pulse pressure = 120 − 80 = 40. VC = TV + IRV + ERV.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "If the heart beats 75 times a minute, the duration of one cardiac cycle is",
+    "opts": {
+     "A": "0.4 s",
+     "B": "0.8 s",
+     "C": "1.25 s",
+     "D": "1.6 s"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "One cycle = 60 s ÷ beats per minute."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "60 ÷ 75 = 0.8 s (0.8 s at 72 per minute)."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 0.8 s.",
+    "trap": "Adding residual volume to vital capacity — RV cannot be breathed out."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "CO = SV × HR (70 × 72 ≈ 5 L/min). Pulse pressure = 120 − 80 = 40. VC = TV + IRV + ERV.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "The stroke volume of a person is 75 ml and the heart rate is 72 beats per minute. The cardiac output is",
+    "opts": {
+     "A": "147 ml per minute",
+     "B": "90 ml per minute",
+     "C": "10800 ml per minute",
+     "D": "5400 ml per minute"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "Cardiac output = stroke volume × heart rate."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "75 × 72 = 5400 ml/min (about 5.4 L)."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 5400 ml per minute.",
+    "trap": "Adding residual volume to vital capacity — RV cannot be breathed out."
+   }
+  }
+ ]
+}

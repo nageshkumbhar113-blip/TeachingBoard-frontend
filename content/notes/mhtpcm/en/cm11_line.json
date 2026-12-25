@@ -2,9 +2,9 @@
  "id": "cm11_line",
  "lesson": "Straight Line (Std XI)",
  "title": "Straight Line (Std XI)",
- "sub": "slope, forms of the equation of a line, angle between lines, distance formulas",
- "read_min": 20,
- "paper_q": "",
+ "sub": "locus, shift of origin, slope, forms of the equation of a line, angle between lines, distances, foot of the perpendicular, image, family of lines, centres of a triangle",
+ "read_min": 60,
+ "paper_q": "about 1 to 2 questions in the paper; slope and intercepts, angle between lines, distance, family of lines, foot of the perpendicular and centres of a triangle are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,19 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Slope and inclination"
+       "h": "5.1 Locus and its equation"
       },
       {
-       "h": "Forms: slope-point, two-point, slope-intercept, intercept, normal"
+       "h": "Shift of origin"
       },
       {
-       "h": "General form ax + by + c = 0"
+       "h": "5.2 Inclination and slope"
       },
       {
-       "h": "Angle between two lines; parallel and perpendicular"
+       "h": "Parallel, perpendicular, angle"
       },
       {
-       "h": "Distance of a point from a line; between parallel lines"
+       "h": "5.3 Forms of the equation"
+      },
+      {
+       "h": "5.4 General form"
+      },
+      {
+       "h": "Distance of a point; parallel lines"
+      },
+      {
+       "h": "Foot of perpendicular, image"
+      },
+      {
+       "h": "Family of lines u + kv = 0"
+      },
+      {
+       "h": "Centres of a triangle"
       }
      ]
     }
@@ -61,12 +76,13 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "Slope m = tan θ = (y₂ − y₁)/(x₂ − x₁).",
-      "Line ax + by + c = 0 has slope −a/b.",
-      "Parallel: m₁ = m₂; perpendicular: m₁m₂ = −1.",
-      "tan θ = |(m₁ − m₂)/(1 + m₁m₂)|.",
-      "Distance of (x₁, y₁) from ax + by + c = 0: |ax₁ + by₁ + c|/√(a² + b²).",
-      "Distance between parallel lines: |c₁ − c₂|/√(a² + b²)."
+      "**Locus**: the set of all points that satisfy a given geometrical condition.",
+      "**Equation of a locus**: satisfied by every point of the locus and by no other point.",
+      "**Inclination θ**: the anticlockwise angle from the positive X-axis to the line, 0° ≤ θ < 180°.",
+      "**Slope**: m = tan θ. A vertical line has no slope.",
+      "**X-intercept**: a, if the line meets the X-axis at (a, 0). **Y-intercept**: b, if it meets the Y-axis at (0, b).",
+      "**Family of lines**: all lines with one common property, such as passing through a fixed point.",
+      "**Concurrent lines**: three or more lines through one point."
      ]
     }
    ],
@@ -74,42 +90,472 @@
   },
   {
    "t": "step",
-   "title": "Forms of the line",
-   "goal": "understand, then use",
+   "title": "Locus and its equation",
+   "goal": "Turn a condition into an equation",
    "min": 3,
    "blocks": [
     {
-     "t": "table",
-     "title": "Equations of a line",
-     "head": [
-      "Form",
-      "Equation"
-     ],
-     "rows": [
-      [
-       "Slope-point",
-       "y − y₁ = m(x − x₁)"
-      ],
-      [
-       "Two-point",
-       "(y − y₁)/(y₂ − y₁) = (x − x₁)/(x₂ − x₁)"
-      ],
-      [
-       "Slope-intercept",
-       "y = mx + c"
-      ],
-      [
-       "Intercept",
-       "x/a + y/b = 1"
-      ],
-      [
-       "Normal",
-       "x cos α + y sin α = p"
-      ]
+     "t": "points",
+     "title": "Locus and its equation",
+     "items": [
+      "Method: take P(x, y) as any point of the locus. Write the condition as distances or slopes. Then simplify.",
+      "Example: PA = PB with A(1, 3) and B(2, 1). Then (x − 1)² + (y − 3)² = (x − 2)² + (y − 1)², which gives **2x − 4y + 5 = 0**. It is the perpendicular bisector of AB.",
+      "Example: OP = 4 gives x² + y² = 16, a circle.",
+      "Example: PA² − PB² = 13 with A(2, 4), B(5, 8) gives 6x + 8y = 82, that is 3x + 4y = 41, a line.",
+      "Angle APB = 90° gives the circle on AB as diameter, without A and B."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Shift of origin",
+   "goal": "Old = new + shift",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Shift of origin",
+     "items": [
+      "Move the origin to (h, k) without turning the axes. Then **x = X + h and y = Y + k**, where (X, Y) are the new coordinates.",
+      "Example: shift to (3, 2). The point (4, 6) becomes (1, 4), and (2, −5) becomes (−1, −7).",
+      "For an equation, replace x by X + h and y by Y + k.",
+      "Example: xy − 2x − 2y + 4 = 0 is (x − 2)(y − 2) = 0. After a shift to (2, 2) it becomes XY = 0.",
+      "Lengths, areas, angles and slopes do not change. The coordinates do."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Inclination and slope",
+   "goal": "How steep is the line?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "The sign of the slope",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"25\" y1=\"150\" x2=\"194\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"90\" y1=\"189\" x2=\"90\" y2=\"20\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"190\" y=\"165\" fill=\"#222\" font-size=\"12\">X</text><text x=\"97\" y=\"30\" fill=\"#222\" font-size=\"12\">Y</text><line x1=\"38\" y1=\"181.2\" x2=\"168\" y2=\"33\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M89.3 150 A24 24 0 0 0 81 131.9\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"93.3\" y=\"142\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">θ</text><text x=\"126.4\" y=\"131.8\" fill=\"#222\" font-size=\"12\">m = tan θ > 0</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"265\" y1=\"150\" x2=\"418.4\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"330\" y1=\"189\" x2=\"330\" y2=\"20\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"414.4\" y=\"165\" fill=\"#222\" font-size=\"12\">X</text><text x=\"337\" y=\"30\" fill=\"#222\" font-size=\"12\">Y</text><line x1=\"283.2\" y1=\"40.8\" x2=\"397.6\" y2=\"178.6\" stroke=\"#1e8449\" stroke-width=\"3\"/><path d=\"M393.9 150 A20 20 0 0 0 361 134.7\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"381.9\" y=\"128\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">θ</text><text x=\"353.4\" y=\"66.8\" fill=\"#222\" font-size=\"12\">m < 0</text></svg>",
+       "say": "A line that rises to the right has an acute inclination and a positive slope. A falling line has an obtuse inclination and a negative slope."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Inclination and slope",
+     "items": [
+      "Through two points: **m = (y₂ − y₁)/(x₂ − x₁)**, x₁ ≠ x₂.",
+      "Three points A, B, C are collinear if slope AB = slope BC.",
+      "Example: P(k, −1), Q(2, 1), R(4, 5) are collinear. Slope QR = 2, so 2/(2 − k) = 2 and k = 1.",
+      "A line that makes 45° with the positive Y-axis, measured anticlockwise, has inclination 135° and slope −1."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Slopes to remember",
+     "head": [
+      "Inclination",
+      "Slope"
+     ],
+     "rows": [
+      [
+       "0° (parallel to the X-axis)",
+       "0"
+      ],
+      [
+       "30°, 45°, 60°",
+       "1/√3, 1, √3"
+      ],
+      [
+       "90° (parallel to the Y-axis)",
+       "not defined"
+      ],
+      [
+       "120°, 135°, 150°",
+       "−√3, −1, −1/√3"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Parallel, perpendicular and angle between lines",
+   "goal": "Compare two slopes",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Parallel, perpendicular and angle between lines",
+     "items": [
+      "Parallel: **m₁ = m₂**. Perpendicular: **m₁m₂ = −1**, when neither line is vertical.",
+      "Acute angle: **tan θ = |(m₁ − m₂)/(1 + m₁m₂)|**. It comes from tan(A − B), with the two inclinations.",
+      "Example: slopes 3 and −2. tan θ = |5/(1 − 6)| = 1, so θ = 45°.",
+      "Example: one slope is ½ and the angle is 45°. Then (m − ½)/(1 + m/2) = ±1, so m = 3 or m = −1/3. There are always two answers.",
+      "If one line is vertical, use inclinations. The angle with a line of inclination θ is |90° − θ|."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Forms of the equation",
+   "goal": "Choose the form that fits the data",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Intercepts and the normal",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"21.4\" y1=\"165\" x2=\"215.8\" y2=\"165\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"70\" y1=\"197.4\" x2=\"70\" y2=\"19.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"211.8\" y=\"180\" fill=\"#222\" font-size=\"12\">X</text><text x=\"77\" y=\"29.2\" fill=\"#222\" font-size=\"12\">Y</text><line x1=\"48.4\" y1=\"35.4\" x2=\"199.6\" y2=\"181.2\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"70\" cy=\"56.2\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"182.9\" cy=\"165\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"78\" y=\"52.2\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">B(0, b)</text><text x=\"178.9\" y=\"197\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A(a, 0)</text><line x1=\"70\" y1=\"165\" x2=\"124.3\" y2=\"108.6\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"124.3\" cy=\"108.6\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"131.3\" y=\"103.6\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">N</text><text x=\"86.3\" y=\"134\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">p</text><path d=\"M96 165 A26 26 0 0 0 88.1 146.3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"101\" y=\"156\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">α</text><text x=\"235\" y=\"45\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">same line, two forms</text><text x=\"235\" y=\"72\" fill=\"#222\" font-size=\"13\">intercepts: x/a + y/b = 1</text><text x=\"235\" y=\"97\" fill=\"#222\" font-size=\"13\">normal: x cos α + y sin α = p</text><text x=\"235\" y=\"125\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">p = ON, the perpendicular</text><text x=\"235\" y=\"142\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">from the origin, p > 0</text></svg>",
+       "say": "The intercept form uses the points where the line cuts the axes. The normal form uses the perpendicular from the origin."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Forms of the equation",
+     "items": [
+      "With slope m and X-intercept d: y = m(x − d).",
+      "If P(a, b) is the midpoint of the part between the axes, the intercepts are 2a and 2b. So the line is **x/a + y/b = 2**.",
+      "Triangle with the axes: area = ½|ab|, where a and b are the intercepts.",
+      "If N(p, q) is the foot of the perpendicular from the origin, the line is px + qy = p² + q².",
+      "Example: N(3, −4) gives 3x − 4y = 25."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Equations of a line",
+     "head": [
+      "Given",
+      "Equation"
+     ],
+     "rows": [
+      [
+       "slope m, point (x₁, y₁)",
+       "y − y₁ = m(x − x₁)"
+      ],
+      [
+       "slope m, Y-intercept c",
+       "y = mx + c"
+      ],
+      [
+       "two points",
+       "(y − y₁)/(y₂ − y₁) = (x − x₁)/(x₂ − x₁)"
+      ],
+      [
+       "intercepts a and b",
+       "x/a + y/b = 1"
+      ],
+      [
+       "p and the angle α of the normal",
+       "x cos α + y sin α = p"
+      ],
+      [
+       "parallel to the axes",
+       "y = k or x = k"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Lines with equal or opposite intercepts",
+   "goal": "Do not lose the line through the origin",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Lines with equal or opposite intercepts",
+     "items": [
+      "Equal non-zero intercepts mean slope −1: x + y = a. Through (3, 4): x + y = 7.",
+      "Intercepts with sum zero mean slope 1: x − y = a. Through (1, 3): x − y = −2.",
+      "A line through the origin has both intercepts 0. So y = 3x also has sum of intercepts zero and passes through (1, 3).",
+      "Through (5, 5) both cases give the same line y = x.",
+      "\"Cuts equal lengths from the axes\" allows slope 1 and slope −1."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "General form ax + by + c = 0",
+   "goal": "Read everything from a, b and c",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "General form ax + by + c = 0",
+     "items": [
+      "Slope = **−a/b**. X-intercept = −c/a. Y-intercept = −c/b.",
+      "Parallel line: ax + by + k = 0. Perpendicular line: bx − ay + k = 0. Find k from the given point.",
+      "Example: through (2, 7), parallel to x + 3y = 9: x + 3y = 2 + 21 = 23.",
+      "To get the normal form, take c to the right side and make it positive. Then divide by √(a² + b²).",
+      "Example: √3x − y − 2 = 0 gives (√3/2)x − ½y = 1. So p = 1 and cos α = √3/2, sin α = −½, α = 330°."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Two lines together",
+   "goal": "Meet, parallel or the same",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Two lines together",
+     "items": [
+      "Example: kx + 2y − 1 = 0 and 6x − 4y + 2 = 0 are the same line. The ratio is 2/(−4) = −½, so k = −3.",
+      "Three lines are concurrent if the point where two of them meet lies on the third. The same test is: the determinant of the coefficients is 0.",
+      "Example: kx + 4y = 6 passes through the meeting point of 2x + 3y = 4 and 3x + 4y = 5. The point is (−1, 2), so −k + 8 = 6 and k = 2."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compare a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0",
+     "head": [
+      "Condition",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "a₁/a₂ ≠ b₁/b₂",
+       "meet in one point"
+      ],
+      [
+       "a₁/a₂ = b₁/b₂ ≠ c₁/c₂",
+       "parallel"
+      ],
+      [
+       "a₁/a₂ = b₁/b₂ = c₁/c₂",
+       "the same line"
+      ],
+      [
+       "a₁a₂ + b₁b₂ = 0",
+       "perpendicular"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Side of a line",
+   "goal": "The sign tells the side",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Side of a line",
+     "items": [
+      "Put a point in ax + by + c. All points on one side give a positive value and all points on the other side give a negative value.",
+      "Two points are on the same side if the two values have the same sign.",
+      "The line divides the join of P and Q in the ratio −(value at P)/(value at Q).",
+      "Example: for 3x − 4y + 5 = 0, the point (0, 0) gives 5 and (1, 3) gives −4. They are on opposite sides."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Distance formulas",
+   "goal": "Perpendicular distance and parallel lines",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Two distances",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"21\" y1=\"154.8\" x2=\"203\" y2=\"82\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"91.2\" cy=\"30\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"99.2\" y=\"34\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">P(x₁, y₁)</text><line x1=\"91.2\" y1=\"30\" x2=\"122.9\" y2=\"114\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"122.9\" cy=\"114\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"120.9\" y=\"132\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">M</text><text x=\"93\" y=\"71.6\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">p</text><text x=\"143.4\" y=\"79.4\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">ax + by + c = 0</text><line x1=\"270\" y1=\"150\" x2=\"420\" y2=\"90\" stroke=\"#1e8449\" stroke-width=\"3\"/><line x1=\"270\" y1=\"190\" x2=\"420\" y2=\"130\" stroke=\"#1e8449\" stroke-width=\"3\"/><line x1=\"330\" y1=\"126\" x2=\"343\" y2=\"160\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"300\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">|c₁ − c₂|</text><line x1=\"296\" y1=\"66\" x2=\"372\" y2=\"66\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"300\" y=\"82\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">√(a² + b²)</text></svg>",
+       "say": "The distance from a point to a line is measured along the perpendicular. For parallel lines, only the two constants matter."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Distance formulas",
+     "items": [
+      "Point to line: **p = |ax₁ + by₁ + c|/√(a² + b²)**. From the origin: |c|/√(a² + b²).",
+      "Proof idea: the area of triangle PBC is found from the base BC on the line, and also from the three points. Compare the two results.",
+      "Parallel lines: **|c₁ − c₂|/√(a² + b²)**. First make a and b the same in both equations.",
+      "Example: (2, 5) from 3x + 4y + 14 = 0: |6 + 20 + 14|/5 = 8.",
+      "Example: 6x + 8y + 21 = 0 and 3x + 4y + 7 = 0. Write the second as 6x + 8y + 14 = 0. Distance = 7/10."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Foot of the perpendicular and image",
+   "goal": "One number k gives both",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Foot M and image P′",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"28.8\" y1=\"164.6\" x2=\"205.6\" y2=\"76.2\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"86\" cy=\"32\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"86\" y1=\"32\" x2=\"169.2\" y2=\"198.4\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"127.6\" cy=\"115.2\" r=\"4\" fill=\"#7d3c98\" stroke=\"#7d3c98\" stroke-width=\"2\"/><circle cx=\"169.2\" cy=\"198.4\" r=\"4\" fill=\"#1e8449\" stroke=\"#1e8449\" stroke-width=\"2\"/><text x=\"94\" y=\"34\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">P(x₁, y₁)</text><text x=\"139.6\" y=\"127.2\" font-weight=\"bold\" fill=\"#7d3c98\" font-size=\"12\">M: foot, take −k</text><text x=\"179.2\" y=\"200.4\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"12\">P′: image, take −2k</text><text x=\"245\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">k = (ax₁ + by₁ + c)/(a² + b²)</text><text x=\"245\" y=\"62\" fill=\"#222\" font-size=\"12\">M = (x₁ − ak, y₁ − bk)</text><text x=\"245\" y=\"82\" fill=\"#222\" font-size=\"12\">P′ = (x₁ − 2ak, y₁ − 2bk)</text></svg>",
+       "say": "The foot is halfway between the point and its mirror image. Move k steps for the foot and two k steps for the image."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Foot of the perpendicular and image",
+     "items": [
+      "Work out k = (ax₁ + by₁ + c)/(a² + b²). Then the foot is (x₁ − ak, y₁ − bk).",
+      "The image in the line is (x₁ − 2ak, y₁ − 2bk).",
+      "Example: P(−1, 3) and 3x − 4y − 16 = 0. k = (−3 − 12 − 16)/25 = −31/25. Foot = (−1 + 93/25, 3 − 124/25) = (68/25, −49/25).",
+      "Simple images: in the X-axis (x, −y); in the Y-axis (−x, y); in y = x it is (y, x); in y = −x it is (−y, −x)."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Points at a distance along a line",
+   "goal": "Parametric form",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Points at a distance along a line",
+     "items": [
+      "A line through (x₁, y₁) with inclination θ: x = x₁ + r cos θ, y = y₁ + r sin θ. Here |r| is the distance from the point.",
+      "Example: distance of 4x − y = 0 from P(4, 1) measured along a line of inclination 135°. Put x = 4 − r/√2 and y = 1 + r/√2.",
+      "Then 16 − 4r/√2 − 1 − r/√2 = 0, so 5r/√2 = 15 and r = 3√2.",
+      "For points of x + y − 4 = 0 at unit distance from another line, write the point as (t, 4 − t) and use the distance formula."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Family of lines",
+   "goal": "u + kv = 0 saves solving",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Two kinds of family",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"29.4\" y1=\"129.3\" x2=\"190.6\" y2=\"70.7\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"54.8\" y1=\"165.7\" x2=\"165.2\" y2=\"34.3\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"95.1\" y1=\"184.5\" x2=\"124.9\" y2=\"15.5\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"139.3\" y1=\"180.6\" x2=\"80.7\" y2=\"19.4\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"175.7\" y1=\"155.2\" x2=\"44.3\" y2=\"44.8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"194.5\" y1=\"114.9\" x2=\"25.5\" y2=\"85.1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"100\" r=\"5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"110\" y=\"198\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">all pass through one point</text><line x1=\"250\" y1=\"160\" x2=\"330\" y2=\"30\" stroke=\"#1e8449\" stroke-width=\"2\"/><line x1=\"268\" y1=\"160\" x2=\"348\" y2=\"30\" stroke=\"#1e8449\" stroke-width=\"2\"/><line x1=\"286\" y1=\"160\" x2=\"366\" y2=\"30\" stroke=\"#1e8449\" stroke-width=\"2\"/><line x1=\"304\" y1=\"160\" x2=\"384\" y2=\"30\" stroke=\"#1e8449\" stroke-width=\"2\"/><line x1=\"322\" y1=\"160\" x2=\"402\" y2=\"30\" stroke=\"#1e8449\" stroke-width=\"2\"/><text x=\"325\" y=\"198\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">all have the same slope</text><text x=\"125\" y=\"104\" fill=\"#222\" font-size=\"12\"></text></svg>",
+       "say": "One family passes through a fixed point. The other family keeps the same slope."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Family of lines",
+     "items": [
+      "If u = 0 and v = 0 meet at a point, then **u + kv = 0** passes through that point for every k. One more condition gives k.",
+      "If u = 0 and v = 0 are parallel, u + kv = 0 is parallel to both.",
+      "Example: through the meeting point of 3x + 2y − 6 = 0 and x + y + 1 = 0, and through (2, 1). Put (2, 1): 2 + 4k = 0, k = −½. The line is 5x + 3y − 13 = 0.",
+      "A line with one free number passes through a fixed point. Example: (k + 1)x + (2k − 1)y = 3k. Write it as k(x + 2y − 3) + (x − y) = 0. The fixed point is (1, 1)."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Bisectors of the angles between two lines",
+   "goal": "Equal distance from both lines",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Bisectors of the angles between two lines",
+     "items": [
+      "A point on a bisector is equally far from both lines. Let u = 0 and v = 0 be the lines.",
+      "The bisectors are u/√(a₁² + b₁²) = ± v/√(a₂² + b₂²).",
+      "The two bisectors are perpendicular to each other.",
+      "Example: 3x − 4y = 0 and y = 0. Then (3x − 4y)/5 = ± y gives 3x = 9y or 3x = −y. The bisectors are x − 3y = 0 and 3x + y = 0.",
+      "The two slopes are 1/3 and −3, with product −1."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Centres of a triangle",
+   "goal": "Which lines meet where",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "H, G and O on one line",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M76 32 L40 170 L202 170 Z\" fill=\"#fef9e7\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"76\" y1=\"32\" x2=\"76\" y2=\"170\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"76\" y1=\"137.1\" x2=\"121\" y2=\"117.4\" stroke=\"#7d3c98\" stroke-width=\"2\"/><circle cx=\"76\" cy=\"137.1\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"106\" cy=\"124\" r=\"4\" fill=\"#1e8449\" stroke=\"#1e8449\" stroke-width=\"2\"/><circle cx=\"121\" cy=\"117.4\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"62\" y=\"141.1\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><text x=\"108\" y=\"141\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">G</text><text x=\"128\" y=\"117.4\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">O</text><text x=\"240\" y=\"45\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">H orthocentre: altitudes meet</text><text x=\"240\" y=\"70\" fill=\"#1e8449\" font-size=\"12\">G centroid: medians meet</text><text x=\"240\" y=\"95\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">O circumcentre: perpendicular</text><text x=\"240\" y=\"111\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">bisectors of the sides meet</text><text x=\"240\" y=\"142\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">HG : GO = 2 : 1</text></svg>",
+       "say": "The orthocentre H, the centroid G and the circumcentre O lie on one line, and G divides HO in the ratio two to one."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Centres of a triangle",
+     "items": [
+      "In the incentre formula a, b, c are the sides opposite to A, B, C.",
+      "Right-angled triangle: H is the vertex of the right angle, and O is the midpoint of the hypotenuse.",
+      "Example: O(0, 0), A(6, 0), B(0, 8). Sides 6, 8, 10. Inradius = (6 + 8 − 10)/2 = 2, so the incentre is (2, 2).",
+      "Check the three slopes first. If two of them have product −1, the triangle is right-angled and the work is short."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four centres",
+     "head": [
+      "Centre",
+      "Meeting point of",
+      "How to find"
+     ],
+     "rows": [
+      [
+       "Centroid G",
+       "medians",
+       "((x₁ + x₂ + x₃)/3, (y₁ + y₂ + y₃)/3)"
+      ],
+      [
+       "Circumcentre O",
+       "perpendicular bisectors",
+       "OA² = OB² = OC²"
+      ],
+      [
+       "Orthocentre H",
+       "altitudes",
+       "solve two altitudes"
+      ],
+      [
+       "Incentre I",
+       "angle bisectors",
+       "((ax₁ + bx₂ + cx₃)/(a + b + c), same with y)"
+      ]
+     ]
+    }
+   ],
+   "n": 17
   },
   {
    "t": "step",
@@ -128,7 +574,7 @@
      "rows": [
       [
        "Slope",
-       "m = (y₂ − y₁)/(x₂ − x₁)",
+       "m = tan θ = (y₂ − y₁)/(x₂ − x₁) = −a/b",
        ""
       ],
       [
@@ -137,19 +583,59 @@
        ""
       ],
       [
-       "Point–line distance",
+       "Slope-point form",
+       "y − y₁ = m(x − x₁)",
+       ""
+      ],
+      [
+       "Intercept form",
+       "x/a + y/b = 1",
+       "a, b intercepts"
+      ],
+      [
+       "Normal form",
+       "x cos α + y sin α = p",
+       "p > 0"
+      ],
+      [
+       "Point to line",
        "|ax₁ + by₁ + c|/√(a² + b²)",
        ""
       ],
       [
        "Parallel lines",
        "|c₁ − c₂|/√(a² + b²)",
+       "same a and b"
+      ],
+      [
+       "Foot",
+       "(x₁ − ak, y₁ − bk), k = (ax₁ + by₁ + c)/(a² + b²)",
+       "image: 2k"
+      ],
+      [
+       "Family",
+       "u + kv = 0",
+       "through the meeting point"
+      ],
+      [
+       "Shift of origin",
+       "x = X + h, y = Y + k",
+       "new origin (h, k)"
+      ],
+      [
+       "Area with the axes",
+       "½|ab| = c²/(2|ab|) for ax + by + c = 0",
+       "first a, b: intercepts"
+      ],
+      [
+       "Centroid",
+       "((x₁ + x₂ + x₃)/3, (y₁ + y₂ + y₃)/3)",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 18
   },
   {
    "t": "step",
@@ -167,29 +653,54 @@
      ],
      "rows": [
       [
-       "Equation through points",
-       "two points",
-       "two-point form"
+       "Slope and intercepts",
+       "general equation",
+       "−a/b, −c/a, −c/b"
       ],
       [
-       "Perpendicular / parallel",
-       "slopes",
-       "m₁m₂ = −1 / equal"
-      ],
-      [
-       "Distance",
-       "point and line",
-       "formula"
+       "Parallel or perpendicular line",
+       "a line and a point",
+       "ax + by = k or bx − ay = k"
       ],
       [
        "Angle between lines",
-       "two slopes",
-       "tan formula"
+       "two slopes, or one slope and the angle",
+       "tan formula with ±"
+      ],
+      [
+       "Line from intercept conditions",
+       "sum, product, area or midpoint",
+       "x/a + y/b = 1"
+      ],
+      [
+       "Distance",
+       "point or parallel lines",
+       "formula with equal a, b"
+      ],
+      [
+       "Foot or image",
+       "point and line",
+       "the number k"
+      ],
+      [
+       "Through the meeting point",
+       "two lines and one condition",
+       "u + kv = 0"
+      ],
+      [
+       "Centre of a triangle",
+       "three vertices",
+       "check for a right angle first"
+      ],
+      [
+       "Fixed point",
+       "line with a free number",
+       "collect the free number"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 19
   },
   {
    "t": "step",
@@ -206,21 +717,97 @@
      ],
      "rows": [
       [
-       "Slope of 3x − 4y + 5 = 0?",
-       "3/4."
+       "Find the locus of P if P is equidistant from A(−5, 2) and B(4, 1).",
+       "(x + 5)² + (y − 2)² = (x − 4)² + (y − 1)².\n10x − 4y + 29 = −8x − 2y + 17, so 18x − 2y + 12 = 0.\nAnswer: 9x − y + 6 = 0."
       ],
       [
-       "Distance of (0, 0) from 3x + 4y − 10 = 0?",
-       "10/5 = 2."
+       "The point (5, 14) becomes (8, 3) after a shift of origin. Where is the new origin?",
+       "h = 5 − 8 = −3, k = 14 − 3 = 11.\nNew origin: (−3, 11)."
       ],
       [
-       "Line with intercepts 2 and 3?",
-       "x/2 + y/3 = 1."
+       "Find the line through (4, 3) with inclination 120°.",
+       "m = −√3. y − 3 = −√3(x − 4).\n√3x + y = 3 + 4√3."
+      ],
+      [
+       "Find the X-intercept of the line with slope 3 and Y-intercept 4.",
+       "y = 3x + 4. Put y = 0: x = −4/3."
+      ],
+      [
+       "Find the line through (1, 2) with equal non-zero intercepts.",
+       "x + y = a, a = 3.\nx + y = 3."
+      ],
+      [
+       "The part of a line between the axes is bisected at (−2, 3). Find the line.",
+       "Intercepts −4 and 6: x/(−4) + y/6 = 1.\n3x − 2y + 12 = 0."
+      ],
+      [
+       "The line 3x + 4y = p makes a triangle of area 24 with the axes. Find p.",
+       "Intercepts p/3 and p/4. Area = p²/24 = 24.\np = ±24."
+      ],
+      [
+       "A line through (2, 2) is perpendicular to 3x + y = 3. Find its Y-intercept.",
+       "Slope 1/3: y − 2 = (x − 2)/3.\nAt x = 0: y = 2 − 2/3 = 4/3."
+      ],
+      [
+       "Find the angle between √3x − y − 2 = 0 and x − √3y + 1 = 0.",
+       "Slopes √3 and 1/√3 are 60° and 30°.\nAngle 30°."
+      ],
+      [
+       "Find the lines through the origin at 45° to 3x − y = 6.",
+       "m = 3 and |(m₁ − 3)/(1 + 3m₁)| = 1 gives m₁ = −2 or ½.\n2x + y = 0 and x − 2y = 0."
+      ],
+      [
+       "Find the distance between y = 2x + 7 and y = 2x + 5.",
+       "|7 − 5|/√(4 + 1) = 2/√5."
+      ],
+      [
+       "Find the distance of P(−1, 1) from 12(x + 6) = 5(y − 2).",
+       "12x − 5y + 82 = 0.\n|−12 − 5 + 82|/13 = 65/13 = 5."
+      ],
+      [
+       "Find the points on the X-axis at distance 4 from x/3 + y/4 = 1.",
+       "4x + 3y − 12 = 0. Point (t, 0): |4t − 12|/5 = 4.\n4t − 12 = ±20: t = 8 or −2. Points (8, 0) and (−2, 0)."
+      ],
+      [
+       "Find the points of x + y − 4 = 0 at unit distance from 4x + 3y − 10 = 0.",
+       "Point (t, 4 − t): |4t + 12 − 3t − 10|/5 = |t + 2|/5 = 1.\nt = 3 or −7. Points (3, 1) and (−7, 11)."
+      ],
+      [
+       "Find the image of (1, 2) in x + y = 5.",
+       "k = (1 + 2 − 5)/2 = −1. Image = (1 + 2, 2 + 2) = (3, 4)."
+      ],
+      [
+       "A line passes through the meeting point of x + 2y + 6 = 0 and 2x − y = 2 and has Y-intercept 5. Find it.",
+       "x + 2y + 6 + k(2x − y − 2) = 0. Put (0, 5): 16 − 7k = 0, k = 16/7.\n7(x + 2y + 6) + 16(2x − y − 2) = 0: 39x − 2y + 10 = 0."
+      ],
+      [
+       "Find the orthocentre of the triangle (2, −2), (1, 1), (−1, 0).",
+       "Slope of BC = ½: altitude from A: y + 2 = −2(x − 2), 2x + y = 2.\nSlope of AC = −2/3: altitude from B: y − 1 = (3/2)(x − 1), 3x − 2y = 1.\nSolve: x = 5/7, y = 4/7."
+      ],
+      [
+       "Find the circumcentre of the triangle (−2, 3), (6, −1), (4, 3).",
+       "A and C have the same y: bisector x = 1.\nOA² = OB²: 9 + (k − 3)² = 25 + (k + 1)². So 18 − 6k = 26 + 2k and k = −1.\nCentre (1, −1), radius 5."
+      ],
+      [
+       "Find the orthocentre of the triangle (0, 0), (4, 0), (0, 3).",
+       "Right angle at the origin, so H = (0, 0)."
+      ],
+      [
+       "Find the image of the origin in 3x + 4y = 25.",
+       "Foot (3, 4), since px + qy = p² + q².\nImage (6, 8)."
+      ],
+      [
+       "Find the lines parallel to 3x − 4y + 1 = 0 at distance 2 from it.",
+       "|k − 1|/5 = 2 gives k = 11 or −9.\n3x − 4y + 11 = 0 and 3x − 4y − 9 = 0."
+      ],
+      [
+       "If a, b, c are in arithmetic progression, find the fixed point of ax + by + c = 0.",
+       "a − 2b + c = 0. Compare with ax + by + c = 0.\nThe point is (1, −2)."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -249,7 +836,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -259,16 +846,30 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "18 questions — answers in brackets",
      "items": [
-      "Slope perpendicular to slope 2? [−½]",
-      "Distance between 3x + 4y = 5 and 3x + 4y = 15? [2]",
-      "Slope of the x-axis? [0]",
-      "Line through (1, 2) with slope 3? [y − 2 = 3(x − 1)]"
+      "Slope of 2x + 3y − 6 = 0? [−2/3]",
+      "Slope of the line through (2, 3) and (2, −1)? [not defined]",
+      "Inclination of the line with equal positive intercepts? [135°]",
+      "Line perpendicular to 2x + y = 1 through the origin? [x − 2y = 0]",
+      "Distance of the origin from 7x + 24y − 50 = 0? [2]",
+      "Distance between 3x + 4y + 3 = 0 and 3x + 4y + 15 = 0? [12/5]",
+      "Line with X-intercept 3, perpendicular to 3x − y + 23 = 0? [x + 3y = 3]",
+      "Distance of (−2, 3) from 12x − 5y − 13 = 0? [4]",
+      "Area of the triangle of x/4 + y/6 = 1 with the axes? [12]",
+      "Foot of the perpendicular from the origin is (−2, 9); the line? [2x − 9y + 85 = 0]",
+      "Image of (3, 5) in y = x? [(5, 3)]",
+      "Incentre of (0, 0), (3, 0), (0, 4)? [(1, 1)]",
+      "Centroid of (1, 4), (2, 3), (3, 5)? [(2, 4)]",
+      "Circumcentre of (0, 0), (6, 0), (0, 8)? [(3, 4)]",
+      "p in the normal form of 3x + 4y = 10? [2]",
+      "Slopes making 45° with a line of slope 2? [−3 and 1/3]",
+      "Is (1, 1) on the same side of x + y − 3 = 0 as the origin? [yes]",
+      "Fixed point of y − 2 = m(x + 1)? [(−1, 2)]"
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -280,12 +881,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "m = −a/b; parallel equal, perpendicular product −1.",
-      "Distance |ax₁ + by₁ + c|/√(a² + b²)."
+      "Slope −a/b; intercepts −c/a and −c/b.",
+      "Parallel: same a, b. Perpendicular: bx − ay = k.",
+      "Midpoint (a, b) between the axes: x/a + y/b = 2.",
+      "Distance: |ax₁ + by₁ + c|/√(a² + b²).",
+      "Foot: subtract ak, bk. Image: subtract 2ak, 2bk.",
+      "u + kv = 0 passes through the meeting point.",
+      "HG : GO = 2 : 1. In a right-angled triangle H is the right-angle vertex.",
+      "Shift of origin: old = new + shift."
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -297,21 +904,42 @@
      "t": "trick",
      "items": [
       [
-       "Perpendicular line",
-       "swap a and b, change one sign: bx − ay + k = 0."
+       "Line from its foot",
+       "If (p, q) is the foot from the origin, the line is px + qy = p² + q²."
+      ],
+      [
+       "Area with the axes",
+       "For ax + by + c = 0 it is c²/(2|ab|)."
+      ],
+      [
+       "Options test",
+       "Put the given point in each option before doing any algebra."
+      ],
+      [
+       "Slope at 45°",
+       "Lines at 45° to slope m have slopes (m + 1)/(1 − m) and (m − 1)/(1 + m)."
+      ],
+      [
+       "Line at 45° or 60° seen",
+       "Slopes √3, 1, 1/√3 mean 60°, 45°, 30°. Subtract the angles."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Forgetting the absolute value in distances.",
-    "Slope as b/a."
+    "Taking the slope as a/b or b/a.",
+    "Using |c₁ − c₂| before making the x and y coefficients equal.",
+    "Forgetting the second line when an angle is given.",
+    "Forgetting the line through the origin when the sum of the intercepts is zero.",
+    "Leaving p negative in the normal form.",
+    "Subtracting the wrong way in a shift of origin: new = old − shift.",
+    "Using m₁m₂ = −1 for a horizontal and a vertical line. They are perpendicular, but one slope does not exist."
    ]
   }
  ]

@@ -2,9 +2,9 @@
  "id": "cc12_soln",
  "lesson": "Solutions",
  "title": "Solutions",
- "sub": "solubility, Henry's law, vapour pressure, Raoult's law, colligative properties, van't Hoff factor",
- "read_min": 20,
- "paper_q": "",
+ "sub": "types of solutions, saturated solution, solubility and the factors affecting it, Henry's law, Raoult's law, ideal and non-ideal solutions, vapour pressure lowering, boiling point elevation, freezing point depression, osmotic pressure, reverse osmosis, molar mass from each property, electrolytes, van't Hoff factor and degree of dissociation",
+ "read_min": 65,
+ "paper_q": "about 2 questions in the paper; molar mass from ΔT, osmotic pressure, Henry's law, vapour pressure and the van't Hoff factor are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -40,22 +40,28 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Kinds of solutions and concentration terms"
+       "h": "2.2 Nine types of solutions"
       },
       {
-       "h": "Solubility of gases: Henry's law"
+       "h": "2.3–2.4 Saturated solution, solubility, Henry's law"
       },
       {
-       "h": "Vapour pressure and Raoult's law"
+       "h": "2.5 Raoult's law; ideal and non-ideal solutions"
       },
       {
-       "h": "Ideal and non-ideal solutions"
+       "h": "2.6–2.7 Colligative properties; vapour pressure lowering"
       },
       {
-       "h": "Colligative properties: ΔP, ΔTb, ΔTf, π"
+       "h": "2.8 Boiling point elevation"
       },
       {
-       "h": "Abnormal molar mass and van't Hoff factor i"
+       "h": "2.9 Freezing point depression"
+      },
+      {
+       "h": "2.10 Osmotic pressure; reverse osmosis"
+      },
+      {
+       "h": "2.11 Electrolytes; van't Hoff factor; degree of dissociation"
       }
      ]
     }
@@ -72,12 +78,16 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Molality** m = moles of solute per kg of solvent.",
-      "**Henry's law**: S = KH P (gas solubility ∝ its pressure).",
-      "**Raoult's law**: relative lowering of vapour pressure = mole fraction of the solute.",
-      "**Colligative property**: depends only on the number of solute particles.",
-      "**Isotonic solutions**: same osmotic pressure.",
-      "**van't Hoff factor** i = observed colligative property ÷ value expected without dissociation."
+      "**Saturated solution**: dissolved solute is in dynamic equilibrium with undissolved solute.",
+      "**Solubility**: amount of solute per unit volume of its saturated solution at a given temperature.",
+      "**Henry's law**: the solubility of a gas in a liquid is directly proportional to its pressure over the solution.",
+      "**Raoult's law**: partial vapour pressure of a volatile component = vapour pressure of the pure component × its mole fraction.",
+      "**Colligative property**: depends on the number of solute particles, not on their nature.",
+      "**Ebullioscopic constant** Kb: boiling point elevation of a 1 molal solution.",
+      "**Cryoscopic constant** Kf: freezing point depression of a 1 molal solution.",
+      "**Osmosis**: net flow of solvent through a semipermeable membrane into the solution, or from dilute to concentrated solution.",
+      "**Osmotic pressure** π: the hydrostatic pressure that just stops osmosis.",
+      "**van't Hoff factor** i: observed colligative property ÷ the value for a non-electrolyte of the same concentration."
      ]
     }
    ],
@@ -85,27 +95,46 @@
   },
   {
    "t": "step",
-   "title": "Boiling point rises, freezing point falls",
-   "goal": "understand, then use",
+   "title": "2.2 Nine types of solutions",
+   "goal": "solute in solvent",
    "min": 3,
    "blocks": [
     {
-     "t": "show",
-     "title": "",
-     "frames": [
-      {
-       "svg": "<svg viewBox=\"0 0 260 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"140\" x2=\"250\" y2=\"140\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"140\" x2=\"30\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"235\" y=\"155\" fill=\"#222\">T</text><text x=\"5\" y=\"20\" fill=\"#222\">P</text><path d=\"M40 130 Q140 110 200 30\" fill=\"none\" stroke=\"#2e86de\" stroke-width=\"2\"/><path d=\"M60 135 Q160 120 225 40\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"30\" y1=\"60\" x2=\"240\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"36\" y=\"56\" fill=\"#222\">1 atm</text><text x=\"185\" y=\"25\" fill=\"#222\">solvent</text><text x=\"205\" y=\"90\" fill=\"#222\">solution</text></svg>",
-       "say": "The solution has a lower vapour pressure, so it must be heated more to reach one atmosphere — its boiling point rises."
-      }
+     "t": "points",
+     "title": "2.2 Nine types of solutions",
+     "items": [
+      "A solution is a **homogeneous** mixture. A binary solution has one solute and one solvent.",
+      "The state of the **solvent** decides the state of the solution."
      ]
     },
     {
-     "t": "points",
-     "title": "Boiling point rises, freezing point falls",
-     "items": [
-      "ΔTb = i Kb m; ΔTf = i Kf m (water Kf = 1.86 K kg mol⁻¹).",
-      "Molar mass M₂ = Kb W₂ × 1000 /(ΔTb W₁).",
-      "Osmotic pressure π = i M R T; reverse osmosis purifies sea water."
+     "t": "table",
+     "title": "State of solute and solvent",
+     "head": [
+      "Solvent",
+      "Solid solute",
+      "Liquid solute",
+      "Gas solute"
+     ],
+     "rows": [
+      [
+       "Liquid",
+       "sea water, sugar in water",
+       "ethanol in water, gasoline",
+       "carbonated water"
+      ],
+      [
+       "Solid",
+       "brass, bronze",
+       "amalgam: Hg in Ag",
+       "H₂ in palladium"
+      ],
+      [
+       "Gas",
+       "iodine in air",
+       "chloroform in N₂",
+       "air"
+      ]
      ]
     }
    ],
@@ -113,21 +142,432 @@
   },
   {
    "t": "step",
-   "title": "Electrolytes",
-   "goal": "understand, then use",
+   "title": "2.3 Saturated and supersaturated",
+   "goal": "a moving balance",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Electrolytes",
+     "title": "2.3 Saturated and supersaturated",
      "items": [
-      "i = number of ions for complete dissociation: NaCl 2, CaCl₂ 3, K₄[Fe(CN)₆] 5.",
-      "Degree of dissociation α = (i − 1)/(n − 1).",
-      "Association (like acetic acid in benzene) gives i < 1."
+      "In a saturated solution, rate of dissolving = rate of crystallising.",
+      "A **supersaturated** solution holds more than the equilibrium amount. It is unstable: one tiny crystal brings the extra solute down.",
+      "**Solubility** is given in mol L⁻¹ at a stated temperature."
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "2.4 What decides solubility?",
+   "goal": "nature, temperature, pressure",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.4 What decides solubility?",
+     "items": [
+      "**Like dissolves like**: NaCl in water; cholesterol and naphthalene in benzene.",
+      "Sugar dissolves in water by **hydrogen bonding**.",
+      "If dissolving absorbs heat, heating helps it (Le Chatelier). If it gives out heat, heating usually lowers the solubility.",
+      "A dissolving gas behaves like a condensing gas: heat is given out. So warm water holds **less oxygen**, which harms fish.",
+      "**Pressure** has almost no effect on solids and liquids, but raises the solubility of gases."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Effect of heating",
+     "head": [
+      "Substance",
+      "Solubility on heating"
+     ],
+     "rows": [
+      [
+       "NaCl, KCl, NaBr",
+       "changes only a little"
+      ],
+      [
+       "KNO₃, NaNO₃, KBr",
+       "increases clearly"
+      ],
+      [
+       "Na₂SO₄ (anhydrous)",
+       "decreases"
+      ],
+      [
+       "Gases",
+       "usually decreases"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "2.4.1 Henry's law",
+   "goal": "S = KH P",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.4.1 Henry's law",
+     "items": [
+      "**S = KH P**. S in mol L⁻¹, P in bar, so KH is in **mol L⁻¹ bar⁻¹**.",
+      "At P = 1 bar, KH = S. Two pressures: **S₁/P₁ = S₂/P₂**.",
+      "In air use the **partial pressure** of that gas.",
+      "Soft drinks are sealed under a high pressure of CO₂. On opening, the pressure falls and the gas escapes.",
+      "**Exceptions**: NH₃ and CO₂ react with water, so they dissolve more than the law says. O₂ dissolves well in **blood** because it binds to haemoglobin."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "2.5 Raoult's law for two volatile liquids",
+   "goal": "add the partial pressures",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — an ideal solution",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"40\" y1=\"135\" x2=\"190\" y2=\"135\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"40\" y1=\"135\" x2=\"40\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"115\" y=\"168\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">mole fraction of A₂</text><line x1=\"190\" y1=\"135\" x2=\"190\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"40\" y1=\"85\" x2=\"190\" y2=\"40\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"40\" y1=\"85\" x2=\"190\" y2=\"135\" stroke=\"#2e86de\" stroke-width=\"2\"/><line x1=\"40\" y1=\"135\" x2=\"190\" y2=\"40\" stroke=\"#27ae60\" stroke-width=\"2\"/><text x=\"36\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">0</text><text x=\"190\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">1</text><text x=\"95\" y=\"58\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">total P</text><text x=\"60\" y=\"106\" font-weight=\"bold\" fill=\"#2e86de\" font-size=\"12\">P₁</text><text x=\"150\" y=\"82\" font-weight=\"bold\" fill=\"#27ae60\" font-size=\"12\">P₂</text><text x=\"22\" y=\"88\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">P₁⁰</text><text x=\"205\" y=\"44\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">P₂⁰</text><text x=\"245\" y=\"45\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Every line is straight.</text><text x=\"245\" y=\"68\" fill=\"#222\" font-size=\"12\">total P lies between</text><text x=\"245\" y=\"85\" fill=\"#222\" font-size=\"12\">P₁⁰ and P₂⁰</text><text x=\"245\" y=\"110\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">P = P₁⁰ + (P₂⁰ − P₁⁰)x₂</text></svg>",
+       "say": "Each partial pressure rises in a straight line with its own mole fraction. The top line is the total pressure."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "2.5 Raoult's law for two volatile liquids",
+     "items": [
+      "P₁ = x₁P₁⁰ and P₂ = x₂P₂⁰.",
+      "**P = P₁⁰ + (P₂⁰ − P₁⁰)x₂**.",
+      "Mole fractions in the **vapour**: y₁ = P₁/P and y₂ = P₂/P.",
+      "The vapour is richer in the **more volatile** liquid.",
+      "Example: P⁰ values 450 and 700 mm, total 600 mm. 600 = 450 + 250x₂ → x₂ = 0.6, x₁ = 0.4. Then y₁ = 180/600 = **0.3**, y₂ = 0.7."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "2.5.2 Ideal and non-ideal solutions",
+   "goal": "compare the attractions",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — deviations from Raoult's law",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"45\" y1=\"125\" x2=\"175\" y2=\"125\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"45\" y1=\"125\" x2=\"45\" y2=\"15\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"175\" y1=\"125\" x2=\"175\" y2=\"15\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"45\" y1=\"80\" x2=\"175\" y2=\"50\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M45 80 Q105 15 175 50\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3\"/><text x=\"110\" y=\"145\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">positive deviation</text><text x=\"110\" y=\"162\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">weak A–B attraction</text><line x1=\"255\" y1=\"125\" x2=\"385\" y2=\"125\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"255\" y1=\"125\" x2=\"255\" y2=\"15\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"385\" y1=\"125\" x2=\"385\" y2=\"15\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"255\" y1=\"80\" x2=\"385\" y2=\"50\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M255 80 Q325 118 385 50\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text x=\"320\" y=\"145\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">negative deviation</text><text x=\"320\" y=\"162\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">strong A–B attraction</text><text x=\"215\" y=\"176\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">dashed line: Raoult's law</text></svg>",
+       "say": "A curve above the dashed line is a positive deviation. A curve below the dashed line is a negative deviation."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "2.5.2 Ideal and non-ideal solutions",
+     "items": [
+      "Perfectly ideal solutions are rare.",
+      "Chloroform and acetone form a **hydrogen bond** with each other: strong attraction, negative deviation."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three cases",
+     "head": [
+      "Point",
+      "Ideal",
+      "Positive",
+      "Negative"
+     ],
+     "rows": [
+      [
+       "Solute–solvent attraction",
+       "same as before",
+       "weaker",
+       "stronger"
+      ],
+      [
+       "Vapour pressure",
+       "as Raoult's law",
+       "higher",
+       "lower"
+      ],
+      [
+       "ΔmixH",
+       "0",
+       "above 0",
+       "below 0"
+      ],
+      [
+       "ΔmixV",
+       "0",
+       "above 0",
+       "below 0"
+      ],
+      [
+       "Examples",
+       "benzene + toluene (nearly)",
+       "ethanol + acetone; CS₂ + acetone",
+       "phenol + aniline; chloroform + acetone"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "2.6 Colligative properties",
+   "goal": "four names, one idea",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.6 Colligative properties",
+     "items": [
+      "The four: **vapour pressure lowering, boiling point elevation, freezing point depression, osmotic pressure**.",
+      "Boiling point itself is **not** colligative; its **elevation** is. The same is true for freezing point and vapour pressure.",
+      "The simple formulae hold for **dilute** solutions, about 0.2 M or less."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "2.7 Vapour pressure lowering",
+   "goal": "mole fraction of the solute",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.7 Vapour pressure lowering",
+     "items": [
+      "A non-volatile solute takes some places at the surface, so fewer solvent molecules escape.",
+      "**P₁ = P₁⁰x₁** and **ΔP = P₁⁰x₂**.",
+      "**Relative lowering**: ΔP/P₁⁰ = x₂. It has no unit.",
+      "Dilute solution: ΔP/P₁⁰ = **W₂M₁/(M₂W₁)**. Here 1 is the solvent and 2 is the solute.",
+      "Example: 394 g solute in 622 g water; pressure falls from 31.8 to 30.74 mm. M₂ = 394 × 18 × 31.8/(1.06 × 622) = **342 g mol⁻¹**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "2.8 Boiling point elevation",
+   "goal": "ΔTb = Kb m",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — why the boiling point rises",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"45\" y1=\"145\" x2=\"265\" y2=\"145\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"45\" y1=\"145\" x2=\"45\" y2=\"15\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M70 135 Q150 115 195 25\" fill=\"none\" stroke=\"#2e86de\" stroke-width=\"3\"/><path d=\"M95 138 Q185 120 235 25\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"45\" y1=\"50\" x2=\"260\" y2=\"50\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"182\" y1=\"50\" x2=\"182\" y2=\"145\" stroke=\"#2e86de\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"222\" y1=\"50\" x2=\"222\" y2=\"145\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"182\" y=\"160\" text-anchor=\"middle\" fill=\"#2e86de\" font-size=\"11\">T(b)⁰</text><text x=\"222\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">T(b)</text><text x=\"50\" y=\"44\" fill=\"#222\" font-size=\"11\">1 atm</text><text x=\"100\" y=\"82\" font-weight=\"bold\" fill=\"#2e86de\" font-size=\"11\">solvent</text><text x=\"150\" y=\"175\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">temperature</text><text x=\"285\" y=\"60\" fill=\"#222\" font-size=\"11\">The solution curve is lower,</text><text x=\"285\" y=\"78\" fill=\"#222\" font-size=\"11\">so it reaches 1 atm at a</text><text x=\"285\" y=\"96\" fill=\"#222\" font-size=\"11\">higher temperature.</text><text x=\"285\" y=\"125\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">red: solution</text></svg>",
+       "say": "A liquid boils when its vapour pressure is one atmosphere. The solution has a lower curve, so it must be made hotter."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "2.8 Boiling point elevation",
+     "items": [
+      "ΔTb = T(b) − T(b)⁰ = **Kb m**.",
+      "**M₂ = 1000 Kb W₂/(ΔTb W₁)**, with both masses in grams.",
+      "Unit of Kb: **K kg mol⁻¹**. A difference of temperature is the same in K and °C.",
+      "**Molality** is used because it does not change with temperature.",
+      "Kb and Kf depend only on the **solvent**.",
+      "Sulphur in CS₂: ΔTb = 0.36 K, Kb = 2.42, 3.795 g in 100 g. M = 255, and 255/32 is about 8 → **S₈**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "2.9 Freezing point depression",
+   "goal": "ΔTf = Kf m",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — why the freezing point falls",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"45\" y1=\"145\" x2=\"265\" y2=\"145\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"45\" y1=\"145\" x2=\"45\" y2=\"15\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M70 138 Q150 118 185 65\" fill=\"none\" stroke=\"#27ae60\" stroke-width=\"3\"/><path d=\"M185 65 Q220 48 255 20\" fill=\"none\" stroke=\"#2e86de\" stroke-width=\"3\"/><path d=\"M160 95 Q215 75 260 42\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"185\" y1=\"65\" x2=\"185\" y2=\"145\" stroke=\"#2e86de\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"160\" y1=\"95\" x2=\"160\" y2=\"145\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"190\" y=\"160\" text-anchor=\"middle\" fill=\"#2e86de\" font-size=\"11\">T(f)⁰</text><text x=\"155\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">T(f)</text><text x=\"80\" y=\"115\" font-weight=\"bold\" fill=\"#27ae60\" font-size=\"11\">solid</text><text x=\"200\" y=\"35\" font-weight=\"bold\" fill=\"#2e86de\" font-size=\"11\">liquid</text><text x=\"218\" y=\"90\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">solution</text><text x=\"150\" y=\"176\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">temperature</text><text x=\"290\" y=\"60\" fill=\"#222\" font-size=\"11\">Freezing point: solid and</text><text x=\"290\" y=\"78\" fill=\"#222\" font-size=\"11\">liquid have equal vapour</text><text x=\"290\" y=\"96\" fill=\"#222\" font-size=\"11\">pressure. The solution</text><text x=\"290\" y=\"114\" fill=\"#222\" font-size=\"11\">meets the solid curve lower.</text></svg>",
+       "say": "The curve of the solution meets the curve of the solid at a lower temperature. That temperature is the freezing point of the solution."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "2.9 Freezing point depression",
+     "items": [
+      "ΔTf = T(f)⁰ − T(f) = **Kf m**.",
+      "**M₂ = 1000 Kf W₂/(ΔTf W₁)**. For water Kf = 1.86 K kg mol⁻¹.",
+      "Only the **solvent** freezes out; the solute does not enter the solid.",
+      "Same solvent, two solutes: M₂ΔTfW₁/W₂ is the same for both, so Kf is not needed."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "2.10 Osmosis and osmotic pressure",
+   "goal": "π = MRT",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — osmosis and reverse osmosis",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"25\" y=\"60\" width=\"75\" height=\"75\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"100\" y=\"40\" width=\"75\" height=\"95\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"100\" y1=\"25\" x2=\"100\" y2=\"135\" stroke=\"#333\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/><circle cx=\"120\" cy=\"70\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"60\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"135\" cy=\"95\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"110\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"120\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"80\" y1=\"100\" x2=\"122\" y2=\"100\" stroke=\"#1e6bd6\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"62\" y=\"80\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">water</text><text x=\"140\" y=\"30\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">solution</text><text x=\"100\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">osmosis</text><text x=\"100\" y=\"172\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">solvent goes into the solution</text>\n<rect x=\"250\" y=\"45\" width=\"75\" height=\"90\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"325\" y=\"65\" width=\"75\" height=\"70\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"325\" y1=\"25\" x2=\"325\" y2=\"135\" stroke=\"#333\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/><rect x=\"250\" y=\"38\" width=\"75\" height=\"8\" fill=\"#7f8c8d\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"287\" y1=\"10\" x2=\"287\" y2=\"36\" stroke=\"#c0392b\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"303\" y=\"20\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">more than π</text><circle cx=\"270\" cy=\"70\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"65\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"265\" cy=\"105\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"285\" cy=\"90\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"305\" cy=\"122\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"308\" y1=\"100\" x2=\"352\" y2=\"100\" stroke=\"#1e6bd6\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"366\" y=\"85\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">fresh</text><text x=\"325\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">reverse osmosis</text><text x=\"325\" y=\"172\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">pressure pushes pure water out</text></svg>",
+       "say": "In osmosis water moves into the solution. When a pressure greater than the osmotic pressure is applied, pure water moves out."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "2.10 Osmosis and osmotic pressure",
+     "items": [
+      "A **semipermeable membrane**, such as cellophane, lets solvent pass but stops large solute particles.",
+      "Solvent moves in **both** directions, but faster into the solution.",
+      "**π = MRT = W₂RT/(M₂V)**, and π = hρg for the liquid column.",
+      "R = 0.08205 L atm K⁻¹ mol⁻¹, V in litres, T in kelvin.",
+      "Here **molarity** is used, since the measurement is made at one fixed temperature.",
+      "π is large and easy to measure exactly, so it is best for costly substances and small amounts.",
+      "**Reverse osmosis**: pressure greater than π on salt water gives fresh water."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Isotonic, hypertonic, hypotonic",
+   "goal": "compare two solutions",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Isotonic, hypertonic, hypotonic",
+     "items": [
+      "Isotonic at the same temperature means the same **total particle concentration**, not the same grams per litre."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three words",
+     "head": [
+      "Word",
+      "Osmotic pressure",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Isotonic",
+       "equal; no net flow",
+       "0.1 M urea and 0.1 M sucrose"
+      ],
+      [
+       "Hypertonic",
+       "higher of the two",
+       "0.1 M urea against 0.05 M sucrose"
+      ],
+      [
+       "Hypotonic",
+       "lower of the two",
+       "0.05 M sucrose against 0.1 M urea"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "2.11 Electrolytes and the van't Hoff factor",
+   "goal": "multiply by i",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.11 Electrolytes and the van't Hoff factor",
+     "items": [
+      "ΔP = iP₁⁰x₂; ΔTb = iKbm; ΔTf = iKfm; π = iMRT.",
+      "**i = theoretical molar mass ÷ observed molar mass.**",
+      "So electrolytes show a **lower** molar mass than the formula mass.",
+      "In real solutions i is a little less than the whole number, because opposite ions form **ion pairs**.",
+      "If molecules **associate**, i is less than 1. Two molecules joining completely gives i = 0.5."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Value of i for complete dissociation",
+     "head": [
+      "Solute",
+      "Ions",
+      "i"
+     ],
+     "rows": [
+      [
+       "Urea, glucose, sucrose",
+       "none",
+       "1"
+      ],
+      [
+       "NaCl, KNO₃, MgSO₄",
+       "2",
+       "2"
+      ],
+      [
+       "CaCl₂, Na₂SO₄, K₂SO₄",
+       "3",
+       "3"
+      ],
+      [
+       "AlCl₃, K₃[Fe(CN)₆]",
+       "4",
+       "4"
+      ],
+      [
+       "Al₂(SO₄)₃, K₄[Fe(CN)₆]",
+       "5",
+       "5"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "2.11.3 Degree of dissociation",
+   "goal": "from i to α",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.11.3 Degree of dissociation",
+     "items": [
+      "1 mole gives n moles of ions. Total = (1 − α) + nα = 1 + α(n − 1).",
+      "So **i = 1 + α(n − 1)** and **α = (i − 1)/(n − 1)**.",
+      "Formic acid 0.01 m, ΔTf = 0.021 K: i = 0.021/0.0186 = 1.13, n = 2 → α = **0.13 or 13%**."
+     ]
+    }
+   ],
+   "n": 16
   },
   {
    "t": "step",
@@ -145,9 +585,29 @@
      ],
      "rows": [
       [
-       "Raoult",
-       "(P⁰ − P)/P⁰ = x₂",
+       "Henry's law",
+       "S = KH P",
+       "mol L⁻¹"
+      ],
+      [
+       "Raoult's law",
+       "P = P₁⁰x₁ + P₂⁰x₂",
+       "mm Hg"
+      ],
+      [
+       "Vapour composition",
+       "y₁ = P₁/P",
        ""
+      ],
+      [
+       "Relative lowering",
+       "ΔP/P₁⁰ = x₂ ≈ W₂M₁/(M₂W₁)",
+       ""
+      ],
+      [
+       "Molality",
+       "m = 1000W₂/(M₂W₁)",
+       "mol kg⁻¹"
       ],
       [
        "Boiling point",
@@ -160,24 +620,24 @@
        "K"
       ],
       [
-       "Osmotic pressure",
-       "π = iMRT",
-       "atm"
-      ],
-      [
        "Molar mass",
-       "M₂ = KbW₂ × 1000/(ΔTbW₁)",
+       "M₂ = 1000KW₂/(ΔT W₁)",
        "g mol⁻¹"
       ],
       [
-       "Henry",
-       "S = KH P",
+       "Osmotic pressure",
+       "π = iMRT = iW₂RT/(M₂V)",
+       "atm"
+      ],
+      [
+       "van't Hoff factor",
+       "i = 1 + α(n − 1) = M(theory)/M(observed)",
        ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 17
   },
   {
    "t": "step",
@@ -195,29 +655,49 @@
      ],
      "rows": [
       [
-       "Molar mass from ΔTb or ΔTf",
-       "grams of solute in grams of solvent",
-       "M₂ = K W₂ × 1000/(ΔT W₁)"
+       "Gas solubility",
+       "KH and pressure",
+       "S = KH P, or S₁/P₁ = S₂/P₂"
       ],
       [
-       "Electrolyte ΔTf",
-       "salt solution, complete dissociation",
+       "Two volatile liquids",
+       "P⁰ values and total P",
+       "find x, then y = P₁/P"
+      ],
+      [
+       "Vapour pressure of a solution",
+       "moles of solute and solvent",
+       "P = P⁰x₁"
+      ],
+      [
+       "Molar mass",
+       "ΔT or ΔP or π",
+       "the matching formula"
+      ],
+      [
+       "Same solvent, two solutes",
+       "one solute known",
+       "cancel K"
+      ],
+      [
+       "Salt solution",
+       "complete dissociation",
        "multiply by i"
       ],
       [
-       "Osmotic pressure",
-       "moles, volume, T",
-       "π = MRT"
+       "Compare solutions",
+       "highest or lowest T(f), T(b), π",
+       "compare i × m"
       ],
       [
-       "Vapour pressure of solution",
-       "mole fraction of solute",
-       "P = P⁰(1 − x₂)"
+       "Degree of dissociation",
+       "observed ΔT",
+       "i first, then α"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 18
   },
   {
    "t": "step",
@@ -234,21 +714,85 @@
      ],
      "rows": [
       [
-       "0.1 m NaCl in water (Kf = 1.86). ΔTf?",
-       "2 × 1.86 × 0.1 = 0.372 K."
+       "Solubility of N₂ at 1 bar is 6.85 × 10⁻⁴ mol L⁻¹. Solubility at 0.75 bar?",
+       "6.85 × 10⁻⁴ × 0.75 = **5.14 × 10⁻⁴ mol L⁻¹**."
       ],
       [
-       "0.1 mol in 1 L at 300 K. π?",
-       "0.1 × 0.08205 × 300 ≈ 2.46 atm."
+       "KH of CH₃Br is 0.159 mol L⁻¹ bar⁻¹. Solubility at 130 mm Hg?",
+       "P = (130/760) × 1.013 = 0.173 bar; S = 0.159 × 0.173 = **0.0275 M**."
       ],
       [
-       "P⁰ = 100 mm, x₂ = 0.1. P?",
-       "90 mm Hg."
+       "Fish need 3.8 mg of O₂ per litre. Solubility is 2.2 × 10⁻³ mol L⁻¹ at 1 atm. Pressure of O₂ needed?",
+       "3.8 × 10⁻³/32 = 1.19 × 10⁻⁴ mol L⁻¹; divide by 2.2 × 10⁻³ → **0.054 atm**."
+      ],
+      [
+       "2 mol of solute in 2 mol of water; P⁰ = 24 mm Hg. Vapour pressure?",
+       "x₁ = 0.5 → **12 mm Hg**."
+      ],
+      [
+       "Vapour pressure of water is 17 mm Hg. Find it for 2.8 g urea in 50 g water.",
+       "n₂ = 0.0467, n₁ = 2.778; x₂ = 0.0165; P = 17(1 − 0.0165) = **16.7 mm Hg**."
+      ],
+      [
+       "2.315 g solute in 49 g benzene (M = 78) lowers the pressure from 640 to 600 mm. Molar mass?",
+       "2.315 × 78 × 640/(40 × 49) = **59 g mol⁻¹**."
+      ],
+      [
+       "Mixture: 30% toluene by mass, rest benzene. P⁰: 36.7 and 118.2 mm Hg. Total pressure?",
+       "moles 30/92 = 0.326 and 70/78 = 0.897; x(benzene) = 0.733; 86.7 + 9.8 = **96.5 mm Hg**."
+      ],
+      [
+       "50 g solute in 150 g ethyl acetate raises the boiling point by 7.21 K; Kb = 2.77. Molar mass?",
+       "1000 × 2.77 × 50/(7.21 × 150) = **128 g mol⁻¹**."
+      ],
+      [
+       "1.02 g urea in 98.5 g solvent: ΔTf = 0.211 K. 1.609 g of X in 86 g: ΔTf = 0.34 K. Molar mass of X?",
+       "1000Kf = 60 × 0.211 × 98.5/1.02 = 1222.6; M = 1222.6 × 1.609/(0.34 × 86) = **67.3 g mol⁻¹**."
+      ],
+      [
+       "5% cane sugar freezes at 271 K. Freezing point of 5% glucose? (water 273.15 K)",
+       "ΔTf ∝ 1/M: 2.15 × 342/180 = 4.09 K → **269.06 K**."
+      ],
+      [
+       "0.822 g solute in 300 mL has π = 149 mm Hg at 298 K. Molar mass?",
+       "π = 0.196 atm; 0.822 × 0.08205 × 298/(0.196 × 0.3) = **342 g mol⁻¹**."
+      ],
+      [
+       "Blood has π = 7.65 atm at 310 K. Glucose solution isotonic with it?",
+       "M = 7.65/(0.08205 × 310) = 0.30; × 180 = 54.1 g per litre = **5.41%**."
+      ],
+      [
+       "0.2 m KCl freezes at −0.680 °C. Find i and π at 0 °C (Kf = 1.86).",
+       "i = 0.680/0.372 = **1.83**; π = 1.83 × 0.2 × 0.08205 × 273 = **8.2 atm**."
+      ],
+      [
+       "3.4 g CaCl₂ in 2.5 L at 300 K, i = 2.47. π?",
+       "2.47 × 3.4 × 0.08205 × 300/(111 × 2.5) = **0.745 atm**."
+      ],
+      [
+       "KBr solution freezes at −2.95 °C. Molality with complete dissociation?",
+       "2.95/(2 × 1.86) = **0.793 m**."
+      ],
+      [
+       "1.25 m sucrose has ΔTf = 2.32 °C. ΔTf of 1.25 m CaCl₂?",
+       "3 × 2.32 = **6.96 °C**."
+      ],
+      [
+       "A cell is isotonic with 0.3 M sugar. It is kept in 0.1 M KCl at 310 K. Net pressure?",
+       "KCl particles 0.2 M; difference 0.1 M; 0.1 × 0.08205 × 310 = **2.54 atm**."
+      ],
+      [
+       "0.1 m acetic acid is 1.35% dissociated. Freezing point?",
+       "i = 1.0135; ΔTf = 1.0135 × 1.86 × 0.1 = 0.189 → **−0.189 °C**."
+      ],
+      [
+       "Order of osmotic pressure: 0.5 m Li₂SO₄, 0.5 m KCl, 0.5 m Al₂(SO₄)₃, 0.1 m BaCl₂?",
+       "i × m = 1.5, 1.0, 2.5, 0.3 → **BaCl₂ < KCl < Li₂SO₄ < Al₂(SO₄)₃**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 19
   },
   {
    "t": "step",
@@ -319,7 +863,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 20
   },
   {
    "t": "step",
@@ -329,17 +873,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "i for CaCl₂? [3]",
-      "Unit of Kb? [K kg mol⁻¹]",
-      "Which has the lowest freezing point: 0.1 m glucose, NaCl or CaCl₂? [CaCl₂]",
-      "Gas solubility on heating? [decreases]",
-      "Isotonic means? [same osmotic pressure]"
+      "Solute and solvent in an amalgam of silver? [liquid in solid]",
+      "Solubility of anhydrous Na₂SO₄ on heating? [decreases]",
+      "Unit of KH? [mol L⁻¹ bar⁻¹]",
+      "Two gases that do not obey Henry's law in water? [NH₃, CO₂]",
+      "ΔmixV of an ideal solution? [zero]",
+      "Deviation shown by chloroform and acetone? [negative]",
+      "Deviation shown by ethanol and acetone? [positive]",
+      "Relative lowering of vapour pressure equals? [mole fraction of solute]",
+      "Is boiling point colligative? [no, its elevation is]",
+      "Unit of Kf? [K kg mol⁻¹]",
+      "Kf depends on? [solvent only]",
+      "Concentration used in π? [molarity]",
+      "Formula of sulphur in CS₂? [S₈]",
+      "Pressure needed for reverse osmosis? [more than π]",
+      "i for K₄[Fe(CN)₆]? [5]",
+      "Lower freezing point: 0.1 m NaCl or 0.05 m Al₂(SO₄)₃? [Al₂(SO₄)₃, 0.25 against 0.2]",
+      "Adding methanol to water: boiling point? [falls, methanol is volatile]"
      ]
     }
    ],
-   "n": 9
+   "n": 21
   },
   {
    "t": "step",
@@ -351,13 +907,23 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Colligative = number of particles; multiply by i.",
-      "ΔTb = iKbm, ΔTf = iKfm, π = iMRT.",
-      "Raoult: ΔP/P⁰ = x₂."
+      "The solvent decides the state of the solution.",
+      "Gas solubility: up with pressure, down with heating.",
+      "S = KH P.",
+      "P = P₁⁰x₁ + P₂⁰x₂; y₁ = P₁/P.",
+      "Positive: weak A–B attraction, higher vapour pressure.",
+      "Negative: strong attraction; phenol + aniline, chloroform + acetone.",
+      "ΔP/P⁰ = x₂.",
+      "ΔTb = iKbm; ΔTf = iKfm; π = iMRT.",
+      "M₂ = 1000KW₂/(ΔT W₁).",
+      "Molality for ΔT; molarity for π.",
+      "i = 1 + α(n − 1).",
+      "Observed molar mass = formula mass ÷ i.",
+      "Association: i below 1."
      ]
     }
    ],
-   "n": 10
+   "n": 22
   },
   {
    "t": "step",
@@ -369,22 +935,45 @@
      "t": "trick",
      "items": [
       [
-       "Lowest freezing point",
-       "largest i × m."
+       "Compare solutions",
+       "work out i × m; the largest has the lowest freezing point and the highest boiling point."
+      ],
+      [
+       "Percent solutions of equal strength",
+       "ΔT ∝ 1/M, so the lighter solute has the bigger effect."
+      ],
+      [
+       "RT to remember",
+       "at 300 K, RT = 24.6 L atm mol⁻¹. So 0.1 M gives 2.46 atm."
+      ],
+      [
+       "ΔTb and ΔTf together",
+       "for one solution ΔTb/ΔTf = Kb/Kf."
+      ],
+      [
+       "Free check",
+       "a molar mass from a salt solution must be less than the formula mass."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 23
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Forgetting i for salts.",
-    "Using grams of solution in place of kg of solvent.",
-    "Using R = 8.314 with atm."
+    "Forgetting i for a salt.",
+    "Using the mass of solution in place of the mass of solvent in molality.",
+    "Using R = 8.314 with atm and litres.",
+    "Leaving π in mm Hg; divide by 760.",
+    "Taking x₂ where x₁ is needed: P = P⁰x₁.",
+    "Writing ΔTf as the freezing point; the freezing point of the solution in °C is −ΔTf for water.",
+    "Saying warm water holds more oxygen.",
+    "Calling 0.1 M NaCl and 0.1 M urea isotonic.",
+    "Thinking Kb changes with the solute.",
+    "Saying solvent moves only one way in osmosis."
    ]
   }
  ]

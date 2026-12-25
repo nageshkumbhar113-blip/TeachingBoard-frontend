@@ -1,0 +1,86 @@
+{
+ "kind": "cb_food",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Food production: plant breeding, tissue culture, SCP, animal husbandry, microbes in human welfare",
+   "goal": "Totipotency → tissue culture; meristem → virus-free; Spirulina → SCP; Bt spores → kill caterpillars.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The spores of Bacillus thuringiensis are used to",
+    "opts": {
+     "A": "make curd",
+     "B": "produce biogas",
+     "C": "fix nitrogen",
+     "D": "kill caterpillars (butterfly larvae)"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "More food comes from better crops (breeding, tissue culture), better animals (breeding, husbandry) and useful microbes."
+      ],
+      "again": "Totipotency → tissue culture; meristem → virus-free; Spirulina → SCP; Bt spores → kill caterpillars."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "Its Bt toxin kills insect larvae."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, kill caterpillars (butterfly larvae).",
+    "trap": "Apiculture (bees) vs sericulture (silk) vs pisciculture (fish).",
+    "tip": "Learn microbe → product pairs (Aspergillus → citric acid, Acetobacter → acetic acid, Monascus → statins)."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Totipotency → tissue culture; meristem → virus-free; Spirulina → SCP; Bt spores → kill caterpillars.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "Spirulina is used as",
+    "opts": {
+     "A": "an antibiotic",
+     "B": "a biocontrol agent",
+     "C": "single cell protein (SCP)",
+     "D": "a biofertilizer for rice only"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "It is rich in protein, minerals and vitamins."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, single cell protein (SCP).",
+    "trap": "Apiculture (bees) vs sericulture (silk) vs pisciculture (fish)."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Totipotency → tissue culture; meristem → virus-free; Spirulina → SCP; Bt spores → kill caterpillars.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "The activated sludge in sewage treatment is formed in the",
+    "opts": {
+     "A": "primary treatment",
+     "B": "tertiary treatment only",
+     "C": "secondary (biological) treatment",
+     "D": "chlorination tank"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Aerobic microbes form flocs that eat the organic matter."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, secondary (biological) treatment.",
+    "trap": "Apiculture (bees) vs sericulture (silk) vs pisciculture (fish)."
+   }
+  }
+ ]
+}

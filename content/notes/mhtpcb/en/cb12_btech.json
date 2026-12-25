@@ -866,6 +866,109 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "How long does one cycle of PCR take?",
+       "o": [
+        "1 to 2 minutes",
+        "3 to 4 minutes",
+        "5 to 6 minutes",
+        "7 to 8 minutes"
+       ],
+       "k": 1,
+       "steps": [
+        "One cycle has denaturation, annealing and extension.",
+        "It takes about 3 to 4 minutes."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "The foreign DNA joined to a vector is also called",
+       "o": [
+        "vector DNA",
+        "cDNA",
+        "passenger DNA",
+        "recombinant DNA"
+       ],
+       "k": 2,
+       "steps": [
+        "The vector is the vehicle. The foreign DNA is its passenger.",
+        "Both joined together are recombinant DNA."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which genetically engineered microbe, made to clear oil spills, got the first patent of its kind?",
+       "o": [
+        "E. coli",
+        "Pseudomonas",
+        "Agrobacterium",
+        "Bacillus"
+       ],
+       "k": 1,
+       "steps": [
+        "It was a Pseudomonas strain that can break down hydrocarbons."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "At which temperature are the primers extended in PCR?",
+       "o": [
+        "70–75 °C",
+        "90–98 °C",
+        "65–85 °C",
+        "35–40 °C"
+       ],
+       "k": 0,
+       "steps": [
+        "90–98 °C separates the strands. Primers join at about 40–60 °C.",
+        "Taq polymerase works best near 72 °C."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "A crop has the cry gene of Bacillus thuringiensis. It is protected from",
+       "o": [
+        "weeds",
+        "insects",
+        "fungi",
+        "drought"
+       ],
+       "k": 1,
+       "steps": [
+        "The gene makes the Cry protein, which kills the larvae of some insects.",
+        "Bt cotton is the best-known example."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Which Indian body got the United States patent on turmeric cancelled?",
+       "o": [
+        "OECD",
+        "CSIR",
+        "EPO",
+        "GEAC"
+       ],
+       "k": 1,
+       "steps": [
+        "CSIR showed that wound healing by turmeric was old Indian knowledge.",
+        "This was a case of biopiracy."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -890,7 +993,7 @@
      ]
     }
    ],
-   "n": 24
+   "n": 25
   },
   {
    "t": "step",
@@ -914,7 +1017,7 @@
      ]
     }
    ],
-   "n": 25
+   "n": 26
   },
   {
    "t": "step",
@@ -945,7 +1048,7 @@
     }
    ],
    "quick": 1,
-   "n": 26
+   "n": 27
   },
   {
    "t": "trap",

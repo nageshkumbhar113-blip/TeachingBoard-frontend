@@ -2,9 +2,9 @@
  "id": "cm12_logic",
  "lesson": "Mathematical Logic",
  "title": "Mathematical Logic",
- "sub": "statements, connectives, truth tables, tautology, negation, quantifiers, switching circuits",
- "read_min": 20,
- "paper_q": "",
+ "sub": "statements, connectives, truth tables, equivalence, tautology, quantifiers, duality, negation, converse and contrapositive, algebra of statements, switching circuits",
+ "read_min": 60,
+ "paper_q": "about 2 questions in the paper; negation, equivalent statement, tautology or contingency, truth values of p, q, r, and switching circuits are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -48,22 +48,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Statements and truth values"
+       "h": "1.1 Statements and truth values"
       },
       {
-       "h": "Connectives: p∧q (and), p∨q (or), p→q (if … then), p ↔ q (if and only if), ~p (not)"
+       "h": "Logical connectives"
       },
       {
-       "h": "Truth tables"
+       "h": "1.2 Statement patterns, equivalence"
       },
       {
        "h": "Tautology, contradiction, contingency"
       },
       {
-       "h": "Negation; De Morgan's laws; converse, inverse, contrapositive"
+       "h": "1.3 Quantifiers, duality"
       },
       {
-       "h": "Quantifiers; switching circuits"
+       "h": "Negation of compound statements"
+      },
+      {
+       "h": "Converse, inverse, contrapositive"
+      },
+      {
+       "h": "1.4 Algebra of statements"
+      },
+      {
+       "h": "1.5 Switching circuits"
       }
      ]
     }
@@ -80,12 +89,16 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Statement**: a sentence that is either true or false (not both).",
-      "p ∧ q is true only when both are true; p ∨ q is false only when both are false.",
-      "p→q is false only when p is true and q is false.",
-      "p ↔ q is true when p and q have the same truth value.",
-      "**Tautology**: always true; **contradiction**: always false; **contingency**: neither.",
-      "**Contrapositive** of p→q is ~q→~p (logically equivalent)."
+      "**Statement**: a declarative sentence that is either true or false, but not both.",
+      "**Truth value**: T for a true statement, F for a false one.",
+      "**Open sentence**: its truth depends on a variable, such as x + 6 = 9. It is not a statement until x is given or quantified.",
+      "**Compound statement**: simple statements joined by connectives.",
+      "**Statement pattern**: an expression built from letters p, q, r and connectives.",
+      "**Logically equivalent patterns** (≡): their truth values agree in every row.",
+      "**Tautology**: true in every row. **Contradiction**: false in every row.",
+      "**Contingency**: true in some rows and false in others.",
+      "**Dual**: the pattern got by interchanging ∧ with ∨, and t with c.",
+      "**Switch**: a two-state device, on (1) or off (0)."
      ]
     }
    ],
@@ -93,53 +106,62 @@
   },
   {
    "t": "step",
-   "title": "The truth table",
-   "goal": "understand, then use",
+   "title": "Is it a statement?",
+   "goal": "True or false must be fixed",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "Is it a statement?",
+     "items": [
+      "Questions, orders, requests, wishes and exclamations are not statements.",
+      "A false sentence is still a statement.",
+      "x² − 5x + 6 = 0 for all real x is a statement, because \"for all\" fixes it. It is false."
+     ]
+    },
+    {
      "t": "table",
-     "title": "Connectives",
+     "title": "Test the sentence",
      "head": [
-      "p",
-      "q",
-      "p ∧ q",
-      "p ∨ q",
-      "p→q",
-      "p ↔ q"
+      "Sentence",
+      "Statement?",
+      "Reason"
      ],
      "rows": [
       [
-       "T",
-       "T",
-       "T",
-       "T",
-       "T",
-       "T"
+       "6 × 4 = 25",
+       "yes, F",
+       "definitely false"
       ],
       [
-       "T",
-       "F",
-       "F",
-       "T",
-       "F",
-       "F"
+       "x + 6 = 9",
+       "no",
+       "open sentence"
       ],
       [
-       "F",
-       "T",
-       "F",
-       "T",
-       "T",
-       "F"
+       "What are you doing?",
+       "no",
+       "question"
       ],
       [
-       "F",
-       "F",
-       "F",
-       "F",
-       "T",
-       "T"
+       "Close the door.",
+       "no",
+       "order"
+      ],
+      [
+       "May you live long!",
+       "no",
+       "wish"
+      ],
+      [
+       "Every square is a rectangle.",
+       "yes, T",
+       "definitely true"
+      ],
+      [
+       "I am telling a lie.",
+       "no",
+       "neither value fits"
       ]
      ]
     }
@@ -148,23 +170,545 @@
   },
   {
    "t": "step",
-   "title": "Negations",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "The five connectives",
+   "goal": "Name, symbol, and when it is true",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Negations",
+     "title": "The five connectives",
      "items": [
-      "~(p ∧ q) ≡ ~p ∨ ~q; ~(p ∨ q) ≡ ~p ∧ ~q (De Morgan).",
-      "~(p→q) ≡ p ∧ ~q.",
-      "~(p ↔ q) ≡ (p ∧ ~q) ∨ (q ∧ ~p).",
-      "Negation of \"for all x, P(x)\" is \"there exists x such that not P(x)\".",
-      "Switching circuits: switches in series ↔ ∧, in parallel ↔ ∨."
+      "The words \"but\", \"yet\", \"still\", \"though\" and \"while\" all mean \"and\".",
+      "\"Neither p nor q\" is ~p ∧ ~q.",
+      "\"Not both p and q\" is ~(p ∧ q).",
+      "In logic \"or\" is inclusive. Both parts may be true."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Connectives",
+     "head": [
+      "Name",
+      "Symbol",
+      "Rule to remember"
+     ],
+     "rows": [
+      [
+       "negation",
+       "~p",
+       "opposite value"
+      ],
+      [
+       "conjunction (and)",
+       "p ∧ q",
+       "true only if both are true"
+      ],
+      [
+       "disjunction (or)",
+       "p ∨ q",
+       "false only if both are false"
+      ],
+      [
+       "implication (if p then q)",
+       "p → q",
+       "false only for T → F"
+      ],
+      [
+       "double implication (iff)",
+       "p ↔ q",
+       "true when the values match"
+      ]
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Other ways of saying p → q",
+   "goal": "Find which part is p",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Other ways of saying p → q",
+     "items": [
+      "\"p implies q\", \"q if p\", \"p only if q\", \"q whenever p\" all mean p → q.",
+      "\"p is sufficient for q\" means p → q.",
+      "\"q is necessary for p\" also means p → q.",
+      "\"p is necessary and sufficient for q\" means p ↔ q.",
+      "Example: \"You will pass only if you study\" is pass → study.",
+      "\"q unless p\" means ~p → q, which is the same as p ∨ q."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "The master truth table",
+   "goal": "All five in four rows",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The master truth table",
+     "items": [
+      "One letter gives 2 rows, two letters 4 rows, three letters 8 rows. In general 2ⁿ rows.",
+      "F → T and F → F are both true. A false start makes the implication true."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Truth values",
+     "head": [
+      "p, q",
+      "p ∧ q , p ∨ q",
+      "p → q , q → p",
+      "p ↔ q"
+     ],
+     "rows": [
+      [
+       "T, T",
+       "T , T",
+       "T , T",
+       "T"
+      ],
+      [
+       "T, F",
+       "F , T",
+       "F , T",
+       "F"
+      ],
+      [
+       "F, T",
+       "F , T",
+       "T , F",
+       "F"
+      ],
+      [
+       "F, F",
+       "F , F",
+       "T , T",
+       "T"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Truth value when p, q, r are given",
+   "goal": "Put in T and F, work from the brackets",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Truth value when p, q, r are given",
+     "items": [
+      "Take p and q true, r and s false.",
+      "(p ∧ q) → r: T → F, so it is F.",
+      "(p → q) ∨ (r ∧ s): T ∨ F, so it is T.",
+      "~[(~p ∨ s) ∧ (~q ∧ r)]: the inside is F ∧ F = F, so the value is T.",
+      "Shortcut: in a chain of ∧ one F is enough for F. In a chain of ∨ one T is enough for T."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Working backwards",
+   "goal": "A single row decides everything",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Working backwards",
+     "items": [
+      "If p → q is F, then p is T and q is F at once.",
+      "If p ∧ q is T, both are T. If p ∨ q is F, both are F.",
+      "Example: (p ∧ ~r) → (~p ∨ q) is false. Then p ∧ ~r is T, so p = T and r = F.",
+      "Also ~p ∨ q is F, so q = F. The values of p, q, r are T, F, F.",
+      "Example: p → (~p ∨ q) is false. Then p = T and ~p ∨ q = F, so q = F."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Tautology, contradiction, contingency",
+   "goal": "Look at the last column",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Tautology, contradiction, contingency",
+     "items": [
+      "Fast test for X → Y: try to make it false. Put X = T and Y = F.",
+      "If this leads to a clash, the pattern is a tautology.",
+      "Example: [(p → q) ∧ ~q] → ~p. For F we need ~p = F, so p = T. Then ~q = T gives q = F. But now p → q is F. Clash, so it is a tautology.",
+      "The negation of a tautology is a contradiction."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Common patterns",
+     "head": [
+      "Pattern",
+      "Type"
+     ],
+     "rows": [
+      [
+       "p ∨ ~p",
+       "tautology"
+      ],
+      [
+       "p ∧ ~p",
+       "contradiction"
+      ],
+      [
+       "(p ∧ q) → p",
+       "tautology"
+      ],
+      [
+       "p → (p ∨ q)",
+       "tautology"
+      ],
+      [
+       "[p ∧ (p → q)] → q",
+       "tautology"
+      ],
+      [
+       "(p ∧ q) ∧ ~(p ∨ q)",
+       "contradiction"
+      ],
+      [
+       "(p ↔ q) ∧ (p → ~q)",
+       "contingency"
+      ],
+      [
+       "(p → q) ∨ (q → p)",
+       "tautology"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Logical equivalence",
+   "goal": "Same column, same meaning",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Logical equivalence",
+     "items": [
+      "**p → q ≡ ~p ∨ q**. This one rule removes every arrow.",
+      "**p ↔ q ≡ (p → q) ∧ (q → p) ≡ (p ∧ q) ∨ (~p ∧ ~q)**.",
+      "p → (q → r) ≡ (p ∧ q) → r.",
+      "(p → r) ∧ (q → r) ≡ (p ∨ q) → r.",
+      "p → (q ∧ r) ≡ (p → q) ∧ (p → r).",
+      "Example without \"if … then\": \"If prices increase then wages rise\" becomes \"Prices do not increase or wages rise\"."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Quantifiers",
+   "goal": "For all and there exists",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Quantifiers",
+     "items": [
+      "**∀** means \"for all\". **∃** means \"there exists at least one\".",
+      "∀ is true only if every member works. One counterexample makes it false.",
+      "∃ is true if even one member works. It is false only if no member works.",
+      "Take A = {3, 5, 7, 9, 11, 12}. \"∀ x ∈ A, x is odd\" is false because of 12. \"∃ x ∈ A with 3x + 8 > 40\" is true, because x = 11 gives 41 and x = 12 gives 44.",
+      "\"∀ x ∈ A, x² + x is even\" is true, because x(x + 1) is a product of two consecutive numbers."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Duality",
+   "goal": "Swap ∧ and ∨, nothing else",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Duality",
+     "items": [
+      "Interchange ∧ and ∨, and t and c. Letters and ~ stay as they are.",
+      "Dual of (p ∧ q) ∨ ~r is (p ∨ q) ∧ ~r.",
+      "Dual of t ∨ (p ∨ q) is c ∧ (p ∧ q).",
+      "Dual of \"13 is prime and India is a country\" is \"13 is prime or India is a country\".",
+      "If two patterns are equivalent, their duals are equivalent too.",
+      "Remove → before writing a dual: p → q is first written as ~p ∨ q."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Negation rules",
+   "goal": "The most asked part",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Negation rules",
+     "items": [
+      "The first two are **De Morgan's laws**.",
+      "The negation of an implication is not an implication. It is an \"and\" sentence.",
+      "Example: \"If it rains then the match is cancelled\". Negation: \"It rains and the match is not cancelled\".",
+      "Example: \"All students passed\". Negation: \"Some student did not pass\", not \"No student passed\".",
+      "Example: \"∃ x ∈ N with x + 3 < 4\". Negation: \"∀ x ∈ N, x + 3 ≥ 4\". The sign < becomes ≥."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Negations",
+     "head": [
+      "Statement",
+      "Negation"
+     ],
+     "rows": [
+      [
+       "p ∧ q",
+       "~p ∨ ~q"
+      ],
+      [
+       "p ∨ q",
+       "~p ∧ ~q"
+      ],
+      [
+       "p → q",
+       "p ∧ ~q"
+      ],
+      [
+       "p ↔ q",
+       "(p ∧ ~q) ∨ (q ∧ ~p)"
+      ],
+      [
+       "∀ x, P",
+       "∃ x, not P"
+      ],
+      [
+       "∃ x, P",
+       "∀ x, not P"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Longer negations",
+   "goal": "Go in step by step",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Longer negations",
+     "items": [
+      "~[p ∧ (q → r)] ≡ ~p ∨ (q ∧ ~r).",
+      "~[(p ∨ q) ∧ (q ∨ ~r)] ≡ (~p ∧ ~q) ∨ (~q ∧ r) ≡ ~q ∧ (~p ∨ r).",
+      "~[(p ∧ q) → (~p ∨ r)] ≡ (p ∧ q) ∧ (p ∧ ~r) ≡ p ∧ q ∧ ~r.",
+      "~[(p → q) ∨ r] ≡ p ∧ ~q ∧ ~r.",
+      "For p → (p ∨ ~q) the negation is p ∧ (~p ∧ q). It is always false, so the given pattern is a tautology."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Converse, inverse, contrapositive",
+   "goal": "Three relatives of p → q",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "The family of an implication",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"15\" y=\"20\" width=\"130\" height=\"44\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"80\" y=\"38\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">implication</text><text x=\"80\" y=\"56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">p → q</text><rect x=\"285\" y=\"20\" width=\"130\" height=\"44\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"350\" y=\"38\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">converse</text><text x=\"350\" y=\"56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">q → p</text><rect x=\"15\" y=\"125\" width=\"130\" height=\"44\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"80\" y=\"143\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">inverse</text><text x=\"80\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">~p → ~q</text><rect x=\"285\" y=\"125\" width=\"130\" height=\"44\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"350\" y=\"143\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">contrapositive</text><text x=\"350\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">~q → ~p</text><line x1=\"145\" y1=\"64\" x2=\"285\" y2=\"125\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"145\" y1=\"125\" x2=\"285\" y2=\"64\" stroke=\"#d35400\" stroke-width=\"3\"/><text x=\"215\" y=\"60\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">same truth value</text><text x=\"215\" y=\"76\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">along each line</text><text x=\"215\" y=\"185\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">the two blue boxes agree, the two orange boxes agree</text></svg>",
+       "say": "The implication and its contrapositive always agree. The converse and the inverse agree with each other."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Converse, inverse, contrapositive",
+     "items": [
+      "**Converse**: exchange, q → p. **Inverse**: deny, ~p → ~q. **Contrapositive**: exchange and deny, ~q → ~p.",
+      "Only the contrapositive is equivalent to p → q.",
+      "Example: \"If a number is divisible by 6 then it is even\".",
+      "Its contrapositive is \"If a number is not even then it is not divisible by 6\". This is true.",
+      "Its converse is \"If a number is even then it is divisible by 6\". This is false, for example 4.",
+      "Contrapositive of (p ∧ q) → r is ~r → (~p ∨ ~q)."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Algebra of statements",
+   "goal": "Simplify without a table",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Algebra of statements",
+     "items": [
+      "Commutative and associative laws hold for ∧ and ∨, as in ordinary algebra.",
+      "Useful short form: **p ∨ (~p ∧ q) ≡ p ∨ q**, and **p ∧ (~p ∨ q) ≡ p ∧ q**.",
+      "Example: ~(p ∨ q) ∨ (~p ∧ q) ≡ (~p ∧ ~q) ∨ (~p ∧ q). Take ~p common: ~p ∧ t ≡ ~p.",
+      "Example: (p ∨ q) ∧ (p ∨ ~q) ≡ p ∨ (q ∧ ~q) ≡ p."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Laws",
+     "head": [
+      "Law",
+      "Form"
+     ],
+     "rows": [
+      [
+       "idempotent",
+       "p ∧ p ≡ p, p ∨ p ≡ p"
+      ],
+      [
+       "distributive",
+       "p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)"
+      ],
+      [
+       "distributive",
+       "p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)"
+      ],
+      [
+       "identity",
+       "p ∧ t ≡ p, p ∨ c ≡ p"
+      ],
+      [
+       "bound",
+       "p ∧ c ≡ c, p ∨ t ≡ t"
+      ],
+      [
+       "complement",
+       "p ∧ ~p ≡ c, p ∨ ~p ≡ t"
+      ],
+      [
+       "absorption",
+       "p ∨ (p ∧ q) ≡ p, p ∧ (p ∨ q) ≡ p"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Switches in series and parallel",
+   "goal": "Series is and, parallel is or",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Two basic circuits",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"100\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">series: p ∧ q</text><line x1=\"15\" y1=\"70\" x2=\"40\" y2=\"70\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"70\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"76\" cy=\"70\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"40\" y1=\"70\" x2=\"72\" y2=\"57\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"58\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₁</text><line x1=\"76\" y1=\"70\" x2=\"112\" y2=\"70\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"70\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"148\" cy=\"70\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"112\" y1=\"70\" x2=\"144\" y2=\"57\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"130\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₂</text><line x1=\"148\" y1=\"70\" x2=\"185\" y2=\"70\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"185\" y1=\"70\" x2=\"185\" y2=\"110\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"185\" cy=\"120\" r=\"10\" fill=\"#fff3bf\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"185\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">L</text><line x1=\"185\" y1=\"130\" x2=\"185\" y2=\"160\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"185\" y1=\"160\" x2=\"100\" y2=\"160\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"93\" y1=\"149\" x2=\"93\" y2=\"171\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"100\" y1=\"154\" x2=\"100\" y2=\"166\" stroke=\"#333\" stroke-width=\"4\"/><line x1=\"93\" y1=\"160\" x2=\"15\" y2=\"160\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"15\" y1=\"160\" x2=\"15\" y2=\"70\" stroke=\"#333\" stroke-width=\"2\"/>\n<text x=\"325\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">parallel: p ∨ q</text><line x1=\"240\" y1=\"80\" x2=\"270\" y2=\"80\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"270\" y1=\"55\" x2=\"270\" y2=\"110\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"270\" y1=\"55\" x2=\"297\" y2=\"55\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"297\" cy=\"55\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"333\" cy=\"55\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"297\" y1=\"55\" x2=\"329\" y2=\"42\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"315\" y=\"37\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₁</text><line x1=\"333\" y1=\"55\" x2=\"370\" y2=\"55\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"370\" y1=\"55\" x2=\"370\" y2=\"110\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"270\" y1=\"110\" x2=\"297\" y2=\"110\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"297\" cy=\"110\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"333\" cy=\"110\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"297\" y1=\"110\" x2=\"329\" y2=\"97\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"315\" y=\"92\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₂</text><line x1=\"333\" y1=\"110\" x2=\"370\" y2=\"110\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"370\" y1=\"80\" x2=\"410\" y2=\"80\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"410\" y1=\"80\" x2=\"410\" y2=\"110\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"410\" cy=\"120\" r=\"10\" fill=\"#fff3bf\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"410\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">L</text><line x1=\"410\" y1=\"130\" x2=\"410\" y2=\"160\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"410\" y1=\"160\" x2=\"330\" y2=\"160\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"323\" y1=\"149\" x2=\"323\" y2=\"171\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"330\" y1=\"154\" x2=\"330\" y2=\"166\" stroke=\"#333\" stroke-width=\"4\"/><line x1=\"323\" y1=\"160\" x2=\"240\" y2=\"160\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"240\" y1=\"160\" x2=\"240\" y2=\"80\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"100\" y=\"184\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">lamp needs both</text><text x=\"325\" y=\"184\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">lamp needs at least one</text></svg>",
+       "say": "In series the current must pass through both switches. In parallel it can choose either path."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Switches in series and parallel",
+     "items": [
+      "Let p mean \"switch S₁ is closed\". Write 1 for closed and 0 for open.",
+      "**Series: p ∧ q**. The lamp glows only if both are closed.",
+      "**Parallel: p ∨ q**. The lamp glows if at least one is closed.",
+      "S₁′ is the complementary switch, written ~p. It is open when S₁ is closed."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Circuit to symbols",
+   "goal": "Read branch by branch",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Reading a mixed circuit",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"215\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">(p ∧ q) ∨ (~p ∧ r)</text><line x1=\"20\" y1=\"85\" x2=\"60\" y2=\"85\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"60\" y1=\"55\" x2=\"60\" y2=\"120\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"60\" y1=\"55\" x2=\"95\" y2=\"55\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"55\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"131\" cy=\"55\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"95\" y1=\"55\" x2=\"127\" y2=\"42\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"113\" y=\"37\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₁</text><line x1=\"131\" y1=\"55\" x2=\"175\" y2=\"55\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"175\" cy=\"55\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"55\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"175\" y1=\"55\" x2=\"207\" y2=\"42\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"193\" y=\"37\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₂</text><line x1=\"211\" y1=\"55\" x2=\"250\" y2=\"55\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"60\" y1=\"120\" x2=\"95\" y2=\"120\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"120\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"131\" cy=\"120\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"95\" y1=\"120\" x2=\"127\" y2=\"107\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><text x=\"113\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">S₁′</text><line x1=\"131\" y1=\"120\" x2=\"175\" y2=\"120\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"175\" cy=\"120\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"120\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"175\" y1=\"120\" x2=\"207\" y2=\"107\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"193\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₃</text><line x1=\"211\" y1=\"120\" x2=\"250\" y2=\"120\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"250\" y1=\"55\" x2=\"250\" y2=\"120\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"250\" y1=\"85\" x2=\"300\" y2=\"85\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"310\" cy=\"85\" r=\"10\" fill=\"#fff3bf\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"310\" y=\"89\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">L</text><line x1=\"320\" y1=\"85\" x2=\"345\" y2=\"85\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"268\" y=\"50\" fill=\"#555\" font-size=\"11\">upper branch: p ∧ q</text><text x=\"268\" y=\"130\" fill=\"#555\" font-size=\"11\">lower branch: ~p ∧ r</text><text x=\"215\" y=\"157\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">S₁′ is always in the opposite state of S₁</text></svg>",
+       "say": "Each branch is a series part, so it gives an and. The two branches are parallel, so join them with or."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Circuit to symbols",
+     "items": [
+      "Write each series branch with ∧. Join parallel branches with ∨.",
+      "In this circuit take p = 1, q = 0, r = 1. Upper branch 0, lower branch 0, so the lamp is off.",
+      "With p = 0, r = 1 the lower branch is 1, so the lamp glows whatever q is.",
+      "To draw a circuit from symbols, do the reverse: ∨ gives branches, ∧ gives switches one after another."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Simplify a circuit",
+   "goal": "Fewest switches, same action",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "The same circuit made small",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"120\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">3 branches, 6 switches</text><line x1=\"10\" y1=\"100\" x2=\"30\" y2=\"100\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"30\" y1=\"55\" x2=\"30\" y2=\"155\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"30\" y1=\"55\" x2=\"60\" y2=\"55\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"55\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"55\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"60\" y1=\"55\" x2=\"92\" y2=\"42\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"78\" y=\"37\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₁</text><line x1=\"96\" y1=\"55\" x2=\"130\" y2=\"55\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"55\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"166\" cy=\"55\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"130\" y1=\"55\" x2=\"162\" y2=\"42\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"148\" y=\"37\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₂′</text><line x1=\"166\" y1=\"55\" x2=\"200\" y2=\"55\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"30\" y1=\"105\" x2=\"60\" y2=\"105\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"105\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"105\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"60\" y1=\"105\" x2=\"92\" y2=\"92\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"78\" y=\"87\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₁′</text><line x1=\"96\" y1=\"105\" x2=\"130\" y2=\"105\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"105\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"166\" cy=\"105\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"130\" y1=\"105\" x2=\"162\" y2=\"92\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"148\" y=\"87\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₂</text><line x1=\"166\" y1=\"105\" x2=\"200\" y2=\"105\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"30\" y1=\"155\" x2=\"60\" y2=\"155\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"155\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"155\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"60\" y1=\"155\" x2=\"92\" y2=\"142\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"78\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₁′</text><line x1=\"96\" y1=\"155\" x2=\"130\" y2=\"155\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"166\" cy=\"155\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"162\" y2=\"142\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"148\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₂′</text><line x1=\"166\" y1=\"155\" x2=\"200\" y2=\"155\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"200\" y1=\"55\" x2=\"200\" y2=\"155\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"200\" y1=\"100\" x2=\"220\" y2=\"100\" stroke=\"#333\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"232\" y1=\"100\" x2=\"272\" y2=\"100\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"350\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2 switches</text><line x1=\"285\" y1=\"100\" x2=\"300\" y2=\"100\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"300\" y1=\"70\" x2=\"300\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"300\" y1=\"70\" x2=\"330\" y2=\"70\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"70\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"366\" cy=\"70\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"330\" y1=\"70\" x2=\"362\" y2=\"57\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"348\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₁′</text><line x1=\"366\" y1=\"70\" x2=\"395\" y2=\"70\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"300\" y1=\"130\" x2=\"330\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"130\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"366\" cy=\"130\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"330\" y1=\"130\" x2=\"362\" y2=\"117\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"348\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">S₂′</text><line x1=\"366\" y1=\"130\" x2=\"395\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"395\" y1=\"70\" x2=\"395\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"395\" y1=\"100\" x2=\"412\" y2=\"100\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"350\" y=\"165\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">~p ∨ ~q</text></svg>",
+       "say": "Six switches are replaced by two. The lamp behaves in exactly the same way."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Simplify a circuit",
+     "items": [
+      "Symbols: (p ∧ ~q) ∨ (~p ∧ q) ∨ (~p ∧ ~q).",
+      "The last two have ~p common: ~p ∧ (q ∨ ~q) ≡ ~p.",
+      "Now (p ∧ ~q) ∨ ~p ≡ ~p ∨ ~q. Only two switches in parallel are needed.",
+      "If the pattern becomes t, the lamp always glows. If it becomes c, it never glows.",
+      "Example: p ∧ (~p ∨ ~q) ∧ q ≡ (p ∧ q) ∧ ~(p ∧ q) ≡ c. The lamp never glows."
+     ]
+    }
+   ],
+   "n": 19
   },
   {
    "t": "step",
@@ -183,28 +727,68 @@
      "rows": [
       [
        "Implication",
-       "p→q ≡ ~p ∨ q",
+       "p → q ≡ ~p ∨ q",
        ""
       ],
       [
        "Contrapositive",
-       "p→q ≡ ~q→~p",
+       "p → q ≡ ~q → ~p",
        ""
       ],
       [
-       "De Morgan",
+       "Double implication",
+       "p ↔ q ≡ (p → q) ∧ (q → p)",
+       ""
+      ],
+      [
+       "De Morgan (and)",
        "~(p ∧ q) ≡ ~p ∨ ~q",
        ""
       ],
       [
+       "De Morgan (or)",
+       "~(p ∨ q) ≡ ~p ∧ ~q",
+       ""
+      ],
+      [
        "Negation of implication",
-       "~(p→q) ≡ p ∧ ~q",
+       "~(p → q) ≡ p ∧ ~q",
+       ""
+      ],
+      [
+       "Negation of iff",
+       "~(p ↔ q) ≡ (p ∧ ~q) ∨ (q ∧ ~p)",
+       ""
+      ],
+      [
+       "Distributive",
+       "p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)",
+       ""
+      ],
+      [
+       "Absorption",
+       "p ∨ (p ∧ q) ≡ p",
+       ""
+      ],
+      [
+       "Short form",
+       "p ∨ (~p ∧ q) ≡ p ∨ q",
+       ""
+      ],
+      [
+       "Rows in a table",
+       "2ⁿ for n letters",
+       "n = number of letters"
+      ],
+      [
+       "Circuits",
+       "series ∧, parallel ∨, S′ is ~",
        ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 20
   },
   {
    "t": "step",
@@ -222,29 +806,54 @@
      ],
      "rows": [
       [
-       "Truth value of a compound statement",
-       "values of p, q given",
-       "use the table step by step"
+       "Statement or not",
+       "four sentences given",
+       "fixed true or false"
       ],
       [
-       "Negation",
-       "write the negation of a statement",
-       "De Morgan / p ∧ ~q"
+       "Truth value",
+       "values of p, q, r given",
+       "work from the brackets"
+      ],
+      [
+       "Find p, q, r",
+       "a compound pattern is F",
+       "use T → F, then go inside"
       ],
       [
        "Tautology check",
-       "is it always true?",
-       "build all four rows"
+       "one of four patterns",
+       "try to make it false"
       ],
       [
-       "Circuit to statement",
-       "series, parallel switches",
-       "series ∧, parallel ∨"
+       "Negation in symbols",
+       "~ of a long pattern",
+       "De Morgan and p ∧ ~q"
+      ],
+      [
+       "Negation in words",
+       "if … then, all, some",
+       "and-not; swap all and some"
+      ],
+      [
+       "Equivalent pattern",
+       "which one is the same",
+       "remove arrows, take common"
+      ],
+      [
+       "Converse and others",
+       "a sentence is given",
+       "exchange, deny, or both"
+      ],
+      [
+       "Circuit",
+       "drawing or symbols",
+       "series ∧, parallel ∨, simplify"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -261,21 +870,97 @@
      ],
      "rows": [
       [
-       "p true, q false. Value of p→q?",
-       "false."
+       "p, q are true and r is false. Find the truth value of (p → r) ∨ (q ∧ ~r).",
+       "p → r is T → F = F.\nq ∧ ~r is T ∧ T = T.\nF ∨ T = T."
       ],
       [
-       "Negation of p ∧ ~q?",
-       "~p ∨ q."
+       "p is true, q is false, r is true. Find the truth value of (p ↔ q) → (r ∧ q).",
+       "p ↔ q is F. A false start gives T.\nAnswer T."
       ],
       [
-       "Is p ∨ ~p a tautology?",
-       "yes — always true."
+       "(p ∧ ~q) → (~p ∨ r) is false. Find p, q, r.",
+       "p ∧ ~q = T gives p = T, q = F.\n~p ∨ r = F gives r = F.\nSo T, F, F."
+      ],
+      [
+       "(p ∧ q) ∨ r is false and p is true. Find q and r.",
+       "Both parts are F. So r = F and p ∧ q = F, which gives q = F."
+      ],
+      [
+       "Is [(p ∨ q) ∧ ~p] → q a tautology?",
+       "Try F: q = F, ~p = T so p = F.\nThen p ∨ q = F, a clash.\nYes, it is a tautology."
+      ],
+      [
+       "Classify (p ∧ ~q) ↔ (p → q).",
+       "p ∧ ~q is the negation of p → q. The values never match.\nContradiction."
+      ],
+      [
+       "Classify (p → q) ∧ (p ∧ ~q) and (p → q) ↔ (~p ∨ q).",
+       "First: a pattern ∧ its own negation, a contradiction.\nSecond: two equal patterns, a tautology."
+      ],
+      [
+       "Classify ~p → (p → ~q).",
+       "~p → (p → ~q) ≡ p ∨ (~p ∨ ~q) ≡ t.\nTautology."
+      ],
+      [
+       "Find the negation of p → (q ∧ r).",
+       "p ∧ ~(q ∧ r) ≡ p ∧ (~q ∨ ~r)."
+      ],
+      [
+       "Find the negation of (p ∨ ~q) ∧ (~p ∨ q).",
+       "(~p ∧ q) ∨ (p ∧ ~q). The given pattern is p ↔ q."
+      ],
+      [
+       "Write the negation: \"If x is prime then x is odd or x = 2\".",
+       "p ∧ ~q with De Morgan inside.\n\"x is prime, and x is not odd, and x ≠ 2.\""
+      ],
+      [
+       "Write the negation: \"∀ x ∈ N, x² + x is even and x² − x is even\".",
+       "\"∃ x ∈ N such that x² + x is not even or x² − x is not even.\""
+      ],
+      [
+       "Write the contrapositive of \"If a triangle is equilateral then it is isosceles\".",
+       "Exchange and deny: \"If a triangle is not isosceles then it is not equilateral.\""
+      ],
+      [
+       "Write the converse of the inverse of p → q.",
+       "Inverse: ~p → ~q. Its converse: ~q → ~p.\nThis is the contrapositive."
+      ],
+      [
+       "Simplify (p ∧ q) ∨ (~p ∧ q) ∨ (p ∧ ~q).",
+       "First two: q ∧ (p ∨ ~p) ≡ q.\nq ∨ (p ∧ ~q) ≡ q ∨ p.\nAnswer p ∨ q."
+      ],
+      [
+       "Simplify (p ∧ q) ∨ (~p ∧ q) ∨ (r ∧ ~q) as a circuit.",
+       "First two give q. Then q ∨ (r ∧ ~q) ≡ q ∨ r.\nTwo switches S₂ and S₃ in parallel."
+      ],
+      [
+       "Simplify [p ∨ (~q) ∨ (~r)] ∧ [p ∨ (q ∧ r)].",
+       "p is common: p ∨ [~(q ∧ r) ∧ (q ∧ r)] ≡ p ∨ c ≡ p.\nOnly one switch."
+      ],
+      [
+       "When does the lamp glow in the circuit (p ∨ q) ∧ ~p ∧ ~q?",
+       "~p ∧ ~q ≡ ~(p ∨ q). So it is X ∧ ~X ≡ c.\nThe lamp never glows."
+      ],
+      [
+       "Write the dual of (p ∨ t) ∧ (q ∨ ~r).",
+       "(p ∧ c) ∨ (q ∧ ~r)."
+      ],
+      [
+       "In how many rows is (p ∨ q) → r false?",
+       "r = F and p ∨ q = T, which has 3 rows.\n3 of the 8 rows."
+      ],
+      [
+       "Which is equivalent to p → (q → r): (p ∧ q) → r or (p → q) → r?",
+       "Remove arrows: ~p ∨ ~q ∨ r ≡ ~(p ∧ q) ∨ r.\nSo (p ∧ q) → r."
+      ],
+      [
+       "\"3 + 2 = 6 if and only if the sun is cold.\" Find the truth value.",
+       "F ↔ F is T."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -305,7 +990,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -315,17 +1000,30 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "18 questions — answers in brackets",
      "items": [
-      "Contrapositive of p→q? [~q→~p]",
-      "Value of F → F? [T]",
-      "p ∧ ~p is a? [contradiction]",
-      "Negation of \"all students passed\"? [some student did not pass]",
-      "Switches in parallel stand for? [∨]"
+      "Is \"x + 3 = 10\" a statement? [no, open sentence]",
+      "Truth value of F → T? [T]",
+      "Truth value of T ↔ F? [F]",
+      "Rows in a table with p, q, r, s? [16]",
+      "p → q is false; values of p and q? [T, F]",
+      "Negation of p ∨ ~q? [~p ∧ q]",
+      "Negation of p → ~q? [p ∧ q]",
+      "Negation of \"some birds do not fly\"? [all birds fly]",
+      "Contrapositive of ~p → q? [~q → p]",
+      "Inverse of q → p? [~q → ~p]",
+      "Type of p ∧ (~p ∧ q)? [contradiction]",
+      "Type of (p ∧ q) → (p ∨ q)? [tautology]",
+      "Dual of (p ∧ c) ∨ q? [(p ∨ t) ∧ q]",
+      "p ∧ (p ∨ q) simplifies to? [p]",
+      "p ∧ (~p ∨ q) simplifies to? [p ∧ q]",
+      "Two switches in series stand for? [p ∧ q]",
+      "p ∨ q ∨ ~p as a circuit: the lamp? [always glows]",
+      "\"p only if q\" in symbols? [p → q]"
      ]
     }
    ],
-   "n": 9
+   "n": 24
   },
   {
    "t": "step",
@@ -337,13 +1035,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "∧ needs both; ∨ needs one; → fails only T → F.",
-      "~(p→q) ≡ p ∧ ~q.",
-      "Contrapositive is equivalent; converse is not."
+      "∧ needs both. ∨ needs one. → fails only for T → F. ↔ needs equal values.",
+      "p → q ≡ ~p ∨ q ≡ ~q → ~p.",
+      "~(p → q) ≡ p ∧ ~q.",
+      "Negation changes ∧ to ∨ and ∀ to ∃.",
+      "Dual changes ∧ to ∨ but keeps the letters as they are.",
+      "Converse and inverse agree with each other, not with p → q.",
+      "p ∨ (~p ∧ q) ≡ p ∨ q.",
+      "Series is ∧, parallel is ∨. t: always glows. c: never glows."
      ]
     }
    ],
-   "n": 10
+   "n": 25
   },
   {
    "t": "step",
@@ -355,22 +1058,43 @@
      "t": "trick",
      "items": [
       [
-       "p→q",
-       "think \"a promise\": broken only when p happens and q does not."
+       "Tautology test",
+       "For X → Y put X = T and Y = F. A clash proves a tautology."
+      ],
+      [
+       "Options for equivalence",
+       "Pick one row such as p = T, q = F and strike out the options that differ."
+      ],
+      [
+       "Remove the arrow",
+       "Write ~p ∨ q first. Then every question is only about ∧ and ∨."
+      ],
+      [
+       "Negation in one go",
+       "Change every ∧ and ∨ and deny every letter, after all arrows are removed."
+      ],
+      [
+       "Circuit",
+       "Two branches with a common switch: keep the common switch once in series."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 26
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Thinking F → T is false.",
-    "Taking the converse as equivalent.",
-    "Negating \"and\" as \"and\"."
+    "Taking F → T as false.",
+    "Writing the negation of p → q as p → ~q or ~p → ~q.",
+    "Taking the converse as equivalent to the statement.",
+    "Changing ~p into p while writing a dual.",
+    "Negating \"all\" as \"none\".",
+    "Negating x > 3 as x < 3. It is x ≤ 3.",
+    "Reading \"p only if q\" as q → p.",
+    "Calling a false sentence \"not a statement\"."
    ]
   }
  ]

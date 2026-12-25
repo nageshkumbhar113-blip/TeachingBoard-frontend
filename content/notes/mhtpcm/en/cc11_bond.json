@@ -2,9 +2,9 @@
  "id": "cc11_bond",
  "lesson": "Chemical Bonding (Std XI)",
  "title": "Chemical Bonding (Std XI)",
- "sub": "ionic and covalent bonds, VSEPR, hybridisation, molecular orbitals, hydrogen bonding",
- "read_min": 20,
- "paper_q": "",
+ "sub": "Kossel and Lewis theory, octet rule, ionic bond, lattice enthalpy, covalent bond, multiple bonds, Lewis dot structures, formal charge, limitations of octet rule, VSEPR theory and shapes, valence bond theory, potential energy curve, sigma and pi bonds, hybridisation sp, sp2, sp3, molecular orbital theory, bond order and magnetism, bond angle, bond enthalpy, bond length, polarity, dipole moment, Fajans rules, resonance, hydrogen bond",
+ "read_min": 65,
+ "paper_q": "about 1–2 questions in the paper; shapes by VSEPR, hybridisation, bond order and magnetism, dipole moment, formal charge and Fajans’ rules are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,40 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Octet rule; ionic and covalent bonds"
+       "h": "5.2 Kossel–Lewis approach; octet rule"
       },
       {
-       "h": "Lewis structures; formal charge"
+       "h": "5.2.1–5.2.2 Ionic bond and lattice enthalpy"
       },
       {
-       "h": "VSEPR theory and shapes"
+       "h": "5.2.3–5.2.5 Covalent bond; Lewis structures"
       },
       {
-       "h": "Hybridisation: sp, sp², sp³, sp³d, sp³d²"
+       "h": "5.2.6 Formal charge"
       },
       {
-       "h": "Molecular orbital theory; bond order; magnetism"
+       "h": "5.2.7 Limitations of the octet rule"
       },
       {
-       "h": "Hydrogen bonding"
+       "h": "5.3 VSEPR theory: shapes and angles"
+      },
+      {
+       "h": "5.4 Valence bond theory; σ and π bonds"
+      },
+      {
+       "h": "5.4.4–5.4.5 Hybridisation: sp³, sp², sp"
+      },
+      {
+       "h": "5.5 Molecular orbital theory; bond order; magnetism"
+      },
+      {
+       "h": "5.6 Bond angle, enthalpy, length, order, polarity"
+      },
+      {
+       "h": "5.7 Dipole moment; Fajans’ rules"
+      },
+      {
+       "h": "5.8 Resonance"
       }
      ]
     }
@@ -64,12 +82,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**VSEPR**: electron pairs around the central atom keep as far apart as possible; lone pairs repel more.",
-      "**Hybridisation**: mixing of orbitals; number of hybrid orbitals = σ bonds + lone pairs.",
-      "**Bond order** = ½ (bonding − antibonding electrons).",
-      "Higher bond order → shorter, stronger bond.",
-      "O₂ is paramagnetic (two unpaired electrons in π*).",
-      "**Hydrogen bond**: H between two small electronegative atoms (F, O, N)."
+      "**Octet rule**: atoms lose, gain or share electrons to get eight electrons in the valence shell (two for H and Li: a **duplet**).",
+      "**Ionic bond**: attraction between oppositely charged ions. **Covalent bond**: attraction due to a shared pair of electrons.",
+      "**Lone pair**: a valence pair not used in bonding. **Bond pair**: a shared pair.",
+      "**Lattice enthalpy**: energy needed to separate one mole of an ionic solid completely into gaseous ions.",
+      "**σ bond**: overlap along the line joining the nuclei. **π bond**: sideways overlap of p orbitals.",
+      "**Hybridisation**: mixing of orbitals of one atom to give the same number of equivalent new orbitals.",
+      "**Bond order** (MO theory) = ½(Nb − Na), with Nb bonding and Na antibonding electrons.",
+      "**Dipole moment** μ = charge × distance; unit debye, 1 D = 3.336 × 10⁻³⁰ C m."
      ]
     }
    ],
@@ -77,76 +97,881 @@
   },
   {
    "t": "step",
-   "title": "Shapes",
-   "goal": "understand, then use",
+   "title": "5.2 Kossel–Lewis theory and the octet rule",
+   "goal": "why atoms combine",
    "min": 3,
    "blocks": [
     {
-     "t": "show",
-     "title": "",
-     "frames": [
-      {
-       "svg": "<svg viewBox=\"0 0 300 110\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"40\" cy=\"55\" r=\"8\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"10\" y1=\"55\" x2=\"32\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"48\" y1=\"55\" x2=\"70\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"15\" y=\"95\" fill=\"#222\">sp 180°</text><circle cx=\"150\" cy=\"60\" r=\"8\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"150\" y1=\"52\" x2=\"150\" y2=\"22\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"143\" y1=\"64\" x2=\"118\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"157\" y1=\"64\" x2=\"182\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"115\" y=\"105\" fill=\"#222\">sp² 120°</text><circle cx=\"255\" cy=\"60\" r=\"8\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"255\" y1=\"52\" x2=\"255\" y2=\"20\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"248\" y1=\"65\" x2=\"225\" y2=\"90\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"262\" y1=\"65\" x2=\"285\" y2=\"90\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"255\" y1=\"68\" x2=\"258\" y2=\"98\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"225\" y=\"108\" fill=\"#222\">sp³ 109.5°</text></svg>",
-       "say": "Two pairs make a straight line, three a flat triangle, four a tetrahedron."
-      }
-     ]
-    },
-    {
-     "t": "table",
-     "title": "Shapes and angles",
-     "head": [
-      "Molecule",
-      "Hybridisation",
-      "Shape",
-      "Angle"
-     ],
-     "rows": [
-      [
-       "BeCl₂",
-       "sp",
-       "linear",
-       "180°"
-      ],
-      [
-       "BF₃",
-       "sp²",
-       "trigonal planar",
-       "120°"
-      ],
-      [
-       "CH₄",
-       "sp³",
-       "tetrahedral",
-       "109.5°"
-      ],
-      [
-       "NH₃",
-       "sp³",
-       "trigonal pyramidal",
-       "107°"
-      ],
-      [
-       "H₂O",
-       "sp³",
-       "bent",
-       "104.5°"
-      ],
-      [
-       "PCl₅",
-       "sp³d",
-       "trigonal bipyramidal",
-       "90°, 120°"
-      ],
-      [
-       "SF₆",
-       "sp³d²",
-       "octahedral",
-       "90°"
-      ]
+     "t": "points",
+     "title": "5.2 Kossel–Lewis theory and the octet rule",
+     "items": [
+      "Noble gases are inert because their valence shell is complete (ns² np⁶, or 1s² for He). Other atoms bond to reach that state.",
+      "Kossel and Lewis (1916) gave the **electronic theory of valence**. Only the electrons of the outermost shell take part.",
+      "Lewis saw an atom as a positive **kernel** (nucleus + inner electrons) and an outer shell for up to eight electrons.",
+      "Two ways to reach an octet: **transfer** of electrons (ionic bond) or **sharing** (covalent bond)."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "5.2.1–5.2.2 Ionic bond and lattice enthalpy",
+   "goal": "transfer of electrons",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.2.1–5.2.2 Ionic bond and lattice enthalpy",
+     "items": [
+      "Na (2,8,1) gives one electron to Cl (2,8,7): Na⁺ (2,8) and Cl⁻ (2,8,8). Ca (2,8,8,2) gives one electron to each of two Cl atoms: CaCl₂.",
+      "Favourable: **low ionisation enthalpy** of the metal and **highly negative electron gain enthalpy** of the non-metal.",
+      "For NaCl: +495.8 − 348.7 = +147.1 kJ, so making the gaseous ions costs energy.",
+      "Packing the ions into a crystal releases **788 kJ mol⁻¹**. This lattice energy makes the solid stable.",
+      "Lattice enthalpy **increases with ionic charge** (AlCl₃ > CaCl₂ > NaCl) and **with smaller ions** (LiF > NaF > KF).",
+      "CsF has the largest electronegativity difference, so it is the most ionic compound."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Lattice enthalpies",
+     "head": [
+      "Compound",
+      "kJ mol⁻¹",
+      "Reason"
+     ],
+     "rows": [
+      [
+       "NaCl",
+       "788",
+       "charges +1, −1"
+      ],
+      [
+       "LiCl",
+       "853",
+       "smaller cation"
+      ],
+      [
+       "CaCl₂",
+       "2258",
+       "cation +2"
+      ],
+      [
+       "BeF₂",
+       "3020",
+       "+2 and very small ions"
+      ],
+      [
+       "AlCl₃",
+       "5492",
+       "cation +3"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "5.2.3 Covalent bond",
+   "goal": "sharing of pairs",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.2.3 Covalent bond",
+     "items": [
+      "A shared pair is one bond, drawn as a dash. In the usual covalent bond each atom gives one electron to the pair.",
+      "**Single** bond: H₂, Cl₂, H₂O, CCl₄. **Double**: O₂, CO₂, C₂H₄. **Triple**: N₂, C₂H₂.",
+      "**Coordinate bond**: both electrons of the pair come from the same atom, as in NH₄⁺ from NH₃ and H⁺.",
+      "It forms between atoms of similar or slightly different electronegativity."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "5.2.5 Drawing Lewis structures",
+   "goal": "a sure method",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.2.5 Drawing Lewis structures",
+     "items": [
+      "**1.** Add all valence electrons. Add one for each negative charge; subtract one for each positive charge.",
+      "**2.** Put the least electronegative atom in the centre (never H) and join the atoms by single bonds.",
+      "**3.** Complete the octets of the outer atoms with lone pairs. Put what is left on the central atom.",
+      "**4.** If the centre has no octet, change lone pairs of outer atoms into double or triple bonds.",
+      "**Nitrite NO₂⁻**: 5 + 12 + 1 = **18 electrons**. One N=O, one N–O⁻ and one lone pair on N.",
+      "**CO**: 4 + 6 = 10 electrons → C≡O with one lone pair on each atom.",
+      "**Carbonate CO₃²⁻**: 4 + 18 + 2 = 24 electrons → one C=O and two C–O⁻."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "5.2.6 Formal charge",
+   "goal": "choosing the best structure",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.2.6 Formal charge",
+     "items": [
+      "**FC = V − N − B/2**, where V = valence electrons of the free atom, N = lone-pair electrons, B = bonding electrons.",
+      "The best (lowest-energy) structure has formal charges **closest to zero**. The formal charges add up to the total charge.",
+      "**Ozone**: central O = 6 − 2 − 3 = **+1**; double-bonded O = 6 − 4 − 2 = **0**; single-bonded O = 6 − 6 − 1 = **−1**.",
+      "**CO₂**: O=C=O has all zeros. O≡C–O has +1 and −1 on the oxygens, so O=C=O is best.",
+      "**NH₄⁺**: N = 5 − 0 − 4 = **+1**.",
+      "**Thiocyanate**: [S=C=N]⁻ has 0, 0, −1. [S–C≡N]⁻ has −1, 0, 0. [S≡C–N]⁻ has +1, 0, −2, the worst."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "5.2.7 Limits of the octet rule",
+   "goal": "three kinds of exceptions",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.2.7 Limits of the octet rule",
+     "items": [
+      "Sulphur obeys the octet rule in SCl₂ but expands it in SF₆.",
+      "The rule does not explain the **shape** of molecules.",
+      "It does not explain why bonds have different energies or why molecules differ in reactivity."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Exceptions",
+     "head": [
+      "Kind",
+      "Example",
+      "Electrons at the centre"
+     ],
+     "rows": [
+      [
+       "Incomplete octet",
+       "LiCl, BeCl₂, BF₃",
+       "2, 4, 6"
+      ],
+      [
+       "Expanded octet",
+       "PCl₅, SF₆, IF₇",
+       "10, 12, 14"
+      ],
+      [
+       "Expanded octet",
+       "H₂SO₄",
+       "12"
+      ],
+      [
+       "Odd electrons",
+       "NO, NO₂",
+       "odd number"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "5.3 VSEPR theory",
+   "goal": "electron pairs keep apart",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — shapes of molecules (red dots = lone pairs)",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 432 350\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"54\" y1=\"45\" x2=\"20\" y2=\"45\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"45\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"54\" y1=\"45\" x2=\"88\" y2=\"45\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"88\" cy=\"45\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"45\" r=\"9\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"54\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">linear</text><text x=\"54\" y=\"109\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">BeCl₂, CO₂</text><line x1=\"162\" y1=\"45\" x2=\"162\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"15\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"162\" y1=\"45\" x2=\"134\" y2=\"63\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"134\" cy=\"63\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"162\" y1=\"45\" x2=\"190\" y2=\"63\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"190\" cy=\"63\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"45\" r=\"9\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"162\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">trigonal planar</text><text x=\"162\" y=\"109\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">BF₃</text><line x1=\"270\" y1=\"45\" x2=\"270\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"15\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"270\" y1=\"45\" x2=\"240\" y2=\"57\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"240\" cy=\"57\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"270\" y1=\"45\" x2=\"300\" y2=\"57\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"57\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"270\" y1=\"45\" x2=\"276\" y2=\"73\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"276\" cy=\"73\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"45\" r=\"9\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"270\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">tetrahedral</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">CH₄</text><line x1=\"378\" y1=\"45\" x2=\"378\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"378\" cy=\"15\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"378\" y1=\"45\" x2=\"378\" y2=\"75\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"378\" cy=\"75\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"378\" y1=\"45\" x2=\"410\" y2=\"45\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"410\" cy=\"45\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"378\" y1=\"45\" x2=\"352\" y2=\"35\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"352\" cy=\"35\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"378\" y1=\"45\" x2=\"352\" y2=\"57\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"352\" cy=\"57\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"378\" cy=\"45\" r=\"9\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"378\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">trig. bipyramidal</text><text x=\"378\" y=\"109\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">PCl₅</text><line x1=\"54\" y1=\"163\" x2=\"54\" y2=\"133\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"133\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"54\" y1=\"163\" x2=\"54\" y2=\"193\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"193\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"54\" y1=\"163\" x2=\"24\" y2=\"153\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"24\" cy=\"153\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"54\" y1=\"163\" x2=\"84\" y2=\"153\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"84\" cy=\"153\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"54\" y1=\"163\" x2=\"28\" y2=\"177\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"177\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"54\" y1=\"163\" x2=\"80\" y2=\"177\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"177\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"163\" r=\"9\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"54\" y=\"215\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">octahedral</text><text x=\"54\" y=\"227\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">SF₆</text><line x1=\"162\" y1=\"163\" x2=\"134\" y2=\"181\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"134\" cy=\"181\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"162\" y1=\"163\" x2=\"190\" y2=\"181\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"190\" cy=\"181\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"158\" cy=\"145\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"166\" cy=\"145\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"163\" r=\"9\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"162\" y=\"215\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">bent</text><text x=\"162\" y=\"227\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">SO₂</text><line x1=\"270\" y1=\"163\" x2=\"240\" y2=\"179\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"240\" cy=\"179\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"270\" y1=\"163\" x2=\"300\" y2=\"179\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"179\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"270\" y1=\"163\" x2=\"274\" y2=\"193\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"274\" cy=\"193\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"266\" cy=\"145\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"274\" cy=\"145\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"163\" r=\"9\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"270\" y=\"215\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">trigonal pyramidal</text><text x=\"270\" y=\"227\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">NH₃</text><line x1=\"378\" y1=\"163\" x2=\"352\" y2=\"187\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"352\" cy=\"187\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"378\" y1=\"163\" x2=\"404\" y2=\"187\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"404\" cy=\"187\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"361\" cy=\"146\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"369\" cy=\"146\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"387\" cy=\"146\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"395\" cy=\"146\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"378\" cy=\"163\" r=\"9\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"378\" y=\"215\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">bent (angular)</text><text x=\"378\" y=\"227\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">H₂O</text><line x1=\"54\" y1=\"281\" x2=\"54\" y2=\"251\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"251\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"54\" y1=\"281\" x2=\"54\" y2=\"311\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"311\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"54\" y1=\"281\" x2=\"82\" y2=\"269\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"82\" cy=\"269\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"54\" y1=\"281\" x2=\"82\" y2=\"295\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"82\" cy=\"295\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"281\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"38\" cy=\"281\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"281\" r=\"9\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"54\" y=\"333\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">see-saw</text><text x=\"54\" y=\"345\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">SF₄</text><line x1=\"162\" y1=\"281\" x2=\"162\" y2=\"251\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"251\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"162\" y1=\"281\" x2=\"162\" y2=\"311\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"311\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"162\" y1=\"281\" x2=\"194\" y2=\"281\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"194\" cy=\"281\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"139\" cy=\"272\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"147\" cy=\"272\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"139\" cy=\"290\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"147\" cy=\"290\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"281\" r=\"9\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"162\" y=\"333\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">T-shape</text><text x=\"162\" y=\"345\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">ClF₃</text><line x1=\"270\" y1=\"281\" x2=\"270\" y2=\"251\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"251\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"270\" y1=\"281\" x2=\"240\" y2=\"273\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"240\" cy=\"273\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"270\" y1=\"281\" x2=\"300\" y2=\"273\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"273\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"270\" y1=\"281\" x2=\"244\" y2=\"297\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"244\" cy=\"297\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"270\" y1=\"281\" x2=\"296\" y2=\"297\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"296\" cy=\"297\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"266\" cy=\"300\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"274\" cy=\"300\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"281\" r=\"9\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"270\" y=\"333\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">square pyramidal</text><text x=\"270\" y=\"345\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">BrF₅</text><line x1=\"378\" y1=\"281\" x2=\"348\" y2=\"269\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"348\" cy=\"269\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"378\" y1=\"281\" x2=\"408\" y2=\"269\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"408\" cy=\"269\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"378\" y1=\"281\" x2=\"348\" y2=\"295\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"348\" cy=\"295\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"378\" y1=\"281\" x2=\"408\" y2=\"295\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"408\" cy=\"295\" r=\"6\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"374\" cy=\"262\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"382\" cy=\"262\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"374\" cy=\"300\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"382\" cy=\"300\" r=\"1\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"378\" cy=\"281\" r=\"9\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"378\" y=\"333\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">square planar</text><text x=\"378\" y=\"345\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">XeF₄</text></svg>",
+       "say": "The first five shapes have no lone pair. The others have lone pairs, shown as red dots. Lone pairs take up space but are not counted in the name of the shape."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "5.3 VSEPR theory",
+     "items": [
+      "Idea (Sidgwick and Powell): electron pairs round the central atom arrange themselves for **minimum repulsion**.",
+      "Order of repulsion: **lone–lone > lone–bond > bond–bond**. A lone pair is held by one nucleus only and spreads out more.",
+      "No lone pair → regular shape. With lone pairs → distorted shape and smaller angles.",
+      "Count: electron pairs at the centre = σ bonds + lone pairs. Then place lone pairs and name the shape from the **atoms only**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Shapes without lone pairs",
+   "goal": "five regular shapes",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Shapes without lone pairs",
+     "items": [
+      "In PCl₅ three bonds lie in a plane at 120° (equatorial) and two are at right angles to it (axial). The axial bonds are longer.",
+      "A double or triple bond counts as **one** direction: CO₂ has two directions, so it is linear."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Regular geometry",
+     "head": [
+      "Pairs",
+      "Shape",
+      "Angle",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "2",
+       "linear",
+       "180°",
+       "BeCl₂, CO₂"
+      ],
+      [
+       "3",
+       "trigonal planar",
+       "120°",
+       "BF₃, BCl₃"
+      ],
+      [
+       "4",
+       "tetrahedral",
+       "109° 28′",
+       "CH₄, NH₄⁺, SiCl₄"
+      ],
+      [
+       "5",
+       "trigonal bipyramidal",
+       "120°, 90°",
+       "PCl₅, AsF₅"
+      ],
+      [
+       "6",
+       "octahedral",
+       "90°",
+       "SF₆, TeF₆"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Shapes with lone pairs",
+   "goal": "A = centre, B = atom, E = lone pair",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Shapes with lone pairs",
+     "items": [
+      "**NH₃**: four pairs, one lone. The lone pair pushes the bond pairs together: angle about **107°**, pyramidal.",
+      "**H₂O**: four pairs, two lone. More push: angle about **104.5°**, bent.",
+      "Angle order: **CH₄ (109.5°) > NH₃ (107°) > H₂O (104.5°)**.",
+      "SO₂ has an angle of 119.3°, slightly less than 120°.",
+      "BF₃ is planar because B has no lone pair; NH₃ is pyramidal because N has one."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Geometry with lone pairs",
+     "head": [
+      "Type",
+      "Lone pairs",
+      "Shape",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "AB₂E",
+       "1",
+       "bent",
+       "SO₂, O₃"
+      ],
+      [
+       "AB₃E",
+       "1",
+       "trigonal pyramidal",
+       "NH₃, PCl₃, NF₃"
+      ],
+      [
+       "AB₂E₂",
+       "2",
+       "bent",
+       "H₂O, H₂S, OF₂"
+      ],
+      [
+       "AB₄E",
+       "1",
+       "see-saw",
+       "SF₄"
+      ],
+      [
+       "AB₃E₂",
+       "2",
+       "T-shape",
+       "ClF₃, BrF₃, ICl₃"
+      ],
+      [
+       "AB₅E",
+       "1",
+       "square pyramidal",
+       "BrF₅, IF₅"
+      ],
+      [
+       "AB₄E₂",
+       "2",
+       "square planar",
+       "XeF₄"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "5.4.1–5.4.2 Valence bond theory",
+   "goal": "overlap of half-filled orbitals",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — energy of two hydrogen atoms",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"50\" y1=\"200\" x2=\"50\" y2=\"15\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"50\" y1=\"90\" x2=\"385\" y2=\"90\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"8\" y=\"12\" fill=\"#222\" font-size=\"11\">Energy</text><text x=\"270\" y=\"82\" fill=\"#222\" font-size=\"11\">distance between nuclei</text>\n<path d=\"M68 20 C78 140 92 178 112 178 C150 178 170 98 370 93\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"112\" y1=\"178\" x2=\"112\" y2=\"90\" stroke=\"#c0392b\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"50\" y1=\"178\" x2=\"112\" y2=\"178\" stroke=\"#c0392b\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/>\n<circle cx=\"112\" cy=\"178\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"126\" y=\"190\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">lowest energy: bond formed</text><text x=\"98\" y=\"84\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">74 pm</text>\n<text x=\"80\" y=\"40\" fill=\"#555\" font-size=\"11\">too close: repulsion wins</text><text x=\"262\" y=\"128\" fill=\"#555\" font-size=\"11\">far apart: energy = 0</text><text x=\"196\" y=\"154\" fill=\"#555\" font-size=\"11\">attraction wins</text></svg>",
+       "say": "When two hydrogen atoms come closer, attraction lowers the energy. At seventy four picometres the energy is the lowest and a bond is formed. If they are pushed closer, repulsion raises the energy."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "5.4.1–5.4.2 Valence bond theory",
+     "items": [
+      "Proposed by Heitler and London, extended by Pauling and Slater.",
+      "A covalent bond forms when **half-filled orbitals** of two atoms overlap and their electrons have **opposite spins**.",
+      "Greater overlap → stronger bond. Full overlap is stopped by repulsion between the nuclei.",
+      "Number of bonds = number of unpaired electrons in the valence shell. Paired electrons may be unpaired if a vacant orbital of close energy exists.",
+      "s orbitals overlap in any direction, but p and d orbitals only along fixed directions. So covalent bonds are **directional**.",
+      "Attraction acts between each nucleus and the electrons of the other atom. Repulsion acts between the two nuclei and between the electrons."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "5.4.3 Sigma and pi bonds",
+   "goal": "head-on and sideways overlap",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — σ and π overlap",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 420 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><ellipse cx=\"40\" cy=\"45\" rx=\"24\" ry=\"24\" fill=\"#aed6f1\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"72\" cy=\"45\" rx=\"24\" ry=\"24\" fill=\"#aed6f1\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"1.5\"/><circle cx=\"40\" cy=\"45\" r=\"2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"45\" r=\"2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"18\" y=\"90\" fill=\"#222\" font-size=\"12\">s–s σ (H₂)</text>\n<ellipse cx=\"150\" cy=\"45\" rx=\"22\" ry=\"22\" fill=\"#aed6f1\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"186\" cy=\"45\" rx=\"20\" ry=\"12\" fill=\"#aed6f1\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"226\" cy=\"45\" rx=\"20\" ry=\"12\" fill=\"#f5b7b1\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"1.5\"/><circle cx=\"150\" cy=\"45\" r=\"2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"206\" cy=\"45\" r=\"2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"150\" y=\"90\" fill=\"#222\" font-size=\"12\">s–p σ (HF)</text>\n<ellipse cx=\"285\" cy=\"45\" rx=\"18\" ry=\"12\" fill=\"#f5b7b1\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"320\" cy=\"45\" rx=\"20\" ry=\"12\" fill=\"#aed6f1\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"350\" cy=\"45\" rx=\"20\" ry=\"12\" fill=\"#aed6f1\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"385\" cy=\"45\" rx=\"18\" ry=\"12\" fill=\"#f5b7b1\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"1.5\"/><circle cx=\"303\" cy=\"45\" r=\"2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"367\" cy=\"45\" r=\"2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"300\" y=\"90\" fill=\"#222\" font-size=\"12\">p–p σ (F₂)</text>\n<line x1=\"60\" y1=\"170\" x2=\"260\" y2=\"170\" stroke=\"#999\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><ellipse cx=\"130\" cy=\"145\" rx=\"22\" ry=\"24\" fill=\"#aed6f1\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"130\" cy=\"195\" rx=\"22\" ry=\"24\" fill=\"#f5b7b1\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"164\" cy=\"145\" rx=\"22\" ry=\"24\" fill=\"#aed6f1\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"1.5\"/><ellipse cx=\"164\" cy=\"195\" rx=\"22\" ry=\"24\" fill=\"#f5b7b1\" fill-opacity=\"0.75\" stroke=\"#222\" stroke-width=\"1.5\"/><circle cx=\"130\" cy=\"170\" r=\"2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"164\" cy=\"170\" r=\"2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"95\" y=\"240\" fill=\"#222\" font-size=\"12\">p–p π: sideways overlap</text><text x=\"268\" y=\"150\" fill=\"#555\" font-size=\"11\">σ: along the axis, strong</text><text x=\"268\" y=\"174\" fill=\"#555\" font-size=\"11\">π: above and below</text><text x=\"268\" y=\"190\" fill=\"#555\" font-size=\"11\">the axis, weaker</text></svg>",
+       "say": "Overlap along the axis gives a sigma bond. It may be s with s, s with p, or p with p. Sideways overlap of two p orbitals gives a pi bond."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "5.4.3 Sigma and pi bonds",
+     "items": [
+      "Single bond = 1σ; double = 1σ + 1π; triple = 1σ + 2π.",
+      "C₂H₄: 5σ, 1π. C₂H₂: 3σ, 2π. C₂H₆: 7σ. HCN: 2σ, 2π. CO₂: 2σ, 2π."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "σ and π bonds",
+     "head": [
+      "Point",
+      "σ bond",
+      "π bond"
+     ],
+     "rows": [
+      [
+       "Overlap",
+       "along the axis",
+       "sideways"
+      ],
+      [
+       "Extent of overlap",
+       "large",
+       "small"
+      ],
+      [
+       "Strength",
+       "stronger",
+       "weaker"
+      ],
+      [
+       "Orbitals",
+       "s–s, s–p, p–p, hybrid",
+       "unhybridised p–p"
+      ],
+      [
+       "Found in",
+       "every covalent bond",
+       "only double and triple bonds"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "5.4.4 Hybridisation: the idea",
+   "goal": "why carbon makes four equal bonds",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.4.4 Hybridisation: the idea",
+     "items": [
+      "Carbon’s ground state has two unpaired electrons, yet it forms four equal bonds. Be has none, yet it forms two bonds.",
+      "**Step 1, excitation**: one 2s electron moves to an empty 2p orbital. **Step 2, mixing**: the orbitals mix and are recast into equal ones.",
+      "Conditions: the orbitals belong to the **same atom** and have **nearly equal energy** (2s with 2p, not 3s with 2p).",
+      "Number of hybrid orbitals = number of orbitals mixed. All have the same shape and energy.",
+      "A hybrid orbital has one large and one small lobe. The large lobe overlaps better, so its bonds are stronger than those of pure orbitals."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "5.4.5 sp³, sp² and sp",
+   "goal": "geometry from hybridisation",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.4.5 sp³, sp² and sp",
+     "items": [
+      "**CH₄**: four sp³ orbitals of C overlap with 1s of H: four sp³–s σ bonds.",
+      "**C₂H₄**: each C is sp². Four sp²–s σ bonds, one sp²–sp² σ bond and one p–p π bond.",
+      "**C₂H₂**: each C is sp. Two sp–s σ bonds, one sp–sp σ bond and two p–p π bonds.",
+      "**BF₃**: boron is sp²; three sp²–p σ bonds, planar. **BeCl₂**: Be is sp; two sp–p σ bonds.",
+      "In NH₃ one sp³ orbital holds a lone pair; in H₂O two do.",
+      "**Steric number** = σ bonds + lone pairs: 2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d²."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Types of hybridisation",
+     "head": [
+      "Type",
+      "Shape",
+      "Angle",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "sp",
+       "linear",
+       "180°",
+       "BeCl₂, C₂H₂, CO₂"
+      ],
+      [
+       "sp²",
+       "trigonal planar",
+       "120°",
+       "BF₃, C₂H₄, SO₂"
+      ],
+      [
+       "sp³",
+       "tetrahedral",
+       "109.5°",
+       "CH₄, NH₃, H₂O"
+      ],
+      [
+       "sp³d",
+       "trigonal bipyramidal",
+       "90°, 120°",
+       "PCl₅, SF₄, ClF₃"
+      ],
+      [
+       "sp³d²",
+       "octahedral",
+       "90°",
+       "SF₆, BrF₅, XeF₄"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "5.4.6–5.4.7 Valence bond theory: worth and limits",
+   "goal": "what it cannot explain",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.4.6–5.4.7 Valence bond theory: worth and limits",
+     "items": [
+      "It introduced delocalisation of electrons over two nuclei, shielding, partial ionic character and **resonance**.",
+      "It does not explain the **coordinate bond**.",
+      "It predicts O₂ to be diamagnetic, but O₂ is **paramagnetic** with two unpaired electrons.",
+      "It does not explain electron-deficient molecules such as **B₂H₆**."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "5.5.1–5.5.3 Molecular orbitals",
+   "goal": "orbitals of the whole molecule",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.5.1–5.5.3 Molecular orbitals",
+     "items": [
+      "Atomic orbitals combine by the **LCAO** method (linear combination of atomic orbitals). They lose their identity and give molecular orbitals of the whole molecule.",
+      "**Addition** of wave functions → **bonding MO**: lower energy, high electron density between the nuclei.",
+      "**Subtraction** → **antibonding MO** (marked *): higher energy, almost no electron density between the nuclei.",
+      "Number of MOs = number of atomic orbitals combined.",
+      "Conditions: comparable energy, same symmetry about the axis, maximum overlap. So 1s does not combine with 2s, and 2s does not combine with 2p(x).",
+      "σ MOs are symmetrical round the bond axis; π MOs are not. With z as the axis, 2p(z) gives σ and σ*; 2p(x) and 2p(y) give π and π*."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "5.5.4 Filling molecular orbitals",
+   "goal": "order, bond order, magnetism",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — molecular orbitals of O₂ (valence shell)",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 300\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"86\" y1=\"121\" x2=\"199\" y2=\"31\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"86\" y1=\"121\" x2=\"188\" y2=\"71\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"86\" y1=\"121\" x2=\"188\" y2=\"156\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"86\" y1=\"121\" x2=\"199\" y2=\"191\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"344\" y1=\"121\" x2=\"221\" y2=\"31\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"344\" y1=\"121\" x2=\"232\" y2=\"71\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"344\" y1=\"121\" x2=\"232\" y2=\"156\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"344\" y1=\"121\" x2=\"221\" y2=\"191\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/>\n<line x1=\"64\" y1=\"246\" x2=\"199\" y2=\"231\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"64\" y1=\"246\" x2=\"199\" y2=\"271\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"366\" y1=\"246\" x2=\"221\" y2=\"231\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"366\" y1=\"246\" x2=\"221\" y2=\"271\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/>\n<rect x=\"20\" y=\"110\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24\" y=\"126\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><text x=\"32\" y=\"126\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">↓</text><rect x=\"42\" y=\"110\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"46\" y=\"126\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><rect x=\"64\" y=\"110\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"68\" y=\"126\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><text x=\"40\" y=\"104\" fill=\"#222\" font-size=\"12\">2p</text><rect x=\"344\" y=\"110\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"348\" y=\"126\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><text x=\"356\" y=\"126\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">↓</text><rect x=\"366\" y=\"110\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"370\" y=\"126\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><rect x=\"388\" y=\"110\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"392\" y=\"126\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><text x=\"368\" y=\"104\" fill=\"#222\" font-size=\"12\">2p</text><rect x=\"42\" y=\"235\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"46\" y=\"251\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><text x=\"54\" y=\"251\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">↓</text><text x=\"44\" y=\"230\" fill=\"#222\" font-size=\"12\">2s</text><rect x=\"366\" y=\"235\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"370\" y=\"251\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><text x=\"378\" y=\"251\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">↓</text><text x=\"368\" y=\"230\" fill=\"#222\" font-size=\"12\">2s</text>\n<rect x=\"199\" y=\"20\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"226\" y=\"36\" fill=\"#222\" font-size=\"11\">σ*2p</text><rect x=\"188\" y=\"60\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"192\" y=\"76\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><rect x=\"210\" y=\"60\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"214\" y=\"76\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><text x=\"236\" y=\"68\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">π*2p</text><rect x=\"188\" y=\"145\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"192\" y=\"161\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><text x=\"200\" y=\"161\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">↓</text><rect x=\"210\" y=\"145\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"214\" y=\"161\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><text x=\"222\" y=\"161\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">↓</text><text x=\"236\" y=\"160\" fill=\"#222\" font-size=\"11\">π2p</text><rect x=\"199\" y=\"180\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"203\" y=\"196\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><text x=\"211\" y=\"196\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">↓</text><text x=\"226\" y=\"202\" fill=\"#222\" font-size=\"11\">σ2p</text><rect x=\"199\" y=\"220\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"203\" y=\"236\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><text x=\"211\" y=\"236\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">↓</text><text x=\"226\" y=\"228\" fill=\"#222\" font-size=\"11\">σ*2s</text><rect x=\"199\" y=\"260\" width=\"22\" height=\"22\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"203\" y=\"276\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">↑</text><text x=\"211\" y=\"276\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">↓</text><text x=\"226\" y=\"282\" fill=\"#222\" font-size=\"11\">σ2s</text>\n<text x=\"20\" y=\"14\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">O atom</text><text x=\"165\" y=\"14\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">O₂ molecule</text><text x=\"370\" y=\"14\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">O atom</text></svg>",
+       "say": "In oxygen, the last two electrons go singly into the two pi star orbitals. So oxygen has two unpaired electrons and is paramagnetic."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "5.5.4 Filling molecular orbitals",
+     "items": [
+      "The first four are always σ1s, σ*1s, σ2s, σ*2s in rising energy.",
+      "**Up to N₂**, next come **π2p(x) = π2p(y), then σ2p(z)**.",
+      "The highest are π*2p(x) = π*2p(y), and last σ*2p(z).",
+      "**O₂ and F₂**: **σ2p(z) comes before** π2p(x) = π2p(y).",
+      "Fill as in atoms: lowest first, two per orbital with opposite spins, singly in equal orbitals.",
+      "**Bond order = ½(Nb − Na)**. If it is zero or negative, the molecule does not exist.",
+      "All electrons paired → **diamagnetic** (repelled by a magnet). Any unpaired electron → **paramagnetic** (attracted)."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "5.5.6 Diatomic molecules and ions",
+   "goal": "worked results",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.5.6 Diatomic molecules and ions",
+     "items": [
+      "N₂: 10 bonding and 4 antibonding electrons → (10 − 4)/2 = **3**.",
+      "O₂: (10 − 6)/2 = **2**, with one electron in each π* orbital.",
+      "F₂: (10 − 8)/2 = **1**. Li₂ (in vapour): (4 − 2)/2 = **1**.",
+      "He₂: (2 − 2)/2 = **0**, so helium stays monoatomic.",
+      "Removing an electron from O₂ takes it from π*, so the bond gets **stronger**. Removing one from N₂ takes a bonding electron, so the bond gets **weaker**.",
+      "Bond strength: **O₂⁺ > O₂ > O₂⁻ > O₂²⁻**. Bond length is in the reverse order."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Bond order and magnetism",
+     "head": [
+      "Species",
+      "Electrons",
+      "Bond order",
+      "Magnetism"
+     ],
+     "rows": [
+      [
+       "H₂",
+       "2",
+       "1",
+       "dia"
+      ],
+      [
+       "He₂",
+       "4",
+       "0",
+       "does not exist"
+      ],
+      [
+       "Li₂",
+       "6",
+       "1",
+       "dia"
+      ],
+      [
+       "N₂, CO, NO⁺",
+       "14",
+       "3",
+       "dia"
+      ],
+      [
+       "N₂⁺",
+       "13",
+       "2.5",
+       "para"
+      ],
+      [
+       "NO, O₂⁺",
+       "15",
+       "2.5",
+       "para"
+      ],
+      [
+       "O₂",
+       "16",
+       "2",
+       "para (2 unpaired)"
+      ],
+      [
+       "O₂⁻",
+       "17",
+       "1.5",
+       "para"
+      ],
+      [
+       "O₂²⁻, F₂",
+       "18",
+       "1",
+       "dia"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "5.6.1–5.6.4 Bond parameters",
+   "goal": "angle, enthalpy, length, order",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.6.1–5.6.4 Bond parameters",
+     "items": [
+      "**Bond angle**: angle between the orbitals holding the bonding electrons; found by spectroscopy.",
+      "**Bond enthalpy**: energy to break one mole of a bond in the gas state. H₂ 435.8, HCl 431.0, N₂ **946** kJ mol⁻¹ (the highest for diatomic molecules).",
+      "In polyatomic molecules take the **average**. For water: (502 + 427)/2 = **464.5 kJ mol⁻¹**.",
+      "**Bond length**: distance between the two nuclei; found by X-ray and electron diffraction.",
+      "Length increases with atomic size: HF 92 < HCl 127 < HBr 141 < HI 160 pm. It decreases with more bonds between the atoms.",
+      "Higher bond order → larger bond enthalpy, shorter bond, more stable molecule.",
+      "Isoelectronic species have equal bond orders: N₂, CO and NO⁺ all have 3."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Carbon–carbon bonds",
+     "head": [
+      "Bond",
+      "Length (pm)",
+      "Enthalpy (kJ mol⁻¹)"
+     ],
+     "rows": [
+      [
+       "C–C",
+       "154",
+       "≈ 345"
+      ],
+      [
+       "C=C",
+       "133",
+       "≈ 610–630"
+      ],
+      [
+       "C≡C",
+       "120",
+       "≈ 835"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "5.6.5 Polar and non-polar bonds",
+   "goal": "unequal sharing",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.6.5 Polar and non-polar bonds",
+     "items": [
+      "Same atoms (H₂, F₂, Cl₂): the pair is in the middle, a **non-polar** bond.",
+      "Different atoms (HF, HCl): the pair shifts to the more electronegative atom. It becomes δ− and the other δ+, a **polar** bond.",
+      "Greater electronegativity difference → more polar bond. A difference of about **1.7** means about 50 % ionic character.",
+      "Polar molecules: HI, H₂O, HBr, NH₃. Non-polar: Br₂, N₂, I₂."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "5.7 Dipole moment",
+   "goal": "a vector sum",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.7 Dipole moment",
+     "items": [
+      "**μ = Q × r**, a vector. In chemistry the arrow points from the positive to the negative end.",
+      "The moment of a molecule is the **vector sum** of its bond moments and lone-pair moments.",
+      "Symmetrical molecules have **zero** moment even with polar bonds: CO₂, BeF₂, BF₃, CH₄, CCl₄.",
+      "**NH₃ > NF₃**: in NH₃ the lone-pair moment adds to the N–H moments. In NF₃ it opposes the N–F moments.",
+      "Percent ionic character = observed μ ÷ (e × bond length) × 100. For HCl (127 pm): 1.03/6.10 ≈ **17 %**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Dipole moments",
+     "head": [
+      "Molecule",
+      "μ (D)",
+      "Shape"
+     ],
+     "rows": [
+      [
+       "HF, HCl, HBr",
+       "1.91, 1.03, 0.79",
+       "linear"
+      ],
+      [
+       "H₂O",
+       "1.85",
+       "bent"
+      ],
+      [
+       "H₂S",
+       "0.95",
+       "bent"
+      ],
+      [
+       "NH₃",
+       "1.47",
+       "pyramidal"
+      ],
+      [
+       "NF₃",
+       "0.23",
+       "pyramidal"
+      ],
+      [
+       "CHCl₃",
+       "1.04",
+       "tetrahedral"
+      ],
+      [
+       "CO₂, BeF₂, BF₃, CH₄, CCl₄",
+       "0",
+       "symmetrical"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Fajans’ rules",
+   "goal": "covalent character of ionic bonds",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Fajans’ rules",
+     "items": [
+      "A cation pulls the electron cloud of the anion towards itself (**polarisation**). More polarisation means more covalent character.",
+      "**Rule 1**: small cation and large anion → more covalent. LiCl > NaCl; LiI > LiCl.",
+      "**Rule 2**: higher cation charge → more covalent. **AlCl₃ > MgCl₂ > NaCl**.",
+      "**Rule 3**: a cation with outer s²p⁶d¹⁰ shell polarises more than one with s²p⁶. **CuCl is more covalent than NaCl**, as d electrons shield the nucleus poorly.",
+      "This explains why LiCl dissolves well in organic solvents."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "5.8 Resonance",
+   "goal": "one molecule, many drawings",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.8 Resonance",
+     "items": [
+      "When one Lewis structure is not enough, the real molecule is a **resonance hybrid** of several **canonical forms**.",
+      "The forms differ only in the position of **electrons**, never of atoms. The molecule does not jump between them.",
+      "**Ozone**: two forms with bonds of 121 pm and 148 pm. The real molecule has two equal bonds of **128 pm**.",
+      "**Carbonate**: three forms; all C–O bonds are equal, with bond order 4/3 ≈ 1.33.",
+      "Bond order in resonance = total bonds between the atoms ÷ number of positions. For O₃ it is 3/2 = 1.5.",
+      "**Resonance energy**: energy of the most stable form minus energy of the hybrid. The hybrid is always lower, so it is more stable."
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Hydrogen bond",
+   "goal": "a weak but important attraction",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Hydrogen bond",
+     "items": [
+      "A hydrogen atom joined to **F, O or N** is attracted by a lone pair of another F, O or N atom.",
+      "Strength: **covalent > hydrogen bond > van der Waals forces**.",
+      "**Intermolecular**: between molecules, as in water, HF and alcohols. It raises the boiling point.",
+      "**Intramolecular**: inside one molecule, as in o-nitrophenol."
+     ]
+    }
+   ],
+   "n": 25
   },
   {
    "t": "step",
@@ -164,24 +989,54 @@
      ],
      "rows": [
       [
-       "Bond order",
+       "Formal charge",
+       "V − N − B/2",
+       "N lone, B bonding electrons"
+      ],
+      [
+       "Steric number",
+       "σ bonds + lone pairs",
+       "2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d²"
+      ],
+      [
+       "Bond order (MO)",
        "½(Nb − Na)",
        ""
       ],
       [
-       "Hybrid orbitals",
-       "σ bonds + lone pairs",
+       "Bond order (resonance)",
+       "total bonds ÷ positions",
        ""
       ],
       [
-       "Formal charge",
-       "V − L − ½B",
+       "Bonds in multiple bonds",
+       "double 1σ + 1π; triple 1σ + 2π",
+       ""
+      ],
+      [
+       "Average bond enthalpy",
+       "sum of step enthalpies ÷ number of bonds",
+       "kJ mol⁻¹"
+      ],
+      [
+       "Dipole moment",
+       "μ = Q × r",
+       "1 D = 3.336 × 10⁻³⁰ C m"
+      ],
+      [
+       "Percent ionic character",
+       "μ(observed) ÷ (e × r) × 100",
+       ""
+      ],
+      [
+       "Repulsion",
+       "lone–lone > lone–bond > bond–bond",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 26
   },
   {
    "t": "step",
@@ -199,24 +1054,49 @@
      ],
      "rows": [
       [
-       "Hybridisation / shape",
-       "molecule given",
-       "count σ + lone pairs"
+       "Shape or bond angle",
+       "formula of a molecule",
+       "σ bonds + lone pairs, then name by atoms"
       ],
       [
-       "Bond angle order",
-       "CH₄, NH₃, H₂O",
-       "109.5 > 107 > 104.5"
+       "Hybridisation of an atom",
+       "BF₃, SF₄, a carbon atom",
+       "steric number"
       ],
       [
-       "Bond order / magnetism",
-       "O₂, N₂, ions",
-       "MO filling"
+       "Count σ and π bonds",
+       "structure given",
+       "each bond 1σ; extra ones π"
+      ],
+      [
+       "Bond order or magnetism",
+       "diatomic molecule or ion",
+       "MO filling or the 14-electron trick"
+      ],
+      [
+       "Formal charge",
+       "Lewis structure",
+       "V − N − B/2"
+      ],
+      [
+       "Zero or larger dipole moment",
+       "list of molecules",
+       "symmetry, lone pair direction"
+      ],
+      [
+       "More covalent or more ionic",
+       "salts compared",
+       "Fajans’ rules"
+      ],
+      [
+       "Lattice enthalpy order",
+       "ionic compounds",
+       "charge first, then size"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 27
   },
   {
    "t": "step",
@@ -233,21 +1113,69 @@
      ],
      "rows": [
       [
-       "Shape of NH₃?",
-       "trigonal pyramidal (one lone pair)."
+       "Formal charge of the central O in ozone?",
+       "6 − 2 − ½(6) = **+1**."
+      ],
+      [
+       "Total valence electrons in NO₂⁻?",
+       "5 + 2 × 6 + 1 = **18**."
+      ],
+      [
+       "Shape of ClF₃?",
+       "Cl has 7 electrons: 3 bonds, 2 lone pairs → **T-shape**."
+      ],
+      [
+       "Shape and hybridisation of XeF₄?",
+       "8 − 4 = 4 electrons = 2 lone pairs; 4 + 2 = 6 → **sp³d², square planar**."
+      ],
+      [
+       "Hybridisation of S in SF₄?",
+       "4 bonds + 1 lone pair = 5 → **sp³d**, see-saw."
+      ],
+      [
+       "σ and π bonds in C₂H₄?",
+       "4 C–H and 1 C–C σ; one π → **5σ, 1π**."
       ],
       [
        "Bond order of N₂?",
-       "3."
+       "(10 − 4)/2 = **3**."
       ],
       [
-       "Hybridisation in SF₆?",
-       "sp³d²."
+       "Why is O₂ paramagnetic?",
+       "one electron in each of two π* orbitals → **2 unpaired electrons**."
+      ],
+      [
+       "Arrange O₂, O₂⁺, O₂⁻ by bond length.",
+       "orders 2, 2.5, 1.5 → **O₂⁺ < O₂ < O₂⁻**."
+      ],
+      [
+       "Average O–H bond enthalpy in water (502, 427 kJ)?",
+       "929/2 = **464.5 kJ mol⁻¹**."
+      ],
+      [
+       "Which has zero dipole moment: H₂O, NH₃, BF₃, CHCl₃?",
+       "BF₃ is planar and symmetrical → **BF₃**."
+      ],
+      [
+       "Why is μ of NH₃ more than that of NF₃?",
+       "lone-pair moment **adds** in NH₃ and **opposes** in NF₃."
+      ],
+      [
+       "Most covalent: NaCl, MgCl₂, AlCl₃?",
+       "highest charge, smallest cation → **AlCl₃**."
+      ],
+      [
+       "Decreasing lattice enthalpy: BeF₂, AlCl₃, LiCl, CaCl₂, NaCl?",
+       "**AlCl₃ > BeF₂ > CaCl₂ > LiCl > NaCl**."
+      ],
+      [
+       "Percent ionic character of HF (1.91 D, 92 pm)?",
+       "fully ionic μ = 4.42 D → 1.91/4.42 ≈ **43 %**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 28
   },
   {
    "t": "step",
@@ -291,7 +1219,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 29
   },
   {
    "t": "step",
@@ -301,16 +1229,28 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "16 questions — answers in brackets",
      "items": [
-      "Bond order of O₂? [2]",
-      "Is N₂ paramagnetic? [no]",
-      "Angle in BF₃? [120°]",
-      "Why is water's angle 104.5°? [two lone pairs]"
+      "Electrons around S in SF₆? [12]",
+      "Electrons around I in IF₇? [14]",
+      "Shape of CO₂? [linear]",
+      "Smallest angle: CH₄, C₂H₂, NH₃, H₂O? [H₂O]",
+      "Hybridisation of C in ethyne? [sp]",
+      "σ and π bonds in N₂? [1σ, 2π]",
+      "Bond order of He₂? [0]",
+      "Magnetism of F₂? [diamagnetic]",
+      "Bond order of NO⁺? [3]",
+      "Shape of BrF₅? [square pyramidal]",
+      "Which is more covalent, CuCl or NaCl? [CuCl]",
+      "Is CO₂ a polar molecule? [no, though C=O is polar]",
+      "Formal charge on N in NH₄⁺? [+1]",
+      "O–O bond length in ozone? [128 pm]",
+      "Bond with sideways overlap? [π]",
+      "Lattice enthalpy: LiF or KF larger? [LiF]"
      ]
     }
    ],
-   "n": 8
+   "n": 30
   },
   {
    "t": "step",
@@ -322,13 +1262,23 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d².",
-      "Lone pairs shrink angles.",
-      "Bond order ½(Nb − Na); O₂ paramagnetic."
+      "Octet by transfer (ionic) or sharing (covalent).",
+      "Lattice enthalpy rises with charge and falls with size.",
+      "FC = V − N − B/2; best structure is nearest zero.",
+      "Exceptions: BF₃ 6, PCl₅ 10, SF₆ 12, NO odd.",
+      "Repulsion: lone–lone > lone–bond > bond–bond.",
+      "CH₄ 109.5° > NH₃ 107° > H₂O 104.5°.",
+      "Steric number 2 to 6: sp, sp², sp³, sp³d, sp³d².",
+      "σ head-on, π sideways; triple = 1σ + 2π.",
+      "Bond order ½(Nb − Na); O₂ paramagnetic; N₂ order 3.",
+      "Higher order: shorter and stronger bond.",
+      "Symmetrical molecule: μ = 0; NH₃ > NF₃.",
+      "Fajans: small, highly charged cation and large anion → covalent.",
+      "Resonance hybrid is more stable than any canonical form."
      ]
     }
    ],
-   "n": 9
+   "n": 31
   },
   {
    "t": "step",
@@ -340,21 +1290,44 @@
      "t": "trick",
      "items": [
       [
-       "Angles",
-       "CH₄ 109.5 > NH₃ 107 > H₂O 104.5."
+       "14-electron trick",
+       "bond order is 3 at 14 electrons and falls by 0.5 for each electron more or less (from 10 to 18)."
+      ],
+      [
+       "Lone pairs at the centre",
+       "(valence electrons − electrons used in bonds − charge) ÷ 2."
+      ],
+      [
+       "Shape codes",
+       "3 + 1 pyramidal, 2 + 2 bent, 4 + 1 see-saw, 3 + 2 T, 5 + 1 square pyramid, 4 + 2 square planar."
+      ],
+      [
+       "Zero dipole",
+       "same atoms all round and no lone pair on the centre (XeF₄ is zero too)."
+      ],
+      [
+       "Count σ bonds",
+       "σ bonds in a chain molecule = number of atoms − 1."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 32
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Ignoring lone pairs while counting.",
-    "Calling O₂ diamagnetic."
+    "Naming the shape from electron pairs; lone pairs are not part of the name.",
+    "Taking a double bond as two directions in VSEPR.",
+    "Calling O₂ diamagnetic because its Lewis structure has all pairs.",
+    "Using the O₂ order of orbitals for N₂.",
+    "Thinking that polar bonds always make a polar molecule.",
+    "Saying NF₃ has the larger dipole moment because F is more electronegative.",
+    "Thinking the molecule jumps between canonical forms.",
+    "Forgetting the ion’s charge when adding valence electrons.",
+    "Taking a longer bond as a stronger bond."
    ]
   }
  ]

@@ -2,9 +2,9 @@
  "id": "cp11_semi",
  "lesson": "Semiconductors (Std XI)",
  "title": "Semiconductors (Std XI)",
- "sub": "conductors, insulators, semiconductors, intrinsic and extrinsic, p and n type",
- "read_min": 20,
- "paper_q": "",
+ "sub": "conductors, insulators and semiconductors, conductivity σ = nqμ, temperature effect, kinds of semiconductors, band theory, energy gap, intrinsic semiconductors and holes, doping, n-type and p-type, mass-action law, p-n junction, diffusion, depletion layer and barrier, forward and reverse bias, diode characteristics, knee voltage, breakdown, static and dynamic resistance, advantages, devices, thermistors",
+ "read_min": 35,
+ "paper_q": "about 1 question in the paper (Std XI part); band gap, doping, n·p = ni², diode bias and resistance are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Kinds of semiconductors",
+     "topic": "Band theory, n- and p-type doping, ne·nh = ni², p-n junction, diode bias and characteristics",
      "form": "",
      "keys": [
       "cp_s11_semi"
@@ -32,22 +32,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Energy bands: valence and conduction"
+       "h": "14.1 Conductivities: metals, semiconductors, insulators"
       },
       {
-       "h": "Conductors, insulators, semiconductors"
+       "h": "14.2 Conduction in solids; σ = nqμ; effect of temperature; kinds of semiconductors"
       },
       {
-       "h": "Intrinsic semiconductors: electrons and holes"
+       "h": "14.3 Band theory: valence band, conduction band, energy gap"
       },
       {
-       "h": "Doping: n-type and p-type"
+       "h": "14.4 Intrinsic semiconductors: electrons and holes"
       },
       {
-       "h": "Majority and minority carriers"
+       "h": "14.5 Extrinsic semiconductors: n-type, p-type, charge neutrality, ne·nh = ni²"
       },
       {
-       "h": "Effect of temperature"
+       "h": "14.6 p-n junction: diffusion, depletion layer, barrier, biasing"
+      },
+      {
+       "h": "14.7 Junction diode: forward and reverse characteristics, breakdown, zero bias, static and dynamic resistance"
+      },
+      {
+       "h": "14.8–14.9 Advantages, disadvantages, devices"
+      },
+      {
+       "h": "14.10 Thermistors"
       }
      ]
     }
@@ -64,12 +73,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Band gap**: insulator large (> 3 eV), semiconductor small (about 1 eV), conductor none (bands overlap).",
-      "**Intrinsic**: pure Si or Ge; ne = nh.",
-      "**n-type**: doped with a pentavalent atom (P, As) — electrons are majority carriers.",
-      "**p-type**: doped with a trivalent atom (B, Al, Ga) — holes are majority carriers.",
-      "A doped crystal stays electrically neutral.",
-      "Heating a semiconductor lowers its resistance."
+      "**Semiconductor**: a solid whose conductivity lies between metals and insulators and can be controlled — Si, Ge, GaAs, GaN, CdS.",
+      "**Electrical conductivity σ = n q μ**: n = carrier density, q = charge, μ = mobility (ease of movement in a field).",
+      "**Energy band**: a nearly continuous set of levels formed when the levels of many atoms split (Pauli’s exclusion principle).",
+      "**Energy gap Eg**: gap between the top of the valence band and the bottom of the conduction band.",
+      "**Hole**: a vacancy of an electron in the valence band; behaves as a positive carrier.",
+      "**Doping**: adding a tiny controlled amount of impurity (dopant) to a pure semiconductor (host).",
+      "**Depletion layer**: the region at a p-n junction with no free carriers, only fixed ions.",
+      "**Knee voltage**: forward voltage at which the diode current rises sharply — about 0.7 V (Si), 0.3 V (Ge)."
      ]
     }
    ],
@@ -77,31 +88,59 @@
   },
   {
    "t": "step",
-   "title": "Doping in one table",
-   "goal": "understand, then use",
+   "title": "14.1–14.2 Conductors, insulators, semiconductors",
+   "goal": "numbers to compare",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "14.1–14.2 Conductors, insulators, semiconductors",
+     "items": [
+      "Metals: about 10²⁸ free electrons per m³. Insulators: very few.",
+      "Conduction depends on temperature, number of carriers, mobility, crystal structure and defects.",
+      "**σ = n q μ**. Mobility depends on carrier mass, crystal or amorphous nature, defects and impurities.",
+      "Rising temperature: conductivity of a **metal falls**; of a **semiconductor rises** (more carriers freed).",
+      "Kinds: elemental (Si, Ge), compound (CdS, ZnS, GaAs), organic (anthracene, polyaniline)."
+     ]
+    },
+    {
      "t": "table",
-     "title": "n-type and p-type",
+     "title": "Conductivity (S/m)",
      "head": [
-      "Type",
-      "Dopant",
-      "Majority carriers",
-      "Example"
+      "Material",
+      "Conductivity",
+      "Kind"
      ],
      "rows": [
       [
-       "n-type",
-       "pentavalent (donor)",
-       "electrons",
-       "Si + P"
+       "Silver",
+       "6.3 × 10⁷",
+       "metal"
       ],
       [
-       "p-type",
-       "trivalent (acceptor)",
-       "holes",
-       "Si + B"
+       "Copper",
+       "5.96 × 10⁷",
+       "metal"
+      ],
+      [
+       "Germanium",
+       "about 2",
+       "semiconductor"
+      ],
+      [
+       "Silicon",
+       "1.56 × 10⁻³",
+       "semiconductor"
+      ],
+      [
+       "Glass",
+       "10⁻¹¹ to 10⁻¹⁵",
+       "insulator"
+      ],
+      [
+       "Teflon",
+       "10⁻²³ to 10⁻²⁵",
+       "insulator"
       ]
      ]
     }
@@ -110,33 +149,413 @@
   },
   {
    "t": "step",
-   "title": "Formula sheet",
-   "goal": "every formula of the lesson with its symbols",
+   "title": "14.3 Band theory",
+   "goal": "how bands form",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.3 Band theory",
+     "items": [
+      "In one atom electrons sit in sharp levels. In a solid, atoms are 2–3 Å apart and their outer electrons interact.",
+      "Pauli’s principle allows only two electrons (opposite spins) per level, so each level splits into about Avogadro’s number of sublevels → an **energy band**.",
+      "Outer levels broaden most; inner core levels hardly change.",
+      "**Valence band**: highest band occupied by electrons. **Conduction band**: the next higher band electrons can move into.",
+      "Sodium: 3s band half-filled, valence and conduction bands overlap → metal.",
+      "The band picture describes electron energies, not the physical shape of the solid.",
+      "At temperature T an electron gains about kT; it can jump only if this exceeds the gap."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Bands in metals, semiconductors and insulators",
+   "goal": "size of the gap decides",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — band structures",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 228\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"15\" y=\"50\" width=\"90\" height=\"40\" fill=\"#d6ecff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"60\" y=\"74\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">conduction</text>\n<rect x=\"15\" y=\"80\" width=\"90\" height=\"40\" fill=\"#ffd6d6\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"60\" y=\"104\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">valence</text>\n<text x=\"60\" y=\"46\" text-anchor=\"middle\" fill=\"#8e44ad\" font-size=\"10\">overlap</text><text x=\"60\" y=\"222\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">metal</text><rect x=\"135\" y=\"30\" width=\"90\" height=\"40\" fill=\"#d6ecff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"180\" y=\"54\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">conduction</text>\n<rect x=\"135\" y=\"90\" width=\"90\" height=\"40\" fill=\"#ffd6d6\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"180\" y=\"114\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">valence</text>\n<text x=\"180\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Eg</text><text x=\"180\" y=\"222\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">semiconductor</text><rect x=\"255\" y=\"30\" width=\"90\" height=\"40\" fill=\"#d6ecff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"300\" y=\"54\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">conduction</text>\n<rect x=\"255\" y=\"140\" width=\"90\" height=\"40\" fill=\"#ffd6d6\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"300\" y=\"164\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">valence</text>\n<text x=\"300\" y=\"111\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Eg</text><text x=\"300\" y=\"222\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">insulator</text>\n<text x=\"180\" y=\"200\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">Eg ≈ 1 eV or less</text><text x=\"300\" y=\"200\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">Eg large (diamond 5.5 eV)</text></svg>",
+       "say": "In a metal the bands overlap. A semiconductor has a small gap. An insulator has a wide gap."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Bands in metals, semiconductors and insulators",
+     "items": [
+      "Metal: bands overlap, no gap → many free electrons.",
+      "Semiconductor: small gap (about 1 eV or less) → some electrons cross at room temperature.",
+      "Insulator: wide gap (diamond about 5–5.5 eV) → almost no electrons cross.",
+      "1 eV = energy gained by an electron through 1 V = 1.6 × 10⁻¹⁹ J."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Energy gap at 300 K",
+     "head": [
+      "Material",
+      "Eg"
+     ],
+     "rows": [
+      [
+       "Germanium",
+       "0.66 eV"
+      ],
+      [
+       "Silicon",
+       "1.12 eV"
+      ],
+      [
+       "Diamond",
+       "5.47 eV"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "14.4 Intrinsic semiconductors",
+   "goal": "electrons and holes in pure Si",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.4 Intrinsic semiconductors",
+     "items": [
+      "Pure Si or Ge = **intrinsic**. Si (Z = 14): 1s² 2s² 2p⁶ 3s² 3p², valence 4; each atom bonds to four neighbours at the corners of a tetrahedron.",
+      "At 0 K all bonds are complete — it is an insulator.",
+      "At room temperature heat breaks a few bonds: an electron goes to the conduction band and leaves a **hole** in the valence band.",
+      "In an intrinsic semiconductor **ne = nh = ni**.",
+      "In a circuit, electrons move to the + terminal and holes to the − terminal; both add to the current.",
+      "Pure Ge at 20 °C: about 4.2 × 10²² atoms per cm³ but only about 2.5 × 10¹³ free electrons and as many holes."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "14.5 Doping and n-type semiconductors",
+   "goal": "pentavalent donors",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.5 Doping and n-type semiconductors",
+     "items": [
+      "Intrinsic conductivity is too low for devices; **doping** raises it a lot. The dopant must fit the host lattice (similar size and electron pattern).",
+      "Pentavalent dopants: **P, As, Sb**. Four of the five valence electrons bond; the fifth is loosely held.",
+      "It needs only about **0.01 eV (Ge)** or **0.05 eV (Si)** to be freed → a **donor**.",
+      "Donor levels lie in the gap **just below the conduction band**.",
+      "Electrons are **majority** carriers, holes **minority**; **ne much greater than nh** → **n-type**.",
+      "Donor atoms become fixed **positive ions**.",
+      "Example: 0.001 % arsenic in germanium adds about 10¹⁷ free electrons per cm³ and raises conductivity about 10,000 times."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "p-type semiconductors",
+   "goal": "trivalent acceptors",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "p-type semiconductors",
+     "items": [
+      "Trivalent dopants: **B, Al, In**. Only three bonds form; the fourth is incomplete → a hole.",
+      "The dopant accepts an electron from a neighbour → **acceptor**; it becomes a fixed **negative ion**.",
+      "Acceptor levels lie in the gap **just above the valence band**.",
+      "Holes are majority carriers, electrons minority; **nh much greater than ne** → **p-type**.",
+      "Hole movement is really electrons jumping into vacancies one after another, so hole mobility is **less** than electron mobility."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Charge neutrality and the mass-action law",
+   "goal": "ne · nh = ni²",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Charge neutrality and the mass-action law",
+     "items": [
+      "A doped semiconductor is **electrically neutral** as a whole — every dopant atom was neutral when added.",
+      "n-type is not \"negatively charged\" and p-type is not \"positively charged\".",
+      "**ne × nh = ni²** (at a given temperature).",
+      "Book example: Si with 4 × 10²⁸ atoms/m³ doped with 1 ppm Sb → ne = 4 × 10²² m⁻³.",
+      "Given ni = 1.2 × 10¹⁶ m⁻³.",
+      "Then nh = ni² / ne = 1.44 × 10³² / 4 × 10²² = **3.6 × 10⁹ m⁻³**.",
+      "Book example: ni = 1.5 × 10¹⁶ m⁻³ and indium raises nh to 4.5 × 10²² m⁻³.",
+      "So ne = 2.25 × 10³² / 4.5 × 10²² = **5 × 10⁹ m⁻³**.",
+      "Doping is stated in ppm (one impurity atom per million host atoms)."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "14.6 The p-n junction",
+   "goal": "diffusion, depletion layer, barrier",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — p-n junction",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"20\" y=\"40\" width=\"160\" height=\"80\" fill=\"#ffe0e0\" stroke=\"#c0392b\" stroke-width=\"2\"/><rect x=\"200\" y=\"40\" width=\"160\" height=\"80\" fill=\"#e0ecff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"160\" y=\"40\" width=\"60\" height=\"80\" fill=\"#f2f2f2\" stroke=\"#888\" stroke-width=\"2\"/>\n<text x=\"80\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">p-type (holes)</text><text x=\"290\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">n-type (electrons)</text>\n<circle cx=\"60\" cy=\"70\" r=\"5\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"70\" r=\"5\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"70\" r=\"5\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"95\" r=\"5\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"95\" r=\"5\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"95\" r=\"5\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"240\" cy=\"70\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"70\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"70\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"70\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"95\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"280\" cy=\"95\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"310\" cy=\"95\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<text x=\"175\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">−</text><text x=\"175\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">−</text><text x=\"205\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">+</text><text x=\"205\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">+</text>\n<line x1=\"212\" y1=\"136\" x2=\"168\" y2=\"136\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"190\" y=\"152\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"11\">field: n → p</text>\n<text x=\"190\" y=\"172\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">depletion layer — barrier 0.7 V (Si), 0.3 V (Ge)</text></svg>",
+       "say": "Electrons from the n side and holes from the p side cross and cancel near the junction. Fixed ions are left behind, forming the depletion layer with a field from n to p."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "14.6 The p-n junction",
+     "items": [
+      "Made in practice by growing p and n regions in one crystal with controlled doping.",
+      "Large difference in carrier density → electrons **diffuse** from n to p and holes from p to n; they recombine.",
+      "Left behind: negative acceptor ions on the p side, positive donor ions on the n side.",
+      "These ions create a **potential barrier**: about **0.6–0.7 V for Si**, **0.3–0.35 V for Ge**; it exists even with no battery.",
+      "The region with no free carriers = **depletion layer**. The field there points from **n to p**; the n side is at higher potential.",
+      "The barrier stops further diffusion; minority carriers still drift across → dynamic equilibrium, net current zero.",
+      "Doping of the p side is often made higher to balance the lower mobility of holes."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Forward and reverse bias",
+   "goal": "one-way valve",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Forward and reverse bias",
+     "items": [
+      "So a p-n junction behaves like a **one-way switch**: closed in forward bias, open in reverse bias.",
+      "Diode symbol: arrow = direction of conventional current; p side = **anode**, n side = **cathode**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Biasing a junction",
+     "head": [
+      "",
+      "Forward bias",
+      "Reverse bias"
+     ],
+     "rows": [
+      [
+       "Connection",
+       "p to +, n to −",
+       "p to −, n to +"
+      ],
+      [
+       "Barrier height and width",
+       "reduced",
+       "increased"
+      ],
+      [
+       "Carriers",
+       "pushed towards the junction",
+       "pulled away from it"
+      ],
+      [
+       "Current",
+       "large (mA), by majority carriers",
+       "tiny (μA), by minority carriers"
+      ],
+      [
+       "Resistance",
+       "low",
+       "very high"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "14.7 Diode characteristics",
+   "goal": "knee, leakage, breakdown",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — I–V characteristic of a junction diode",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"130\" x2=\"340\" y2=\"130\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"180\" y1=\"210\" x2=\"180\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"344\" y=\"134\" fill=\"#222\" font-size=\"12\">V</text><text x=\"186\" y=\"14\" fill=\"#222\" font-size=\"12\">I</text>\n<path d=\"M180 130 Q240 128 255 110 Q268 70 280 20\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><text x=\"258\" y=\"110\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">knee</text><text x=\"286\" y=\"34\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">forward: mA</text>\n<path d=\"M180 130 L70 136 Q56 140 52 205\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"76\" y=\"150\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">reverse: μA leakage</text><text x=\"20\" y=\"200\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">breakdown</text>\n<line x1=\"255\" y1=\"130\" x2=\"255\" y2=\"112\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"240\" y=\"146\" fill=\"#222\" font-size=\"10\">0.7 V Si</text></svg>",
+       "say": "In forward bias the current stays small until the knee, then rises steeply. In reverse bias only a tiny leakage current flows, until breakdown."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "14.7 Diode characteristics",
+     "items": [
+      "Forward: little current till the **knee voltage** (0.7 V Si, 0.3 V Ge), then a steep rise; a series resistor limits the current to avoid Joule heating.",
+      "Reverse: a few μA of **leakage** (minority carriers); it grows with temperature.",
+      "Very large reverse voltage → bonds break, current shoots up = **avalanche breakdown**; the device stops acting as a diode.",
+      "**Zero bias**: no external voltage; diffusion and drift balance; net current zero.",
+      "**Ideal diode**: zero resistance forward, infinite resistance reverse."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Static and dynamic resistance",
+   "goal": "R = V/I and r = ΔV/ΔI",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Static and dynamic resistance",
+     "items": [
+      "**Static (DC) resistance** at a point: R = V / I.",
+      "**Dynamic (AC) resistance**: r = ΔV / ΔI = reciprocal of the slope of the I–V curve at that point; it depends on the operating voltage.",
+      "Example: ΔV = 0.1 V gives ΔI = 20 mA → r = **5 Ω**.",
+      "Book example (ideal diode with two 30 Ω resistors): diode forward → two 30 Ω in parallel → **15 Ω**; diode reverse → only one path → **30 Ω**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "14.8–14.9 Advantages, limits and devices",
+   "goal": "where semiconductors are used",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.8–14.9 Advantages, limits and devices",
+     "items": [
+      "Advantages: controllable properties, small and light, work at low voltage (mV) and current (μA–mA), little heating, fast, allow integrated circuits.",
+      "Disadvantages: sensitive to static charge, radiation and temperature; poor for high power; need very controlled manufacture; few materials are semiconductors.",
+      "**Solar cell**: light → electricity (remote areas, satellites, space stations).",
+      "**Photoresistor**: resistance changes with light. **Photodiode**: conducts when light falls on it.",
+      "**LED**: gives light when current flows; low power, small, long life. **Solid-state laser**: a special LED with a single frequency.",
+      "**Transistor** (p-n-p or n-p-n): two junctions, three terminals. **IC**: hundreds of diodes and transistors on one chip.",
+      "Electric devices (fan, geyser) convert electrical energy using metals at mA–A; electronic devices (phone, calculator) control small currents (nA–μA) using semiconductors."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "14.10 Thermistors",
+   "goal": "NTC and PTC",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "14.10 Thermistors",
+     "items": [
+      "A **thermistor** is a temperature-sensitive resistor made of metal-oxide semiconductors; a small temperature change gives a large resistance change.",
+      "**NTC**: resistance falls as temperature rises — temperature sensors and control circuits.",
+      "**PTC**: resistance rises as temperature rises — used in series as a resettable fuse against over-current.",
+      "Small size lets it measure temperature in a small area."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Key facts table",
+   "goal": "the facts the paper asks, side by side",
    "min": 3,
    "blocks": [
     {
      "t": "table",
-     "title": "Formulas",
+     "title": "Key facts",
      "head": [
       "Quantity",
-      "Formula",
-      "Symbols / unit"
+      "Relation / value",
+      "Remember it as"
      ],
      "rows": [
+      [
+       "Conductivity",
+       "σ = n q μ (both carriers: σ = e(ne μe + nh μh))",
+       "μe > μh"
+      ],
       [
        "Intrinsic",
        "ne = nh = ni",
        ""
       ],
       [
-       "Mass action",
+       "Mass-action law",
        "ne × nh = ni²",
+       "same temperature"
+      ],
+      [
+       "Energy gap (300 K)",
+       "Ge 0.66 eV, Si 1.12 eV, diamond 5.47 eV",
+       ""
+      ],
+      [
+       "Donor freeing energy",
+       "Ge 0.01 eV, Si 0.05 eV",
+       ""
+      ],
+      [
+       "Barrier / knee voltage",
+       "Si 0.7 V, Ge 0.3 V",
+       ""
+      ],
+      [
+       "n-type dopants",
+       "P, As, Sb (group 15)",
+       "donors, + ions"
+      ],
+      [
+       "p-type dopants",
+       "B, Al, In (group 13)",
+       "acceptors, − ions"
+      ],
+      [
+       "Static resistance",
+       "R = V / I",
+       ""
+      ],
+      [
+       "Dynamic resistance",
+       "r = ΔV / ΔI",
+       "1 / slope"
+      ],
+      [
+       "Electron-volt",
+       "1 eV = 1.6 × 10⁻¹⁹ J",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 16
   },
   {
    "t": "step",
@@ -154,24 +573,49 @@
      ],
      "rows": [
       [
-       "Name the type",
-       "dopant given",
-       "pentavalent → n, trivalent → p"
+       "Band gap comparisons",
+       "metal / semiconductor / insulator",
+       "overlap, small, large"
       ],
       [
-       "Carriers",
-       "majority / minority",
-       "n: electrons majority"
+       "Effect of temperature",
+       "conductivity or resistance of a metal vs semiconductor",
+       "metal σ falls, semiconductor σ rises"
       ],
       [
-       "Temperature effect",
-       "resistance on heating",
-       "falls"
+       "Dopant → type",
+       "name of impurity",
+       "group 15 → n; group 13 → p"
+      ],
+      [
+       "Carrier density",
+       "doping in ppm, ni given",
+       "ne × nh = ni²"
+      ],
+      [
+       "Bias identification",
+       "diode in a circuit",
+       "p higher than n → forward"
+      ],
+      [
+       "Diode networks",
+       "ideal diodes with resistors",
+       "forward = wire, reverse = open"
+      ],
+      [
+       "Dynamic resistance",
+       "ΔV, ΔI from a graph",
+       "ΔV / ΔI"
+      ],
+      [
+       "Devices",
+       "LED, photodiode, solar cell, thermistor",
+       "match the use"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 17
   },
   {
    "t": "step",
@@ -188,21 +632,57 @@
      ],
      "rows": [
       [
-       "Si doped with arsenic. Type?",
-       "pentavalent → n-type."
+       "Si (5 × 10²⁸ atoms/m³) is doped with 1 ppm As; ni = 1.5 × 10¹⁶ m⁻³. Find ne and nh.",
+       "ne = 5 × 10²⁸ × 10⁻⁶ = **5 × 10²² m⁻³**; nh = 2.25 × 10³² / 5 × 10²² = **4.5 × 10⁹ m⁻³**."
       ],
       [
-       "Si doped with boron. Majority carriers?",
-       "holes (p-type)."
+       "Pure Si: ni = 1.5 × 10¹⁶ m⁻³. Doping makes nh = 4.5 × 10²² m⁻³. ne?",
+       "ne = 2.25 × 10³² / 4.5 × 10²² = **5 × 10⁹ m⁻³** (p-type)."
       ],
       [
-       "ni = 10¹⁶, ne = 10²². nh?",
-       "ni²/ne = 10¹⁰."
+       "Intrinsic sample: ni = 2 × 10¹⁶ m⁻³, μe = 0.4, μh = 0.2 m²/V s. Conductivity?",
+       "σ = e ni (μe + μh). That is 1.6 × 10⁻¹⁹ × 2 × 10¹⁶ × 0.6 ≈ **1.9 × 10⁻³ S/m**."
+      ],
+      [
+       "Si is doped with indium. Type and majority carriers?",
+       "Indium is trivalent → **p-type**, holes are majority carriers."
+      ],
+      [
+       "Si doped with arsenic is connected to a battery. Which carriers move towards the + terminal?",
+       "**Electrons** (majority) — and a few holes go the other way."
+      ],
+      [
+       "Convert the band gap of Si (1.12 eV) into joules.",
+       "1.12 × 1.6 × 10⁻¹⁹ ≈ **1.8 × 10⁻¹⁹ J**."
+      ],
+      [
+       "A diode’s p side is at −2 V and its n side at −3 V. Biased how?",
+       "p is at the higher potential → **forward biased**."
+      ],
+      [
+       "A diode reads 0.7 V at 10 mA. Static resistance?",
+       "R = 0.7 / 0.01 = **70 Ω**."
+      ],
+      [
+       "On a diode curve, V rises from 0.70 V to 0.75 V while I rises from 10 mA to 20 mA. Dynamic resistance?",
+       "r = 0.05 / 0.01 = **5 Ω**."
+      ],
+      [
+       "Ideal diode in series with 100 Ω across 5 V, forward biased. Current? If reversed?",
+       "Forward: 5 / 100 = **50 mA**; reversed: **zero**."
+      ],
+      [
+       "A real Si diode (knee 0.7 V) in series with 1 kΩ across 5 V, forward. Current?",
+       "I = (5 − 0.7) / 1000 = **4.3 mA**."
+      ],
+      [
+       "Two 30 Ω resistors: one in a branch with an ideal diode, both in parallel. Resistance with the diode forward and reverse?",
+       "Forward: **15 Ω**; reverse: **30 Ω**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 18
   },
   {
    "t": "step",
@@ -231,7 +711,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 19
   },
   {
    "t": "step",
@@ -241,16 +721,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Band gap of an insulator is? [large]",
-      "Charge of an n-type crystal? [neutral]",
-      "Minority carriers in p-type? [electrons]",
-      "Conductivity of a semiconductor on heating? [rises]"
+      "Conductivity of a semiconductor when heated? [increases]",
+      "Band gap of germanium? [0.66 eV]",
+      "Valence of Si and Ge? [4]",
+      "In intrinsic Si, ne compared with nh? [equal]",
+      "Name two donor impurities. [phosphorus, arsenic (or antimony)]",
+      "Majority carriers in p-type? [holes]",
+      "Is n-type material negatively charged? [no — it is neutral]",
+      "Barrier potential of Si? [about 0.7 V]",
+      "Direction of field in the depletion layer? [n to p]",
+      "Width of depletion layer in reverse bias? [increases]",
+      "Resistance of an ideal diode in reverse bias? [infinite]",
+      "Thermistor used as a resettable fuse? [PTC]"
      ]
     }
    ],
-   "n": 8
+   "n": 20
   },
   {
    "t": "step",
@@ -262,13 +750,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Pentavalent → n (electrons); trivalent → p (holes).",
-      "ne nh = ni².",
-      "Heat lowers the resistance of a semiconductor."
+      "Metal > semiconductor > insulator in σ; σ = nqμ; heating raises σ of semiconductors.",
+      "Bands from split levels; Eg: Ge 0.66, Si 1.12, diamond 5.47 eV.",
+      "Intrinsic: ne = nh = ni; holes in valence band.",
+      "n-type: P, As, Sb donors, levels below CB, electrons majority.",
+      "p-type: B, Al, In acceptors, levels above VB, holes majority.",
+      "Neutral overall; ne nh = ni².",
+      "Junction: diffusion → depletion layer → barrier 0.7 V Si / 0.3 V Ge; field n → p.",
+      "Forward: barrier down, mA; reverse: barrier up, μA; breakdown at high reverse V.",
+      "R = V/I; r = ΔV/ΔI; ideal diode 0 / infinite.",
+      "Devices: solar cell, LED, photodiode, transistor, IC; thermistors NTC and PTC."
      ]
     }
    ],
-   "n": 9
+   "n": 21
   },
   {
    "t": "step",
@@ -280,21 +775,39 @@
      "t": "trick",
      "items": [
       [
-       "Doping",
-       "P for Pentavalent; n for Negative carriers."
+       "Dopant memory",
+       "\"Penta gives (n)\", \"Tri takes (p)\" — 5 valence electrons donate, 3 accept."
+      ],
+      [
+       "Mass-action shortcut",
+       "more electrons always means fewer holes: nh = ni² / ne."
+      ],
+      [
+       "Bias check",
+       "compare potentials: anode (p) higher than cathode (n) → forward."
+      ],
+      [
+       "Diode as switch",
+       "ideal forward diode = plain wire; reverse = cut wire."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 22
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Saying an n-type crystal is negatively charged.",
-    "Saying heating raises a semiconductor's resistance."
+    "Saying n-type material is negatively charged.",
+    "Saying a metal’s conductivity rises with temperature.",
+    "Putting donor levels near the valence band.",
+    "Adding ne and nh instead of using ne × nh = ni².",
+    "Thinking holes are real particles that move faster than electrons — their mobility is lower.",
+    "Calling the barrier field direction p → n.",
+    "Ignoring the knee voltage for a real diode in a circuit.",
+    "Using V/I for dynamic resistance — it is ΔV/ΔI."
    ]
   }
  ]

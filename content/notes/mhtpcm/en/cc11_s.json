@@ -2,9 +2,9 @@
  "id": "cc11_s",
  "lesson": "Elements of Group 1 and 2 (Std XI)",
  "title": "Elements of Group 1 and 2 (Std XI)",
- "sub": "alkali and alkaline earth metals: trends, reactions, diagonal relationship, important compounds",
- "read_min": 20,
- "paper_q": "",
+ "sub": "hydrogen: position, isotopes, preparation, water gas shift reaction, properties and uses; alkali and alkaline earth metals: electronic configuration, atomic and physical trends, reactions with oxygen, water, hydrogen and halogens, reducing nature, solutions in liquid ammonia, diagonal relationship of Li with Mg and Be with Al, uses, biological importance; washing soda and Solvay process, caustic soda and Castner-Kellner cell, calcium carbonate, hydrogen peroxide and volume strength, lithium aluminium hydride",
+ "read_min": 50,
+ "paper_q": "about 1 question in the paper; diagonal relationship, oxides formed in air, heating of carbonates, Solvay process and hydrogen peroxide are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Electronic configuration ns¹ and ns²"
+       "h": "8.1.1–8.1.3 Hydrogen: occurrence, position, isotopes"
       },
       {
-       "h": "Trends: size, ionisation enthalpy, reducing power"
+       "h": "8.1.4–8.1.6 Dihydrogen: preparation, properties, uses"
       },
       {
-       "h": "Reactions with water, oxygen, hydrogen; solutions in liquid ammonia"
+       "h": "8.2.1–8.2.2 Alkali and alkaline earth metals; configuration"
       },
       {
-       "h": "Diagonal relationship: Li–Mg, Be–Al"
+       "h": "8.2.3 Trends in atomic and physical properties"
       },
       {
-       "h": "Sodium carbonate (Solvay), sodium bicarbonate"
+       "h": "8.2.4 Chemical properties; liquid ammonia solutions"
       },
       {
-       "h": "Calcium compounds; biological importance of Na, K, Mg, Ca"
+       "h": "8.2.5 Diagonal relationship"
+      },
+      {
+       "h": "8.2.6–8.2.7 Uses and biological importance"
+      },
+      {
+       "h": "8.3.1–8.3.2 Sodium carbonate and sodium hydroxide"
+      },
+      {
+       "h": "8.3.3 Calcium carbonate"
+      },
+      {
+       "h": "8.3.4 Hydrogen peroxide"
+      },
+      {
+       "h": "8.3.5 Lithium aluminium hydride"
       }
      ]
     }
@@ -64,12 +79,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "Group 1 metals lose one electron easily — strong reducing agents.",
-      "Down a group: size increases, ionisation enthalpy decreases.",
-      "Alkali metals in liquid ammonia give blue solutions (solvated electrons).",
-      "**Diagonal relationship**: Li resembles Mg; Be resembles Al (similar size / charge ratio).",
-      "**Solvay process**: makes Na₂CO₃ from brine, NH₃ and CO₂.",
-      "Quicklime CaO; slaked lime Ca(OH)₂."
+      "**s-block**: groups 1 and 2; the last electron enters the ns subshell.",
+      "**Alkali metals**: Li, Na, K, Rb, Cs, Fr (ns¹). **Alkaline earth metals**: Be, Mg, Ca, Sr, Ba, Ra (ns²).",
+      "**Water gas (syngas)**: mixture of CO and H₂.",
+      "**Peroxide** ion O₂²⁻ (O is −1); **superoxide** ion O₂⁻ (O is −½).",
+      "**Diagonal relationship**: likeness between an element and the one placed diagonally below it in the next group.",
+      "**Amphoteric** oxide: reacts with both acids and bases, like BeO and Al₂O₃.",
+      "**Deliquescent**: takes up moisture from the air and dissolves in it.",
+      "**Volume strength** of H₂O₂: litres of O₂ at STP given by 1 litre of the solution."
      ]
     }
    ],
@@ -77,17 +94,712 @@
   },
   {
    "t": "step",
-   "title": "Important compounds",
-   "goal": "understand, then use",
+   "title": "8.1.1–8.1.2 Hydrogen and its position",
+   "goal": "group 1 or group 17?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.1.1–8.1.2 Hydrogen and its position",
+     "items": [
+      "Most abundant element in the universe (about **70 % by mass**). On earth it is third by number of atoms and tenth by mass.",
+      "It exists as H₂, called **dihydrogen**. Configuration 1s¹.",
+      "**Like alkali metals**: one s electron; gives HX with halogens (HCl, like NaCl).",
+      "**Like halogens**: one electron short of a noble gas; diatomic; gives hydrides with metals (NaH, like NaCl).",
+      "H⁺ is a bare proton, so it never exists free: H⁺ + H₂O → H₃O⁺. Hydrogen is therefore placed **separately**, above group 1."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "8.1.3 Isotopes of hydrogen",
+   "goal": "three isotopes",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.1.3 Isotopes of hydrogen",
+     "items": [
+      "Tritium has a half-life of **12.4 years** and gives out low-energy **β particles**.",
+      "All three have one proton and one electron, so their chemistry is nearly the same."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Isotopes",
+     "head": [
+      "Isotope",
+      "Neutrons",
+      "Abundance",
+      "Stability"
+     ],
+     "rows": [
+      [
+       "Hydrogen ¹H",
+       "0",
+       "99.98 %",
+       "stable"
+      ],
+      [
+       "Deuterium ²H (D)",
+       "1",
+       "0.015 %",
+       "stable"
+      ],
+      [
+       "Tritium ³H (T)",
+       "2",
+       "trace",
+       "radioactive"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "8.1.4 Preparing dihydrogen",
+   "goal": "laboratory and industry",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.1.4 Preparing dihydrogen",
+     "items": [
+      "**Laboratory**: Zn + 2HCl (dilute) → ZnCl₂ + H₂. Also Zn + 2NaOH → Na₂ZnO₂ + H₂.",
+      "**Electrolysis of water** with a little acid or alkali: H₂ at the cathode and O₂ at the anode, **2 : 1 by volume**.",
+      "Very pure H₂ (above 99.5 %): electrolysis of warm **barium hydroxide** solution between nickel electrodes.",
+      "**Stage 1, water gas**: CH₄ + H₂O → CO + 3H₂ (1270 K, Ni). With coke: C + H₂O → CO + H₂ (coal gasification).",
+      "**Stage 2, water-gas shift reaction**: CO + H₂O → CO₂ + H₂ (673 K, **iron chromate** catalyst).",
+      "**Stage 3**: CO₂ is washed out with **sodium arsenite** solution.",
+      "Today about 77 % comes from petrochemicals, 18 % from coal and 4 % from electrolysis."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "8.1.5–8.1.6 Properties and uses of dihydrogen",
+   "goal": "a reducing gas",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.1.5–8.1.6 Properties and uses of dihydrogen",
+     "items": [
+      "Colourless, odourless, lighter than air, almost insoluble in water, burns with a **pale blue flame**.",
+      "The H–H bond is strong (436 kJ mol⁻¹), so most reactions need heat or a catalyst.",
+      "With reactive metals: 2Na + H₂ → 2NaH. With oxygen: 2H₂ + O₂ → 2H₂O, strongly exothermic.",
+      "With halogens: vigour falls from **F₂ to I₂**. Fluorine reacts even at −250 °C in the dark; iodine needs a catalyst.",
+      "**Reduces** oxides of metals less reactive than iron: CuO + H₂ → Cu + H₂O; Fe₃O₄ + 4H₂ → 3Fe + 4H₂O.",
+      "**Hydrogenation**: vegetable oil + H₂ (Ni) → solid fat (vanaspati).",
+      "**Uses**: ammonia (the largest use), vanaspati, rocket fuel (liquid H₂), HCl, metal hydrides.",
+      "Methanol: CO + 2H₂ → CH₃OH with a cobalt catalyst."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "8.2.1–8.2.3 The two families and their trends",
+   "goal": "down the group",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — trends and diagonal pairs",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 420 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"152\" y=\"26\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Group 1</text><text x=\"212\" y=\"26\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Group 2</text><text x=\"292\" y=\"26\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Group 13</text>\n<rect x=\"130\" y=\"34\" width=\"44\" height=\"26\" fill=\"#aed6f1\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"152\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Li</text><rect x=\"130\" y=\"64\" width=\"44\" height=\"26\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"152\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Na</text><rect x=\"130\" y=\"94\" width=\"44\" height=\"26\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"152\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">K</text><rect x=\"130\" y=\"124\" width=\"44\" height=\"26\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"152\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Rb</text><rect x=\"130\" y=\"154\" width=\"44\" height=\"26\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"152\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Cs</text><rect x=\"130\" y=\"184\" width=\"44\" height=\"26\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"152\" y=\"202\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Fr</text><rect x=\"190\" y=\"34\" width=\"44\" height=\"26\" fill=\"#f5b7b1\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"212\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Be</text><rect x=\"190\" y=\"64\" width=\"44\" height=\"26\" fill=\"#aed6f1\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"212\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Mg</text><rect x=\"190\" y=\"94\" width=\"44\" height=\"26\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"212\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Ca</text><rect x=\"190\" y=\"124\" width=\"44\" height=\"26\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"212\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Sr</text><rect x=\"190\" y=\"154\" width=\"44\" height=\"26\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"212\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Ba</text><rect x=\"190\" y=\"184\" width=\"44\" height=\"26\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"212\" y=\"202\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Ra</text>\n<rect x=\"270\" y=\"34\" width=\"44\" height=\"26\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"292\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><rect x=\"270\" y=\"64\" width=\"44\" height=\"26\" fill=\"#f5b7b1\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"292\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Al</text><line x1=\"170\" y1=\"56\" x2=\"194\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"230\" y1=\"56\" x2=\"274\" y2=\"70\" stroke=\"#c0392b\" stroke-width=\"3\"/>\n<line x1=\"110\" y1=\"40\" x2=\"110\" y2=\"208\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text text-anchor=\"end\" x=\"104\" y=\"100\" fill=\"#222\" font-size=\"11\">size</text><text text-anchor=\"end\" x=\"104\" y=\"115\" fill=\"#222\" font-size=\"11\">reactivity</text><text text-anchor=\"end\" x=\"104\" y=\"130\" fill=\"#222\" font-size=\"11\">metallic</text><text text-anchor=\"end\" x=\"104\" y=\"145\" fill=\"#222\" font-size=\"11\">character</text><text text-anchor=\"end\" x=\"104\" y=\"84\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">increase:</text>\n<line x1=\"330\" y1=\"208\" x2=\"330\" y2=\"100\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"340\" y=\"130\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">increase:</text><text x=\"340\" y=\"146\" fill=\"#222\" font-size=\"11\">ionisation</text><text x=\"340\" y=\"161\" fill=\"#222\" font-size=\"11\">enthalpy,</text><text x=\"340\" y=\"176\" fill=\"#222\" font-size=\"11\">electro-</text><text x=\"340\" y=\"191\" fill=\"#222\" font-size=\"11\">negativity</text>\n<text x=\"250\" y=\"226\" fill=\"#555\" font-size=\"11\">same colour = diagonal pair</text></svg>",
+       "say": "Down each group the atoms become larger and more reactive. Ionisation enthalpy and electronegativity increase upwards. Lithium pairs with magnesium, and beryllium pairs with aluminium."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "8.2.1–8.2.3 The two families and their trends",
+     "items": [
+      "Outer configuration: **ns¹** and **ns²**. The loosely held electrons are lost easily, so these metals are never found free in nature.",
+      "All are silvery white and soft. Alkali metals are softer and have low density: Li, Na and K are lighter than water.",
+      "Ions M⁺ and M²⁺ have noble gas configurations. So their compounds are **colourless and diamagnetic**.",
+      "Down a group: radius and reactivity **increase**; ionisation enthalpy, electronegativity and (in group 1) melting point **decrease**.",
+      "Density generally increases down the group. Exception: **K (0.86) is lighter than Na (0.97)**.",
+      "Li and Be behave differently from the rest: very small size and higher electronegativity.",
+      "Francium and radium are **radioactive**. Radium was discovered by Marie Curie."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Data of the two groups",
+   "goal": "numbers to compare",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Data of the two groups",
+     "items": [
+      "Group 2 atoms are **smaller** than group 1 atoms of the same period, because of the larger nuclear charge.",
+      "First ionisation enthalpy: **Mg (737) > Na (496)**. Na⁺ gets the stable neon configuration, but Mg⁺ (3s¹) does not.",
+      "The second ionisation enthalpy of Na is very high, as it would break the neon configuration. So sodium is always **+1**.",
+      "Magnesium loses both 3s electrons: Mg²⁺ has the neon configuration."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Atomic data",
+     "head": [
+      "Element",
+      "Radius (pm)",
+      "1st ionisation (kJ mol⁻¹)",
+      "E° (V)"
+     ],
+     "rows": [
+      [
+       "Li",
+       "152",
+       "520",
+       "−3.04"
+      ],
+      [
+       "Na",
+       "186",
+       "496",
+       "−2.71"
+      ],
+      [
+       "K",
+       "227",
+       "419",
+       "−2.93"
+      ],
+      [
+       "Cs",
+       "265",
+       "376",
+       "−2.93"
+      ],
+      [
+       "Be",
+       "111",
+       "899",
+       "−1.97"
+      ],
+      [
+       "Mg",
+       "160",
+       "737",
+       "−2.36"
+      ],
+      [
+       "Ca",
+       "197",
+       "590",
+       "−2.84"
+      ],
+      [
+       "Ba",
+       "222",
+       "503",
+       "−2.92"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "8.2.4 Reactions with air",
+   "goal": "oxide, peroxide or superoxide?",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.2.4 Reactions with air",
+     "items": [
+      "Equations: 4Li + O₂ → 2Li₂O; 2Na + O₂ → Na₂O₂; K + O₂ → KO₂; 3Mg + N₂ → Mg₃N₂.",
+      "Alkali metals tarnish quickly in air. Na and K may catch fire, so they are kept under kerosene.",
+      "Group 1 oxides are strongly **basic**: Li₂O + H₂O → 2LiOH.",
+      "**4KO₂ + 2CO₂ → 2K₂CO₃ + 3O₂**: KO₂ removes CO₂ and gives O₂. It is used in breathing sets for mountaineers, submarines and space.",
+      "Be and Mg are protected by a thin oxide film. Calcium is attacked readily, because metallic character grows down the group."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Main product on burning in air",
+     "head": [
+      "Metal",
+      "Product",
+      "Type"
+     ],
+     "rows": [
+      [
+       "Li",
+       "Li₂O (and Li₃N)",
+       "oxide"
+      ],
+      [
+       "Na",
+       "Na₂O₂",
+       "peroxide"
+      ],
+      [
+       "K, Rb, Cs",
+       "KO₂, RbO₂, CsO₂",
+       "superoxide"
+      ],
+      [
+       "Mg",
+       "MgO + Mg₃N₂",
+       "oxide and nitride"
+      ],
+      [
+       "Ca, Sr, Ba",
+       "MO, peroxide on further heating",
+       "oxide, peroxide"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Reactions with water, hydrogen and halogens",
+   "goal": "three more reactions",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Reactions with water, hydrogen and halogens",
+     "items": [
+      "**Water, group 1**: 2Na + 2H₂O → 2NaOH + H₂. Li reacts slowly; Na and K react violently and catch fire.",
+      "**Water, group 2**: Be does not react; Mg reacts with **hot** water; Ca, Sr, Ba react with cold water. Ca + 2H₂O → Ca(OH)₂ + H₂.",
+      "**Hydrogen**: 2M + H₂ → 2MH at 673 K (group 1). M + H₂ → MH₂ for group 2, **except Be**.",
+      "**Halogens**: 2M + X₂ → 2MX; M + X₂ → MX₂. The salts are ionic.",
+      "**LiCl is partly covalent**: tiny Li⁺ polarises the large Cl⁻. BeCl₂ is covalent for the same reason."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Reducing nature and liquid ammonia",
+   "goal": "free electrons in solution",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Reducing nature and liquid ammonia",
+     "items": [
+      "High negative E° means strong reducing agents. In group 1, in water, **Li is the strongest and Na the weakest**.",
+      "Li is the strongest because its small ion is hydrated very strongly.",
+      "Alkaline earth metals are good reducing agents, but weaker than alkali metals.",
+      "Alkali metals dissolve in liquid NH₃ to a **deep blue**, conducting and **paramagnetic** solution. The **ammoniated electron** causes the colour.",
+      "On standing: 2M + 2NH₃ → 2MNH₂ + H₂. The metal **amide** and hydrogen form slowly.",
+      "When concentrated, the solution becomes **bronze** and diamagnetic.",
+      "Group 2 metals give deep blue-black solutions."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "8.2.5 Diagonal relationship: Li and Mg",
+   "goal": "unlike the other alkali metals",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.2.5 Diagonal relationship: Li and Mg",
+     "items": [
+      "Reason: the radii are close — Li⁺ 76 pm and Mg²⁺ 72 pm.",
+      "**Li₂CO₃ → Li₂O + CO₂** on heating, but Na₂CO₃ and K₂CO₃ do not decompose.",
+      "Crystalline LiCl holds two water molecules: LiCl·2H₂O."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Lithium resembles magnesium",
+     "head": [
+      "Property",
+      "Li",
+      "Mg",
+      "Other alkali metals"
+     ],
+     "rows": [
+      [
+       "With air",
+       "Li₂O + Li₃N",
+       "MgO + Mg₃N₂",
+       "peroxide or superoxide, no nitride"
+      ],
+      [
+       "Heating carbonate",
+       "Li₂O + CO₂",
+       "MgO + CO₂",
+       "no decomposition"
+      ],
+      [
+       "Chloride",
+       "deliquescent, hydrated",
+       "deliquescent, hydrated",
+       "not deliquescent (NaCl)"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Diagonal relationship: Be and Al",
+   "goal": "equal charge-to-size ratio",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — chlorine bridges in BeCl₂ and Al₂Cl₆",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"60\" y1=\"60\" x2=\"95\" y2=\"30\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"60\" y1=\"60\" x2=\"95\" y2=\"90\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"95\" y1=\"30\" x2=\"130\" y2=\"60\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"95\" y1=\"90\" x2=\"130\" y2=\"60\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"130\" y1=\"60\" x2=\"165\" y2=\"30\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"130\" y1=\"60\" x2=\"165\" y2=\"90\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"165\" y1=\"30\" x2=\"200\" y2=\"60\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"165\" y1=\"90\" x2=\"200\" y2=\"60\" stroke=\"#555\" stroke-width=\"2\"/>\n<line x1=\"30\" y1=\"60\" x2=\"47\" y2=\"60\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"213\" y1=\"60\" x2=\"232\" y2=\"60\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"60\" cy=\"60\" r=\"13\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Be</text><circle cx=\"130\" cy=\"60\" r=\"13\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"130\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Be</text><circle cx=\"200\" cy=\"60\" r=\"13\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"200\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Be</text><circle cx=\"95\" cy=\"30\" r=\"13\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"95\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cl</text><circle cx=\"95\" cy=\"90\" r=\"13\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"95\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cl</text><circle cx=\"165\" cy=\"30\" r=\"13\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"165\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cl</text><circle cx=\"165\" cy=\"90\" r=\"13\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"165\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cl</text><text x=\"130\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">BeCl₂ solid: chain</text>\n<line x1=\"310\" y1=\"60\" x2=\"340\" y2=\"30\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"310\" y1=\"60\" x2=\"340\" y2=\"90\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"370\" y1=\"60\" x2=\"340\" y2=\"30\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"370\" y1=\"60\" x2=\"340\" y2=\"90\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"310\" y1=\"60\" x2=\"280\" y2=\"30\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"310\" y1=\"60\" x2=\"280\" y2=\"90\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"370\" y1=\"60\" x2=\"400\" y2=\"30\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"370\" y1=\"60\" x2=\"400\" y2=\"90\" stroke=\"#555\" stroke-width=\"2\"/>\n<circle cx=\"310\" cy=\"60\" r=\"13\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"310\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Al</text><circle cx=\"370\" cy=\"60\" r=\"13\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"370\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Al</text><circle cx=\"280\" cy=\"30\" r=\"13\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cl</text><circle cx=\"280\" cy=\"90\" r=\"13\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cl</text><circle cx=\"340\" cy=\"30\" r=\"13\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"340\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cl</text><circle cx=\"340\" cy=\"90\" r=\"13\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"340\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cl</text><circle cx=\"400\" cy=\"30\" r=\"13\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"400\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cl</text><circle cx=\"400\" cy=\"90\" r=\"13\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"400\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cl</text><text x=\"340\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Al₂Cl₆: dimer</text><text x=\"215\" y=\"160\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Both have chlorine bridges</text></svg>",
+       "say": "Solid beryllium chloride is a chain with chlorine bridges. Aluminium chloride forms a dimer, also with chlorine bridges."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Diagonal relationship: Be and Al",
+     "items": [
+      "Reason: similar charge/radius ratio — Be²⁺ 2/31 ≈ 0.065 and Al³⁺ 3/53.5 ≈ 0.056.",
+      "Both chlorides are **covalent**, have chlorine **bridges**, are strong **Lewis acids** and dissolve in organic solvents.",
+      "Both oxides are **amphoteric**.",
+      "With acid: BeO + 2HCl → BeCl₂ + H₂O; Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O.",
+      "With base: BeO + 2NaOH → Na₂BeO₂ + H₂O; Al₂O₃ + 2NaOH → 2NaAlO₂ + H₂O.",
+      "Oxides of the other group 2 metals are basic and do not react with NaOH."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Trends in compounds",
+   "goal": "solubility, stability, flame",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Trends in compounds",
+     "items": [
+      "**Hydroxides** of group 2: solubility and basic strength increase down the group. Mg(OH)₂ is nearly insoluble; Ba(OH)₂ is soluble.",
+      "**Sulphates** of group 2: solubility decreases down the group. MgSO₄ is soluble; BaSO₄ is insoluble.",
+      "**Carbonates** of group 2: stability to heat increases down the group. BeCO₃ is the least stable; BaCO₃ the most."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Flame colours",
+     "head": [
+      "Element",
+      "Colour",
+      "Element",
+      "Colour"
+     ],
+     "rows": [
+      [
+       "Li",
+       "crimson red",
+       "Ca",
+       "brick red"
+      ],
+      [
+       "Na",
+       "golden yellow",
+       "Sr",
+       "crimson"
+      ],
+      [
+       "K",
+       "violet (lilac)",
+       "Ba",
+       "apple green"
+      ],
+      [
+       "Cs",
+       "blue",
+       "Be, Mg",
+       "no colour"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "8.2.6 Uses",
+   "goal": "match metal and use",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.2.6 Uses",
+     "items": [
+      "Caesium suits photocells because it loses electrons most easily."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Uses",
+     "head": [
+      "Substance",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Li metal",
+       "long-life batteries (watches, calculators)"
+      ],
+      [
+       "Liquid Na",
+       "heat transfer in nuclear power stations"
+      ],
+      [
+       "KCl",
+       "fertiliser"
+      ],
+      [
+       "KO₂",
+       "source of oxygen; absorbs CO₂"
+      ],
+      [
+       "Cs",
+       "photoelectric cells"
+      ],
+      [
+       "Be",
+       "moderator in nuclear reactors"
+      ],
+      [
+       "Mg–Al alloy",
+       "aircraft and structures"
+      ],
+      [
+       "BaSO₄",
+       "barium meal for X-ray of the intestine"
+      ],
+      [
+       "Ra",
+       "radiotherapy of cancer"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "8.2.7 Biological importance",
+   "goal": "Na, K, Mg, Ca in the body",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.2.7 Biological importance",
+     "items": [
+      "Na⁺ is the main ion **outside** the cells; K⁺ is the main ion **inside**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Ions in living things",
+     "head": [
+      "Ion",
+      "Where",
+      "Work"
+     ],
+     "rows": [
+      [
+       "Na⁺",
+       "fluids outside cells",
+       "water flow across membranes, nerve signals"
+      ],
+      [
+       "K⁺",
+       "inside cells",
+       "protein synthesis, oxidation of glucose"
+      ],
+      [
+       "Mg²⁺",
+       "chlorophyll, enzymes",
+       "breakdown of glucose and fat, protein synthesis"
+      ],
+      [
+       "Ca²⁺",
+       "bones and teeth (apatite)",
+       "blood clotting, muscle action, heartbeat"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "8.3.1 Washing soda and the Solvay process",
+   "goal": "Na₂CO₃·10H₂O",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — Solvay process",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 260\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"100\" height=\"36\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"60\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Brine NaCl</text><text x=\"60\" y=\"40\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">+ NH₃</text><rect x=\"155\" y=\"10\" width=\"120\" height=\"50\" fill=\"#fff\" stroke=\"#8e44ad\" stroke-width=\"2\"/><text x=\"215\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Carbonation</text><text x=\"215\" y=\"40\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">CO₂ passed in</text><text x=\"215\" y=\"54\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">NH₄HCO₃ forms</text><rect x=\"320\" y=\"10\" width=\"100\" height=\"50\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"370\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">NaHCO₃ solid</text><text x=\"370\" y=\"40\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">low solubility:</text><text x=\"370\" y=\"54\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">precipitates</text>\n<line x1=\"110\" y1=\"28\" x2=\"153\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"275\" y1=\"35\" x2=\"318\" y2=\"35\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"320\" y=\"110\" width=\"100\" height=\"36\" fill=\"#fff\" stroke=\"#b9770e\" stroke-width=\"2\"/><text x=\"370\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Heat</text><text x=\"370\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">2NaHCO₃</text><line x1=\"370\" y1=\"60\" x2=\"370\" y2=\"108\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"320\" y=\"200\" width=\"100\" height=\"36\" fill=\"#fff\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"370\" y=\"216\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Na₂CO₃</text><text x=\"370\" y=\"230\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">soda ash</text><line x1=\"370\" y1=\"146\" x2=\"370\" y2=\"198\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<path d=\"M320 128 H240 V64\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"2\"/><line x1=\"240\" y1=\"72\" x2=\"240\" y2=\"62\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"248\" y=\"122\" fill=\"#8e44ad\" font-size=\"11\">CO₂ reused</text>\n<rect x=\"120\" y=\"110\" width=\"100\" height=\"50\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"170\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">NH₄Cl solution</text><text x=\"170\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">+ Ca(OH)₂</text><text x=\"170\" y=\"154\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">gives NH₃</text><line x1=\"185\" y1=\"60\" x2=\"185\" y2=\"108\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><path d=\"M120 134 H60 V50\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"60\" y1=\"58\" x2=\"60\" y2=\"48\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"10\" y=\"152\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">NH₃ recovered</text>\n<line x1=\"170\" y1=\"160\" x2=\"170\" y2=\"198\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"120\" y=\"200\" width=\"100\" height=\"36\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"170\" y=\"216\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">CaCl₂</text><text x=\"170\" y=\"230\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">by-product</text></svg>",
+       "say": "Carbon dioxide is passed into brine saturated with ammonia. Sodium bicarbonate precipitates, because it is less soluble. Heating it gives sodium carbonate. Ammonia and carbon dioxide are used again."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "8.3.1 Washing soda and the Solvay process",
+     "items": [
+      "**Stage 1**: NH₄HCO₃ + NaCl → NH₄Cl + NaHCO₃. The bicarbonate separates as it is sparingly soluble.",
+      "**Stage 2**: 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂ on heating.",
+      "**Ammonia recovery**: 2NH₄Cl + Ca(OH)₂ → 2NH₃ + CaCl₂ + 2H₂O. The by-product is **CaCl₂**.",
+      "**K₂CO₃ cannot be made this way**: KHCO₃ is too soluble to precipitate.",
+      "Heating: Na₂CO₃·10H₂O → monohydrate at 373 K → anhydrous **soda ash** above 373 K.",
+      "Its solution is **alkaline** by hydrolysis: Na₂CO₃ + H₂O ⇌ NaHCO₃ + NaOH.",
+      "**Uses**: cleaning; softening hard water, Ca(HCO₃)₂ + Na₂CO₃ → CaCO₃ + 2NaHCO₃; making soap and caustic soda."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "8.3.2 Caustic soda",
+   "goal": "Castner–Kellner cell",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.3.2 Caustic soda",
+     "items": [
+      "Made by electrolysis of saturated **brine** with a **mercury cathode** and a **carbon anode**.",
+      "Cathode: Na⁺ + e⁻ → Na (sodium amalgam with Hg). Anode: 2Cl⁻ → Cl₂ + 2e⁻.",
+      "Amalgam with water: 2Na–Hg + 2H₂O → 2NaOH + 2Hg + H₂.",
+      "White **deliquescent** solid, melting point 591 K. Its solution absorbs CO₂ from air and forms Na₂CO₃ on the surface.",
+      "**Uses**: purifying bauxite, making soap, paper and artificial silk, mercerising cotton, refining petroleum."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "8.3.3 Calcium carbonate",
+   "goal": "chalk, limestone, marble",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.3.3 Calcium carbonate",
+     "items": [
+      "Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. **Excess CO₂** dissolves it: CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂.",
+      "Also CaCl₂ + Na₂CO₃ → CaCO₃ + 2NaCl.",
+      "At 1200 K: **CaCO₃ → CaO + CO₂**. CaO is quicklime; CaO + H₂O → Ca(OH)₂, slaked lime.",
+      "With acids it gives CO₂: CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O.",
+      "**Uses**: marble for building, making quicklime for cement, high-quality paper, toothpaste, calcium supplement. With MgCO₃ it is a flux in metal extraction."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "8.3.4 Making hydrogen peroxide",
+   "goal": "four methods",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.3.4 Making hydrogen peroxide",
+     "items": [
+      "**From barium peroxide**: BaO₂·8H₂O + H₂SO₄ (ice-cold) → BaSO₄ + H₂O₂ + 8H₂O. BaSO₄ is filtered off.",
+      "**Merck process**: Na₂O₂ + H₂SO₄ → Na₂SO₄ + H₂O₂ at 273 K.",
+      "**Electrolysis of 50 % H₂SO₄** gives H₂S₂O₈ (peroxydisulphuric acid) at the anode. Then H₂S₂O₈ + 2H₂O → 2H₂SO₄ + H₂O₂. It is also used for D₂O₂.",
+      "**Industry**: air oxidation of **2-ethylanthraquinol** gives H₂O₂ and 2-ethylanthraquinone. H₂ with Pd turns the quinone back."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Properties of hydrogen peroxide",
+   "goal": "oxidises and reduces",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Properties of hydrogen peroxide",
+     "items": [
+      "Very pale blue liquid, freezes at 272.4 K, mixes with water in all proportions. O has the middle state **−1**.",
+      "**Oxidising**, acid medium: 2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O.",
+      "**Reducing**, acid medium: it turns purple MnO₄⁻ to Mn²⁺ and gives O₂. Two MnO₄⁻ need **five H₂O₂**.",
+      "**Volume strength**: “100 volume” means 1 mL gives 100 mL O₂ at STP. It is the 30 % solution.",
+      "2H₂O₂ → 2H₂O + O₂: 68 g gives 22.7 L at STP (1 bar). So **grams per litre = volume × 68/22.7**.",
+      "45.4 volume = 136 g per litre = **13.6 %** = 4 M. Shortcut: **volume strength = 11.35 × molarity**.",
+      "**Uses**: mouthwash, mild antiseptic, bleaching soft materials, **antichlor**, treating sewage."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "8.3.5 Lithium aluminium hydride",
+   "goal": "LiAlH₄",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.3.5 Lithium aluminium hydride",
+     "items": [
+      "**4LiH + AlCl₃ → LiAlH₄ + 3LiCl** (in dry ether).",
+      "Colourless solid; reacts violently with water and even moist air. So reactions are done in **dry ether**.",
+      "It gives hydride (H⁻), so it is a strong **reducing agent** in organic chemistry: esters, acids and aldehydes become alcohols.",
+      "It also makes phosphine: 4PCl₃ + 3LiAlH₄ → 4PH₃ + 3LiCl + 3AlCl₃."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Compounds at a glance",
+   "goal": "the facts the paper asks, side by side",
    "min": 3,
    "blocks": [
     {
      "t": "table",
-     "title": "Compounds",
+     "title": "Compounds at a glance",
      "head": [
       "Compound",
       "Common name",
-      "Note"
+      "Key fact"
      ],
      "rows": [
       [
@@ -96,64 +808,59 @@
        "Solvay process"
       ],
       [
+       "Na₂CO₃",
+       "soda ash",
+       "anhydrous form"
+      ],
+      [
        "NaHCO₃",
        "baking soda",
-       "heat → Na₂CO₃ + H₂O + CO₂"
-      ],
-      [
-       "CaO",
-       "quicklime",
-       "from heating limestone"
-      ],
-      [
-       "Ca(OH)₂",
-       "slaked lime",
-       "lime water"
+       "heating gives Na₂CO₃, H₂O, CO₂"
       ],
       [
        "NaOH",
        "caustic soda",
-       "electrolysis of brine"
+       "Castner–Kellner cell"
+      ],
+      [
+       "CaCO₃",
+       "limestone, chalk, marble",
+       "at 1200 K gives CaO + CO₂"
+      ],
+      [
+       "CaO",
+       "quicklime",
+       "main part of cement"
+      ],
+      [
+       "Ca(OH)₂",
+       "slaked lime",
+       "solution is lime water"
+      ],
+      [
+       "KO₂",
+       "potassium superoxide",
+       "gives O₂, absorbs CO₂"
+      ],
+      [
+       "CO + H₂",
+       "water gas, syngas",
+       "shift reaction gives more H₂"
+      ],
+      [
+       "H₂O₂",
+       "hydrogen peroxide",
+       "30 % = 100 volume"
+      ],
+      [
+       "LiAlH₄",
+       "LAH",
+       "hydride donor, reducing agent"
       ]
      ]
     }
    ],
-   "n": 3
-  },
-  {
-   "t": "step",
-   "title": "Formula sheet",
-   "goal": "every formula of the lesson with its symbols",
-   "min": 3,
-   "blocks": [
-    {
-     "t": "table",
-     "title": "Formulas",
-     "head": [
-      "Quantity",
-      "Formula",
-      "Symbols / unit"
-     ],
-     "rows": [
-      [
-       "Bicarbonate on heating",
-       "2NaHCO₃ → Na₂CO₃ + H₂O + CO₂",
-       ""
-      ],
-      [
-       "Quicklime",
-       "CaCO₃ → CaO + CO₂",
-       ""
-      ],
-      [
-       "Slaking",
-       "CaO + H₂O → Ca(OH)₂",
-       ""
-      ]
-     ]
-    }
-   ],
-   "n": 4
+   "n": 23
   },
   {
    "t": "step",
@@ -171,24 +878,44 @@
      ],
      "rows": [
       [
-       "Trend down the group",
-       "size, ionisation enthalpy",
-       "size up, IE down"
+       "Trend question",
+       "elements of a group in order",
+       "size up, ionisation enthalpy down"
       ],
       [
-       "Diagonal pair",
-       "Li with ?",
-       "Mg (Be with Al)"
+       "Product of burning in air",
+       "Li, Na or K",
+       "oxide, peroxide, superoxide"
       ],
       [
-       "Name / formula of a compound",
-       "washing soda, slaked lime",
-       "table"
+       "Diagonal relationship",
+       "Li or Be odd behaviour",
+       "think of Mg or Al"
+      ],
+      [
+       "Heating a carbonate",
+       "Li₂CO₃, Na₂CO₃, CaCO₃",
+       "only Na, K, Rb, Cs carbonates resist"
+      ],
+      [
+       "Process or catalyst",
+       "Solvay, Castner–Kellner, shift",
+       "recall raw materials and by-product"
+      ],
+      [
+       "Volume strength",
+       "volume, %, molarity",
+       "g per L = V × 68/22.7"
+      ],
+      [
+       "Use or biological role",
+       "metal or ion named",
+       "uses table"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 24
   },
   {
    "t": "step",
@@ -205,21 +932,61 @@
      ],
      "rows": [
       [
-       "Diagonal partner of Be?",
-       "Al."
+       "Why is K larger than Na, but Mg smaller than Na?",
+       "K has one more shell. Mg has the same shell but greater nuclear charge."
       ],
       [
-       "Product of heating NaHCO₃?",
-       "Na₂CO₃ + H₂O + CO₂."
+       "Oxidation state of Na in Na₂O₂?",
+       "O₂²⁻ has charge −2 → each Na is **+1**."
       ],
       [
-       "Formula of slaked lime?",
-       "Ca(OH)₂."
+       "Oxidation state of O in KO₂?",
+       "1 + 2x = 0 → **−½**."
+      ],
+      [
+       "Product of heating Li₂CO₃?",
+       "like MgCO₃ → **Li₂O + CO₂**."
+      ],
+      [
+       "Why does Na have a lower first ionisation enthalpy than Mg?",
+       "Na⁺ gets the stable **neon configuration**; Mg⁺ does not."
+      ],
+      [
+       "Why is LiCl partly covalent?",
+       "small Li⁺ polarises the large Cl⁻ strongly."
+      ],
+      [
+       "O₂ from 4 mol KO₂ with CO₂?",
+       "4KO₂ + 2CO₂ → 2K₂CO₃ + 3O₂ → **3 mol**."
+      ],
+      [
+       "Why is K₂CO₃ not made by the Solvay process?",
+       "**KHCO₃ is very soluble** and does not precipitate."
+      ],
+      [
+       "Percent strength of 45.4 volume H₂O₂?",
+       "45.4 × 68/22.7 = 136 g per L → **13.6 %**."
+      ],
+      [
+       "Molarity of 22.7 volume H₂O₂?",
+       "22.7/11.35 = **2 M**."
+      ],
+      [
+       "Reducing agent in 2Na + H₂ → 2NaH?",
+       "Na goes 0 → +1 → **sodium**; hydrogen becomes −1."
+      ],
+      [
+       "CO₂ from heating 168 g NaHCO₃ (84 g mol⁻¹)?",
+       "2 mol gives 1 mol CO₂ → **44 g**."
+      ],
+      [
+       "Why is the ammonia solution of Na blue?",
+       "the **ammoniated electron** absorbs visible light."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 25
   },
   {
    "t": "step",
@@ -247,7 +1014,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 26
   },
   {
    "t": "step",
@@ -257,16 +1024,28 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "16 questions — answers in brackets",
      "items": [
-      "Process for washing soda? [Solvay]",
-      "Colour of alkali metal in liquid NH₃? [blue]",
-      "Ionisation enthalpy down group 1? [decreases]",
-      "Be oxide nature? [amphoteric]"
+      "Radioactive isotope of hydrogen? [tritium]",
+      "Catalyst of the water-gas shift reaction? [iron chromate]",
+      "What removes CO₂ after the shift reaction? [sodium arsenite]",
+      "Outer configuration of group 2? [ns²]",
+      "Alkali metal that forms a nitride in air? [lithium]",
+      "Product when Na burns in air? [Na₂O₂]",
+      "Group 2 metal that does not react with water? [Be]",
+      "Diagonal partner of Be? [Al]",
+      "Nature of BeO? [amphoteric]",
+      "Metal ion in chlorophyll? [Mg²⁺]",
+      "Main ion inside cells? [K⁺]",
+      "By-product of the Solvay process? [CaCl₂]",
+      "Cathode in the Castner–Kellner cell? [mercury]",
+      "Common name of CaO? [quicklime]",
+      "Volume strength of 30 % H₂O₂? [100 volume]",
+      "Compound used as barium meal? [BaSO₄]"
      ]
     }
    ],
-   "n": 8
+   "n": 27
   },
   {
    "t": "step",
@@ -278,13 +1057,22 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Down group: bigger, easier to ionise.",
-      "Li–Mg, Be–Al.",
-      "Solvay for Na₂CO₃."
+      "H resembles both groups 1 and 17; it is placed separately.",
+      "Shift reaction: CO + H₂O → CO₂ + H₂, iron chromate, 673 K.",
+      "Down the group: bigger, more reactive, lower ionisation enthalpy.",
+      "Air: Li oxide, Na peroxide, K superoxide; Li and Mg also nitride.",
+      "Be no reaction with water; Mg hot water; Ca cold water.",
+      "Li strongest reducer, Na weakest in group 1.",
+      "Liquid NH₃: blue, conducting, paramagnetic.",
+      "Li–Mg similar radii; Be–Al similar charge/radius.",
+      "Solvay: NaHCO₃ precipitates; by-product CaCl₂; not for K₂CO₃.",
+      "NaOH: mercury cathode, brine.",
+      "H₂O₂: volume = 11.35 × M; oxidises and reduces.",
+      "LiAlH₄: hydride donor, dry ether."
      ]
     }
    ],
-   "n": 9
+   "n": 28
   },
   {
    "t": "step",
@@ -296,21 +1084,44 @@
      "t": "trick",
      "items": [
       [
+       "Burning",
+       "one, two, three: Li oxide, Na peroxide, K superoxide."
+      ],
+      [
        "Diagonal",
-       "one period down, one group right."
+       "go one step right and one step down: Li to Mg, Be to Al."
+      ],
+      [
+       "Carbonate + heat",
+       "only Na, K, Rb and Cs carbonates do not decompose easily."
+      ],
+      [
+       "H₂O₂",
+       "volume ÷ 11.35 = molarity; percent (g per 100 mL) = molarity × 3.4."
+      ],
+      [
+       "Group 2 solubility",
+       "hydroxides rise, sulphates fall down the group."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 29
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Pairing Li with Na as diagonal.",
-    "Mixing quicklime and slaked lime."
+    "Pairing Li with Na as the diagonal pair.",
+    "Mixing quicklime (CaO) and slaked lime (Ca(OH)₂).",
+    "Writing Na₂O as the main product when sodium burns in air.",
+    "Saying Cs is the strongest reducing agent in water; it is Li.",
+    "Taking Na to be lighter than K; K has the lower density.",
+    "Calling BeO basic; it is amphoteric.",
+    "Writing NaHCO₃ for washing soda; that is baking soda.",
+    "Taking hydrogen as +1 in NaH; it is −1.",
+    "Forgetting that excess CO₂ dissolves CaCO₃."
    ]
   }
  ]

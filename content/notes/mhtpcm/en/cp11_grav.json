@@ -2,9 +2,9 @@
  "id": "cp11_grav",
  "lesson": "Gravitation (Std XI)",
  "title": "Gravitation (Std XI)",
- "sub": "Newton's law, g with height and depth, orbits, escape speed, Kepler's laws",
- "read_min": 20,
- "paper_q": "",
+ "sub": "Kepler’s three laws, law of areas from angular momentum, universal law of gravitation, shells and spheres, Cavendish balance, acceleration due to gravity and its variation with height, depth, latitude and shape, gravitational potential energy and potential, escape velocity, satellites, critical velocity, weightlessness, period, binding energy",
+ "read_min": 40,
+ "paper_q": "about 1–2 questions in the paper (Std XI part); g with height/depth, escape and orbital speed, Kepler’s third law are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "g with height / depth, escape and orbital speed, Kepler",
+     "topic": "Variation of g, escape and critical velocity, period and energy of satellites, Kepler’s law of periods",
      "form": "",
      "keys": [
       "cp_g11_grav"
@@ -32,22 +32,28 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Newton's law of gravitation"
+       "h": "5.1 Gravitation — attractive, infinite range, needs no medium, weakest force"
       },
       {
-       "h": "Acceleration due to gravity g = GM/R²"
+       "h": "5.2 Kepler’s laws: orbits, areas, periods"
       },
       {
-       "h": "Change of g with height and depth"
+       "h": "5.3 Universal law of gravitation; moon’s acceleration; vector form; shells and spheres"
       },
       {
-       "h": "Orbital speed and period of a satellite"
+       "h": "5.4 Cavendish balance for G"
       },
       {
-       "h": "Escape speed"
+       "h": "5.5 Acceleration due to gravity; mass of the Earth"
       },
       {
-       "h": "Kepler's three laws"
+       "h": "5.6 g with altitude, depth, latitude (rotation) and shape"
+      },
+      {
+       "h": "5.7 Gravitational potential energy, mgh, potential, escape velocity"
+      },
+      {
+       "h": "5.8 Satellites: geostationary and polar, launching, orbits, critical speed, weightlessness, period, binding energy"
       }
      ]
     }
@@ -64,12 +70,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Gravitational force** F = G m₁ m₂ / r², G = 6.67 × 10⁻¹¹ N m² kg⁻².",
-      "**g at the surface** = GM/R².",
-      "**Orbital speed** (close to Earth) vo = √(gR) ≈ 7.9 km/s.",
-      "**Escape speed** ve = √(2gR) ≈ 11.2 km/s = √2 vo.",
-      "**Kepler III**: T² ∝ r³.",
-      "**Weightlessness** in orbit: the body and the satellite fall together."
+      "**Gravitation**: mutual attraction of any two bodies due to their masses; always attractive, infinite range, independent of the medium, about 10⁻³⁹ times the strong nuclear force.",
+      "**Central force**: always along the line joining the body to a fixed point; gravity of the Sun on a planet is central, so angular momentum is conserved.",
+      "**G** = 6.67 × 10⁻¹¹ N m² kg⁻², dimensions [L³ M⁻¹ T⁻²]; a universal constant. **g** varies from place to place.",
+      "**Gravitational potential energy** U = −GMm / r (zero at infinity). **Gravitational potential** V = U / m = −GM / r.",
+      "**Escape velocity**: the least speed with which a body must be thrown up from the surface to escape the Earth’s field (reach infinity).",
+      "**Critical (orbital) velocity**: the exact horizontal speed needed at a height to move in a circular orbit.",
+      "**Binding energy** of a satellite: the least energy needed to free it from the Earth’s field.",
+      "**Geostationary satellite**: equatorial orbit, same sense and period (24 h) as the Earth’s rotation — appears fixed in the sky."
      ]
     }
    ],
@@ -77,21 +85,427 @@
   },
   {
    "t": "step",
-   "title": "g away from the surface",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "5.1 History and nature of gravitation",
+   "goal": "who found what",
+   "min": 2,
    "blocks": [
     {
      "t": "points",
-     "title": "g away from the surface",
+     "title": "5.1 History and nature of gravitation",
      "items": [
-      "Height h: g(h) = g R²/(R + h)²; for small h, g(1 − 2h/R).",
-      "Depth d: g(d) = g (1 − d/R); zero at the centre.",
-      "Satellite at height h: v = √(GM/(R + h)), T = 2π√((R + h)³/GM)."
+      "Galileo: all bodies fall with the same acceleration (balls of different masses from the tower of Pisa).",
+      "Aryabhatta (5th century, Aryabhatiya): the Earth rotates on its axis and moves round the Sun; the Moon revolves round the Earth.",
+      "Tycho Brahe recorded planetary data; Kepler analysed it and gave three laws (first two in 1609, third in 1619).",
+      "Newton explained **why**: gravitation keeps planets in their orbits.",
+      "Gravitation pulls scattered matter together — that is why the Earth, the Sun and all large bodies exist."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "5.2 Kepler’s first and second laws",
+   "goal": "orbits and areas",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — elliptical orbit and the law of areas",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M30 110 A160 100 0 1 0 350 110 A160 100 0 1 0 30 110\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<path d=\"M65 110 L67.4 45.7 A160 100 0 0 0 67.4 174.3 Z\" fill=\"#ffe0cc\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"42\" y=\"80\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">A₁</text>\n<path d=\"M65 110 L348.9 98.5 A160 100 0 0 1 348.9 121.5 Z\" fill=\"#cfe3ff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"290\" y=\"96\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">A₂</text>\n<circle cx=\"65\" cy=\"110\" r=\"10\" fill=\"#ffcc33\" stroke=\"#e67e22\" stroke-width=\"2\"/><text x=\"92\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Sun (S)</text><circle cx=\"315\" cy=\"110\" r=\"3\" fill=\"#888\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"315\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">S′</text>\n<text x=\"14\" y=\"106\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">P</text><text x=\"355\" y=\"106\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text>\n<text x=\"10\" y=\"228\" fill=\"#222\" font-size=\"11\">P = perihelion (fastest), A = aphelion (slowest); A₁ = A₂ in equal times</text></svg>",
+       "say": "The planet moves on an ellipse with the Sun at one focus. Near the Sun it moves fast, far away it moves slow, so the two shaded areas are swept in equal times."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "5.2 Kepler’s first and second laws",
+     "items": [
+      "**Law of orbits**: every planet moves in an ellipse with the Sun at one focus.",
+      "Ellipse: the sum of distances from the two foci is constant. Major axis 2a, minor axis 2b; a = semi-major axis.",
+      "**Perihelion** = nearest point; **aphelion** = farthest point.",
+      "**Law of areas**: the line from the Sun to the planet sweeps equal areas in equal times — the planet is **fastest at perihelion**, slowest at aphelion.",
+      "Proof: area swept dA = ½ |r × v| dt, so dA/dt = L / 2m. Gravity is central → L constant → dA/dt constant.",
+      "So the law of areas is really **conservation of angular momentum**; it holds for any central force.",
+      "m v_p r_p = m v_a r_a → v_p / v_a = r_a / r_p."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "5.2 Kepler’s third law",
+   "goal": "T² ∝ r³",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.2 Kepler’s third law",
+     "items": [
+      "**Law of periods**: T² ∝ a³ (a = semi-major axis). T² / a³ is the same for every planet (about 2.97 × 10⁻³⁴ y² m⁻³ in the book’s table).",
+      "For a circular orbit: m r ω² = GMm / r² gives **T² = (4π² / GM) r³**.",
+      "Ratio form: (T₂ / T₁)² = (r₂ / r₁)³.",
+      "Book example: if the Earth–Sun distance became 3 times, T = 365 × 3^(3/2) ≈ **1897 days**; if twice, 365 × 2√2 ≈ **1032 days**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "5.3 Newton’s universal law of gravitation",
+   "goal": "the Moon test and the law",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.3 Newton’s universal law of gravitation",
+     "items": [
+      "The Moon: r = 3.85 × 10⁵ km, T = 27.3 days → a = 4π² r / T² ≈ **0.0027 m/s²**.",
+      "g / a_moon ≈ 9.8 / 0.0027 ≈ 3600 = 60², and the Moon is about 60 Earth radii away. So acceleration ∝ 1 / r².",
+      "**Law**: every particle attracts every other particle with a force proportional to the product of their masses and inversely proportional to the square of the distance between them.",
+      "**F = G m₁ m₂ / r²**, along the line joining them; the two forces form an action–reaction pair.",
+      "Vector form: F₂₁ = −(G m₁ m₂ / r²) times the unit vector pointing from m₁ to m₂; the minus sign shows that the force on m₂ is towards m₁.",
+      "Many masses: the force on one is the **vector sum** of the forces of all others (superposition).",
+      "Doubling the distance makes the force one-fourth (1 N → 0.25 N)."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Shells and spheres",
+   "goal": "two results to remember",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Shells and spheres",
+     "items": [
+      "Inside a uniform thin spherical shell the gravitational force on a point mass is **zero** (forces of opposite parts cancel). True inside any closed hollow body.",
+      "Outside a uniform shell or solid sphere, it attracts **as if all its mass were at the centre**.",
+      "So we may treat the Earth as a point mass at its centre for any body outside it.",
+      "Book example: three masses m at A, B, C on a line (AB = BC = l); D is l from B on the perpendicular. Horizontal parts from A and C cancel.",
+      "Net force on D = (G m² / l²)(1 + 1 / √2), along DB (towards B)."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "5.4 Cavendish balance — measuring G",
+   "goal": "the method",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.4 Cavendish balance — measuring G",
+     "items": [
+      "A light rod with two small lead spheres (mass m) hangs from a fine metal fibre with a small mirror.",
+      "Two big lead spheres (mass M) are placed near them on opposite sides; equal and opposite forces make a **torque** but no net force.",
+      "The fibre twists by θ until the restoring torque Kθ balances: **G m M L / r² = K θ** (L = rod length, r = distance between centres).",
+      "K (torque per unit twist) is found by applying a known torque; the twist is read from a light beam reflected by the mirror.",
+      "Result: G = 6.67 × 10⁻¹¹ N m² kg⁻²."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "5.5 Acceleration due to gravity",
+   "goal": "g = GM / R²",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.5 Acceleration due to gravity",
+     "items": [
+      "F = GMm / r² = m g → **g = GM / r²**; at the surface **g = GM / R²**.",
+      "g does not depend on the mass of the falling body — Galileo’s result.",
+      "Mass of the Earth: M = gR² / G = 9.81 × (6.37 × 10⁶)² / (6.67 × 10⁻¹¹) ≈ **5.97 × 10²⁴ kg**.",
+      "The Earth is pulled towards a falling stone with the same force, but its acceleration Gm / R² is negligible.",
+      "In terms of density: g = (4/3) π G ρ R.",
+      "Moon: mass M / 80, radius R / 4 → g_moon = g × 16 / 80 = **1.96 m/s²** (g / 5).",
+      "Planet with 10 times the mass and 20 times the radius: g = 9.8 × 10 / 400 = **0.245 m/s²**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "5.6 Variation of g with altitude and depth",
+   "goal": "two formulas and the graph",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — g against distance from the centre",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"170\" x2=\"340\" y2=\"170\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"170\" x2=\"40\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"344\" y=\"174\" fill=\"#222\" font-size=\"12\">r</text><text x=\"30\" y=\"14\" fill=\"#222\" font-size=\"12\">g</text>\n<line x1=\"40\" y1=\"170\" x2=\"130\" y2=\"50\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><path d=\"M130 50 Q170 110 220 130 Q280 150 335 156\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/>\n<line x1=\"130\" y1=\"50\" x2=\"130\" y2=\"170\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"130\" y=\"186\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">R (surface)</text><text x=\"20\" y=\"186\" fill=\"#222\" font-size=\"11\">O</text>\n<text x=\"60\" y=\"90\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">g ∝ r</text><text x=\"70\" y=\"106\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">(inside)</text><text x=\"230\" y=\"118\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">g ∝ 1 / r²</text><text x=\"240\" y=\"134\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">(outside)</text>\n<text x=\"136\" y=\"44\" fill=\"#222\" font-size=\"11\">maximum at the surface</text></svg>",
+       "say": "Inside the Earth g grows in a straight line from zero at the centre. Outside it falls as one over r squared. It is largest at the surface."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "5.6 Variation of g with altitude and depth",
+     "items": [
+      "**Height h**: g_h = g R² / (R + h)². For h much smaller than R: **g_h ≈ g (1 − 2h / R)**.",
+      "**Depth d** (uniform Earth): only the inner sphere of radius R − d pulls; mass ∝ (R − d)³. So **g_d = g (1 − d / R)**.",
+      "At the centre (d = R): g = 0 — a body there is weightless.",
+      "g is **maximum at the surface**; it falls linearly with depth (g ∝ r inside) and as 1 / r² with height.",
+      "Same small h and d: g falls **twice as fast** going up as going down.",
+      "Book example: g falls by 10 % at height h: 0.9 = 1 − 2h / R → h = 0.05 R = **320 km**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Variation of g with latitude and shape",
+   "goal": "g′ = g − Rω² cos²λ",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Variation of g with latitude and shape",
+     "items": [
+      "Latitude λ: angle of the radius with the equatorial plane — 0° at the equator, 90° at the poles.",
+      "A point at latitude λ moves in a circle of radius R cos λ; part of gravity supplies its centripetal acceleration.",
+      "Component of that acceleration towards the centre = Rω² cos²λ, so **g′ = g − Rω² cos²λ**.",
+      "Equator: g′ = g − Rω² (least); reduction Rω² ≈ 0.0339 m/s² (ω = 7.27 × 10⁻⁵ rad/s).",
+      "Poles: g′ = g (no reduction).",
+      "Shape: the Earth bulges at the equator (6378 km) and is flat at the poles (6356 km), which also makes g smaller at the equator.",
+      "Measured: **9.7804 m/s²** at the equator, **9.8322 m/s²** at the poles. Weight is least at the equator.",
+      "If the Earth stopped rotating, g at the equator would increase; if it spun so that Rω² = g, bodies at the equator would feel weightless (ω = √(g / R))."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "5.7 Gravitational potential energy",
+   "goal": "U = −GMm / r and its link with mgh",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.7 Gravitational potential energy",
+     "items": [
+      "Potential energy = work done against a conservative force to reach a position; it belongs to the **system** (body + Earth), not to the body alone.",
+      "Every system tends towards minimum potential energy.",
+      "Choosing U = 0 at infinity (where the force is zero): **U = −GMm / r**. It is negative and increases (becomes less negative) with r.",
+      "Lifting m from the surface to height h: ΔU = GMm (1/R − 1/(R + h)) = **m g h / (1 + h / R)**.",
+      "Only when h is much smaller than R does this become **ΔU = mgh**.",
+      "Book example: from height R to height 5R/2 (r from 2R to 7R/2): ΔU = GMm (1/2R − 2/7R) = **3GMm / 14R**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Gravitational potential",
+   "goal": "energy per unit mass",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Gravitational potential",
+     "items": [
+      "**V = U / m = −GM / r**; unit J/kg; scalar.",
+      "Potential difference = work done per unit mass in moving between two points.",
+      "For two masses: U = −G m₁ m₂ / r = m₂ V₁ = m₁ V₂.",
+      "V is least (most negative) at the **centre** of the Earth and rises to zero at infinity.",
+      "Inside a shell V is constant (= −GM / R) even though the force is zero."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Escape velocity",
+   "goal": "vₑ = √(2GM / R) = √(2gR)",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Escape velocity",
+     "items": [
+      "Thrown up with vₑ, the body just reaches infinity with zero KE; total energy there = 0.",
+      "Energy at the surface: ½ m vₑ² − GMm / R = 0 → **vₑ = √(2GM / R) = √(2gR)**.",
+      "For the Earth **vₑ ≈ 11.2 km/s**.",
+      "vₑ does not depend on the mass of the body or the direction of throw (air resistance neglected).",
+      "vₑ depends on the planet’s mass and radius: vₑ = R √(8πGρ / 3).",
+      "vₑ = √2 × (critical speed near the surface): 11.2 ≈ 1.414 × 7.92.",
+      "A planet with no air (the Moon) has a small vₑ (about 2.4 km/s); gas molecules escape easily."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "5.8 Satellites — kinds and launching",
+   "goal": "geostationary, polar, two-stage rocket",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — orbit depends on the horizontal speed",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"120\" cy=\"110\" r=\"30\" fill=\"#cfe8cf\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"120\" y=\"114\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Earth</text>\n<circle cx=\"120\" cy=\"110\" r=\"70\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"120\" y=\"244\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">blue circle: vh = vc</text>\n<path d=\"M190 110 A60 40 0 1 0 70 110 A60 40 0 1 0 190 110\" fill=\"none\" stroke=\"#e67e22\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"4\" y=\"14\" fill=\"#e67e22\" font-size=\"11\">orange: vh < vc, ellipse,</text><text x=\"4\" y=\"28\" fill=\"#e67e22\" font-size=\"11\">apogee at launch</text>\n<path d=\"M190 110 A90 75 0 1 1 190 109\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"240\" y=\"40\" fill=\"#8e44ad\" font-size=\"11\">purple: vc < vh < ve,</text><text x=\"240\" y=\"54\" fill=\"#8e44ad\" font-size=\"11\">ellipse, perigee at launch</text>\n<path d=\"M190 110 Q260 60 370 20\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"250\" y=\"130\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">vh = ve : parabola</text>\n<path d=\"M190 110 Q270 90 370 70\" fill=\"none\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"250\" y=\"148\" fill=\"#222\" font-size=\"11\">vh > ve : hyperbola</text><circle cx=\"190\" cy=\"110\" r=\"4\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"196\" y=\"104\" fill=\"#222\" font-size=\"10\">launch</text></svg>",
+       "say": "Below the critical speed the satellite goes on an ellipse and may fall. At the critical speed it goes round in a circle. Faster than that but below escape speed, a bigger ellipse. At escape speed a parabola, faster still a hyperbola."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "5.8 Satellites — kinds and launching",
+     "items": [
+      "Launch needs at least a **two-stage rocket**: stage 1 lifts the satellite vertically to the height; the launcher turns through 90°; stage 2 gives the horizontal speed.",
+      "A single vertical push below vₑ falls back; at or above vₑ it escapes — neither gives an orbit.",
+      "vh < vc: ellipse with the launch point as apogee (may spiral down through air). vh = vc: circle.",
+      "vc < vh < vₑ: ellipse with the launch point as perigee. vh = vₑ: parabola. vh > vₑ: hyperbola."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds of satellites",
+     "head": [
+      "",
+      "Geostationary (communication)",
+      "Polar"
+     ],
+     "rows": [
+      [
+       "Orbit",
+       "equatorial plane, west to east",
+       "over the poles, north–south"
+      ],
+      [
+       "Height",
+       "about 36,000 km (r ≈ 42,000 km)",
+       "500–800 km"
+      ],
+      [
+       "Period",
+       "24 h (same as the Earth)",
+       "about 85 min (≈ 16 orbits a day)"
+      ],
+      [
+       "Use",
+       "TV, telephone, radio signals (INSAT)",
+       "weather, survey strip by strip, astronomy"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Critical velocity and period of a satellite",
+   "goal": "vc = √(GM / r), T = 2π √(r³ / GM)",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Critical velocity and period of a satellite",
+     "items": [
+      "Gravity supplies the centripetal force: m vc² / r = GMm / r², r = R + h.",
+      "**vc = √(GM / (R + h)) = √(g R² / (R + h))**. It does not depend on the satellite’s mass; it decreases with height.",
+      "Near the surface (h small): **vc = √(gR) ≈ 7.92 km/s** — the largest possible orbital speed.",
+      "In terms of density near the surface: vc = 2R √(πGρ / 3).",
+      "Period: **T = 2π r / vc = 2π √((R + h)³ / GM)**, so T² ∝ r³.",
+      "Near the surface: **T = 2π √(R / g) ≈ 84.6 min** (about 85 min, the least possible period).",
+      "Near-surface period in terms of density: T = √(3π / (G ρ)) — the same for any planet of the same density."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Weightlessness",
+   "goal": "why astronauts float",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Weightlessness",
+     "items": [
+      "We feel our weight only through the normal force N from the floor; a scale reads N.",
+      "Lift at rest or uniform velocity: N = mg. Accelerating up: N = m(g + a). Accelerating down: N = m(g − a).",
+      "Free fall (cable cut, a = g): **N = 0** — total weightlessness.",
+      "A satellite is in free fall towards the Earth all the time: its centripetal acceleration equals g at that height. So the astronauts float.",
+      "It does not fall to the ground because its tangential velocity keeps carrying it round the Earth."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Energy of an orbiting satellite and binding energy",
+   "goal": "KE, PE, TE",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Energy of an orbiting satellite and binding energy",
+     "items": [
+      "Simple links: **PE = −2 KE**, **TE = −KE**, **BE = KE = −TE**.",
+      "For a body at rest on the surface: BE = GMm / R.",
+      "Book question: BE = 3 × 10⁹ J → KE = **3 × 10⁹ J**.",
+      "Raising a satellite to a higher orbit increases (makes less negative) its total energy, but its KE and speed decrease."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Energies of a satellite in a circular orbit of radius r",
+     "head": [
+      "Energy",
+      "Formula",
+      "Sign"
+     ],
+     "rows": [
+      [
+       "Kinetic",
+       "KE = GMm / 2r",
+       "positive"
+      ],
+      [
+       "Potential",
+       "PE = −GMm / r",
+       "negative"
+      ],
+      [
+       "Total",
+       "TE = −GMm / 2r",
+       "negative — the satellite is bound"
+      ],
+      [
+       "Binding energy",
+       "BE = +GMm / 2r",
+       "energy to be supplied to free it"
+      ]
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -109,39 +523,79 @@
      ],
      "rows": [
       [
+       "Kepler III",
+       "T² = (4π² / GM) r³",
+       "T² ∝ r³"
+      ],
+      [
+       "Law of areas",
+       "dA/dt = L / 2m = constant",
+       "v_p r_p = v_a r_a"
+      ],
+      [
        "Gravitation",
-       "F = Gm₁m₂/r²",
-       "N"
+       "F = G m₁ m₂ / r²",
+       "G = 6.67 × 10⁻¹¹ N m² kg⁻²"
       ],
       [
        "Surface g",
-       "g = GM/R²",
-       "m/s²"
+       "g = GM / R² = (4/3)πGρR",
+       ""
       ],
       [
        "Height",
-       "g(h) = gR²/(R + h)²",
-       ""
+       "g_h = gR² / (R + h)² ≈ g(1 − 2h / R)",
+       "h much less than R"
       ],
       [
        "Depth",
-       "g(d) = g(1 − d/R)",
-       ""
+       "g_d = g(1 − d / R)",
+       "zero at the centre"
       ],
       [
-       "Escape speed",
-       "ve = √(2GM/R)",
-       "m/s"
+       "Latitude",
+       "g′ = g − Rω² cos²λ",
+       "least at the equator"
       ],
       [
-       "Kepler III",
-       "T² ∝ r³",
-       ""
+       "Potential energy",
+       "U = −GMm / r",
+       "zero at infinity"
+      ],
+      [
+       "Lifting",
+       "ΔU = mgh / (1 + h / R)",
+       "≈ mgh for small h"
+      ],
+      [
+       "Potential",
+       "V = −GM / r",
+       "J/kg"
+      ],
+      [
+       "Escape velocity",
+       "vₑ = √(2GM / R) = √(2gR)",
+       "11.2 km/s"
+      ],
+      [
+       "Critical velocity",
+       "vc = √(GM / r); near surface √(gR)",
+       "7.92 km/s"
+      ],
+      [
+       "Period",
+       "T = 2π √(r³ / GM); near surface 2π √(R / g)",
+       "≈ 85 min"
+      ],
+      [
+       "Satellite energies",
+       "KE = GMm / 2r, PE = −GMm / r, TE = −GMm / 2r",
+       "BE = GMm / 2r"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 19
   },
   {
    "t": "step",
@@ -159,24 +613,59 @@
      ],
      "rows": [
       [
-       "g at a height or depth",
-       "h = R, d = R/2",
-       "use the two formulas"
+       "Kepler’s third law ratio",
+       "periods and orbit radii",
+       "(T₂ / T₁)² = (r₂ / r₁)³"
       ],
       [
-       "Escape vs orbital speed",
-       "ratio",
-       "ve = √2 vo"
+       "Force between masses",
+       "distance or masses changed",
+       "F ∝ m₁m₂ / r²"
       ],
       [
-       "Period of an orbit",
-       "radius made 4 times",
-       "T ∝ r^(3/2) → 8 times"
+       "g on a planet",
+       "mass and radius as multiples of the Earth",
+       "g ∝ M / R²"
+      ],
+      [
+       "g at height or depth",
+       "\"decreases by x %\"",
+       "2h / R or d / R"
+      ],
+      [
+       "Equal g above and below",
+       "compare h and d",
+       "d = 2h for small h"
+      ],
+      [
+       "Latitude and rotation",
+       "equator vs pole, ω for weightlessness",
+       "Rω² cos²λ"
+      ],
+      [
+       "Escape velocity",
+       "planet with changed M, R or ρ",
+       "vₑ ∝ √(M / R) ∝ R √ρ"
+      ],
+      [
+       "Orbital speed and period",
+       "height of a satellite",
+       "vc = √(GM / r), T ∝ r^(3/2)"
+      ],
+      [
+       "Satellite energies",
+       "KE, PE, TE, BE",
+       "PE = −2KE, TE = −KE"
+      ],
+      [
+       "Work to lift to height h",
+       "h comparable to R",
+       "mgh / (1 + h / R)"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 20
   },
   {
    "t": "step",
@@ -193,21 +682,69 @@
      ],
      "rows": [
       [
-       "g at height h = R?",
-       "g R²/(2R)² = g/4."
+       "If the Earth–Sun distance were doubled, the year would be?",
+       "T ∝ r^(3/2) → 365 × 2√2 ≈ **1032 days**."
       ],
       [
-       "g at depth R/2?",
-       "g(1 − ½) = g/2."
+       "Two satellites have orbit radii in the ratio 1 : 4. Ratio of periods?",
+       "T ∝ r^(3/2) → 1 : 8."
       ],
       [
-       "Orbit radius made 4 times. Period?",
-       "T ∝ r^(3/2) → 8 T."
+       "Force between two masses is 1 N. Distance doubled, one mass tripled. New force?",
+       "F = 1 × 3 / 4 = **0.75 N**."
+      ],
+      [
+       "Find g on the Moon (mass M / 80, diameter D / 4), g = 9.8 m/s².",
+       "g_m = g × (1/80) × 16 = **1.96 m/s²**."
+      ],
+      [
+       "Find the mass of the Earth (g = 9.81, R = 6.37 × 10⁶ m).",
+       "M = gR² / G = 9.81 × 4.058 × 10¹³ / 6.67 × 10⁻¹¹ ≈ **5.97 × 10²⁴ kg**."
+      ],
+      [
+       "At what height does g fall by 1 % (R = 6400 km)?",
+       "2h / R = 0.01 → h = **32 km**."
+      ],
+      [
+       "At what depth is g half its surface value?",
+       "1 − d / R = ½ → **d = R / 2 = 3200 km**."
+      ],
+      [
+       "At what height (not small) is g one-fourth of g at the surface?",
+       "(R / (R + h))² = ¼ → R + h = 2R → **h = R = 6400 km**."
+      ],
+      [
+       "By how much is g at the equator reduced by rotation? (R = 6.4 × 10⁶ m, T = 24 h)",
+       "ω = 2π / 86400 = 7.27 × 10⁻⁵ rad/s; Rω² = 6.4 × 10⁶ × 5.29 × 10⁻⁹ ≈ **0.034 m/s²**."
+      ],
+      [
+       "Escape velocity on a planet with twice the Earth’s mass and half its radius?",
+       "vₑ ∝ √(M / R) = √4 = 2 → **22.4 km/s**."
+      ],
+      [
+       "Orbital speed close to the Earth (g = 9.8, R = 6.4 × 10⁶ m)?",
+       "vc = √(9.8 × 6.4 × 10⁶) = √(6.27 × 10⁷) ≈ **7.92 km/s**."
+      ],
+      [
+       "Period of a satellite close to the Earth (R = 6400 km, g = 9.8)?",
+       "T = 2 × 3.14 × √(6.4 × 10⁶ / 9.8) = 6.28 × 808 ≈ 5075 s ≈ **85 min**."
+      ],
+      [
+       "A satellite orbits at height R (orbit radius 2R). Its speed in terms of the near-surface speed v₀?",
+       "vc ∝ 1 / √r → **v₀ / √2**."
+      ],
+      [
+       "Work to lift a body of mass m from the surface to height R?",
+       "W = mgR / (1 + 1) = **mgR / 2** (not mgR)."
+      ],
+      [
+       "A satellite has KE = 2 × 10⁹ J. Find PE, TE and BE.",
+       "PE = **−4 × 10⁹ J**; TE = **−2 × 10⁹ J**; BE = **2 × 10⁹ J**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -235,7 +772,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -245,16 +782,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
+      "Who gave the law of areas? [Kepler]",
+      "Kepler’s second law follows from the conservation of? [angular momentum]",
+      "Dimensions of G? [L³ M⁻¹ T⁻²]",
+      "Force on a mass inside a hollow sphere? [zero]",
+      "Where is g maximum on the Earth? [at the poles]",
       "g at the centre of the Earth? [zero]",
-      "Escape speed of Earth? [about 11.2 km/s]",
-      "ve/vo? [√2]",
-      "Unit of G? [N m² kg⁻²]"
+      "g at height h (small) in terms of g? [g(1 − 2h / R)]",
+      "Escape velocity from the Earth? [11.2 km/s]",
+      "Period of a geostationary satellite? [24 hours]",
+      "Why do astronauts feel weightless? [they are in free fall]",
+      "TE of a satellite in terms of KE? [−KE]",
+      "Minimum stages of rocket for launching a satellite? [two]"
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -266,13 +811,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "F = Gm₁m₂/r²; g = GM/R².",
-      "Height: R²/(R + h)²; depth: (1 − d/R).",
-      "ve = √(2gR) = √2 vo; T² ∝ r³."
+      "Kepler: ellipse with Sun at a focus; equal areas (angular momentum); T² ∝ r³.",
+      "F = G m₁ m₂ / r²; G = 6.67 × 10⁻¹¹, [L³ M⁻¹ T⁻²]; zero inside a shell.",
+      "g = GM / R²; g_h ≈ g(1 − 2h / R); g_d = g(1 − d / R); g′ = g − Rω² cos²λ.",
+      "g: 9.78 equator, 9.83 poles; zero at the centre.",
+      "U = −GMm / r; ΔU = mgh / (1 + h / R); V = −GM / r.",
+      "vₑ = √(2gR) = 11.2 km/s; vc = √(gR) = 7.92 km/s; vₑ = √2 vc.",
+      "T = 2π √(r³ / GM); near surface 85 min; geostationary 24 h, 36,000 km.",
+      "KE = GMm / 2r, PE = −2KE, TE = −KE, BE = KE.",
+      "Two-stage rocket; orbits: ellipse, circle, ellipse, parabola, hyperbola."
      ]
     }
    ],
-   "n": 9
+   "n": 24
   },
   {
    "t": "step",
@@ -284,21 +835,43 @@
      "t": "trick",
      "items": [
       [
-       "Escape speed",
-       "does not depend on the mass of the body thrown."
+       "Planet ratios",
+       "g ∝ M / R², vₑ ∝ √(M / R); for the same density g ∝ R and vₑ ∝ R."
+      ],
+      [
+       "Satellite trio",
+       "remember PE : KE : TE = −2 : 1 : −1."
+      ],
+      [
+       "Height vs depth",
+       "for small distances, going up 1 km reduces g as much as going down 2 km."
+      ],
+      [
+       "Big heights",
+       "never use 1 − 2h / R when h is comparable to R — use R² / (R + h)²."
+      ],
+      [
+       "√2 link",
+       "escape speed = √2 × orbital speed at the same place."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using h in place of R + h in the orbit formulas.",
-    "Thinking g is largest at the centre."
+    "Using g(1 − 2h / R) for large heights.",
+    "Saying g is maximum at the centre of the Earth — it is zero there.",
+    "Thinking escape velocity depends on the mass of the body or the direction of throw.",
+    "Giving potential energy a positive sign.",
+    "Saying a satellite has no gravity on it — it has gravity; it is weightless because it is in free fall.",
+    "Taking work to lift to height R as mgR — it is mgR / 2.",
+    "Confusing perihelion (fast) with aphelion (slow).",
+    "Using h instead of R + h as the orbit radius."
    ]
   }
  ]

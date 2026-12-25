@@ -1026,6 +1026,109 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which one is qualitative growth?",
+       "o": [
+        "more dry weight",
+        "more cells",
+        "differentiation of cells",
+        "more volume"
+       ],
+       "k": 2,
+       "steps": [
+        "Weight, number and volume can be measured: quantitative.",
+        "Differentiation is a change in kind, that is development."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "The long night of a short-day plant is broken by red light (660 nm). It still flowers if the red flash is followed at once by",
+       "o": [
+        "far-red light of 660 nm",
+        "far-red light of 730 nm",
+        "red light of 660 nm",
+        "red light of 730 nm"
+       ],
+       "k": 1,
+       "steps": [
+        "Red light changes Pr into Pfr. Pfr stops flowering in short-day plants.",
+        "Far-red light (730 nm) changes Pfr back into Pr. The last flash decides."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which hormone does NOT prevent the fall of leaves and fruits?",
+       "o": [
+        "auxin",
+        "gibberellin",
+        "cytokinin",
+        "ethylene"
+       ],
+       "k": 3,
+       "steps": [
+        "Ethylene makes the abscission layer grow and helps ripening.",
+        "Auxin and cytokinin delay the fall."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Plants take nitrogen as nitrates, not as N₂ gas, because N₂",
+       "o": [
+        "is very reactive",
+        "takes part in no reaction at all",
+        "is not essential",
+        "has a strong triple covalent bond"
+       ],
+       "k": 3,
+       "steps": [
+        "N≡N is very hard to break.",
+        "Only some microbes with nitrogenase can do it."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "The efficiency index of plant growth is about",
+       "o": [
+        "the total increase in growth per unit time",
+        "the number of cells only",
+        "the growth of one organ system only",
+        "a permanent change of cells only"
+       ],
+       "k": 0,
+       "steps": [
+        "It compares growth with time, so it is a rate."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Which of these in a plant comes from minerals of the soil?",
+       "o": [
+        "carbon",
+        "oxygen",
+        "hydrogen",
+        "nitrogen"
+       ],
+       "k": 3,
+       "steps": [
+        "C, H and O come from carbon dioxide and water.",
+        "Nitrogen is taken as mineral ions, nitrate or ammonium."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 28
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -1050,7 +1153,7 @@
      ]
     }
    ],
-   "n": 28
+   "n": 29
   },
   {
    "t": "step",
@@ -1073,7 +1176,7 @@
      ]
     }
    ],
-   "n": 29
+   "n": 30
   },
   {
    "t": "step",
@@ -1104,7 +1207,7 @@
     }
    ],
    "quick": 1,
-   "n": 30
+   "n": 31
   },
   {
    "t": "trap",

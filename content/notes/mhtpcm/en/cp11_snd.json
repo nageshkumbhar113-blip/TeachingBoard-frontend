@@ -2,9 +2,9 @@
  "id": "cp11_snd",
  "lesson": "Sound (Std XI)",
  "title": "Sound (Std XI)",
- "sub": "speed of sound, Doppler effect, characteristics of sound",
- "read_min": 20,
- "paper_q": "",
+ "sub": "kinds of waves, common properties, v = nλ, phase, transverse and longitudinal waves, wave equation, speed of waves on a string and in a medium, Newton’s formula and Laplace’s correction, effect of pressure, temperature and humidity, superposition, echo, reverberation, acoustics, pitch, timbre, loudness and decibels, Doppler effect",
+ "read_min": 35,
+ "paper_q": "about 1 question in the paper (Std XI part); Doppler effect, speed of sound and decibels are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Speed of sound and the Doppler effect",
+     "topic": "Doppler effect, speed of sound (Laplace, temperature), decibel loudness, wave equation",
      "form": "",
      "keys": [
       "cp_s11_sound"
@@ -32,22 +32,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Sound as a longitudinal wave"
+       "h": "8.1 Mechanical, EM and matter waves; progressive waves"
       },
       {
-       "h": "Speed in gases: Newton and Laplace"
+       "h": "8.2 Amplitude, wavelength, period, frequency, v = nλ, phase"
       },
       {
-       "h": "Effect of temperature and humidity"
+       "h": "8.3 Transverse and longitudinal waves"
       },
       {
-       "h": "Echo and reflection"
+       "h": "8.4 Wave equation y = a sin(kx − ωt + φ)"
       },
       {
-       "h": "Doppler effect"
+       "h": "8.5 Speed on a string; Newton’s formula; Laplace’s correction; effect of pressure, temperature, humidity"
       },
       {
-       "h": "Loudness, pitch, quality"
+       "h": "8.6 Superposition"
+      },
+      {
+       "h": "8.7 Echo, reverberation, acoustics and their uses"
+      },
+      {
+       "h": "8.8 Pitch, timbre, loudness and decibels"
+      },
+      {
+       "h": "8.9 Doppler effect for moving source, moving listener and both"
       }
      ]
     }
@@ -64,12 +73,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Speed of sound** v = √(γP/ρ) (Laplace).",
-      "v ∝ √T (kelvin); pressure alone does not change v.",
-      "**Echo**: needs a reflecting surface at least about 17 m away (0.1 s).",
-      "**Doppler effect**: the heard frequency changes when the source or listener moves.",
-      "**Pitch** depends on frequency; **loudness** on amplitude (intensity).",
-      "**Quality (timbre)** depends on the overtones."
+      "**Wave**: a regular, periodic disturbance that carries energy and momentum without carrying matter.",
+      "**Mechanical wave**: needs a material medium (sound, waves on a string, water waves, seismic waves). **EM waves** need no medium. **Matter waves** belong to moving particles.",
+      "**Amplitude a**: largest displacement of a particle from its rest position.",
+      "**Wavelength λ**: distance between two nearest particles in the same phase (phase difference 2π).",
+      "**Frequency n**: vibrations per second (Hz); n = 1 / T. **Wave speed v = n λ**.",
+      "**Phase**: the state of vibration of a particle — displacement, direction of velocity and which oscillation it is in; best written as an angle.",
+      "**Doppler effect**: apparent change in frequency due to relative motion of source and listener.",
+      "**Loudness (dB)**: L = 10 log₁₀ (I / I₀), with I₀ = 10⁻¹² W/m² (threshold of hearing)."
      ]
     }
    ],
@@ -77,20 +88,359 @@
   },
   {
    "t": "step",
-   "title": "Doppler formula",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "8.1–8.2 Properties of all waves",
+   "goal": "a, λ, T, n, v",
+   "min": 4,
    "blocks": [
     {
+     "t": "show",
+     "title": "Own drawing — a progressive wave",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 198\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"85\" x2=\"370\" y2=\"85\" stroke=\"#888\" stroke-width=\"2\"/>\n<path d=\"M20 85 C45 20 75 20 100 85 C125 150 155 150 180 85 C205 20 235 20 260 85 C285 150 315 150 340 85\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/>\n<line x1=\"60\" y1=\"85\" x2=\"60\" y2=\"37\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"66\" y=\"62\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">a</text>\n<line x1=\"60\" y1=\"18\" x2=\"220\" y2=\"18\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"12\" x2=\"60\" y2=\"24\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"12\" x2=\"220\" y2=\"24\" stroke=\"#1e7d32\" stroke-width=\"1.5\"/><text x=\"140\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">λ (crest to crest)</text>\n<text x=\"30\" y=\"44\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">crest</text><text x=\"140\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">trough</text><text x=\"240\" y=\"112\" fill=\"#222\" font-size=\"11\">direction of travel →</text>\n<text x=\"20\" y=\"192\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">v = n λ;  y = a sin (kx − ωt)</text></svg>",
+       "say": "The highest point is a crest, the lowest a trough. Amplitude is the height of a crest from the middle line. Wavelength is crest to crest."
+      }
+     ]
+    },
+    {
      "t": "points",
-     "title": "Doppler formula",
+     "title": "8.1–8.2 Properties of all waves",
      "items": [
-      "Heard frequency n₁ = n (v + vL)/(v − vS) when listener and source come closer; n (v − vL)/(v + vS) when they move apart.",
-      "Source coming towards you: higher pitch; going away: lower."
+      "Progressive (travelling) waves carry energy onward until stopped; stationary waves come in Std XII.",
+      "Waves are **doubly periodic**: they repeat in time at a point and repeat in space at an instant.",
+      "**v = λ / T = n λ**.",
+      "When a wave passes into another medium its **frequency stays the same** (set by the source); speed and wavelength change.",
+      "A medium for mechanical waves must be elastic, have inertia and have negligible friction.",
+      "In a progressive wave all particles have the same amplitude, period and frequency; the phase changes from particle to particle.",
+      "Phase difference between two points Δx apart: Δφ = (2π / λ) Δx."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "8.3 Transverse and longitudinal waves",
+   "goal": "compare them",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — compressions and rarefactions",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20.0\" y1=\"25\" x2=\"20.0\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"31.8\" y1=\"25\" x2=\"31.8\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"42.4\" y1=\"25\" x2=\"42.4\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"50.9\" y1=\"25\" x2=\"50.9\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"57.1\" y1=\"25\" x2=\"57.1\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"61.1\" y1=\"25\" x2=\"61.1\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"64.0\" y1=\"25\" x2=\"64.0\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"66.8\" y1=\"25\" x2=\"66.8\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"70.7\" y1=\"25\" x2=\"70.7\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"76.7\" y1=\"25\" x2=\"76.7\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"85.0\" y1=\"25\" x2=\"85.0\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"95.5\" y1=\"25\" x2=\"95.5\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"107.2\" y1=\"25\" x2=\"107.2\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"119.0\" y1=\"25\" x2=\"119.0\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"129.8\" y1=\"25\" x2=\"129.8\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"138.5\" y1=\"25\" x2=\"138.5\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"144.8\" y1=\"25\" x2=\"144.8\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"149.1\" y1=\"25\" x2=\"149.1\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"152.0\" y1=\"25\" x2=\"152.0\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"154.7\" y1=\"25\" x2=\"154.7\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"158.5\" y1=\"25\" x2=\"158.5\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"164.3\" y1=\"25\" x2=\"164.3\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"172.5\" y1=\"25\" x2=\"172.5\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"182.8\" y1=\"25\" x2=\"182.8\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"194.4\" y1=\"25\" x2=\"194.4\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"206.3\" y1=\"25\" x2=\"206.3\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"217.1\" y1=\"25\" x2=\"217.1\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"226.1\" y1=\"25\" x2=\"226.1\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"232.6\" y1=\"25\" x2=\"232.6\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"237.0\" y1=\"25\" x2=\"237.0\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"240.0\" y1=\"25\" x2=\"240.0\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"242.7\" y1=\"25\" x2=\"242.7\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"246.4\" y1=\"25\" x2=\"246.4\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"252.0\" y1=\"25\" x2=\"252.0\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"259.9\" y1=\"25\" x2=\"259.9\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"270.1\" y1=\"25\" x2=\"270.1\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"281.6\" y1=\"25\" x2=\"281.6\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"293.5\" y1=\"25\" x2=\"293.5\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"304.5\" y1=\"25\" x2=\"304.5\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"313.6\" y1=\"25\" x2=\"313.6\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"320.4\" y1=\"25\" x2=\"320.4\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"324.9\" y1=\"25\" x2=\"324.9\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"328.0\" y1=\"25\" x2=\"328.0\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"330.7\" y1=\"25\" x2=\"330.7\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"334.2\" y1=\"25\" x2=\"334.2\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"339.6\" y1=\"25\" x2=\"339.6\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"347.4\" y1=\"25\" x2=\"347.4\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"357.4\" y1=\"25\" x2=\"357.4\" y2=\"75\" stroke=\"#555\" stroke-width=\"1.5\"/>\n<text x=\"64\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">C</text><text x=\"108\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">R</text><text x=\"152\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">C</text><text x=\"197\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">R</text><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">C</text><text x=\"285\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">R</text><text x=\"330\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">C</text>\n<text x=\"10\" y=\"116\" fill=\"#222\" font-size=\"11\">C = compression (high pressure)   R = rarefaction (low pressure)</text></svg>",
+       "say": "In a sound wave the particles move to and fro along the direction of travel, making crowded compressions and spread-out rarefactions."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Transverse vs longitudinal",
+     "head": [
+      "",
+      "Transverse",
+      "Longitudinal"
+     ],
+     "rows": [
+      [
+       "Particle vibration",
+       "perpendicular to travel",
+       "along the direction of travel"
+      ],
+      [
+       "Made of",
+       "crests and troughs",
+       "compressions and rarefactions"
+      ],
+      [
+       "Travels through",
+       "solids and liquid surfaces (EM waves even in vacuum)",
+       "solids, liquids and gases; not vacuum"
+      ],
+      [
+       "Pressure and density",
+       "no change",
+       "change periodically"
+      ],
+      [
+       "Polarisation",
+       "possible",
+       "not possible"
+      ],
+      [
+       "Medium needs",
+       "elasticity of shape",
+       "elasticity of volume"
+      ],
+      [
+       "Example",
+       "waves on a string, water surface",
+       "sound"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "8.4 Equation of a progressive wave",
+   "goal": "read y = a sin (kx − ωt + φ)",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.4 Equation of a progressive wave",
+     "items": [
+      "**y(x, t) = a sin (kx − ωt + φ)** describes a wave going towards **+x**; with (kx + ωt) it goes towards **−x**.",
+      "a = amplitude; **k = 2π / λ** = angular wave number; **ω = 2π n** = angular frequency; φ = initial phase.",
+      "At a fixed instant y is a sine curve in x (the shape); at a fixed x, y is SHM in time (the particle moves in SHM).",
+      "**Wave speed v = ω / k**.",
+      "Example: y = 0.05 sin (2π (x / 0.4 − 50t)) m → λ = 0.4 m, n = 50 Hz, v = 20 m/s, a = 5 cm.",
+      "Greatest particle speed = a ω (different from the wave speed)."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "8.5 Speed of waves on a string and in a medium",
+   "goal": "√(T / m) and √(E / ρ)",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.5 Speed of waves on a string and in a medium",
+     "items": [
+      "String: **v = √(T / m)**, T = tension, m = mass per unit length (M / L). It depends only on the string, not on n or λ.",
+      "Longitudinal waves: **v = √(E / ρ)**, E = suitable modulus of elasticity, ρ = density.",
+      "Sound is fastest in solids, then liquids, slowest in gases (air about 332 m/s at 0 °C, water about 1480 m/s, steel about 6000 m/s).",
+      "Example: λ(air) / λ(glass) = v(air) / v(glass) = 330 / 4500 ≈ **0.0733** for the same frequency."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Newton’s formula and Laplace’s correction",
+   "goal": "why 280 m/s became 332 m/s",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Newton’s formula and Laplace’s correction",
+     "items": [
+      "Newton assumed sound in air is **isothermal** (temperature constant), so E = isothermal bulk modulus = P: **v = √(P / ρ)**.",
+      "At NTP: P = 0.76 × 13600 × 9.8 Pa, ρ = 1.293 kg/m³ → v ≈ **280 m/s**, about 16 % less than the measured 332 m/s.",
+      "Laplace: compressions and rarefactions are very fast (256 times a second for 256 Hz); heat has no time to flow, so the process is **adiabatic**.",
+      "Adiabatic modulus E = γ P, with γ = Cp / Cv = 1.41 for air.",
+      "**v = √(γ P / ρ)** → √1.41 × 280 ≈ **332 m/s**, matching experiment.",
+      "Using PV = nRT: **v = √(γ R T / M)** (M = molar mass)."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Factors affecting the speed of sound in air",
+   "goal": "pressure, temperature, humidity",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Factors affecting the speed of sound in air",
+     "items": [
+      "**Pressure**: at constant temperature P / ρ is constant (Boyle’s law) → **no effect**.",
+      "Heating air in a closed rigid box (ρ constant) raises P, and v ∝ √P there: v 1.5 times → P / P₀ = **2.25**.",
+      "**Temperature**: **v ∝ √T** (T in kelvin). vt = v₀ √(1 + t / 273) ≈ v₀ (1 + t / 546).",
+      "Near room temperature, speed rises by about **0.61 m/s per °C** (vt ≈ 332 + 0.61 t).",
+      "**Humidity**: moist air is less dense than dry air → sound travels **faster in moist air**.",
+      "Speed of sound does not depend on frequency or loudness (all notes of a band reach you together)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "8.6 Principle of superposition",
+   "goal": "displacements add",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.6 Principle of superposition",
+     "items": [
+      "Waves pass through each other without being changed.",
+      "When two or more waves meet at a point, the resultant displacement is the **vector sum** of the separate displacements.",
+      "Interference, beats and stationary waves (Std XII) all follow from this."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "8.7 Echo, reverberation and acoustics",
+   "goal": "distances and design",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.7 Echo, reverberation and acoustics",
+     "items": [
+      "**Echo**: a sound heard again after reflection from a distant hard surface.",
+      "The ear holds a sound for about **0.1 s**; at 344 m/s (22 °C) sound goes 34.4 m in 0.1 s, so the wall must be at least **17.2 m** away.",
+      "Echo time = 2d / v: a wall 40 m away gives an echo after 80 / 330 ≈ **0.24 s**.",
+      "**Reverberation**: persistence of sound in a hall because of repeated reflections from surfaces nearer than about 15 m.",
+      "Reduce it with rough walls, curtains, porous boards, perforated acoustic tiles, gypsum boards, cushioned seats.",
+      "**Acoustics**: study of production, transmission and reception of sound.",
+      "A good hall: loud enough everywhere (parabolic surface behind the speaker), no echoes, no focusing or dead spots, no stair-type (echelon) structures, sound-proof, no noise from fittings."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Uses of sound in nature, medicine and industry",
+   "goal": "bats to SONAR",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Uses of sound in nature, medicine and industry",
+     "items": [
+      "Bats: ultrasonic pulses of 30–150 kHz to find obstacles in darkness. Dolphins use about 100 Hz underwater.",
+      "Shock waves focused on kidney stones break them without surgery.",
+      "Ultrasound imaging: prenatal checks, tumours, heart valves; high-power ultrasound destroys diseased tissue.",
+      "**SONAR** (Sound Navigation and Ranging): depth = v × (time delay) / 2; finds submarines.",
+      "Seismic waves reveal the Earth’s interior and oil deposits; noise control in vehicle design."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "8.8 Pitch, timbre and loudness",
+   "goal": "three qualities of sound",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.8 Pitch, timbre and loudness",
+     "items": [
+      "A **tone** has a single frequency; a **note** may contain several tones.",
+      "High pitch does not mean loud; doubling the frequency does not mean \"twice as sharp\"."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Qualities of sound",
+     "head": [
+      "Quality",
+      "Depends on",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Pitch (shrillness)",
+       "**frequency**",
+       "a woman’s voice usually higher than a man’s; treble boosts high frequencies, bass low ones"
+      ],
+      [
+       "Timbre (quality)",
+       "mixture of tones and overtones",
+       "the same note on a violin and a piano sounds different; recognising a voice on the phone"
+      ],
+      [
+       "Loudness",
+       "**intensity** (I ∝ a²)",
+       "measured in decibels"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Decibel scale of loudness",
+   "goal": "L = 10 log (I / I₀)",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Decibel scale of loudness",
+     "items": [
+      "Our response to intensity is roughly **logarithmic** — double intensity is not twice as loud.",
+      "L (bel) = log₁₀ (I / I₀); **L (dB) = 10 log₁₀ (I / I₀)**, I₀ = 10⁻¹² W/m² → threshold = 0 dB.",
+      "Every **10 dB** step means **10 times** the intensity: 20 dB is 100 times 0 dB; 40 dB is 10⁴ times 0 dB.",
+      "Difference: L₂ − L₁ = 10 log (I₂ / I₁).",
+      "For a point source I ∝ 1 / r²; doubling the distance lowers the level by about 6 dB.",
+      "Very loud sounds and long earphone use damage hearing."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "8.9 Doppler effect — moving source",
+   "goal": "derive the formula",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — waves from a moving source",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><circle cx=\"150\" cy=\"80\" r=\"20\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"136\" cy=\"80\" r=\"42\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"122\" cy=\"80\" r=\"64\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"80\" r=\"86\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<circle cx=\"160\" cy=\"80\" r=\"6\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"166\" y1=\"80\" x2=\"200\" y2=\"80\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"170\" y=\"70\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">vs</text>\n<circle cx=\"330\" cy=\"80\" r=\"8\" fill=\"#1e7d32\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"330\" y=\"104\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">L (ahead):</text><text x=\"330\" y=\"118\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"11\">higher n</text>\n<circle cx=\"10\" cy=\"80\" r=\"4\" fill=\"#8e44ad\" stroke=\"#8e44ad\" stroke-width=\"2\"/><text x=\"14\" y=\"192\" fill=\"#8e44ad\" font-size=\"11\">behind: waves spread out, lower n</text></svg>",
+       "say": "A moving source crowds the waves in front of it and spreads them behind. A listener ahead hears a higher pitch, one behind hears a lower pitch."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "8.9 Doppler effect — moving source",
+     "items": [
+      "Source moving **away** at vs, listener at rest: each new crest starts vs T₀ farther away, so the received period is T = T₀ (v + vs) / v.",
+      "**n = n₀ v / (v + vs)** — lower frequency.",
+      "Source moving **towards** the listener: **n = n₀ v / (v − vs)** — higher frequency.",
+      "v is the speed of sound relative to the medium (always positive).",
+      "The whistle of a train rises in pitch as it comes and drops as it goes."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Doppler effect — moving listener and the general formula",
+   "goal": "one formula with signs",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Doppler effect — moving listener and the general formula",
+     "items": [
+      "Listener moving **towards** a source at rest: **n = n₀ (v + vL) / v**; moving away: n = n₀ (v − vL) / v.",
+      "General: **n = n₀ (v ± vL) / (v ∓ vS)**. Upper signs for approach, lower signs for moving apart.",
+      "Choose each sign separately, imagining the other one at rest.",
+      "Both moving the same way at equal speeds: no change in frequency (no relative motion).",
+      "Wind with speed vw along the line: replace v by (v ± vw).",
+      "For small speeds: Δn / n₀ ≈ vr / v, where vr = relative speed; also used for light.",
+      "For sound it matters **who** moves (the medium is special); for light only the relative speed matters.",
+      "Only the components of velocity along the line joining source and listener count."
+     ]
+    }
+   ],
+   "n": 15
   },
   {
    "t": "step",
@@ -108,29 +458,69 @@
      ],
      "rows": [
       [
-       "Laplace",
-       "v = √(γP/ρ)",
-       "m/s"
+       "Wave speed",
+       "v = n λ = λ / T",
+       "frequency fixed by the source"
       ],
       [
-       "Temperature",
-       "v₂/v₁ = √(T₂/T₁)",
+       "Wave equation",
+       "y = a sin (kx − ωt + φ)",
+       "k = 2π / λ, ω = 2πn, v = ω / k"
+      ],
+      [
+       "Phase difference",
+       "Δφ = (2π / λ) Δx",
        ""
       ],
       [
-       "Doppler (coming closer)",
-       "n₁ = n(v + vL)/(v − vS)",
-       "Hz"
+       "String",
+       "v = √(T / m)",
+       "m = mass per length"
+      ],
+      [
+       "Newton",
+       "v = √(P / ρ)",
+       "≈ 280 m/s"
+      ],
+      [
+       "Laplace",
+       "v = √(γP / ρ) = √(γRT / M)",
+       "γ = 1.41 for air"
+      ],
+      [
+       "Temperature",
+       "v ∝ √T; vt ≈ v₀ + 0.61 t",
+       ""
       ],
       [
        "Echo",
-       "distance = v t /2",
-       "m"
+       "d = v t / 2",
+       "minimum 17.2 m"
+      ],
+      [
+       "Loudness",
+       "L = 10 log₁₀ (I / I₀)",
+       "I₀ = 10⁻¹² W/m²"
+      ],
+      [
+       "Intensity",
+       "I ∝ a², I ∝ 1 / r²",
+       ""
+      ],
+      [
+       "Doppler",
+       "n = n₀ (v ± vL) / (v ∓ vS)",
+       "upper signs: approach"
+      ],
+      [
+       "Small speeds",
+       "Δn / n₀ = vr / v",
+       ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 16
   },
   {
    "t": "step",
@@ -148,24 +538,49 @@
      ],
      "rows": [
       [
-       "Speed at another temperature",
-       "T in kelvin",
-       "v ∝ √T"
+       "v = nλ",
+       "two of v, n, λ given; change of medium",
+       "n stays fixed"
       ],
       [
-       "Doppler frequency",
-       "train / car approaching",
-       "n(v)/(v − vS)"
+       "Wave equation",
+       "find a, λ, n, v, direction",
+       "compare with a sin (kx − ωt)"
       ],
       [
-       "Echo distance",
-       "time of echo",
-       "vt/2"
+       "Wave on a string",
+       "tension, mass per length",
+       "√(T / m)"
+      ],
+      [
+       "Newton vs Laplace",
+       "\"correction\", γ",
+       "v ∝ √γ"
+      ],
+      [
+       "Temperature effect",
+       "speed at two temperatures",
+       "v ∝ √T (kelvin)"
+      ],
+      [
+       "Echo / SONAR",
+       "distance, time",
+       "d = vt / 2"
+      ],
+      [
+       "Decibels",
+       "intensity ratio or added sources",
+       "10 log ratio"
+      ],
+      [
+       "Doppler",
+       "train, car, rocket, echo from a wall",
+       "choose signs; echo = two steps"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 17
   },
   {
    "t": "step",
@@ -182,21 +597,65 @@
      ],
      "rows": [
       [
-       "v = 330 m/s at 273 K. At 1092 K?",
-       "√4 = 2 → 660 m/s."
+       "A sound of 500 Hz travels at 330 m/s in air. Wavelength? It enters water (1500 m/s). New wavelength?",
+       "λ = 330 / 500 = **0.66 m**; in water **3.0 m** (n unchanged)."
       ],
       [
-       "330 Hz source moves towards you at 30 m/s (v = 330). Heard?",
-       "330 × 330/300 = 363 Hz."
+       "y = 0.02 sin (4πx − 200πt) m. Find a, λ, n, v and direction.",
+       "a = **0.02 m**; k = 4π → λ = **0.5 m**; ω = 200π → n = **100 Hz**; v = ω / k = **50 m/s**, towards **+x**."
       ],
       [
-       "Echo after 2 s (v = 340). Distance?",
-       "340 m."
+       "A string of mass 0.1 kg and length 10 m is under 100 N tension. Wave speed?",
+       "m = 0.01 kg/m; v = √(100 / 0.01) = **100 m/s**."
+      ],
+      [
+       "Find the speed of sound in air at NTP by Newton’s formula and with Laplace’s correction (P = 1.013 × 10⁵ Pa, ρ = 1.293 kg/m³, γ = 1.41).",
+       "Newton: √(1.013 × 10⁵ / 1.293) ≈ **280 m/s**. Laplace: × √1.41 → **332 m/s**."
+      ],
+      [
+       "Speed of sound is 332 m/s at 0 °C. Speed at 27 °C?",
+       "v = 332 √(300 / 273) ≈ 332 × 1.048 ≈ **348 m/s** (or 332 + 0.61 × 27 ≈ 348.5)."
+      ],
+      [
+       "At what temperature is the speed of sound twice its value at 0 °C?",
+       "T = 4 × 273 = 1092 K → **819 °C**."
+      ],
+      [
+       "A man 40 m from a wall shouts (v = 330 m/s). When does he hear the echo?",
+       "t = 80 / 330 ≈ **0.24 s**."
+      ],
+      [
+       "A SONAR pulse returns in 2 s; speed of sound in sea water 1500 m/s. Depth?",
+       "d = 1500 × 2 / 2 = **1500 m**."
+      ],
+      [
+       "Intensity of a sound is 10⁻⁶ W/m². Loudness in dB?",
+       "L = 10 log (10⁻⁶ / 10⁻¹²) = **60 dB**."
+      ],
+      [
+       "Sound level rises from 40 dB to 70 dB. By what factor does intensity rise?",
+       "30 dB → 10³ → **1000 times**."
+      ],
+      [
+       "Sounds of 60 dB and 55 dB add perfectly in phase. Resulting level?",
+       "I₁ = 10⁻⁶, I₂ = 3.16 × 10⁻⁷ W/m². Amplitudes ∝ √I: 1 × 10⁻³ + 0.562 × 10⁻³. I = (1.562 × 10⁻³)² ≈ 2.44 × 10⁻⁶ → **≈ 63.9 dB**."
+      ],
+      [
+       "A train whistle of 600 Hz approaches a man at 30 m/s (v = 330 m/s). Frequency heard? And as it goes away?",
+       "Approach: 600 × 330 / 300 = **660 Hz**. Away: 600 × 330 / 360 = **550 Hz**."
+      ],
+      [
+       "A man runs at 10 m/s towards a siren of 640 Hz at rest (v = 320 m/s). Frequency heard?",
+       "n = 640 × 330 / 320 = **660 Hz**."
+      ],
+      [
+       "A rocket at 220 m/s emits 1200 Hz towards a target at rest (v = 330 m/s). Frequency at the target and of the echo back at the rocket?",
+       "Target: 1200 × 330 / 110 = **3600 Hz**. Echo (target as source, rocket approaching): 3600 × 550 / 330 = **6000 Hz**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 18
   },
   {
    "t": "step",
@@ -225,7 +684,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 19
   },
   {
    "t": "step",
@@ -235,16 +694,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Does pressure change the speed of sound? [no]",
+      "Can sound travel in vacuum? [no]",
+      "Which quantity does not change when sound enters water? [frequency]",
+      "Can longitudinal waves be polarised? [no]",
+      "Wave speed in terms of ω and k? [ω / k]",
+      "Newton took sound in air as which process? [isothermal]",
+      "Value of γ for air? [1.41]",
+      "Effect of pressure on the speed of sound at constant temperature? [none]",
+      "Sound speed in moist air vs dry air? [faster in moist air]",
+      "Minimum distance for a distinct echo at 344 m/s? [17.2 m]",
       "Pitch depends on? [frequency]",
-      "Source moving away: pitch? [lower]",
-      "Minimum distance for an echo (v = 340)? [17 m]"
+      "Intensity ratio for 20 dB difference? [100]",
+      "Source approaching: frequency heard is higher or lower? [higher]"
      ]
     }
    ],
-   "n": 8
+   "n": 20
   },
   {
    "t": "step",
@@ -256,13 +723,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "v = √(γP/ρ) ∝ √T.",
-      "Doppler: closer → higher.",
-      "Echo: d = vt/2."
+      "Waves carry energy, not matter; mechanical, EM, matter waves.",
+      "v = nλ; n fixed by the source; k = 2π / λ, ω = 2πn, v = ω / k.",
+      "Transverse: crests/troughs, polarisable; longitudinal: compressions/rarefactions, any medium but vacuum.",
+      "v = √(T / m) on a string; v = √(E / ρ) in a medium.",
+      "Newton √(P / ρ) ≈ 280; Laplace √(γP / ρ) ≈ 332 m/s.",
+      "v ∝ √T; +0.61 m/s per °C; no pressure effect; faster in moist air.",
+      "Echo ≥ 17.2 m; reverberation; acoustics rules.",
+      "Pitch–frequency, timbre–overtones, loudness–intensity; L = 10 log (I / I₀).",
+      "Doppler: n = n₀ (v ± vL) / (v ∓ vS); approach → higher."
      ]
     }
    ],
-   "n": 9
+   "n": 21
   },
   {
    "t": "step",
@@ -275,20 +748,38 @@
      "items": [
       [
        "Doppler signs",
-       "approach → numerator up / denominator down."
+       "think \"approach raises pitch\": choose the sign that makes n bigger when they come closer."
+      ],
+      [
+       "Echo off a moving reflector",
+       "do it in two steps — reflector as listener, then as source."
+      ],
+      [
+       "dB rule",
+       "add 10 dB = × 10 intensity; add 3 dB ≈ × 2 intensity."
+      ],
+      [
+       "Temperature",
+       "v₂ / v₁ = √(T₂ / T₁) — always in kelvin."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 22
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using °C in √T.",
-    "Forgetting to halve the echo time."
+    "Changing the frequency when sound enters a new medium.",
+    "Using °C instead of kelvin in v ∝ √T.",
+    "Saying pressure changes the speed of sound in open air.",
+    "Putting vS in the numerator or vL in the denominator.",
+    "Adding decibels directly (60 + 55 is not 115 dB).",
+    "Confusing particle speed a ω with wave speed ω / k.",
+    "Saying a louder sound travels faster.",
+    "Taking the echo distance as v t instead of v t / 2."
    ]
   }
  ]

@@ -2,9 +2,9 @@
  "id": "cp12_sow",
  "lesson": "Superposition of Waves",
  "title": "Superposition of Waves",
- "sub": "progressive and stationary waves, strings, air columns, beats, end correction",
- "read_min": 20,
- "paper_q": "",
+ "sub": "progressive waves and their equation, reflection from rigid and free boundaries, principle of superposition, interference of sound and resultant amplitude, stationary waves, nodes and antinodes, free and forced vibrations, harmonics and overtones, end correction, closed and open pipes, vibrating strings, laws of strings, sonometer, beats and their uses, loudness and decibels, pitch, quality, musical scale and instruments",
+ "read_min": 45,
+ "paper_q": "about 2–3 questions in the paper; closed and open pipe harmonics, string frequency and laws, and beats are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -40,22 +40,43 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Progressive wave: y = A sin 2π(nt − x/λ)"
+       "h": "6.2 Progressive wave and its equation"
       },
       {
-       "h": "Superposition and interference"
+       "h": "6.3 Reflection of waves"
       },
       {
-       "h": "Stationary waves: nodes and antinodes"
+       "h": "6.4 Principle of superposition"
       },
       {
-       "h": "Strings: harmonics and the laws of vibrating strings"
+       "h": "6.5 Interference: resultant amplitude and intensity"
       },
       {
-       "h": "Air columns: closed and open pipes, end correction"
+       "h": "6.6 Stationary waves; nodes and antinodes"
       },
       {
-       "h": "Beats"
+       "h": "6.7 Free and forced vibrations, harmonics and overtones"
+      },
+      {
+       "h": "6.8 End correction"
+      },
+      {
+       "h": "6.9 Vibrations of air columns: closed and open pipes"
+      },
+      {
+       "h": "6.10 Vibrations of a stretched string"
+      },
+      {
+       "h": "6.11 Laws of a vibrating string; sonometer"
+      },
+      {
+       "h": "6.12 Beats and their applications"
+      },
+      {
+       "h": "6.13 Characteristics of sound"
+      },
+      {
+       "h": "6.14 Musical instruments"
       }
      ]
     }
@@ -72,12 +93,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Wave speed** v = n λ.",
-      "**Node**: point of zero amplitude in a stationary wave; **antinode**: largest amplitude.",
-      "Node to next node = λ/2; node to antinode = λ/4.",
-      "**Fundamental**: the lowest frequency of a string or pipe.",
-      "**Overtones**: the higher frequencies; harmonics are their multiples of the fundamental.",
-      "**Beats**: rise and fall of loudness from two close frequencies; beat frequency = n₁ − n₂."
+      "**Progressive wave**: a disturbance that travels through a medium, carrying energy from place to place.",
+      "**Principle of superposition**: when two or more waves meet, the resultant displacement at a point is the vector sum of the separate displacements.",
+      "**Stationary (standing) wave**: produced by two identical waves travelling in opposite directions; the pattern does not move and no energy is carried along.",
+      "**Node**: point of a stationary wave with zero displacement. **Antinode**: point with maximum displacement.",
+      "**Harmonic**: a frequency that is a whole-number multiple of the fundamental. **Overtone**: any allowed frequency higher than the fundamental.",
+      "**End correction**: the antinode at an open end forms a little outside the pipe; the extra length e ≈ 0.3d (d = inner diameter).",
+      "**Beats**: periodic rise and fall of loudness when two sounds of slightly different frequencies are heard together.",
+      "**Loudness level**: β = 10 log(I/I₀) decibel, with I₀ = 10⁻¹² W/m² (threshold of hearing)."
      ]
     }
    ],
@@ -85,27 +108,19 @@
   },
   {
    "t": "step",
-   "title": "Air columns",
-   "goal": "understand, then use",
+   "title": "6.2 Progressive wave: properties",
+   "goal": "what travels and what does not",
    "min": 3,
    "blocks": [
     {
-     "t": "show",
-     "title": "",
-     "frames": [
-      {
-       "svg": "<svg viewBox=\"0 0 280 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"20\" width=\"110\" height=\"40\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"20\" y1=\"20\" x2=\"20\" y2=\"60\" stroke=\"#222\" stroke-width=\"5\"/><path d=\"M20 40 Q90 38 130 22 M20 40 Q90 42 130 58\" fill=\"none\" stroke=\"#2e86de\" stroke-width=\"2\"/><text x=\"20\" y=\"80\" fill=\"#222\">closed: λ/4 = L</text><rect x=\"150\" y=\"20\" width=\"110\" height=\"40\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M150 22 Q180 30 205 40 Q230 30 260 22 M150 58 Q180 50 205 40 Q230 50 260 58\" fill=\"none\" stroke=\"#2e86de\" stroke-width=\"2\"/><text x=\"150\" y=\"80\" fill=\"#222\">open: λ/2 = L</text><text x=\"20\" y=\"115\" fill=\"#222\">closed pipe: n, 3n, 5n … (odd only)</text><text x=\"20\" y=\"135\" fill=\"#222\">open pipe: n, 2n, 3n … (all)</text></svg>",
-       "say": "A closed end is a node and an open end an antinode — so a closed pipe holds only odd harmonics."
-      }
-     ]
-    },
-    {
      "t": "points",
-     "title": "Air columns",
+     "title": "6.2 Progressive wave: properties",
      "items": [
-      "Closed pipe: n = v/4L, then 3n, 5n …",
-      "Open pipe: n = v/2L, then 2n, 3n …",
-      "End correction e ≈ 0.3 d: closed pipe uses L + e, open pipe L + 2e."
+      "Each particle of the medium only vibrates about its mean position; the **disturbance** and the **energy** move forward.",
+      "All particles have the same amplitude and frequency; the phase changes from particle to particle along the wave.",
+      "Transverse waves: particles move at right angles to the wave (crests and troughs). Longitudinal waves: particles move along the wave (compressions and rarefactions).",
+      "Wave speed depends on the medium; particle velocity changes with time, wave speed does not.",
+      "Basic relation: **v = nλ**, and the period T = 1/n."
      ]
     }
    ],
@@ -113,22 +128,482 @@
   },
   {
    "t": "step",
-   "title": "Strings and beats",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "6.2 Equation of a progressive wave",
+   "goal": "y = A sin(kx − ωt)",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Strings and beats",
+     "title": "6.2 Equation of a progressive wave",
      "items": [
-      "String fixed at both ends: n = (1/2L)√(T/m), with all harmonics.",
-      "Laws: n ∝ 1/L, n ∝ √T, n ∝ 1/√m.",
-      "Beats: waxing and waning of loudness; beats per second = difference of the two frequencies.",
-      "Loading a fork (wax) lowers its frequency; filing raises it."
+      "Wave moving along +x: **y = A sin (ωt − kx)**, with k = 2π/λ and ω = 2πn.",
+      "The same wave can be written y = A sin 2π(t/T − x/λ).",
+      "Other forms: y = A sin (2π/λ)(vt − x) and y = A sin 2π(nt − x/λ).",
+      "A wave moving along −x has a plus sign: y = A sin (ωt + kx).",
+      "Wave speed from the equation: **v = ω/k** (coefficient of t divided by coefficient of x).",
+      "Phase difference between two points Δx apart: **Δφ = (2π/λ) Δx**. Path difference λ means phase difference 2π.",
+      "Own example: y = 0.02 sin 2π(62.5t − 25x) in SI.",
+      "So n = 62.5 Hz, λ = 1/25 m = **4 cm**, v = nλ = **2.5 m/s**, amplitude 2 cm."
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "6.3 Reflection of waves",
+   "goal": "rigid end and free end",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.3 Reflection of waves",
+     "items": [
+      "A wave on a string reaching a **rigid support** comes back inverted: a crest returns as a trough, a **phase change of π**.",
+      "At a **free end** (string tied to a light ring that slides on a rod) the wave comes back without inversion: no phase change.",
+      "Sound reflected at a **closed end** of a pipe (denser boundary): a compression returns as a compression.",
+      "There the air cannot move, so it is a displacement node and a pressure antinode.",
+      "Sound reflected at an **open end** (rarer boundary): a compression returns as a rarefaction; the end is a displacement antinode and a pressure node.",
+      "Echo, SONAR and the stationary waves in pipes and strings all come from reflection."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "6.4 Principle of superposition",
+   "goal": "displacements add",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.4 Principle of superposition",
+     "items": [
+      "Two pulses on a string meet: while they overlap, the displacement is the algebraic sum; afterwards each moves on **unchanged**.",
+      "Two crests meeting give a bigger crest (constructive); a crest meeting an equal trough gives zero for an instant (destructive).",
+      "This holds when the displacements are small, so the medium behaves linearly.",
+      "**Noise-cancelling headphones**: a microphone picks up outside noise and the circuit sends an inverted copy to the speaker.",
+      "The two cancel, so much of the noise is not heard.",
+      "Superposition explains interference, stationary waves and beats."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "6.5 Interference: resultant amplitude",
+   "goal": "A² = A₁² + A₂² + 2A₁A₂ cos φ",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.5 Interference: resultant amplitude",
+     "items": [
+      "Two waves of the same frequency, y₁ = A₁ sin ωt and y₂ = A₂ sin (ωt + φ), meet at a point.",
+      "Resultant: y = R sin (ωt + δ) with **R² = A₁² + A₂² + 2A₁A₂ cos φ**.",
+      "Its phase: tan δ = A₂ sin φ / (A₁ + A₂ cos φ).",
+      "Intensity I ∝ amplitude². **Maximum** when φ = 0, 2π, 4π… (path difference 0, λ, 2λ…): R = A₁ + A₂.",
+      "**Minimum** when φ = π, 3π… (path difference λ/2, 3λ/2…): R = A₁ − A₂.",
+      "**I(max) / I(min) = (A₁ + A₂)² / (A₁ − A₂)²**. With equal amplitudes I(min) = 0: complete silence at that point.",
+      "Own example: amplitudes 5 and 3 units. I(max) ∝ 64, I(min) ∝ 4, ratio **16 : 1**.",
+      "Given an intensity ratio, first take the square root to get the amplitude ratio: 9 : 1 → amplitudes (A₁ + A₂) : (A₁ − A₂) = 3 : 1 → A₁ : A₂ = 2 : 1.",
+      "Energy is not lost in interference; it is only redistributed from minima to maxima."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "6.6 Stationary waves: formation and equation",
+   "goal": "y = 2a sin(2πnt) cos(2πx/λ)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — nodes and antinodes on a string",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"100\" x2=\"340\" y2=\"100\" stroke=\"#bbb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<path d=\"M40 100 Q90 40 140 100 Q190 160 240 100 Q290 40 340 100\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/>\n<path d=\"M40 100 Q90 160 140 100 Q190 40 240 100 Q290 160 340 100\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/>\n<circle cx=\"40\" cy=\"100\" r=\"5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"100\" r=\"5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"240\" cy=\"100\" r=\"5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"340\" cy=\"100\" r=\"5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<text x=\"34\" y=\"122\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">N</text><text x=\"134\" y=\"122\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">N</text><text x=\"234\" y=\"122\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">N</text><text x=\"334\" y=\"122\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">N</text>\n<text x=\"84\" y=\"62\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">A</text><text x=\"184\" y=\"62\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">A</text><text x=\"284\" y=\"62\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">A</text>\n<line x1=\"40\" y1=\"150\" x2=\"140\" y2=\"150\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"140\" y1=\"150\" x2=\"40\" y2=\"150\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"70\" y=\"168\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">λ/2</text>\n<line x1=\"140\" y1=\"30\" x2=\"190\" y2=\"30\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"190\" y1=\"30\" x2=\"140\" y2=\"30\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"150\" y=\"22\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">λ/4</text>\n<text x=\"40\" y=\"192\" fill=\"#555\" font-size=\"11\">N = node, A = antinode; 3 loops = 3rd harmonic</text></svg>",
+       "say": "This string is fixed at both ends and vibrates in three loops. The red points are nodes, which never move. The middle of each loop is an antinode. Nodes are half a wavelength apart."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "6.6 Stationary waves: formation and equation",
+     "items": [
+      "Incident wave y₁ = a sin 2π(nt − x/λ) and the reflected wave y₂ = a sin 2π(nt + x/λ) travel in opposite directions.",
+      "Adding: **y = 2a cos (2πx/λ) sin (2πnt)**. Each point does SHM of frequency n, with amplitude 2a cos (2πx/λ) that depends on x.",
+      "**Nodes** where cos (2πx/λ) = 0: x = λ/4, 3λ/4, 5λ/4…",
+      "**Antinodes** where cos (2πx/λ) = ±1: x = 0, λ/2, λ… with amplitude 2a.",
+      "Node to node = antinode to antinode = **λ/2**; node to the next antinode = **λ/4**.",
+      "Own example: a stationary wave with λ = 0.75 m has nodes **0.375 m** apart.",
+      "A wave reflected at a rigid end gives a node there (the sine form); at a free end an antinode."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "6.6 Properties of stationary waves",
+   "goal": "and how they differ from progressive waves",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.6 Properties of stationary waves",
+     "items": [
+      "The pattern does not move; there is **no flow of energy** past any point. Energy stays trapped between nodes.",
+      "Amplitude is zero at nodes and largest at antinodes; it changes from point to point.",
+      "All particles between two neighbouring nodes move **in phase**; particles in the next loop move in opposite phase (phase difference π).",
+      "Twice in each period all particles pass through the mean position together and the string looks straight.",
+      "At a node the strain (pressure change in sound) is largest; at an antinode it is zero.",
+      "Progressive wave: same amplitude everywhere, phase changes continuously, energy is carried. Stationary wave: amplitude changes, phase same within a loop, no energy carried."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "6.7 Free and forced vibrations; resonance",
+   "goal": "natural frequency",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.7 Free and forced vibrations; resonance",
+     "items": [
+      "**Free vibrations**: a body struck and left alone vibrates at its own natural frequency (a tuning fork, a plucked string).",
+      "**Forced vibrations**: a periodic force makes the body vibrate at the frequency of the force (the stem of a fork pressed on a table makes the table top vibrate and the sound becomes louder).",
+      "**Resonance**: when the driving frequency equals the natural frequency the amplitude becomes very large.",
+      "Uses: resonance tube to find the speed of sound, sonometer rider, tuning of radios.",
+      "Danger: a bridge can be damaged when marching soldiers keep step, so they break step."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "6.7 Harmonics and overtones",
+   "goal": "naming the allowed frequencies",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.7 Harmonics and overtones",
+     "items": [
+      "The lowest allowed frequency is the **fundamental** (first harmonic) n.",
+      "Frequencies 2n, 3n, 4n… are the second, third, fourth **harmonics**.",
+      "Every allowed frequency above the fundamental is an **overtone**. First overtone = the next allowed frequency after n.",
+      "For a string or an open pipe all harmonics are allowed: first overtone = 2nd harmonic, pth overtone = (p + 1)th harmonic.",
+      "For a closed pipe only odd harmonics are allowed: first overtone = 3rd harmonic, pth overtone = (2p + 1)th harmonic.",
+      "Every overtone is a harmonic, but a harmonic need not be an overtone (the 2nd harmonic of a closed pipe does not exist)."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "6.8 End correction",
+   "goal": "e ≈ 0.3 d",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.8 End correction",
+     "items": [
+      "Air just outside an open end also vibrates, so the antinode forms a little beyond the end.",
+      "The extra length is the **end correction e ≈ 0.3d**, where d is the inner diameter (e ≈ 0.6r).",
+      "Closed pipe: effective length **L = l + e = l + 0.3d**.",
+      "Open pipe (two open ends): **L = l + 2e = l + 0.6d**.",
+      "Resonance tube: first and second resonance lengths l₁ and l₂ for the same fork.",
+      "Then l₂ − l₁ = λ/2, so **v = 2n(l₂ − l₁)**, free of e.",
+      "Also l₁ + e = λ/4 and l₂ + e = 3λ/4, so **e = (l₂ − 3l₁)/2**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "6.9 Closed pipe (one end closed)",
+   "goal": "odd harmonics only",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — closed and open pipes, fundamental mode",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"40\" y=\"40\" width=\"160\" height=\"40\" fill=\"none\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"38\" x2=\"40\" y2=\"82\" stroke=\"#222\" stroke-width=\"6\"/>\n<path d=\"M40 60 C90 50 150 42 200 42\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M40 60 C90 70 150 78 200 78\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<text x=\"30\" y=\"100\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">N (closed end)</text><text x=\"180\" y=\"100\" fill=\"#1e7d32\" font-size=\"11\">A (open end)</text>\n<text x=\"212\" y=\"54\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Closed pipe: L = λ/4</text><text x=\"212\" y=\"72\" fill=\"#222\" font-size=\"11\">n = v/4L, odd harmonics only</text>\n<rect x=\"40\" y=\"130\" width=\"160\" height=\"40\" fill=\"none\" stroke=\"#555\" stroke-width=\"2\"/>\n<path d=\"M40 132 C70 132 100 140 120 150 C140 160 170 168 200 168\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M40 168 C70 168 100 160 120 150 C140 140 170 132 200 132\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<text x=\"30\" y=\"190\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">A</text><text x=\"114\" y=\"190\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">N</text><text x=\"196\" y=\"190\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">A</text>\n<text x=\"212\" y=\"144\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Open pipe: L = λ/2</text><text x=\"212\" y=\"162\" fill=\"#222\" font-size=\"11\">n = v/2L, all harmonics</text>\n<text x=\"40\" y=\"210\" fill=\"#555\" font-size=\"11\">Curves show air displacement (fundamental mode)</text></svg>",
+       "say": "In a pipe closed at one end, the closed end is a node and the open end an antinode, so the length is a quarter wavelength. In an open pipe both ends are antinodes and the length is half a wavelength."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "6.9 Closed pipe (one end closed)",
+     "items": [
+      "Closed end = displacement **node**, open end = **antinode**.",
+      "Fundamental: L = λ/4 → **n = v / 4L**.",
+      "Next modes: L = 3λ/4 → n₁ = 3v/4L = 3n; L = 5λ/4 → n₂ = 5n.",
+      "In general the pth overtone is **(2p + 1) n**; only **odd harmonics** are present, so the sound of a closed pipe is less rich.",
+      "With end correction: n = v / 4(l + 0.3d).",
+      "A closed pipe vibrating with 3 nodes (counting the closed end) holds 5λ/4, so it gives the **5th harmonic**, 5 times the fundamental.",
+      "Overtones 640, 896 and 1152 Hz differ by 256 Hz = 2n → fundamental **128 Hz** (640 = 5 × 128)."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "6.9 Open pipe (both ends open)",
+   "goal": "all harmonics",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.9 Open pipe (both ends open)",
+     "items": [
+      "Both ends are **antinodes**; the simplest mode has one node in the middle.",
+      "Fundamental: L = λ/2 → **n = v / 2L**, twice that of a closed pipe of the same length.",
+      "Next modes: L = λ, 3λ/2… → 2n, 3n…: **all harmonics** are present, so the sound is richer.",
+      "pth overtone = **(p + 1) n**. With end correction: n = v / 2(l + 0.6d).",
+      "Own check: an open pipe of 25 cm with v = 330 m/s gives 660, 1320 and 1980 Hz.",
+      "An open pipe sounding 300 Hz as fundamental with v = 340 m/s has L = 340/600 ≈ **0.567 m**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Pipe examples",
+   "goal": "closed vs open, same length",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Pipe examples",
+     "items": [
+      "Pipe of 17 cm, v = 340 m/s. Closed: n = 340 / 0.68 = **500 Hz**; its 5th overtone is the 11th harmonic = **5500 Hz**.",
+      "Same pipe open: n = 340 / 0.34 = **1000 Hz**; its 5th overtone is the 6th harmonic = **6000 Hz**.",
+      "Closed pipe frequencies (n, 3n, 5n…) and open pipe frequencies of the same length (2n, 4n, 6n…) never match: they have **no common mode**.",
+      "Open pipe with fundamental 600 Hz (v = 330 m/s): L = 330/1200 = **27.5 cm**.",
+      "A closed pipe whose first overtone equals the first overtone of this open pipe (1200 Hz): 3v/4L = 1200 → L = **20.625 cm**.",
+      "Two open pipes of 50 cm and 51 cm give 7 beats per second: v/1.00 − v/1.02 = 7 → **v ≈ 357 m/s**."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "6.10 Vibrating string",
+   "goal": "n = (1/2l)√(T/m)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.10 Vibrating string",
+     "items": [
+      "A string fixed at both ends has **nodes at both ends**. Speed of the transverse wave **v = √(T/m)** (T = tension, m = mass per unit length).",
+      "Fundamental: one loop, l = λ/2 → **n = (1/2l) √(T/m)**.",
+      "With p loops: l = pλ/2 → **n(p) = (p/2l) √(T/m) = p n**. All harmonics are possible.",
+      "Plucking at the middle gives an antinode there, so mainly odd harmonics are excited; plucking at a quarter length brings in others.",
+      "Own example: a string vibrating in 6 loops at 420 Hz with T = 360 N and m = 4 × 10⁻³ kg/m.",
+      "v = √(360 / 0.004) = 300 m/s, so l = 6 × 300 / (2 × 420) ≈ **2.14 m**.",
+      "String 0.5 m long, 5 kg hung (T = 49 N), fundamental 100 Hz: m = T / (4l²n²) = 49 / 10,000 = **4.9 × 10⁻³ kg/m**."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "6.11 Laws of a vibrating string",
+   "goal": "length, tension, mass",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.11 Laws of a vibrating string",
+     "items": [
+      "**Law of length**: n ∝ 1/l when T and m are fixed (nl = constant).",
+      "**Law of tension**: n ∝ √T when l and m are fixed.",
+      "**Law of linear density**: n ∝ 1/√m when l and T are fixed.",
+      "With m = πr²ρ: **n ∝ 1/(r√ρ)** — thicker or denser wires give lower notes.",
+      "Tension raised by 25 %: n becomes √1.25 ≈ **1.12 times**.",
+      "Guitar string of 80 cm gives 112 Hz. To play 160 Hz press it so that the vibrating length is 80 × 112 / 160 = **56 cm**.",
+      "Two wires of the same material and thickness with loads 1.5 kg and 6 kg give the same note.",
+      "l ∝ √T, so a 60 cm length with 1.5 kg matches **1.2 m** with 6 kg."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "6.11 Sonometer",
+   "goal": "verifying the laws",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.11 Sonometer",
+     "items": [
+      "A hollow wooden box with a wire stretched over two movable bridges; one end fixed, the other passes over a pulley and carries a weight (tension).",
+      "The box vibrates with the wire (forced vibrations) and makes the sound loud.",
+      "A vibrating fork is pressed on the box and the bridge distance is changed until a small **paper rider** on the middle of the wire flies off: **resonance**.",
+      "Law of length: repeat with forks of different n; **n × l stays constant** and the graph of n against 1/l is a straight line through the origin.",
+      "Law of tension: change the load and find l each time; **√T / l is constant**.",
+      "Law of linear density: use wires of different m at the same tension; **l √m is constant**.",
+      "Own check: a wire at 40 N gives 384 Hz. Reducing tension by 1.24 N gives 384 √(38.76/40) ≈ 378 Hz.",
+      "Sounded together they give about 6 beats per second, i.e. **12 beats in 2 s**."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "6.12 Beats",
+   "goal": "N = n₁ − n₂",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — beats from two close frequencies",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"30\" y1=\"85\" x2=\"372\" y2=\"85\" stroke=\"#bbb\" stroke-width=\"2\"/><path d=\"M30 85.0 L31 65.7 L32 48.9 L33 36.4 L34 29.9 L35 30.2 L36 37.1 L37 49.9 L38 66.9 L39 86.0 L40 104.9 L41 121.2 L42 133.0 L43 138.8 L44 138.0 L45 130.8 L46 118.1 L47 101.5 L48 83.0 L49 65.1 L50 49.8 L51 39.0 L52 34.0 L53 35.2 L54 42.5 L55 54.8 L56 70.5 L57 87.7 L58 104.2 L59 118.1 L60 127.6 L61 131.8 L62 130.2 L63 123.1 L64 111.6 L65 97.2 L66 81.7 L67 67.1 L68 55.1 L69 47.0 L70 43.8 L71 45.7 L72 52.2 L73 62.5 L74 75.2 L75 88.5 L76 100.9 L77 110.8 L78 117.2 L79 119.5 L80 117.5 L81 111.6 L82 102.9 L83 92.4 L84 81.6 L85 71.9 L86 64.2 L87 59.6 L88 58.2 L89 60.2 L90 65.1 L91 72.0 L92 79.9 L93 87.9 L94 94.8 L95 99.9 L96 102.8 L97 103.3 L98 101.5 L99 97.8 L100 93.1 L101 87.9 L102 83.0 L103 79.1 L104 76.5 L105 75.4 L106 75.7 L107 77.2 L108 79.4 L109 81.8 L110 84.1 L111 85.7 L112 86.5 L113 86.6 L114 86.0 L115 85.0 L116 84.0 L117 83.4 L118 83.5 L119 84.3 L120 85.9 L121 88.2 L122 90.6 L123 92.8 L124 94.3 L125 94.6 L126 93.5 L127 90.9 L128 87.0 L129 82.1 L130 76.9 L131 72.2 L132 68.5 L133 66.7 L134 67.2 L135 70.1 L136 75.2 L137 82.1 L138 90.1 L139 98.0 L140 104.9 L141 109.8 L142 111.8 L143 110.4 L144 105.8 L145 98.1 L146 88.4 L147 77.6 L148 67.1 L149 58.4 L150 52.5 L151 50.5 L152 52.8 L153 59.2 L154 69.1 L155 81.5 L156 94.8 L157 107.5 L158 117.8 L159 124.3 L160 126.2 L161 123.0 L162 114.9 L163 102.9 L164 88.3 L165 72.8 L166 58.4 L167 46.9 L168 39.8 L169 38.2 L170 42.4 L171 51.9 L172 65.8 L173 82.3 L174 99.5 L175 115.2 L176 127.5 L177 134.8 L178 136.0 L179 131.0 L180 120.2 L181 104.9 L182 87.0 L183 68.5 L184 51.9 L185 39.2 L186 32.0 L187 31.2 L188 37.0 L189 48.8 L190 65.1 L191 84.0 L192 103.1 L193 120.1 L194 132.9 L195 139.8 L196 140.1 L197 133.6 L198 121.1 L199 104.3 L200 85.0 L201 65.7 L202 48.9 L203 36.4 L204 29.9 L205 30.2 L206 37.1 L207 49.9 L208 66.9 L209 86.0 L210 104.9 L211 121.2 L212 133.0 L213 138.8 L214 138.0 L215 130.8 L216 118.1 L217 101.5 L218 83.0 L219 65.1 L220 49.8 L221 39.0 L222 34.0 L223 35.2 L224 42.5 L225 54.8 L226 70.5 L227 87.7 L228 104.2 L229 118.1 L230 127.6 L231 131.8 L232 130.2 L233 123.1 L234 111.6 L235 97.2 L236 81.7 L237 67.1 L238 55.1 L239 47.0 L240 43.8 L241 45.7 L242 52.2 L243 62.5 L244 75.2 L245 88.5 L246 100.9 L247 110.8 L248 117.2 L249 119.5 L250 117.5 L251 111.6 L252 102.9 L253 92.4 L254 81.6 L255 71.9 L256 64.2 L257 59.6 L258 58.2 L259 60.2 L260 65.1 L261 72.0 L262 79.9 L263 87.9 L264 94.8 L265 99.9 L266 102.8 L267 103.3 L268 101.5 L269 97.8 L270 93.1 L271 87.9 L272 83.0 L273 79.1 L274 76.5 L275 75.4 L276 75.7 L277 77.2 L278 79.4 L279 81.8 L280 84.1 L281 85.7 L282 86.5 L283 86.6 L284 86.0 L285 85.0 L286 84.0 L287 83.4 L288 83.5 L289 84.3 L290 85.9 L291 88.2 L292 90.6 L293 92.8 L294 94.3 L295 94.6 L296 93.5 L297 90.9 L298 87.0 L299 82.1 L300 76.9 L301 72.2 L302 68.5 L303 66.7 L304 67.2 L305 70.1 L306 75.2 L307 82.1 L308 90.1 L309 98.0 L310 104.9 L311 109.8 L312 111.8 L313 110.4 L314 105.8 L315 98.1 L316 88.4 L317 77.6 L318 67.1 L319 58.4 L320 52.5 L321 50.5 L322 52.8 L323 59.2 L324 69.1 L325 81.5 L326 94.8 L327 107.5 L328 117.8 L329 124.3 L330 126.2 L331 123.0 L332 114.9 L333 102.9 L334 88.3 L335 72.8 L336 58.4 L337 46.9 L338 39.8 L339 38.2 L340 42.4 L341 51.9 L342 65.8 L343 82.3 L344 99.5 L345 115.2 L346 127.5 L347 134.8 L348 136.0 L349 131.0 L350 120.2 L351 104.9 L352 87.0 L353 68.5 L354 51.9 L355 39.2 L356 32.0 L357 31.2 L358 37.0 L359 48.8 L360 65.1 L361 84.0 L362 103.1 L363 120.1 L364 132.9 L365 139.8 L366 140.1 L367 133.6 L368 121.1 L369 104.3 L370 85.0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"1.2\"/><path d=\"M30 29.0 L31 29.0 L32 29.0 L33 29.1 L34 29.2 L35 29.2 L36 29.3 L37 29.5 L38 29.6 L39 29.8 L40 30.0 L41 30.2 L42 30.4 L43 30.6 L44 30.9 L45 31.1 L46 31.4 L47 31.7 L48 32.1 L49 32.4 L50 32.8 L51 33.2 L52 33.6 L53 34.0 L54 34.4 L55 34.9 L56 35.3 L57 35.8 L58 36.3 L59 36.9 L60 37.4 L61 37.9 L62 38.5 L63 39.1 L64 39.7 L65 40.3 L66 40.9 L67 41.6 L68 42.2 L69 42.9 L70 43.6 L71 44.3 L72 45.0 L73 45.8 L74 46.5 L75 47.3 L76 48.0 L77 48.8 L78 49.6 L79 50.4 L80 51.3 L81 52.1 L82 52.9 L83 53.8 L84 54.6 L85 55.5 L86 56.4 L87 57.3 L88 58.2 L89 59.1 L90 60.0 L91 61.0 L92 61.9 L93 62.9 L94 63.8 L95 64.8 L96 65.7 L97 66.7 L98 67.7 L99 68.7 L100 69.7 L101 70.7 L102 71.7 L103 72.7 L104 73.7 L105 74.7 L106 75.7 L107 76.8 L108 77.8 L109 78.8 L110 79.8 L111 80.9 L112 81.9 L113 82.9 L114 84.0 L115 85.0 L116 84.0 L117 82.9 L118 81.9 L119 80.9 L120 79.8 L121 78.8 L122 77.8 L123 76.8 L124 75.7 L125 74.7 L126 73.7 L127 72.7 L128 71.7 L129 70.7 L130 69.7 L131 68.7 L132 67.7 L133 66.7 L134 65.7 L135 64.8 L136 63.8 L137 62.9 L138 61.9 L139 61.0 L140 60.0 L141 59.1 L142 58.2 L143 57.3 L144 56.4 L145 55.5 L146 54.6 L147 53.8 L148 52.9 L149 52.1 L150 51.3 L151 50.4 L152 49.6 L153 48.8 L154 48.0 L155 47.3 L156 46.5 L157 45.8 L158 45.0 L159 44.3 L160 43.6 L161 42.9 L162 42.2 L163 41.6 L164 40.9 L165 40.3 L166 39.7 L167 39.1 L168 38.5 L169 37.9 L170 37.4 L171 36.9 L172 36.3 L173 35.8 L174 35.3 L175 34.9 L176 34.4 L177 34.0 L178 33.6 L179 33.2 L180 32.8 L181 32.4 L182 32.1 L183 31.7 L184 31.4 L185 31.1 L186 30.9 L187 30.6 L188 30.4 L189 30.2 L190 30.0 L191 29.8 L192 29.6 L193 29.5 L194 29.3 L195 29.2 L196 29.2 L197 29.1 L198 29.0 L199 29.0 L200 29.0 L201 29.0 L202 29.0 L203 29.1 L204 29.2 L205 29.2 L206 29.3 L207 29.5 L208 29.6 L209 29.8 L210 30.0 L211 30.2 L212 30.4 L213 30.6 L214 30.9 L215 31.1 L216 31.4 L217 31.7 L218 32.1 L219 32.4 L220 32.8 L221 33.2 L222 33.6 L223 34.0 L224 34.4 L225 34.9 L226 35.3 L227 35.8 L228 36.3 L229 36.9 L230 37.4 L231 37.9 L232 38.5 L233 39.1 L234 39.7 L235 40.3 L236 40.9 L237 41.6 L238 42.2 L239 42.9 L240 43.6 L241 44.3 L242 45.0 L243 45.8 L244 46.5 L245 47.3 L246 48.0 L247 48.8 L248 49.6 L249 50.4 L250 51.3 L251 52.1 L252 52.9 L253 53.8 L254 54.6 L255 55.5 L256 56.4 L257 57.3 L258 58.2 L259 59.1 L260 60.0 L261 61.0 L262 61.9 L263 62.9 L264 63.8 L265 64.8 L266 65.7 L267 66.7 L268 67.7 L269 68.7 L270 69.7 L271 70.7 L272 71.7 L273 72.7 L274 73.7 L275 74.7 L276 75.7 L277 76.8 L278 77.8 L279 78.8 L280 79.8 L281 80.9 L282 81.9 L283 82.9 L284 84.0 L285 85.0 L286 84.0 L287 82.9 L288 81.9 L289 80.9 L290 79.8 L291 78.8 L292 77.8 L293 76.8 L294 75.7 L295 74.7 L296 73.7 L297 72.7 L298 71.7 L299 70.7 L300 69.7 L301 68.7 L302 67.7 L303 66.7 L304 65.7 L305 64.8 L306 63.8 L307 62.9 L308 61.9 L309 61.0 L310 60.0 L311 59.1 L312 58.2 L313 57.3 L314 56.4 L315 55.5 L316 54.6 L317 53.8 L318 52.9 L319 52.1 L320 51.3 L321 50.4 L322 49.6 L323 48.8 L324 48.0 L325 47.3 L326 46.5 L327 45.8 L328 45.0 L329 44.3 L330 43.6 L331 42.9 L332 42.2 L333 41.6 L334 40.9 L335 40.3 L336 39.7 L337 39.1 L338 38.5 L339 37.9 L340 37.4 L341 36.9 L342 36.3 L343 35.8 L344 35.3 L345 34.9 L346 34.4 L347 34.0 L348 33.6 L349 33.2 L350 32.8 L351 32.4 L352 32.1 L353 31.7 L354 31.4 L355 31.1 L356 30.9 L357 30.6 L358 30.4 L359 30.2 L360 30.0 L361 29.8 L362 29.6 L363 29.5 L364 29.3 L365 29.2 L366 29.2 L367 29.1 L368 29.0 L369 29.0 L370 29.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><path d=\"M30 141.0 L31 141.0 L32 141.0 L33 140.9 L34 140.8 L35 140.8 L36 140.7 L37 140.5 L38 140.4 L39 140.2 L40 140.0 L41 139.8 L42 139.6 L43 139.4 L44 139.1 L45 138.9 L46 138.6 L47 138.3 L48 137.9 L49 137.6 L50 137.2 L51 136.8 L52 136.4 L53 136.0 L54 135.6 L55 135.1 L56 134.7 L57 134.2 L58 133.7 L59 133.1 L60 132.6 L61 132.1 L62 131.5 L63 130.9 L64 130.3 L65 129.7 L66 129.1 L67 128.4 L68 127.8 L69 127.1 L70 126.4 L71 125.7 L72 125.0 L73 124.2 L74 123.5 L75 122.7 L76 122.0 L77 121.2 L78 120.4 L79 119.6 L80 118.7 L81 117.9 L82 117.1 L83 116.2 L84 115.4 L85 114.5 L86 113.6 L87 112.7 L88 111.8 L89 110.9 L90 110.0 L91 109.0 L92 108.1 L93 107.1 L94 106.2 L95 105.2 L96 104.3 L97 103.3 L98 102.3 L99 101.3 L100 100.3 L101 99.3 L102 98.3 L103 97.3 L104 96.3 L105 95.3 L106 94.3 L107 93.2 L108 92.2 L109 91.2 L110 90.2 L111 89.1 L112 88.1 L113 87.1 L114 86.0 L115 85.0 L116 86.0 L117 87.1 L118 88.1 L119 89.1 L120 90.2 L121 91.2 L122 92.2 L123 93.2 L124 94.3 L125 95.3 L126 96.3 L127 97.3 L128 98.3 L129 99.3 L130 100.3 L131 101.3 L132 102.3 L133 103.3 L134 104.3 L135 105.2 L136 106.2 L137 107.1 L138 108.1 L139 109.0 L140 110.0 L141 110.9 L142 111.8 L143 112.7 L144 113.6 L145 114.5 L146 115.4 L147 116.2 L148 117.1 L149 117.9 L150 118.7 L151 119.6 L152 120.4 L153 121.2 L154 122.0 L155 122.7 L156 123.5 L157 124.2 L158 125.0 L159 125.7 L160 126.4 L161 127.1 L162 127.8 L163 128.4 L164 129.1 L165 129.7 L166 130.3 L167 130.9 L168 131.5 L169 132.1 L170 132.6 L171 133.1 L172 133.7 L173 134.2 L174 134.7 L175 135.1 L176 135.6 L177 136.0 L178 136.4 L179 136.8 L180 137.2 L181 137.6 L182 137.9 L183 138.3 L184 138.6 L185 138.9 L186 139.1 L187 139.4 L188 139.6 L189 139.8 L190 140.0 L191 140.2 L192 140.4 L193 140.5 L194 140.7 L195 140.8 L196 140.8 L197 140.9 L198 141.0 L199 141.0 L200 141.0 L201 141.0 L202 141.0 L203 140.9 L204 140.8 L205 140.8 L206 140.7 L207 140.5 L208 140.4 L209 140.2 L210 140.0 L211 139.8 L212 139.6 L213 139.4 L214 139.1 L215 138.9 L216 138.6 L217 138.3 L218 137.9 L219 137.6 L220 137.2 L221 136.8 L222 136.4 L223 136.0 L224 135.6 L225 135.1 L226 134.7 L227 134.2 L228 133.7 L229 133.1 L230 132.6 L231 132.1 L232 131.5 L233 130.9 L234 130.3 L235 129.7 L236 129.1 L237 128.4 L238 127.8 L239 127.1 L240 126.4 L241 125.7 L242 125.0 L243 124.2 L244 123.5 L245 122.7 L246 122.0 L247 121.2 L248 120.4 L249 119.6 L250 118.7 L251 117.9 L252 117.1 L253 116.2 L254 115.4 L255 114.5 L256 113.6 L257 112.7 L258 111.8 L259 110.9 L260 110.0 L261 109.0 L262 108.1 L263 107.1 L264 106.2 L265 105.2 L266 104.3 L267 103.3 L268 102.3 L269 101.3 L270 100.3 L271 99.3 L272 98.3 L273 97.3 L274 96.3 L275 95.3 L276 94.3 L277 93.2 L278 92.2 L279 91.2 L280 90.2 L281 89.1 L282 88.1 L283 87.1 L284 86.0 L285 85.0 L286 86.0 L287 87.1 L288 88.1 L289 89.1 L290 90.2 L291 91.2 L292 92.2 L293 93.2 L294 94.3 L295 95.3 L296 96.3 L297 97.3 L298 98.3 L299 99.3 L300 100.3 L301 101.3 L302 102.3 L303 103.3 L304 104.3 L305 105.2 L306 106.2 L307 107.1 L308 108.1 L309 109.0 L310 110.0 L311 110.9 L312 111.8 L313 112.7 L314 113.6 L315 114.5 L316 115.4 L317 116.2 L318 117.1 L319 117.9 L320 118.7 L321 119.6 L322 120.4 L323 121.2 L324 122.0 L325 122.7 L326 123.5 L327 124.2 L328 125.0 L329 125.7 L330 126.4 L331 127.1 L332 127.8 L333 128.4 L334 129.1 L335 129.7 L336 130.3 L337 130.9 L338 131.5 L339 132.1 L340 132.6 L341 133.1 L342 133.7 L343 134.2 L344 134.7 L345 135.1 L346 135.6 L347 136.0 L348 136.4 L349 136.8 L350 137.2 L351 137.6 L352 137.9 L353 138.3 L354 138.6 L355 138.9 L356 139.1 L357 139.4 L358 139.6 L359 139.8 L360 140.0 L361 140.2 L362 140.4 L363 140.5 L364 140.7 L365 140.8 L366 140.8 L367 140.9 L368 141.0 L369 141.0 L370 141.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/>\n<text x=\"34\" y=\"20\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">loud (waxing)</text><text x=\"100\" y=\"168\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">silence (waning)</text>\n<line x1=\"30\" y1=\"180\" x2=\"200\" y2=\"180\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"200\" y1=\"180\" x2=\"30\" y2=\"180\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"70\" y=\"196\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">one beat: T = 1/(n₁ − n₂)</text>\n<text x=\"250\" y=\"196\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">beats per second = n₁ − n₂</text></svg>",
+       "say": "Two waves of slightly different frequencies add up. The loudness rises and falls. The dashed red line is the envelope. The number of loud sounds per second equals the difference of the two frequencies."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "6.12 Beats",
+     "items": [
+      "Two sounds of frequencies n₁ and n₂, slightly different, reach the ear together.",
+      "y = 2a cos 2π((n₁ − n₂)/2)t × sin 2π((n₁ + n₂)/2)t: a note of the **average frequency** whose amplitude rises and falls.",
+      "The amplitude is maximum (waxing) and minimum (waning) **n₁ − n₂ times per second**: **beat frequency N = n₁ − n₂**.",
+      "Period of one beat = 1/(n₁ − n₂).",
+      "Beats are heard clearly only when the difference is small (up to about 6–7 per second); above that the ear hears a rough tone.",
+      "Own example: wavelengths 1.00 m and 1.01 m in air (v = 340 m/s) give 340 − 336.6 ≈ **3.4 beats per second**."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "6.12 Finding an unknown frequency by beats",
+   "goal": "loading and filing",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.12 Finding an unknown frequency by beats",
+     "items": [
+      "Fork A (known, 256 Hz) gives 4 beats per second with fork B → B is 252 Hz or 260 Hz.",
+      "**Loading** a prong with wax **lowers** its frequency; **filing** a prong **raises** it.",
+      "If B is loaded and the beats **increase**, B was already below A → **252 Hz**.",
+      "If B is loaded and the beats **decrease**, B was above A → **260 Hz**.",
+      "Chain of forks: 8 forks in increasing order, each giving 4 beats with the next, the last double the first.",
+      "n + 7 × 4 = 2n → **n = 28 Hz**, last **56 Hz**.",
+      "Applications of beats: tuning instruments to a standard fork, Doppler radar for vehicle speed, SONAR, ultrasonography of blood flow, finding an unknown frequency."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "6.13 Loudness and intensity",
+   "goal": "decibels",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.13 Loudness and intensity",
+     "items": [
+      "**Intensity** I: energy crossing unit area per second (W/m²); I ∝ amplitude² and ∝ frequency².",
+      "Loudness is how strong the sound feels; it depends on intensity and on the ear (different for different people and frequencies).",
+      "**β = 10 log₁₀ (I/I₀) dB**, with I₀ = 10⁻¹² W/m².",
+      "Typical levels: whisper about 10–20 dB, normal talk about 60 dB, heavy traffic 80–90 dB, pain about 120 dB.",
+      "Own examples: I = 10⁻⁶ W/m² → 60 dB. Ten times the intensity adds **10 dB**; double the intensity adds about **3 dB**.",
+      "The **phon** is a unit of loudness level as heard by the ear (equal to dB at 1000 Hz)."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "6.13 Pitch and quality",
+   "goal": "frequency and wave shape",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.13 Pitch and quality",
+     "items": [
+      "**Pitch**: shrillness of a note, set by its **frequency**. A woman’s or child’s voice usually has a higher pitch than a man’s.",
+      "**Quality (timbre)**: lets us tell a violin from a flute playing the same note. It depends on the **number and relative intensity of overtones** (the wave shape).",
+      "A tuning fork gives an almost pure note (fundamental only); instruments give a fundamental with many overtones.",
+      "Pitch is not loudness: a loud low note and a soft high note are both possible."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "6.13 Musical scale",
+   "goal": "ratios of notes",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.13 Musical scale",
+     "items": [
+      "A note and its octave are in the ratio 1 : 2.",
+      "The Indian scale sa, re, ga, ma, pa, dha, ni, sa′ with sa = 240 Hz: **240, 270, 300, 320, 360, 400, 450, 480 Hz**.",
+      "Ratios to sa: 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2.",
+      "Notes that sound pleasant together (concord) have simple ratios like 3 : 2 or 4 : 3."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "6.14 Musical instruments",
+   "goal": "stringed, wind, percussion",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.14 Musical instruments",
+     "items": [
+      "**Stringed**: sound from a vibrating string, made loud by a hollow box. Plucked: sitar, guitar, veena. Bowed: violin, sarangi. Struck: piano, santoor.",
+      "**Wind**: an air column vibrates. Free reed (harmonium), edge tone (flute, bansuri, whistle), reed (shehnai, clarinet), lip-vibrated (trumpet).",
+      "Changing the vibrating air length (holes, valves) changes the note.",
+      "**Percussion**: a stretched membrane or a solid is struck — tabla, mridangam, drum, dholak.",
+      "Indian scientist **C. V. Raman** studied the physics of Indian drums such as the tabla and mridangam and their harmonic overtones."
+     ]
+    }
+   ],
+   "n": 24
   },
   {
    "t": "step",
@@ -146,39 +621,64 @@
      ],
      "rows": [
       [
-       "Wave speed",
-       "v = nλ",
-       "m/s"
+       "Progressive wave",
+       "y = A sin (ωt − kx), k = 2π/λ",
+       "v = ω/k = nλ"
+      ],
+      [
+       "Phase difference",
+       "Δφ = (2π/λ) Δx",
+       ""
+      ],
+      [
+       "Resultant amplitude",
+       "R² = A₁² + A₂² + 2A₁A₂ cos φ",
+       ""
+      ],
+      [
+       "Intensity ratio",
+       "I(max)/I(min) = (A₁ + A₂)²/(A₁ − A₂)²",
+       ""
+      ],
+      [
+       "Stationary wave",
+       "y = 2a cos (2πx/λ) sin (2πnt)",
+       "node to node λ/2, node to antinode λ/4"
       ],
       [
        "Closed pipe",
-       "n = (2p − 1) v / 4L",
-       "Hz"
+       "n = v/4L, overtones (2p + 1)n",
+       "L = l + 0.3d"
       ],
       [
        "Open pipe",
-       "n = p v / 2L",
-       "Hz"
+       "n = v/2L, overtones (p + 1)n",
+       "L = l + 0.6d"
+      ],
+      [
+       "Resonance tube",
+       "v = 2n(l₂ − l₁), e = (l₂ − 3l₁)/2",
+       ""
       ],
       [
        "String",
-       "n = (p/2L)√(T/m)",
-       "Hz"
+       "n = (1/2l) √(T/m), n(p) = pn",
+       "n ∝ 1/(r√ρ)"
       ],
       [
        "Beats",
-       "beats/s = n₁ − n₂",
-       "Hz"
+       "N = n₁ − n₂",
+       "audible up to about 6–7 per second"
       ],
       [
-       "End correction",
-       "e = 0.3 d",
-       "m"
+       "Loudness",
+       "β = 10 log (I/I₀) dB, I₀ = 10⁻¹² W/m²",
+       ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 25
   },
   {
    "t": "step",
@@ -196,29 +696,59 @@
      ],
      "rows": [
       [
-       "Fundamental of a pipe",
-       "open / closed, length, speed of sound",
-       "v/2L or v/4L"
+       "Read a wave equation",
+       "A, n, λ, v",
+       "compare with A sin 2π(nt − x/λ)"
       ],
       [
-       "Which harmonics are present",
-       "closed pipe, odd",
-       "closed: odd only"
+       "Interference intensities",
+       "amplitude ratio",
+       "square for intensity"
       ],
       [
-       "Unknown frequency from beats",
-       "fork loaded / filed, beats change",
-       "n = n₀ ± beats, then test with loading"
+       "Node / antinode distance",
+       "λ or equation",
+       "λ/2 and λ/4"
+      ],
+      [
+       "Closed vs open pipe",
+       "L, v, overtone number",
+       "v/4L odd; v/2L all"
+      ],
+      [
+       "End correction",
+       "d or two resonance lengths",
+       "e = 0.3d; v = 2n(l₂ − l₁)"
       ],
       [
        "String frequency",
-       "tension made 4 times",
-       "n ∝ √T"
+       "l, T, m or r and ρ",
+       "(p/2l) √(T/m)"
+      ],
+      [
+       "Laws of strings",
+       "change in l, T or m",
+       "ratios"
+      ],
+      [
+       "Beats",
+       "two frequencies or two pipes",
+       "N = n₁ − n₂"
+      ],
+      [
+       "Unknown fork",
+       "beats before and after loading",
+       "loading lowers n"
+      ],
+      [
+       "Decibels",
+       "intensity ratio",
+       "10 log ratio"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 26
   },
   {
    "t": "step",
@@ -235,21 +765,65 @@
      ],
      "rows": [
       [
-       "Closed pipe 0.25 m long, v = 340 m/s. Fundamental?",
-       "n = v/4L = 340/1 = 340 Hz."
+       "y = 0.02 sin 2π(62.5t − 25x) SI. n, λ and v?",
+       "n = **62.5 Hz**, λ = **4 cm**, v = **2.5 m/s**."
       ],
       [
-       "Open pipe of 0.5 m, v = 340 m/s. Second harmonic?",
-       "n₁ = 340/1 = 340 Hz → 680 Hz."
+       "Two waves of amplitudes 5 and 3 interfere. I(max) : I(min)?",
+       "(8)² : (2)² = **16 : 1**."
       ],
       [
-       "Forks of 256 Hz and 260 Hz. Beats?",
-       "4 per second."
+       "Stationary wave with λ = 0.75 m. Distance between nodes?",
+       "λ/2 = **0.375 m**."
+      ],
+      [
+       "Pipe of 17 cm, v = 340 m/s. Fundamental and 5th overtone when closed and when open?",
+       "Closed **500 Hz**, **5500 Hz**; open **1000 Hz**, **6000 Hz**."
+      ],
+      [
+       "Closed pipe overtones 640, 896, 1152 Hz. Fundamental?",
+       "2n = 256 → **128 Hz**."
+      ],
+      [
+       "Open pipes 50 cm and 51 cm give 7 beats per second. Speed of sound?",
+       "v(1 − 1/1.02) = 7 → **≈ 357 m/s**."
+      ],
+      [
+       "Nodes 3.75 cm apart in water (v = 1500 m/s). Frequency?",
+       "λ = 7.5 cm → n = **20 kHz**."
+      ],
+      [
+       "Open pipe of 600 Hz fundamental (v = 330 m/s). Closed pipe whose first overtone equals its first overtone?",
+       "Open L = **27.5 cm**; closed 3v/4L = 1200 → L = **20.625 cm**."
+      ],
+      [
+       "Tension raised by 25 %. New frequency?",
+       "√1.25 ≈ **1.12 times**."
+      ],
+      [
+       "String 6 loops, 420 Hz, T = 360 N, m = 4 × 10⁻³ kg/m. Length?",
+       "v = 300 m/s → l = 1800/840 ≈ **2.14 m**."
+      ],
+      [
+       "Wire 0.5 m, tension 49 N, fundamental 100 Hz. Linear density?",
+       "m = T/(4l²n²) = **4.9 × 10⁻³ kg/m**."
+      ],
+      [
+       "Sonometer: 384 Hz at 40 N; tension lowered by 1.24 N. Beats in 2 s?",
+       "n′ ≈ 378 Hz → 6 per second → **12 beats**."
+      ],
+      [
+       "8 forks, each 4 beats with the next, last double the first. First and last?",
+       "n + 28 = 2n → **28 Hz** and **56 Hz**."
+      ],
+      [
+       "Fork A 256 Hz, 4 beats with B; loading B increases the beats. B?",
+       "B was below A → **252 Hz**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 27
   },
   {
    "t": "step",
@@ -323,7 +897,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 28
   },
   {
    "t": "step",
@@ -333,17 +907,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Ratio of fundamentals of open and closed pipes of the same length? [2 : 1]",
-      "Distance between two nodes? [λ/2]",
-      "Tension made 4 times; string frequency? [doubles]",
-      "Third harmonic of a closed pipe of fundamental 200 Hz? [600 Hz]",
-      "A fork gives 4 beats with 256 Hz; loading it gives 6 beats. Its frequency? [260 Hz]"
+      "What does a progressive wave carry? [energy, not matter]",
+      "Phase change when a string wave reflects at a rigid end? [π]",
+      "Distance between a node and the next antinode? [λ/4]",
+      "Is energy carried by a stationary wave? [no]",
+      "Which harmonics in a closed pipe? [odd only]",
+      "Fundamental of an open pipe of length L? [v/2L]",
+      "End correction for an open pipe? [0.6d]",
+      "Effect of loading a fork? [frequency falls]",
+      "Frequency of a string in p loops? [p times fundamental]",
+      "n ∝ ? for a wire of radius r and density ρ [1/(r√ρ)]",
+      "Beat frequency of 256 and 260 Hz? [4 per second]",
+      "What decides the quality of a note? [overtones]"
      ]
     }
    ],
-   "n": 9
+   "n": 29
   },
   {
    "t": "step",
@@ -355,14 +936,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Closed pipe odd harmonics, v/4L; open pipe all, v/2L.",
-      "String n = (1/2L)√(T/m).",
-      "Beats = difference of frequencies.",
-      "Node–node λ/2, node–antinode λ/4."
+      "Progressive wave y = A sin(ωt − kx); v = ω/k = nλ.",
+      "Rigid end: phase change π; free end: none.",
+      "Superposition: displacements add; R² = A₁² + A₂² + 2A₁A₂ cos φ.",
+      "Stationary wave: nodes λ/2 apart, node–antinode λ/4, no energy flow.",
+      "Closed pipe: v/4L, odd harmonics, L = l + 0.3d.",
+      "Open pipe: v/2L, all harmonics, L = l + 0.6d.",
+      "String: n = (p/2l)√(T/m); n ∝ 1/l, √T, 1/√m.",
+      "Sonometer: resonance by paper rider; nl constant.",
+      "Beats N = n₁ − n₂; loading lowers, filing raises.",
+      "β = 10 log(I/I₀); pitch = frequency; quality = overtones."
      ]
     }
    ],
-   "n": 10
+   "n": 30
   },
   {
    "t": "step",
@@ -374,26 +961,39 @@
      "t": "trick",
      "items": [
       [
-       "Loading test",
-       "loading lowers n: if beats increase, the fork was below the other one."
+       "Overtone to harmonic",
+       "open pipe or string: pth overtone = (p + 1)th harmonic; closed pipe: (2p + 1)th."
       ],
       [
-       "Same length",
-       "open pipe fundamental = 2 × closed pipe fundamental."
+       "Same length pipes",
+       "open fundamental = 2 × closed fundamental."
+      ],
+      [
+       "Two-pipe beats",
+       "N = v/2l₁ − v/2l₂ (open) or v/4l₁ − v/4l₂ (closed); solve for v."
+      ],
+      [
+       "Amplitude from intensity",
+       "take the square root first, then the sum and difference."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 31
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Giving even harmonics to a closed pipe.",
-    "Forgetting the end correction when the diameter is given.",
-    "Thinking loading a fork raises its frequency."
+    "Calling the 2nd harmonic of a closed pipe the first overtone — it is the 3rd harmonic.",
+    "Forgetting the end correction is doubled for an open pipe.",
+    "Taking node-to-node distance as λ instead of λ/2.",
+    "Saying a stationary wave carries energy along.",
+    "Adding intensities when amplitudes should be added first.",
+    "Thinking loading a fork raises its frequency.",
+    "Writing n ∝ T instead of n ∝ √T.",
+    "Mixing up pitch (frequency) with loudness (intensity)."
    ]
   }
  ]

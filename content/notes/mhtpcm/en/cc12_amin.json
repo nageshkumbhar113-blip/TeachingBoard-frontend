@@ -2,9 +2,9 @@
  "id": "cc12_amin",
  "lesson": "Amines",
  "title": "Amines",
- "sub": "classification, preparation, basicity, tests, diazonium salts",
- "read_min": 20,
- "paper_q": "",
+ "sub": "classification and names, ammonolysis, reduction of nitro compounds, nitriles and amides, Gabriel synthesis, Hofmann bromamide degradation, boiling points, basic strength, Hofmann elimination, acylation, carbylamine test, nitrous acid, diazonium salts, Sandmeyer and Gattermann reactions, azo coupling, Hinsberg test, substitution in aniline",
+ "read_min": 65,
+ "paper_q": "about 2 questions in the paper; basic strength order, Hofmann bromamide reaction, carbylamine and Hinsberg tests and diazonium reactions are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,28 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Classification: 1°, 2°, 3° amines"
+       "h": "13.1–13.2 Classification and names"
       },
       {
-       "h": "Preparation: reduction of nitro compounds, Gabriel, Hofmann degradation"
+       "h": "13.3 Preparation"
       },
       {
-       "h": "Basic nature and its order"
+       "h": "13.4 Physical properties"
       },
       {
-       "h": "Carbylamine and Hinsberg tests"
+       "h": "13.5 Basicity"
       },
       {
-       "h": "Reaction with nitrous acid; diazonium salts"
+       "h": "13.6 Tests, alkylation, Hofmann elimination, acylation, nitrous acid"
       },
       {
-       "h": "Coupling reactions"
+       "h": "13.7 Diazonium salts"
+      },
+      {
+       "h": "13.8 Hinsberg test"
+      },
+      {
+       "h": "13.9 Substitution in aniline"
       }
      ]
     }
@@ -64,12 +70,15 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Gabriel phthalimide synthesis**: only primary amines.",
-      "**Hofmann degradation**: RCONH₂ + Br₂ + NaOH → RNH₂ (one C less).",
-      "**Carbylamine test**: 1° amine + CHCl₃ + alc. KOH → foul isocyanide.",
-      "**Hinsberg reagent**: benzenesulfonyl chloride; 2° gives an alkali-insoluble product, 3° does not react.",
-      "Aniline is a weaker base than alkylamines (lone pair in resonance with the ring).",
-      "**Diazotisation**: aniline + NaNO₂/HCl at 273–278 K → benzenediazonium chloride."
+      "**Amine**: ammonia with one or more H atoms replaced by alkyl or aryl groups.",
+      "**1°, 2°, 3° amine**: one, two or three carbon groups on **nitrogen**.",
+      "**Ammonolysis**: breaking of the C–X bond by ammonia.",
+      "**Quaternary ammonium salt**: R₄N⁺X⁻.",
+      "**Mendius reduction**: nitrile to 1° amine with sodium and ethanol.",
+      "**Diazotisation**: aromatic 1° amine with NaNO₂ + HCl at 273 to 278 K gives a diazonium salt.",
+      "**Azo coupling**: diazonium salt joins with phenol or aniline through –N=N–.",
+      "**Hinsberg's reagent**: benzenesulfonyl chloride, C₆H₅SO₂Cl.",
+      "**Zwitter ion**: one molecule with both a + and a − charge, such as sulfanilic acid."
      ]
     }
    ],
@@ -77,13 +86,306 @@
   },
   {
    "t": "step",
-   "title": "Hinsberg test in one table",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "13.1 Classification",
+   "goal": "count groups on nitrogen",
+   "min": 4,
    "blocks": [
     {
+     "t": "show",
+     "title": "Own drawing — three classes of amine",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"75\" y1=\"65\" x2=\"75\" y2=\"103\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"107.56\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"75\" y=\"112.56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#333\" font-size=\"13\">H</text><line x1=\"75\" y1=\"65\" x2=\"43\" y2=\"47\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"43\" cy=\"44.839999999999996\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"43\" y=\"49.839999999999996\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">R</text><line x1=\"75\" y1=\"65\" x2=\"107\" y2=\"47\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"107\" cy=\"44.839999999999996\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"107\" y=\"49.839999999999996\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#333\" font-size=\"13\">H</text><circle cx=\"75\" cy=\"65\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"75\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">N</text><circle cx=\"71\" cy=\"49\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"79\" cy=\"49\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"75\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">primary (1°)</text><text x=\"75\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">2 H atoms</text><line x1=\"215\" y1=\"65\" x2=\"215\" y2=\"103\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"107.56\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"215\" y=\"112.56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#333\" font-size=\"13\">H</text><line x1=\"215\" y1=\"65\" x2=\"183\" y2=\"47\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"183\" cy=\"44.839999999999996\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"183\" y=\"49.839999999999996\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">R</text><line x1=\"215\" y1=\"65\" x2=\"247\" y2=\"47\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"247\" cy=\"44.839999999999996\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"247\" y=\"49.839999999999996\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">R</text><circle cx=\"215\" cy=\"65\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"215\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">N</text><circle cx=\"211\" cy=\"49\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"219\" cy=\"49\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"215\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">secondary (2°)</text><text x=\"215\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">1 H atom</text><line x1=\"355\" y1=\"65\" x2=\"355\" y2=\"103\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"355\" cy=\"107.56\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"355\" y=\"112.56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">R</text><line x1=\"355\" y1=\"65\" x2=\"323\" y2=\"47\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"323\" cy=\"44.839999999999996\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"323\" y=\"49.839999999999996\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">R</text><line x1=\"355\" y1=\"65\" x2=\"387\" y2=\"47\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"387\" cy=\"44.839999999999996\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"387\" y=\"49.839999999999996\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">R</text><circle cx=\"355\" cy=\"65\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"355\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">N</text><circle cx=\"351\" cy=\"49\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"359\" cy=\"49\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"355\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">tertiary (3°)</text><text x=\"355\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">no H on nitrogen</text></svg>",
+       "say": "Count the carbon groups on nitrogen. The two red dots are its lone pair."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "13.1 Classification",
+     "items": [
+      "For alcohols and halides we look at the carbon atom; for amines at **nitrogen**. Isopropylamine is **1°**, but isopropyl alcohol is 2°.",
+      "**Simple**: same groups. **Mixed**: different groups.",
+      "Nitrogen is **sp³**; the shape is pyramidal."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "13.2 Names",
+   "goal": "alkanamine",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.2 Names",
+     "items": [
+      "The largest group on N is the parent. Other groups get **N-**."
+     ]
+    },
+    {
      "t": "table",
-     "title": "Benzenesulfonyl chloride",
+     "title": "Examples",
+     "head": [
+      "Formula",
+      "Common name",
+      "IUPAC name"
+     ],
+     "rows": [
+      [
+       "CH₃CH(NH₂)CH₃",
+       "isopropylamine",
+       "propan-2-amine"
+      ],
+      [
+       "C₂H₅NHCH₃",
+       "ethylmethylamine",
+       "N-methylethanamine"
+      ],
+      [
+       "(CH₃)₃N",
+       "trimethylamine",
+       "N,N-dimethylmethanamine"
+      ],
+      [
+       "C₆H₅NH₂",
+       "aniline",
+       "benzenamine"
+      ],
+      [
+       "C₆H₅CH₂NH₂",
+       "benzylamine",
+       "phenylmethanamine"
+      ],
+      [
+       "H₂N(CH₂)₆NH₂",
+       "hexamethylenediamine",
+       "hexane-1,6-diamine"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "13.3 Preparation",
+   "goal": "watch the carbon count",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own map — ways to 1° amines",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"165\" y=\"85\" width=\"100\" height=\"28\" fill=\"#fdebd0\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"103\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">R–NH₂</text><rect x=\"8\" y=\"10\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"63\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">R–X</text><line x1=\"118\" y1=\"30\" x2=\"176\" y2=\"83\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"125\" y=\"24\" fill=\"#222\" font-size=\"11\">excess NH₃</text><rect x=\"8\" y=\"85\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"63\" y=\"103\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">R–NO₂</text><line x1=\"118\" y1=\"99\" x2=\"163\" y2=\"99\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"63\" y=\"128\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">Sn/HCl</text><rect x=\"8\" y=\"155\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"63\" y=\"173\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">phthalimide + R–X</text><line x1=\"118\" y1=\"160\" x2=\"176\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"125\" y=\"190\" fill=\"#222\" font-size=\"11\">Gabriel: only 1°</text><rect x=\"312\" y=\"10\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"367\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">R′–C≡N</text><line x1=\"312\" y1=\"30\" x2=\"254\" y2=\"83\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"305\" y=\"24\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">Na/C₂H₅OH</text><text x=\"422\" y=\"54\" text-anchor=\"end\" fill=\"#1e8449\" font-size=\"10\">same number of C</text><rect x=\"312\" y=\"85\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"367\" y=\"103\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">R′–CONH₂</text><line x1=\"312\" y1=\"99\" x2=\"267\" y2=\"99\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"422\" y=\"128\" text-anchor=\"end\" fill=\"#1e8449\" font-size=\"10\">LiAlH₄: same number of C</text><rect x=\"312\" y=\"155\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"367\" y=\"173\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">R–CONH₂</text><line x1=\"312\" y1=\"160\" x2=\"254\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"422\" y=\"197\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Br₂/KOH: one C less</text></svg>",
+       "say": "All six ways end at a primary amine. Bromine with potash removes one carbon atom."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "13.3 Preparation",
+     "items": [
+      "**Ammonolysis**: use excess NH₃ at 373 K, or a mixture of 1°, 2°, 3° and quaternary salt forms. RI > RBr > RCl.",
+      "tert-Butyl bromide with NH₃ gives **isobutylene** instead (elimination).",
+      "**Nitro compound**: Sn/HCl, Fe/HCl, H₂/Ni or LiAlH₄. RNO₂ + 6[H] → RNH₂ + 2H₂O.",
+      "**Nitrile**: Na/C₂H₅OH (Mendius) or LiAlH₄. R–X → R–CN → RCH₂NH₂ adds one carbon."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Gabriel and Hofmann",
+   "goal": "two favourites",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Gabriel and Hofmann",
+     "items": [
+      "**Gabriel phthalimide synthesis**: phthalimide + alc. KOH → potassium salt; + R–X → N-alkyl phthalimide; + NaOH → **pure 1° amine**.",
+      "**Aromatic amines cannot be made** this way, because aryl halides do not undergo SN.",
+      "**Hofmann bromamide degradation**: RCONH₂ + Br₂ + 4KOH → **RNH₂** + 2KBr + K₂CO₃ + 2H₂O.",
+      "The C=O carbon is lost: acetamide → methylamine; benzamide → aniline."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "13.4 Physical properties",
+   "goal": "hydrogen bonds on N–H",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.4 Physical properties",
+     "items": [
+      "Isomeric amines: **1° > 2° > 3°** in boiling point. n-C₄H₉NH₂ 350.8 K, (C₂H₅)₂NH 329.3 K, C₂H₅N(CH₃)₂ 310.5 K.",
+      "**Alkane < amine < alcohol < carboxylic acid**, since N–H is less polar than O–H.",
+      "Lower amines are gases with a fishy smell and dissolve in water. Aniline is nearly insoluble and darkens in air."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "13.5 Basicity of aliphatic amines",
+   "goal": "pK(b) low, base strong",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own graph from the book table — pK(b) values",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"95\" y=\"40\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">(C₂H₅)₂NH</text><rect x=\"105\" y=\"28\" width=\"78\" height=\"15\" fill=\"#85c1e9\" stroke=\"none\" stroke-width=\"2\"/><text x=\"188\" y=\"40\" fill=\"#222\" font-size=\"11\">3.00</text><text x=\"95\" y=\"62\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">(C₂H₅)₃N</text><rect x=\"105\" y=\"50\" width=\"84.5\" height=\"15\" fill=\"#85c1e9\" stroke=\"none\" stroke-width=\"2\"/><text x=\"194.5\" y=\"62\" fill=\"#222\" font-size=\"11\">3.25</text><text x=\"95\" y=\"84\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">C₂H₅NH₂</text><rect x=\"105\" y=\"72\" width=\"85.54\" height=\"15\" fill=\"#85c1e9\" stroke=\"none\" stroke-width=\"2\"/><text x=\"195.54000000000002\" y=\"84\" fill=\"#222\" font-size=\"11\">3.29</text><text x=\"95\" y=\"106\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">CH₃NH₂</text><rect x=\"105\" y=\"94\" width=\"87.88\" height=\"15\" fill=\"#85c1e9\" stroke=\"none\" stroke-width=\"2\"/><text x=\"197.88\" y=\"106\" fill=\"#222\" font-size=\"11\">3.38</text><text x=\"95\" y=\"128\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">(CH₃)₃N</text><rect x=\"105\" y=\"116\" width=\"109.72\" height=\"15\" fill=\"#85c1e9\" stroke=\"none\" stroke-width=\"2\"/><text x=\"219.72\" y=\"128\" fill=\"#222\" font-size=\"11\">4.22</text><text x=\"95\" y=\"150\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">NH₃</text><rect x=\"105\" y=\"138\" width=\"123.5\" height=\"15\" fill=\"#f5b041\" stroke=\"none\" stroke-width=\"2\"/><text x=\"233.5\" y=\"150\" fill=\"#222\" font-size=\"11\">4.75</text><text x=\"95\" y=\"172\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">C₆H₅NH₂</text><rect x=\"105\" y=\"160\" width=\"243.88000000000002\" height=\"15\" fill=\"#e6b0aa\" stroke=\"none\" stroke-width=\"2\"/><text x=\"353.88\" y=\"172\" fill=\"#222\" font-size=\"11\">9.38</text><text x=\"105\" y=\"16\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">pK(b) in water: shorter bar, stronger base</text></svg>",
+       "say": "A shorter bar means a stronger base. Diethylamine is the strongest here and aniline is the weakest."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "13.5 Basicity of aliphatic amines",
+     "items": [
+      "The lone pair on N takes up H⁺.",
+      "**+I effect** makes the base stronger: more alkyl groups are better.",
+      "**Solvation**: R₃NH⁺ has only one H for hydrogen bonds with water, so it is less stable.",
+      "Both together in water: **2° is the strongest**.",
+      "Methyl amines: 2° > 1° > 3° > NH₃. Ethyl amines: 2° > 3° > 1° > NH₃.",
+      "**Gas phase** (no water): 3° > 2° > 1° > NH₃."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "13.5.2 Basicity of arylamines",
+   "goal": "weaker than ammonia",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.5.2 Basicity of arylamines",
+     "items": [
+      "The lone pair of aniline is shared with the ring by **resonance**: 5 structures for aniline, only 2 for anilinium ion.",
+      "pK(b): aniline 9.38, N-methylaniline 9.30, N,N-dimethylaniline 8.92, ammonia 4.75.",
+      "Benzylamine (4.70) is not an arylamine; its N is away from the ring.",
+      "Withdrawing groups weaken the base: **4-nitroaniline < aniline < 4-methylaniline**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "13.6 Alkylation and Hofmann elimination",
+   "goal": "least substituted alkene",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.6 Alkylation and Hofmann elimination",
+     "items": [
+      "Exhaustive alkylation: 1° uses **3** mol RX, 2° uses **2**, 3° uses **1** to give R₄N⁺X⁻.",
+      "R₄N⁺X⁻ + moist Ag₂O → R₄N⁺OH⁻, a strong base. Strong heating → alkene + 3° amine.",
+      "**Hofmann elimination** gives the **least** substituted alkene, opposite to Saytzeff.",
+      "CH₃CH₂CH₂N⁺(C₂H₅)₃OH⁻ → **CH₂=CH₂** as the main alkene."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "13.6.4 Acylation and carbylamine test",
+   "goal": "needs H on N",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.6.4 Acylation and carbylamine test",
+     "items": [
+      "1° and 2° amines + CH₃COCl or (CH₃CO)₂O with pyridine → amides. **3° amines do not react.**",
+      "**Carbylamine test**: RNH₂ + CHCl₃ + 3KOH → **RNC** (foul smell) + 3KCl + 3H₂O. Only **1° amines**, aliphatic or aromatic."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "13.6.6 With nitrous acid",
+   "goal": "gas or diazonium salt",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.6.6 With nitrous acid",
+     "items": [
+      "HNO₂ is made in the flask from NaNO₂ + HCl.",
+      "**Aliphatic 1°**: RNH₂ → **ROH + N₂↑**. The diazonium salt is unstable.",
+      "**Aromatic 1°** at 273 to 278 K: C₆H₅NH₂ → **C₆H₅N₂⁺Cl⁻**, stable in the cold due to resonance.",
+      "**Orange dye test**: diazonium salt + β-naphthol in NaOH → orange dye. It proves an aromatic 1° amine."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "13.7 Diazonium salts",
+   "goal": "one centre, many products",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own map — reactions of diazonium salts",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"150\" y=\"100\" width=\"130\" height=\"28\" fill=\"#fdebd0\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Ar–N₂⁺ Cl⁻</text><rect x=\"8\" y=\"10\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"63\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Ar–Cl, Ar–Br</text><text x=\"63\" y=\"52\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">CuCl/HCl, CuBr/HBr</text><line x1=\"150\" y1=\"104\" x2=\"120\" y2=\"32\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"8\" y=\"100\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"63\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Ar–CN</text><text x=\"63\" y=\"142\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">CuCN/KCN</text><line x1=\"150\" y1=\"114\" x2=\"120\" y2=\"114\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"8\" y=\"190\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"63\" y=\"208\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Ar–I</text><text x=\"63\" y=\"184\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">KI</text><line x1=\"150\" y1=\"124\" x2=\"120\" y2=\"196\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"312\" y=\"10\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"367\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Ar–F</text><text x=\"367\" y=\"52\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">HBF₄, heat</text><line x1=\"280\" y1=\"104\" x2=\"310\" y2=\"32\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"312\" y=\"100\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"367\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Ar–OH</text><text x=\"367\" y=\"142\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">warm water</text><line x1=\"280\" y1=\"114\" x2=\"310\" y2=\"114\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"312\" y=\"190\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"367\" y=\"208\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Ar–H</text><text x=\"367\" y=\"184\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">H₃PO₂ or C₂H₅OH</text><line x1=\"280\" y1=\"124\" x2=\"310\" y2=\"196\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"215\" y1=\"128\" x2=\"215\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"148\" y=\"172\" width=\"134\" height=\"28\" fill=\"#e9f7ef\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">azo dye –N=N–</text><text x=\"215\" y=\"216\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">phenol: orange</text><text x=\"215\" y=\"232\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">aniline: yellow</text><text x=\"215\" y=\"60\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">–N₂⁺ leaves as N₂ gas</text></svg>",
+       "say": "The diazonium salt is in the centre. In most reactions nitrogen gas leaves. In coupling both nitrogen atoms stay."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "13.7 Diazonium salts",
+     "items": [
+      "**Sandmeyer**: CuCl/HCl, CuBr/HBr, CuCN/KCN; good yield. **Gattermann**: copper powder + HCl or HBr.",
+      "**HBF₄** then heat → Ar–F + N₂ + BF₃. With NaNO₂ and Cu → Ar–NO₂.",
+      "**H₃PO₂** or ethanol → Ar–H; ethanol becomes CH₃CHO.",
+      "**Coupling** is electrophilic substitution, usually at **para**: phenol → p-hydroxyazobenzene; aniline → p-aminoazobenzene.",
+      "Methyl orange is an azo dye."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "13.8 Hinsberg test",
+   "goal": "tell 1°, 2° and 3° apart",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.8 Hinsberg test",
+     "items": [
+      "The H on N in the 1° product is acidic, because the –SO₂– group pulls electrons."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "With C₆H₅SO₂Cl",
      "head": [
       "Amine",
       "Product",
@@ -92,41 +394,53 @@
      "rows": [
       [
        "1°",
-       "N-alkylsulfonamide (has N–H)",
-       "dissolves"
+       "sulfonamide with N–H",
+       "**dissolves**"
       ],
       [
        "2°",
-       "N,N-dialkylsulfonamide (no N–H)",
-       "does not dissolve"
+       "sulfonamide without N–H",
+       "**insoluble**"
       ],
       [
        "3°",
        "no reaction",
-       "—"
+       "amine remains; dissolves in acid"
       ]
      ]
     }
    ],
-   "n": 3
+   "n": 14
   },
   {
    "t": "step",
-   "title": "Diazonium salts",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "13.9 Substitution in aniline",
+   "goal": "protect –NH₂",
+   "min": 6,
    "blocks": [
     {
+     "t": "show",
+     "title": "Own drawing — aniline to p-bromoaniline",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M50 65 L67.3 75 L67.3 95 L50 105 L32.7 95 L32.7 75 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"85\" r=\"11.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"50\" y1=\"65\" x2=\"50\" y2=\"48\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"42\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"50\" y=\"47\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">NH₂</text><text x=\"50\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">aniline</text><line x1=\"80\" y1=\"85\" x2=\"122\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"101\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">CH₃COCl</text><path d=\"M165 65 L182.3 75 L182.3 95 L165 105 L147.7 95 L147.7 75 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"165\" cy=\"85\" r=\"11.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"165\" y1=\"65\" x2=\"165\" y2=\"48\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"165\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">NHCOCH₃</text><text x=\"165\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">acetanilide</text><line x1=\"196\" y1=\"85\" x2=\"238\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"217\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">Br₂</text><path d=\"M280 65 L297.3 75 L297.3 95 L280 105 L262.7 95 L262.7 75 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"280\" cy=\"85\" r=\"11.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"280\" y1=\"65\" x2=\"280\" y2=\"48\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"280\" y1=\"105\" x2=\"280\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"42\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">NHCOCH₃</text><circle cx=\"280\" cy=\"122\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"280\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"13\">Br</text><line x1=\"311\" y1=\"85\" x2=\"350\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"330\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">H₃O⁺</text><path d=\"M385 65 L402.3 75 L402.3 95 L385 105 L367.7 95 L367.7 75 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"385\" cy=\"85\" r=\"11.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"385\" y1=\"65\" x2=\"385\" y2=\"48\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"385\" y1=\"105\" x2=\"385\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"385\" cy=\"42\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"385\" y=\"47\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">NH₂</text><circle cx=\"385\" cy=\"122\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"385\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"13\">Br</text><text x=\"385\" y=\"145\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">p-bromoaniline</text><text x=\"190\" y=\"162\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">the acetyl group makes –NH₂ less active, so only one Br enters</text></svg>",
+       "say": "First protect the amino group by acetylation. Then add bromine. At the end remove the acetyl group by hydrolysis."
+      }
+     ]
+    },
+    {
      "t": "points",
-     "title": "Diazonium salts",
+     "title": "13.9 Substitution in aniline",
      "items": [
-      "Kept cold (0–5 °C) — they decompose when warm.",
-      "With CuCl/HCl → chlorobenzene (Sandmeyer); with water on warming → phenol.",
-      "With phenol or aniline → coloured azo dyes (coupling)."
+      "**Bromine water** → white **2,4,6-tribromoaniline** at once.",
+      "**Direct nitration** → para 51%, **meta 47%**, ortho 2%. Acid changes –NH₂ to –NH₃⁺, which is meta directing.",
+      "With acetylation first, **p-nitroaniline** is the main product.",
+      "**Conc. H₂SO₄**, 453 to 473 K → **sulfanilic acid**, a zwitter ion.",
+      "**No Friedel–Crafts reaction**: aniline forms a salt with AlCl₃."
      ]
     }
    ],
-   "n": 4
+   "n": 15
   },
   {
    "t": "step",
@@ -144,8 +458,8 @@
      ],
      "rows": [
       [
-       "Hofmann degradation",
-       "RCONH₂ + Br₂ + 4NaOH → RNH₂ + Na₂CO₃ + 2NaBr + 2H₂O",
+       "Hofmann bromamide",
+       "RCONH₂ + Br₂ + 4KOH → RNH₂ + 2KBr + K₂CO₃ + 2H₂O",
        ""
       ],
       [
@@ -154,14 +468,29 @@
        ""
       ],
       [
+       "Nitro reduction",
+       "RNO₂ + 6[H] → RNH₂ + 2H₂O",
+       ""
+      ],
+      [
+       "Mendius",
+       "RCN + 4[H] → RCH₂NH₂",
+       ""
+      ],
+      [
        "Diazotisation",
-       "C₆H₅NH₂ + NaNO₂ + 2HCl → C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O",
+       "ArNH₂ + NaNO₂ + 2HCl → ArN₂⁺Cl⁻ + NaCl + 2H₂O",
+       "273 to 278 K"
+      ],
+      [
+       "Basic strength",
+       "pK(b) = −log K(b)",
        ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 16
   },
   {
    "t": "step",
@@ -179,24 +508,44 @@
      ],
      "rows": [
       [
-       "Name the preparation",
-       "amide with Br₂/NaOH; phthalimide",
-       "Hofmann / Gabriel"
+       "Basic strength order",
+       "amines in water or gas",
+       "2° best in water; 3° in gas"
       ],
       [
-       "Distinguish 1°, 2°, 3°",
-       "Hinsberg, carbylamine",
-       "use the table"
+       "Carbon count",
+       "amide or nitrile",
+       "Br₂/KOH: less one; RX + KCN: plus one"
       ],
       [
-       "Basicity",
-       "aniline vs methylamine",
-       "resonance lowers basicity"
+       "Which test",
+       "class of amine",
+       "carbylamine 1°; Hinsberg all"
+      ],
+      [
+       "Diazonium product",
+       "reagent",
+       "recall the map"
+      ],
+      [
+       "Boiling point",
+       "isomers",
+       "1° > 2° > 3°"
+      ],
+      [
+       "Major alkene",
+       "R₄N⁺OH⁻",
+       "least substituted"
+      ],
+      [
+       "A → B → C",
+       "reagents",
+       "step by step"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 17
   },
   {
    "t": "step",
@@ -213,21 +562,81 @@
      ],
      "rows": [
       [
-       "Acetamide + Br₂ + NaOH?",
-       "methylamine (one C less)."
+       "Highest boiling: n-butyl-, sec-butyl-, isobutyl-, tert-butylamine?",
+       "No branching → **n-butylamine**."
       ],
       [
-       "Which amine gives the carbylamine test?",
-       "primary only."
+       "Strongest base in water: trimethylamine, methylamine, ammonia, dimethylamine?",
+       "**Dimethylamine**."
       ],
       [
-       "Aniline + NaNO₂/HCl at 0 °C?",
-       "benzenediazonium chloride."
+       "Decreasing basic strength: NH₃, CH₃NH₂, (CH₃)₂NH, C₆H₅NH₂?",
+       "**(CH₃)₂NH > CH₃NH₂ > NH₃ > C₆H₅NH₂**."
+      ],
+      [
+       "Increasing pK(b): aniline, cyclohexylamine, 4-nitroaniline?",
+       "**cyclohexylamine < aniline < 4-nitroaniline**."
+      ],
+      [
+       "CH₃CN with Na/C₂H₅OH gives A; A with NaNO₂/HCl gives B.",
+       "A = C₂H₅NH₂; B = **C₂H₅OH**."
+      ],
+      [
+       "C₆H₅CH₂Br with alc. KCN gives A; A with Na/ethanol gives B.",
+       "A = C₆H₅CH₂CN; B = **C₆H₅CH₂CH₂NH₂**."
+      ],
+      [
+       "CH₃Br with AgNO₂ gives A; A with Sn/HCl gives B.",
+       "A = CH₃NO₂; B = **CH₃NH₂**."
+      ],
+      [
+       "Which amide gives ethanamine with Br₂/KOH?",
+       "one more carbon → **propanamide**."
+      ],
+      [
+       "Convert acetic acid to methylamine.",
+       "NH₃, heat → acetamide; **Br₂/KOH**."
+      ],
+      [
+       "Convert methanamine to ethanamine.",
+       "HNO₂ → CH₃OH; PBr₃ → CH₃Br; KCN → CH₃CN; **Na/C₂H₅OH**."
+      ],
+      [
+       "Convert 1,4-dichlorobutane to hexane-1,6-diamine.",
+       "2KCN → NC(CH₂)₄CN; **LiAlH₄**."
+      ],
+      [
+       "Moles of CH₃Br to change ethanamine into N,N-dimethylethanamine?",
+       "two H atoms replaced → **2 mol**."
+      ],
+      [
+       "Which does not react with acetyl chloride: C₂H₅NH₂, (C₂H₅)₂NH, (C₂H₅)₃N, C₆H₅NH₂?",
+       "no H on N → **(C₂H₅)₃N**."
+      ],
+      [
+       "Which dissolves in NaOH after Hinsberg's reagent: ethylamine, diethylamine, triethylamine?",
+       "**Ethylamine**, 1°."
+      ],
+      [
+       "How many isomeric amines have the formula C₃H₉N?",
+       "1°: 2, 2°: 1, 3°: 1 → **4**."
+      ],
+      [
+       "C₆H₅N₂⁺Cl⁻ + C₂H₅OH?",
+       "**Benzene** + N₂ + CH₃CHO + HCl."
+      ],
+      [
+       "Volume of N₂ at STP from 4.5 g C₂H₅NH₂ (M = 45) with HNO₂?",
+       "0.1 mol → **2.24 L**."
+      ],
+      [
+       "Increasing boiling point: n-propylamine, ethylmethylamine, trimethylamine?",
+       "**trimethylamine < ethylmethylamine < n-propylamine**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 18
   },
   {
    "t": "step",
@@ -270,7 +679,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 19
   },
   {
    "t": "step",
@@ -280,16 +689,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Can Gabriel make aniline? [no]",
-      "Reagent in Hinsberg test? [benzenesulfonyl chloride]",
-      "Smell of carbylamine product? [foul (isocyanide)]",
-      "Why keep diazonium salts cold? [they decompose when warm]"
+      "Class of tert-butylamine? [primary]",
+      "Hybridisation of N in amines? [sp³]",
+      "Reagent of Mendius reduction? [Na + C₂H₅OH]",
+      "Can aniline be made by Gabriel synthesis? [no]",
+      "Product of benzamide with Br₂/KOH? [aniline]",
+      "Isomer with the lowest boiling point? [3°]",
+      "Stronger base: aniline or ammonia? [ammonia]",
+      "Strongest base in gas phase among methyl amines? [trimethylamine]",
+      "Smell of isocyanide test? [foul]",
+      "Gas from ethylamine and HNO₂? [N₂]",
+      "Temperature for diazotisation? [273 to 278 K]",
+      "Reagent to get fluorobenzene from the diazonium salt? [HBF₄]",
+      "Colour of p-hydroxyazobenzene? [orange]",
+      "Formula of Hinsberg's reagent? [C₆H₅SO₂Cl]",
+      "Which amine does not react with it? [3°]",
+      "Aniline with bromine water? [2,4,6-tribromoaniline]",
+      "Meta product in direct nitration of aniline? [47%]"
      ]
     }
    ],
-   "n": 9
+   "n": 20
   },
   {
    "t": "step",
@@ -301,14 +723,25 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Gabriel: 1° only; Hofmann: one C less.",
-      "Carbylamine: 1°; Hinsberg: 2° insoluble.",
-      "Aniline weaker base than CH₃NH₂.",
-      "Diazotisation at 273–278 K."
+      "Class: groups on N.",
+      "Br₂/KOH: one carbon less.",
+      "KCN then reduction: one carbon more.",
+      "Gabriel: pure 1° aliphatic amine.",
+      "Boiling point 1° > 2° > 3°.",
+      "In water 2° is the strongest base.",
+      "Gas phase 3° > 2° > 1°.",
+      "Aniline weaker than NH₃.",
+      "Hofmann elimination: least substituted alkene.",
+      "Carbylamine: 1° only.",
+      "HNO₂: aliphatic gives N₂ + alcohol; aromatic gives a diazonium salt.",
+      "Sandmeyer: Cu(I) salts. Gattermann: Cu powder.",
+      "Hinsberg: 1° soluble, 2° insoluble, 3° no reaction.",
+      "Protect –NH₂ by acetylation.",
+      "Sulfanilic acid: zwitter ion."
      ]
     }
    ],
-   "n": 10
+   "n": 21
   },
   {
    "t": "step",
@@ -320,21 +753,45 @@
      "t": "trick",
      "items": [
       [
-       "Tests",
-       "count H on N: two (1°), one (2°), none (3°)."
+       "Moles of RX",
+       "4 minus the number of carbon groups on N gives the moles to reach R₄N⁺."
+      ],
+      [
+       "Fluorine and iodine",
+       "F needs HBF₄; I needs only KI, no copper."
+      ],
+      [
+       "pK(b) near",
+       "aliphatic 3 to 4, ammonia 4.75, aromatic about 9."
+      ],
+      [
+       "Pick the 1° amine",
+       "only it passes both the carbylamine and the alkali-soluble Hinsberg test."
+      ],
+      [
+       "Methyl or ethyl",
+       "methyl 2-1-3, ethyl 2-3-1 (order of basic strength in water)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 22
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Saying 2° amines give the carbylamine test.",
-    "Forgetting Hofmann removes one carbon."
+    "Calling tert-butylamine a tertiary amine.",
+    "Keeping the same number of carbons in the bromamide reaction.",
+    "Taking a higher pK(b) as a stronger base.",
+    "Using the gas-phase order in water.",
+    "Applying Saytzeff rule to Hofmann elimination.",
+    "Giving the carbylamine test to 2° amines.",
+    "Letting the diazonium solution get warm; it turns into phenol.",
+    "Expecting mono-bromination of aniline with bromine water.",
+    "Thinking nitration of aniline gives no meta product.",
+    "Using Friedel–Crafts on aniline."
    ]
   }
  ]

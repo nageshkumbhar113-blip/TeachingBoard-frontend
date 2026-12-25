@@ -2,9 +2,9 @@
  "id": "cp12_osc",
  "lesson": "Oscillations",
  "title": "Oscillations",
- "sub": "simple harmonic motion, pendulum, spring, energy, damping",
- "read_min": 20,
- "paper_q": "",
+ "sub": "periodic and oscillatory motion, linear SHM and its differential equation, displacement, velocity and acceleration, amplitude, period and frequency, springs in series and parallel, reference circle, phase, graphs, composition of two SHMs, energy in SHM, simple pendulum and seconds pendulum, angular SHM, magnet in a field, damped oscillations, free and forced oscillations, resonance",
+ "read_min": 45,
+ "paper_q": "about 2–3 questions in the paper; period of spring and pendulum, speed and energy at a displacement, phase and composition are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -40,22 +40,43 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Periodic and oscillatory motion"
+       "h": "5.2 Periodic and oscillatory motion"
       },
       {
-       "h": "SHM: a = −ω² x"
+       "h": "5.3 Linear SHM: restoring force f = −kx"
       },
       {
-       "h": "Displacement, velocity, acceleration"
+       "h": "5.4 Differential equation d²x/dt² + ω²x = 0"
       },
       {
-       "h": "Simple pendulum and spring–mass system"
+       "h": "5.5 Displacement, velocity and acceleration; extreme values"
       },
       {
-       "h": "Energy in SHM"
+       "h": "5.6 Amplitude, period, frequency; springs in series and parallel"
       },
       {
-       "h": "Damped and forced oscillations, resonance"
+       "h": "5.7 Reference circle: SHM as projection of UCM"
+      },
+      {
+       "h": "5.8–5.9 Phase; graphs of x, v, a"
+      },
+      {
+       "h": "5.10 Composition of two SHMs of the same period"
+      },
+      {
+       "h": "5.11 Energy in SHM"
+      },
+      {
+       "h": "5.12 Simple pendulum; seconds pendulum"
+      },
+      {
+       "h": "5.13 Angular SHM; magnet in a magnetic field"
+      },
+      {
+       "h": "5.14 Damped oscillations"
+      },
+      {
+       "h": "5.15 Free and forced oscillations; resonance"
       }
      ]
     }
@@ -72,12 +93,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**SHM**: acceleration ∝ displacement, directed towards the mean position: a = −ω² x.",
-      "**Amplitude** A: the largest displacement.",
-      "**Period** T = 2π/ω; **frequency** n = 1/T.",
-      "**Phase**: tells where the particle is in its cycle.",
-      "**Resonance**: a forced oscillation with the driving frequency equal to the natural frequency gives the largest amplitude.",
-      "**Damping**: amplitude dies out because of friction."
+      "**Periodic motion**: repeats after equal intervals. Every oscillation is periodic, but not every periodic motion (UCM) is oscillatory.",
+      "**Linear SHM**: periodic motion along a line in which the force (acceleration) is always towards the mean position and proportional to the displacement: f = −kx.",
+      "**Amplitude A**: maximum displacement from the mean position.",
+      "**Period T**: time for one complete oscillation; **frequency n = 1/T**; **angular frequency ω = 2πn = √(k/m)**.",
+      "**Phase**: the state of oscillation (position, direction of motion, which oscillation); given by the angle (ωt + α).",
+      "**Seconds pendulum**: a simple pendulum of period 2 s (length about 1 m on the Earth).",
+      "**Angular SHM**: restoring torque proportional to angular displacement: τ = −cθ.",
+      "**Resonance**: when the driving frequency equals the natural frequency, the driven body takes maximum energy (largest amplitude)."
      ]
     }
    ],
@@ -85,17 +108,21 @@
   },
   {
    "t": "step",
-   "title": "Equations of SHM",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "5.2–5.3 Linear simple harmonic motion",
+   "goal": "restoring force f = −kx",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Equations of SHM",
+     "title": "5.2–5.3 Linear simple harmonic motion",
      "items": [
-      "x = A sin(ωt + α).",
-      "v = ω √(A² − x²): largest (Aω) at the mean position, zero at the ends.",
-      "a = −ω² x: largest (Aω²) at the ends, zero at the mean position."
+      "Examples: cradle, swing, clock pendulum, guitar string, sewing-machine needle, tuning fork prongs, a block on a spring.",
+      "Block on a spring (smooth surface): pulled right, the spring pulls left; **f = −kx** (k = force constant, minus = opposite to x).",
+      "Acceleration a = −(k/m) x, always towards the mean position.",
+      "At the mean position: x, force and acceleration are zero; speed and KE are maximum. At the extremes: speed zero, force maximum.",
+      "Conditions for SHM: oscillation about a fixed point, net force towards it, proportional to displacement.",
+      "**Harmonic** oscillation = one sine or cosine term; a mixture like a sin ωt + b sin 2ωt is periodic but not simple harmonic.",
+      "Other examples: a hydrometer bobbing in water, mercury oscillating in a U-tube."
      ]
     }
    ],
@@ -103,27 +130,17 @@
   },
   {
    "t": "step",
-   "title": "Pendulum and spring",
-   "goal": "understand, then use",
+   "title": "5.4 Differential equation of SHM",
+   "goal": "d²x/dt² + ω²x = 0",
    "min": 3,
    "blocks": [
     {
-     "t": "show",
-     "title": "",
-     "frames": [
-      {
-       "svg": "<svg viewBox=\"0 0 260 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"10\" x2=\"120\" y2=\"10\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"70\" y1=\"10\" x2=\"110\" y2=\"120\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"128\" r=\"9\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"80\" y=\"80\" fill=\"#222\">L</text><line x1=\"150\" y1=\"10\" x2=\"250\" y2=\"10\" stroke=\"#222\" stroke-width=\"3\"/><path d=\"M200 10 l8 8 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l8 8\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"185\" y=\"74\" width=\"30\" height=\"25\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"222\" y=\"92\" fill=\"#222\">m</text></svg>",
-       "say": "A pendulum swings with T = 2π√(L/g); a mass on a spring with T = 2π√(m/k)."
-      }
-     ]
-    },
-    {
      "t": "points",
-     "title": "Pendulum and spring",
+     "title": "5.4 Differential equation of SHM",
      "items": [
-      "Simple pendulum T = 2π√(L/g) — independent of the mass.",
-      "Spring T = 2π√(m/k). Springs in series: 1/k = 1/k₁ + 1/k₂; in parallel: k = k₁ + k₂.",
-      "Seconds pendulum: T = 2 s, L ≈ 1 m."
+      "m d²x/dt² = −kx → **d²x/dt² + ω² x = 0**, with **ω² = k/m**.",
+      "ω is called angular frequency even in linear SHM because SHM is the shadow of circular motion.",
+      "Book example: 0.2 kg body feels 0.2 N at 4 cm → k = **5 N/m**; T = 2π √(0.2/5) = **0.4π s**; at 1 cm, a = 5 × 0.01 / 0.2 = **0.25 m/s²**."
      ]
     }
    ],
@@ -131,21 +148,306 @@
   },
   {
    "t": "step",
-   "title": "Energy",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "5.5 Displacement, velocity, acceleration",
+   "goal": "formulas and extremes",
+   "min": 5,
    "blocks": [
     {
+     "t": "show",
+     "title": "Own drawing — x, v and a in SHM",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"105\" x2=\"370\" y2=\"105\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"195\" x2=\"40\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"356\" y=\"120\" fill=\"#222\" font-size=\"12\">t</text>\n<path d=\"M40 105 C70 40 100 40 120 105 C140 170 170 170 200 105 C230 40 260 40 280 105 C300 170 330 170 360 105\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"70\" y=\"34\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">x = A sin ωt</text>\n<path d=\"M40 55 C60 55 70 80 80 105 C90 130 100 155 120 155 C140 155 150 130 160 105 C170 80 180 55 200 55 C220 55 230 80 240 105 C250 130 260 155 280 155 C300 155 310 130 320 105\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"210\" y=\"50\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">v = Aω cos ωt</text>\n<path d=\"M40 105 C70 170 100 170 120 105 C140 40 170 40 200 105\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"150\" y=\"34\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">a = −ω² x</text>\n<text x=\"44\" y=\"205\" fill=\"#555\" font-size=\"11\">v leads x by π/2; a is opposite to x (phase difference π)</text></svg>",
+       "say": "Displacement is a sine curve. Velocity is a cosine curve a quarter cycle ahead. Acceleration is always opposite to displacement."
+      }
+     ]
+    },
+    {
      "t": "points",
-     "title": "Energy",
+     "title": "5.5 Displacement, velocity, acceleration",
      "items": [
-      "Total energy E = ½ m ω² A² stays constant.",
-      "KE = ½ m ω² (A² − x²); PE = ½ m ω² x².",
-      "KE = PE at x = A/√2."
+      "**a = −ω² x**.",
+      "Integrating v dv = −ω² x dx with v = 0 at x = A: **v = ω √(A² − x²)**.",
+      "Integrating again: **x = A sin (ωt + α)** (α = initial phase or epoch).",
+      "Starting at the mean position: x = ± A sin ωt. Starting at an extreme: x = ± A cos ωt. (t = 0 is chosen by the observer.)",
+      "**v(max) = Aω** at the mean position; v = 0 at the extremes.",
+      "**a(max) = ω² A** at the extremes; a = 0 at the mean position.",
+      "Book example: v = 8 cm/s at x = 6 cm and 6 cm/s at x = 8 cm.",
+      "So ω²(A² − 36) = 64 and ω²(A² − 64) = 36 → ω = 1 rad/s, **A = 10 cm**, T = **2π s**.",
+      "From the extremes: a(max) / v(max) = ω. E.g. 0.32 / 0.08 = 4 rad/s → T = π/2 ≈ 1.57 s, A = 0.08/4 = 2 cm."
      ]
     }
    ],
    "n": 5
+  },
+  {
+   "t": "step",
+   "title": "5.6 Amplitude, period, frequency",
+   "goal": "T = 2π √(m/k)",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.6 Amplitude, period, frequency",
+     "items": [
+      "After time 2π/ω the particle is back in the same state → **T = 2π / ω**.",
+      "General: **T = 2π √(displacement / acceleration)** = 2π √(1 / acceleration per unit displacement).",
+      "Spring–mass: **T = 2π √(m / k)**; does not depend on amplitude or on g (same vertically or horizontally).",
+      "**n = 1/T = (1/2π) √(k/m)**.",
+      "Path length 8 cm → A = 4 cm; with v(max) = 6.28 cm/s, ω = 1.57 → T = **4 s**.",
+      "Mass m₁ gives period T; adding m₂ gives 2T → (m₁ + m₂)/m₁ = 4 → **m₁ : m₂ = 1 : 3**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Springs in series and parallel",
+   "goal": "effective spring constant",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Springs in series and parallel",
+     "items": [
+      "**Series**: same force in each spring, extensions add → **1/k(s) = 1/k₁ + 1/k₂ + …**; two springs: k(s) = k₁k₂/(k₁ + k₂); n identical springs: k/n.",
+      "**Parallel**: same extension, forces add → **k(p) = k₁ + k₂ + …**; n identical springs: nk.",
+      "Two identical springs: series k/2, parallel 2k → frequency ratio (series : parallel) = √(1/4) = **1 : 2**.",
+      "Cutting a spring into n equal parts makes each part n times stiffer."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "5.7 Reference circle",
+   "goal": "SHM as the shadow of UCM",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.7 Reference circle",
+     "items": [
+      "A particle in uniform circular motion (radius r, angular speed ω) projected on any diameter moves in SHM.",
+      "Projection of position: y = r sin (ωt + α) — SHM of amplitude r.",
+      "Projection of velocity rω: v = rω cos (ωt + α). Projection of centripetal acceleration rω²: a = −ω² y.",
+      "So ω of SHM is the angular velocity of the reference circle, and (ωt + α) is the phase angle."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "5.8–5.9 Phase and graphs",
+   "goal": "reading phase angles",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.8–5.9 Phase and graphs",
+     "items": [
+      "Phase must tell position, direction of motion and the oscillation number — the angle θ = ωt + α does all three.",
+      "θ = 0: mean position moving to +; π/2: positive extreme; π: mean moving to −; 3π/2: negative extreme; 2π: start of the second oscillation.",
+      "Book example: phase 1110° = 3 × 360° + 30° → 4th oscillation, at x = A sin 30° = **+A/2**, moving to the positive extreme.",
+      "Graphs: x and a are sine curves, v a cosine curve; v differs from x by π/2, a from v by π/2, a from x by **π**; all repeat after T.",
+      "Starting at the positive extreme: x = A cos ωt, v = −Aω sin ωt, a = −Aω² cos ωt.",
+      "Time from the extreme to x = A − 1 cm when A = 4 cm, T = 4 s: cos(πt/2) = 0.75 → **t ≈ 0.46 s**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "5.10 Composition of two SHMs",
+   "goal": "same period, same line",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.10 Composition of two SHMs",
+     "items": [
+      "x₁ = A₁ sin (ωt + α₁), x₂ = A₂ sin (ωt + α₂) → x = R sin (ωt + δ): still SHM with the same period.",
+      "**R² = A₁² + A₂² + 2A₁A₂ cos (α₁ − α₂)**; **tan δ = (A₁ sin α₁ + A₂ sin α₂) / (A₁ cos α₁ + A₂ cos α₂)**.",
+      "In phase: R = A₁ + A₂ (2A if equal). 90° apart: R = √(A₁² + A₂²) (√2 A if equal). 180° apart: R = |A₁ − A₂| (zero if equal).",
+      "Book example: 5 sin(4πt + π/3) + 3 sin(4πt + π/4): R² = 25 + 9 + 30 cos 15° → **R ≈ 7.94 cm**; tan δ ≈ 1.40 → **δ ≈ 54.4°**.",
+      "x = a sin ωt + b cos ωt is SHM with amplitude √(a² + b²)."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "5.11 Energy in SHM",
+   "goal": "KE, PE, total",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — energy against displacement",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"170\" x2=\"340\" y2=\"170\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"185\" y1=\"175\" x2=\"185\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"330\" y=\"188\" fill=\"#222\" font-size=\"12\">x</text><text x=\"40\" y=\"188\" fill=\"#222\" font-size=\"11\">−A</text><text x=\"312\" y=\"188\" fill=\"#222\" font-size=\"11\">+A</text>\n<line x1=\"40\" y1=\"40\" x2=\"330\" y2=\"40\" stroke=\"#8e44ad\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"260\" y=\"34\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"11\">total E = ½ k A²</text>\n<path d=\"M40 40 Q185 300 330 40\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><text x=\"270\" y=\"90\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">PE = ½ k x²</text>\n<path d=\"M40 170 Q185 -90 330 170\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"196\" y=\"60\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">KE = ½ k (A² − x²)</text>\n<line x1=\"82.5\" y1=\"105\" x2=\"82.5\" y2=\"170\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"287.5\" y1=\"105\" x2=\"287.5\" y2=\"170\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"64\" y=\"160\" fill=\"#222\" font-size=\"10\">−A/√2</text><text x=\"292\" y=\"160\" fill=\"#222\" font-size=\"10\">A/√2</text><text x=\"88\" y=\"100\" fill=\"#222\" font-size=\"10\">KE = PE</text></svg>",
+       "say": "Potential energy is a bowl shaped curve, kinetic energy an upside down one. They always add up to the same total. They are equal at A by root two."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "5.11 Energy in SHM",
+     "items": [
+      "**KE = ½ m ω² (A² − x²)** = ½ m ω² A² cos² (ωt + α).",
+      "Work against f = −kx from 0 to x: **PE = ½ k x² = ½ m ω² x²** = ½ m ω² A² sin² (ωt + α).",
+      "**Total E = ½ m ω² A² = ½ k A² = 2π² m n² A²** — constant (energy is conserved).",
+      "E ∝ mass, amplitude², frequency², force constant; ∝ 1/T².",
+      "Mean position: all KE; extremes: all PE.",
+      "**KE = PE at x = A/√2**; at x = A/2, PE = 25 % and KE = 75 %.",
+      "KE and PE each repeat twice per oscillation (period T/2).",
+      "Book example: m = 0.2 kg, E = 10⁻² J, A = 7 cm.",
+      "v(max) = √(2E/m) ≈ 0.316 m/s; ω = v(max)/A ≈ 4.52 rad/s → **T ≈ 1.39 s**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "5.12 Simple pendulum",
+   "goal": "T = 2π √(L/g)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — forces on the bob of a simple pendulum",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 300 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"90\" y1=\"15\" x2=\"210\" y2=\"15\" stroke=\"#555\" stroke-width=\"3\"/><line x1=\"150\" y1=\"15\" x2=\"150\" y2=\"190\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"150\" y1=\"15\" x2=\"210\" y2=\"165\" stroke=\"#222\" stroke-width=\"2\"/>\n<path d=\"M150 55 A40 40 0 0 0 165 52\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"156\" y=\"70\" fill=\"#222\" font-size=\"12\">θ</text><text x=\"186\" y=\"90\" fill=\"#222\" font-size=\"12\">L</text>\n<circle cx=\"210\" cy=\"165\" r=\"10\" fill=\"#ffd27f\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"210\" y1=\"165\" x2=\"210\" y2=\"215\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"216\" y=\"214\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">mg</text>\n<line x1=\"210\" y1=\"165\" x2=\"176\" y2=\"182\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"96\" y=\"196\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">mg sin θ (restoring)</text>\n<text x=\"10\" y=\"30\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">T = 2π √(L / g)</text><text x=\"10\" y=\"48\" fill=\"#222\" font-size=\"11\">small θ only</text></svg>",
+       "say": "The weight has a part along the string, balanced by tension, and a part across it, which pulls the bob back to the middle."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "5.12 Simple pendulum",
+     "items": [
+      "Ideal pendulum: heavy point bob, light inextensible string; length L = support to centre of the bob.",
+      "Weight splits into mg cos θ (balanced by tension) and **mg sin θ** (restoring).",
+      "For small θ (less than about 10°): sin θ ≈ θ = x/L → **F = −(mg/L) x** → SHM.",
+      "**T = 2π √(L / g)**, n = (1/2π) √(g/L).",
+      "Laws: T ∝ √L; T ∝ 1/√g; independent of mass; independent of amplitude (if small).",
+      "At larger amplitudes T grows: about 2 % more at 20°, 5 % at 50°, 18 % at 90° — keep the amplitude below about 20°.",
+      "Restoring force for a 50 g bob, L = 1 m, x = 3 cm: mgx/L = 0.05 × 9.8 × 0.03 ≈ **1.47 × 10⁻² N**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Seconds pendulum and clocks",
+   "goal": "L = g/π²",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Seconds pendulum and clocks",
+     "items": [
+      "Seconds pendulum: T = 2 s → **L(s) = g / π²** ≈ 0.993 m on the Earth; on the Moon (g/6) about 1/6 m.",
+      "Measuring L(s) gives g at that place.",
+      "If g rises from 9.75 to 9.80 m/s², L(s) **increases** by 0.05/π² ≈ 5.07 mm.",
+      "Book example: T increases by 10 % when L increases by 21 cm → 1.21L = L + 0.21 → **L = 1 m**, T ≈ **2.007 s**.",
+      "A seconds-pendulum clock whose length falls by 1 % in winter: T = 2√0.99 ≈ 1.990 s.",
+      "It makes about 43,418 swings a day instead of 43,200, counting 2 s each → it **gains about 7 min 14 s** per day.",
+      "Simple vs conical pendulum: simple swings in a vertical arc (KE ↔ PE); conical moves in a horizontal circle with constant KE and PE."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "5.13 Angular SHM; magnet in a field",
+   "goal": "T = 2π √(I/c), T = 2π √(I/μB)",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.13 Angular SHM; magnet in a field",
+     "items": [
+      "A disc hung on a wire and twisted performs **torsional (angular) oscillations**; restoring torque **τ = −cθ** (c = torque per unit twist).",
+      "I d²θ/dt² = −cθ → **T = 2π √(I / c)**.",
+      "Magnet (moment μ) in a uniform field B, slightly turned: τ = −μB sin θ ≈ −μBθ → **T = 2π √(I / (μB))**.",
+      "Two magnets joined: like poles together μ₁ + μ₂, unlike poles μ₁ − μ₂. With μ₁ = 100, μ₂ = 50 A m² and T = 5 s for like poles, unlike poles give 5√3 ≈ **8.66 s**.",
+      "Magnet with I = 3 × 10⁻⁶ kg m², μ = 3 A m², B = 1.6 × 10⁻⁵ T.",
+      "T = 2π √0.0625 ≈ 1.57 s, so about **38 oscillations per minute**.",
+      "Disc of 200 g and radius 10 cm (I = 10⁻³ kg m²) has T = 1 s and is twisted by 60°.",
+      "c = 4π²I, so the maximum torque = cθ ≈ **0.041 N m**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "5.14 Damped oscillations",
+   "goal": "amplitude dies away",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.14 Damped oscillations",
+     "items": [
+      "Air resistance or friction removes energy → amplitude falls with time: **damped** oscillations (a pendulum finally stops).",
+      "Damping force F(d) = −b v (b = damping constant).",
+      "m d²x/dt² + b dx/dt + kx = 0 → x = A₀ e^(−bt/2m) cos (ω′t + α).",
+      "Amplitude decreases **exponentially**; the motion is still nearly SHM.",
+      "ω′ = √(k/m − b²/4m²) is less than ω — damping **increases the period** and reduces the amplitude."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "5.15 Free, forced oscillations and resonance",
+   "goal": "maximum energy transfer",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "5.15 Free, forced oscillations and resonance",
+     "items": [
+      "**Free oscillations**: the body vibrates at its own **natural frequency**.",
+      "**Forced oscillations**: a periodic driving force makes it vibrate at the **driver’s frequency**.",
+      "Barton-type experiment: a heavy driver pendulum on a common string sets pendula of different lengths swinging; the one of **equal length** swings most.",
+      "**Resonance**: driving frequency = natural frequency → maximum energy absorbed, largest amplitude.",
+      "Uses: musical instruments, tuning radios (LC circuits); soldiers break step on bridges to avoid dangerous resonance."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Limits on vibrating platforms",
+   "goal": "keeping contact",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Limits on vibrating platforms",
+     "items": [
+      "A block on a vertically vibrating piston stays in contact as long as the downward acceleration needed does not exceed g: **ω² A ≤ g**.",
+      "With A = 25 cm and g = π² ≈ 10: ω = √40 = 2π → **n(max) = 1 Hz**; energy per unit mass = ½ ω² A² = **1.25 J/kg**.",
+      "A coin on a horizontal oscillating plate slips when ω² A exceeds μg."
+     ]
+    }
+   ],
+   "n": 17
   },
   {
    "t": "step",
@@ -163,39 +465,69 @@
      ],
      "rows": [
       [
+       "Restoring force",
+       "f = −kx",
+       ""
+      ],
+      [
+       "Differential equation",
+       "d²x/dt² + ω²x = 0, ω = √(k/m)",
+       ""
+      ],
+      [
        "Displacement",
-       "x = A sin(ωt + α)",
-       "m"
+       "x = A sin (ωt + α)",
+       ""
       ],
       [
        "Velocity",
-       "v = ω√(A² − x²)",
-       "m/s"
+       "v = ω √(A² − x²), v(max) = Aω",
+       ""
       ],
       [
        "Acceleration",
-       "a = −ω² x",
-       "m/s²"
+       "a = −ω² x, a(max) = ω² A",
+       ""
       ],
       [
-       "Pendulum",
-       "T = 2π√(L/g)",
-       "s"
+       "Period",
+       "T = 2π/ω = 2π √(m/k)",
+       ""
       ],
       [
-       "Spring",
-       "T = 2π√(m/k)",
-       "s"
+       "Springs",
+       "series 1/k = 1/k₁ + 1/k₂; parallel k = k₁ + k₂",
+       ""
+      ],
+      [
+       "Composition",
+       "R² = A₁² + A₂² + 2A₁A₂ cos (α₁ − α₂)",
+       ""
       ],
       [
        "Energy",
-       "E = ½ m ω² A²",
-       "J"
+       "KE = ½ mω²(A² − x²), PE = ½ mω²x², E = ½ kA²",
+       "KE = PE at A/√2"
+      ],
+      [
+       "Simple pendulum",
+       "T = 2π √(L/g)",
+       "seconds pendulum L = g/π²"
+      ],
+      [
+       "Torsion / magnet",
+       "T = 2π √(I/c), T = 2π √(I/μB)",
+       ""
+      ],
+      [
+       "Damping",
+       "x = A₀ e^(−bt/2m) cos (ω′t + α)",
+       "ω′ < ω"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 18
   },
   {
    "t": "step",
@@ -213,29 +545,54 @@
      ],
      "rows": [
       [
-       "Period when length / mass changes",
-       "pendulum made 4 times longer",
-       "T ∝ √L, T ∝ √m"
+       "Period of spring or pendulum",
+       "k, m, L, g",
+       "standard formulas"
       ],
       [
-       "Maximum speed or acceleration",
-       "amplitude and period given",
-       "Aω, Aω²"
+       "Speed at a displacement",
+       "A, ω, x",
+       "ω √(A² − x²)"
       ],
       [
-       "Where KE = PE",
-       "displacement for equal energies",
-       "x = A/√2"
+       "Two speeds at two positions",
+       "find A and T",
+       "subtract the two equations"
       ],
       [
-       "Springs joined",
-       "series / parallel",
-       "combine k first"
+       "Phase / time to reach a point",
+       "start at mean or extreme",
+       "sin or cos form"
+      ],
+      [
+       "Energy split",
+       "KE = n × PE",
+       "x = A / √(n + 1)"
+      ],
+      [
+       "Spring combinations",
+       "series, parallel, cut springs",
+       "effective k"
+      ],
+      [
+       "Pendulum changes",
+       "length, g, clock gain/loss",
+       "T ∝ √(L/g)"
+      ],
+      [
+       "Composition of SHMs",
+       "two sine terms",
+       "R and tan δ"
+      ],
+      [
+       "Magnet / torsion",
+       "I, μ, B or c",
+       "2π √(I/μB)"
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 19
   },
   {
    "t": "step",
@@ -252,21 +609,65 @@
      ],
      "rows": [
       [
-       "Length of a pendulum is made 4 times. Period?",
-       "T ∝ √L → 2 T."
+       "A 0.2 kg body feels 0.2 N at 4 cm from the mean. k, T and a at 1 cm?",
+       "k = **5 N/m**; T = 2π √(0.04) = **0.4π s**; a = 5 × 0.01/0.2 = **0.25 m/s²**."
       ],
       [
-       "SHM with A = 0.1 m, T = 0.2π s. Maximum speed?",
-       "ω = 2π/T = 10 rad/s → vmax = Aω = 1 m/s."
+       "Speeds 8 cm/s and 6 cm/s at 6 cm and 8 cm. A and T?",
+       "ω = 1 rad/s, **A = 10 cm**, **T = 2π s**."
       ],
       [
-       "A 1 kg mass on a spring k = 100 N/m. Period?",
-       "T = 2π√(1/100) = 0.2π s ≈ 0.63 s."
+       "Path length 10 cm. Where is the speed half its maximum?",
+       "x = (√3/2) × 5 ≈ **4.33 cm**."
+      ],
+      [
+       "v(max) = 0.08 m/s and a(max) = 0.32 m/s². T and A?",
+       "ω = 4 rad/s → T = **π/2 ≈ 1.57 s**; A = **2 cm**."
+      ],
+      [
+       "Amplitude 8 cm. Where is KE three times PE?",
+       "x = A/2 = **4 cm**."
+      ],
+      [
+       "Total energy 40 J, mass 2 kg. Speed at the centre?",
+       "v = √(2E/m) = **√40 ≈ 6.32 m/s**."
+      ],
+      [
+       "PE = 0.1π² x² J for a 20 g particle. Frequency?",
+       "k = 0.2π² → ω = √(k/m) = π√10 → n = √10/2 ≈ **1.58 Hz**."
+      ],
+      [
+       "x = 6 sin(100t + π/4) cm for 1 kg. Maximum KE?",
+       "v(max) = 0.06 × 100 = 6 m/s → KE = **18 J**."
+      ],
+      [
+       "Pendulum of period 4 s. Time after the mean to reach one-third of the amplitude?",
+       "sin(πt/2) = 1/3 → πt/2 ≈ 0.340 → **t ≈ 0.216 s**."
+      ],
+      [
+       "Length increased by 21 cm raises T by 10 %. L and T?",
+       "1.21L = L + 0.21 → **L = 1 m**, **T ≈ 2.007 s**."
+      ],
+      [
+       "Identical springs k: frequency ratio series to parallel for the same mass?",
+       "√((k/2)/(2k)) = **1 : 2**."
+      ],
+      [
+       "Combine 5 sin(4πt + π/3) and 3 sin(4πt + π/4) cm.",
+       "R ≈ **7.94 cm**, δ ≈ **54.4°**."
+      ],
+      [
+       "Magnets 100 and 50 A m²: T = 5 s with like poles together. T with unlike poles?",
+       "T ∝ 1/√μ: 5 × √(150/50) ≈ **8.66 s**."
+      ],
+      [
+       "A piston vibrates with A = 25 cm. Highest frequency so a block on it keeps contact (g = π²)?",
+       "ω²A = g → ω = 2π → **n = 1 Hz**."
       ]
      ]
     }
    ],
-   "n": 8
+   "n": 20
   },
   {
    "t": "step",
@@ -295,7 +696,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 21
   },
   {
    "t": "step",
@@ -305,17 +706,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Period of a pendulum on a planet with g/4? [2 T]",
-      "Speed at the mean position? [Aω]",
-      "Acceleration at the extreme? [Aω²]",
-      "Two equal springs in series; period of the same mass? [√2 T]",
-      "Displacement where KE = PE? [A/√2]"
+      "Is every periodic motion oscillatory? [no — UCM is periodic, not oscillatory]",
+      "Acceleration at the mean position? [zero]",
+      "Speed at an extreme? [zero]",
+      "Phase difference between x and a? [π]",
+      "Effective k of two springs k in series? [k/2]",
+      "Where is KE = PE? [x = A/√2]",
+      "Does pendulum period depend on mass? [no]",
+      "Length of seconds pendulum on the Earth? [about 1 m]",
+      "Period of a magnet in a field? [2π √(I/μB)]",
+      "Effect of damping on the period? [increases slightly]",
+      "Condition for resonance? [driving frequency = natural frequency]",
+      "Resultant of two equal SHMs 90° apart? [√2 A]"
      ]
     }
    ],
-   "n": 10
+   "n": 22
   },
   {
    "t": "step",
@@ -327,14 +735,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "a = −ω²x; v = ω√(A² − x²).",
-      "T = 2π√(L/g), T = 2π√(m/k).",
-      "E = ½mω²A² constant.",
-      "Resonance: driving = natural frequency."
+      "SHM: f = −kx; a = −ω²x; ω = √(k/m).",
+      "x = A sin(ωt + α); v = ω√(A² − x²); v(max) = Aω; a(max) = ω²A.",
+      "T = 2π√(m/k) = 2π√(disp/acc); n = 1/T.",
+      "Springs: series 1/k add; parallel k add.",
+      "SHM = projection of UCM; phase θ = ωt + α.",
+      "Two SHMs: R² = A₁² + A₂² + 2A₁A₂ cos Δα.",
+      "E = ½kA²; KE = PE at A/√2.",
+      "Pendulum T = 2π√(L/g); seconds pendulum L = g/π² ≈ 1 m.",
+      "Angular SHM T = 2π√(I/c); magnet 2π√(I/μB).",
+      "Damping: exponential decay, longer period; resonance at natural frequency."
      ]
     }
    ],
-   "n": 11
+   "n": 23
   },
   {
    "t": "step",
@@ -346,26 +760,39 @@
      "t": "trick",
      "items": [
       [
-       "Pendulum",
-       "mass does not change T; only L and g."
+       "Two-speed trick",
+       "v₁² − v₂² = ω² (x₂² − x₁²) gives ω directly."
       ],
       [
-       "Springs",
-       "series like resistors in parallel; parallel like resistors in series."
+       "Energy split",
+       "KE : PE = (A² − x²) : x²."
+      ],
+      [
+       "Clock error",
+       "fractional change in T = ½ × fractional change in L (or −½ for g); a day has 86,400 s."
+      ],
+      [
+       "Spring cut",
+       "cut into n equal parts → each part has nk."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 12
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Saying a heavier bob changes the period.",
-    "Putting the maximum speed at the extreme position.",
-    "Adding spring constants in series."
+    "Using T = 2π√(L/g) for large amplitudes.",
+    "Thinking a spring–mass period changes on the Moon — it does not (no g in it).",
+    "Writing v = ω√(x² − A²).",
+    "Saying total energy depends on x — it is constant.",
+    "Forgetting that KE and PE oscillate with period T/2.",
+    "Adding spring constants in series.",
+    "Taking a mixture of two frequencies as SHM.",
+    "Saying a cooler clock (shorter pendulum) loses time — it gains."
    ]
   }
  ]

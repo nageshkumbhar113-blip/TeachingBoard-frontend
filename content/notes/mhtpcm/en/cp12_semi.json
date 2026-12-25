@@ -2,9 +2,9 @@
  "id": "cp12_semi",
  "lesson": "Semiconductor Devices",
  "title": "Semiconductor Devices",
- "sub": "p-n junction, rectifiers, Zener, LED, photodiode, solar cell, transistor, logic gates",
- "read_min": 20,
- "paper_q": "",
+ "sub": "rectification, half-wave and full-wave rectifiers, ripple and ripple factor, capacitor filter, regulated and unregulated supply, Zener breakdown and Zener diode, voltage regulator, photodiode, solar cell, LED, bipolar junction transistor structure and working, configurations, common emitter characteristics, alpha and beta, transistor as an amplifier, analog and digital signals, logic gates NOT, OR, AND, NAND, NOR and XOR with truth tables",
+ "read_min": 45,
+ "paper_q": "about 2–3 questions in the paper; logic gate truth tables, transistor α–β relations and gains, rectifier frequencies and Zener regulation are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -40,22 +40,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "p-n junction: depletion layer and barrier"
+       "h": "16.1 Power supply blocks: transformer, rectifier, filter, regulator"
       },
       {
-       "h": "Forward and reverse bias"
+       "h": "16.2 Half-wave and full-wave rectifiers"
       },
       {
-       "h": "Half-wave and full-wave rectifiers"
+       "h": "16.2.3 Ripple factor; 16.2.4 capacitor filter"
       },
       {
-       "h": "Zener diode as a voltage regulator"
+       "h": "16.3.1 Zener diode; voltage regulator"
       },
       {
-       "h": "LED, photodiode, solar cell"
+       "h": "16.3.2 Photodiode"
       },
       {
-       "h": "Transistor (CE) and logic gates"
+       "h": "16.3.3 Solar cell"
+      },
+      {
+       "h": "16.3.4 LED"
+      },
+      {
+       "h": "16.4 Bipolar junction transistor"
+      },
+      {
+       "h": "16.4.1–16.4.2 Common emitter; characteristics"
+      },
+      {
+       "h": "16.4.3 Transistor amplifier"
+      },
+      {
+       "h": "16.5 Logic gates"
       }
      ]
     }
@@ -72,12 +87,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Forward bias**: p to +, n to −; the barrier falls and current flows.",
-      "**Reverse bias**: the barrier rises; only a tiny current.",
-      "**Rectifier**: changes AC to DC.",
-      "**Zener diode**: used in reverse breakdown to keep the voltage steady.",
-      "**Transistor gains**: α = IC/IE (< 1), β = IC/IB; β = α/(1 − α).",
-      "**IE = IB + IC**."
+      "**Rectifier**: a circuit that changes AC into one-way (DC) current; the process is rectification.",
+      "**Ripple factor**: rms value of the AC part divided by the DC value of a rectifier output.",
+      "**Filter**: a circuit that removes the AC part (ripple) from a rectifier output.",
+      "**Zener diode**: a heavily doped diode made to work in reverse breakdown, where its voltage stays almost fixed.",
+      "**Photodiode**: a reverse-biased junction whose reverse current grows with the light falling on it.",
+      "**Solar cell**: a p-n junction that turns light directly into electrical energy (photovoltaic action).",
+      "**Transistor current gains**: α = IC/IE (common base), β = IC/IB (common emitter).",
+      "**Logic gate**: a digital circuit with one or more inputs and one output that follows a fixed logic rule (truth table)."
      ]
     }
    ],
@@ -85,25 +102,351 @@
   },
   {
    "t": "step",
-   "title": "Logic gates",
-   "goal": "understand, then use",
+   "title": "16.1 From AC mains to DC",
+   "goal": "four blocks",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Logic gates",
+     "title": "16.1 From AC mains to DC",
      "items": [
-      "NOT gives the opposite of the input.",
-      "NAND and NOR are universal gates — any gate can be built from them."
+      "AC is cheaper to generate and transmit (India: 230 V, 50 Hz), but phones, TVs and chargers need DC.",
+      "**Transformer** steps the voltage up or down and isolates the circuit from the mains (safety).",
+      "**Rectifier** gives pulsating one-way voltage; the leftover AC part is the **ripple**.",
+      "**Filter** removes most ripple; **regulator** holds the output at the required steady value."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "16.2 Half-wave and full-wave rectifiers",
+   "goal": "one diode, two diodes",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — rectifier output waveforms",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"60\" y1=\"45\" x2=\"385\" y2=\"45\" stroke=\"#bbb\" stroke-width=\"2\"/><line x1=\"60\" y1=\"115\" x2=\"385\" y2=\"115\" stroke=\"#bbb\" stroke-width=\"2\"/><line x1=\"60\" y1=\"185\" x2=\"385\" y2=\"185\" stroke=\"#bbb\" stroke-width=\"2\"/>\n<path d=\"M60 45.0 L62 43.3 L64 41.6 L66 39.9 L68 38.2 L70 36.6 L72 35.0 L74 33.5 L76 32.1 L78 30.7 L80 29.4 L82 28.3 L84 27.2 L86 26.2 L88 25.4 L90 24.7 L92 24.1 L94 23.6 L96 23.3 L98 23.1 L100 23.0 L102 23.1 L104 23.3 L106 23.6 L108 24.1 L110 24.7 L112 25.4 L114 26.2 L116 27.2 L118 28.3 L120 29.4 L122 30.7 L124 32.1 L126 33.5 L128 35.0 L130 36.6 L132 38.2 L134 39.9 L136 41.6 L138 43.3 L140 45.0 L142 46.7 L144 48.4 L146 50.1 L148 51.8 L150 53.4 L152 55.0 L154 56.5 L156 57.9 L158 59.3 L160 60.6 L162 61.7 L164 62.8 L166 63.8 L168 64.6 L170 65.3 L172 65.9 L174 66.4 L176 66.7 L178 66.9 L180 67.0 L182 66.9 L184 66.7 L186 66.4 L188 65.9 L190 65.3 L192 64.6 L194 63.8 L196 62.8 L198 61.7 L200 60.6 L202 59.3 L204 57.9 L206 56.5 L208 55.0 L210 53.4 L212 51.8 L214 50.1 L216 48.4 L218 46.7 L220 45.0 L222 43.3 L224 41.6 L226 39.9 L228 38.2 L230 36.6 L232 35.0 L234 33.5 L236 32.1 L238 30.7 L240 29.4 L242 28.3 L244 27.2 L246 26.2 L248 25.4 L250 24.7 L252 24.1 L254 23.6 L256 23.3 L258 23.1 L260 23.0 L262 23.1 L264 23.3 L266 23.6 L268 24.1 L270 24.7 L272 25.4 L274 26.2 L276 27.2 L278 28.3 L280 29.4 L282 30.7 L284 32.1 L286 33.5 L288 35.0 L290 36.6 L292 38.2 L294 39.9 L296 41.6 L298 43.3 L300 45.0 L302 46.7 L304 48.4 L306 50.1 L308 51.8 L310 53.4 L312 55.0 L314 56.5 L316 57.9 L318 59.3 L320 60.6 L322 61.7 L324 62.8 L326 63.8 L328 64.6 L330 65.3 L332 65.9 L334 66.4 L336 66.7 L338 66.9 L340 67.0 L342 66.9 L344 66.7 L346 66.4 L348 65.9 L350 65.3 L352 64.6 L354 63.8 L356 62.8 L358 61.7 L360 60.6 L362 59.3 L364 57.9 L366 56.5 L368 55.0 L370 53.4 L372 51.8 L374 50.1 L376 48.4 L378 46.7 L380 45.0\" fill=\"none\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M60 115.0 L62 113.3 L64 111.6 L66 109.9 L68 108.2 L70 106.6 L72 105.0 L74 103.5 L76 102.1 L78 100.7 L80 99.4 L82 98.3 L84 97.2 L86 96.2 L88 95.4 L90 94.7 L92 94.1 L94 93.6 L96 93.3 L98 93.1 L100 93.0 L102 93.1 L104 93.3 L106 93.6 L108 94.1 L110 94.7 L112 95.4 L114 96.2 L116 97.2 L118 98.3 L120 99.4 L122 100.7 L124 102.1 L126 103.5 L128 105.0 L130 106.6 L132 108.2 L134 109.9 L136 111.6 L138 113.3 L140 115.0 L142 115.0 L144 115.0 L146 115.0 L148 115.0 L150 115.0 L152 115.0 L154 115.0 L156 115.0 L158 115.0 L160 115.0 L162 115.0 L164 115.0 L166 115.0 L168 115.0 L170 115.0 L172 115.0 L174 115.0 L176 115.0 L178 115.0 L180 115.0 L182 115.0 L184 115.0 L186 115.0 L188 115.0 L190 115.0 L192 115.0 L194 115.0 L196 115.0 L198 115.0 L200 115.0 L202 115.0 L204 115.0 L206 115.0 L208 115.0 L210 115.0 L212 115.0 L214 115.0 L216 115.0 L218 115.0 L220 115.0 L222 113.3 L224 111.6 L226 109.9 L228 108.2 L230 106.6 L232 105.0 L234 103.5 L236 102.1 L238 100.7 L240 99.4 L242 98.3 L244 97.2 L246 96.2 L248 95.4 L250 94.7 L252 94.1 L254 93.6 L256 93.3 L258 93.1 L260 93.0 L262 93.1 L264 93.3 L266 93.6 L268 94.1 L270 94.7 L272 95.4 L274 96.2 L276 97.2 L278 98.3 L280 99.4 L282 100.7 L284 102.1 L286 103.5 L288 105.0 L290 106.6 L292 108.2 L294 109.9 L296 111.6 L298 113.3 L300 115.0 L302 115.0 L304 115.0 L306 115.0 L308 115.0 L310 115.0 L312 115.0 L314 115.0 L316 115.0 L318 115.0 L320 115.0 L322 115.0 L324 115.0 L326 115.0 L328 115.0 L330 115.0 L332 115.0 L334 115.0 L336 115.0 L338 115.0 L340 115.0 L342 115.0 L344 115.0 L346 115.0 L348 115.0 L350 115.0 L352 115.0 L354 115.0 L356 115.0 L358 115.0 L360 115.0 L362 115.0 L364 115.0 L366 115.0 L368 115.0 L370 115.0 L372 115.0 L374 115.0 L376 115.0 L378 115.0 L380 115.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><path d=\"M60 185.0 L62 183.3 L64 181.6 L66 179.9 L68 178.2 L70 176.6 L72 175.0 L74 173.5 L76 172.1 L78 170.7 L80 169.4 L82 168.3 L84 167.2 L86 166.2 L88 165.4 L90 164.7 L92 164.1 L94 163.6 L96 163.3 L98 163.1 L100 163.0 L102 163.1 L104 163.3 L106 163.6 L108 164.1 L110 164.7 L112 165.4 L114 166.2 L116 167.2 L118 168.3 L120 169.4 L122 170.7 L124 172.1 L126 173.5 L128 175.0 L130 176.6 L132 178.2 L134 179.9 L136 181.6 L138 183.3 L140 185.0 L142 183.3 L144 181.6 L146 179.9 L148 178.2 L150 176.6 L152 175.0 L154 173.5 L156 172.1 L158 170.7 L160 169.4 L162 168.3 L164 167.2 L166 166.2 L168 165.4 L170 164.7 L172 164.1 L174 163.6 L176 163.3 L178 163.1 L180 163.0 L182 163.1 L184 163.3 L186 163.6 L188 164.1 L190 164.7 L192 165.4 L194 166.2 L196 167.2 L198 168.3 L200 169.4 L202 170.7 L204 172.1 L206 173.5 L208 175.0 L210 176.6 L212 178.2 L214 179.9 L216 181.6 L218 183.3 L220 185.0 L222 183.3 L224 181.6 L226 179.9 L228 178.2 L230 176.6 L232 175.0 L234 173.5 L236 172.1 L238 170.7 L240 169.4 L242 168.3 L244 167.2 L246 166.2 L248 165.4 L250 164.7 L252 164.1 L254 163.6 L256 163.3 L258 163.1 L260 163.0 L262 163.1 L264 163.3 L266 163.6 L268 164.1 L270 164.7 L272 165.4 L274 166.2 L276 167.2 L278 168.3 L280 169.4 L282 170.7 L284 172.1 L286 173.5 L288 175.0 L290 176.6 L292 178.2 L294 179.9 L296 181.6 L298 183.3 L300 185.0 L302 183.3 L304 181.6 L306 179.9 L308 178.2 L310 176.6 L312 175.0 L314 173.5 L316 172.1 L318 170.7 L320 169.4 L322 168.3 L324 167.2 L326 166.2 L328 165.4 L330 164.7 L332 164.1 L334 163.6 L336 163.3 L338 163.1 L340 163.0 L342 163.1 L344 163.3 L346 163.6 L348 164.1 L350 164.7 L352 165.4 L354 166.2 L356 167.2 L358 168.3 L360 169.4 L362 170.7 L364 172.1 L366 173.5 L368 175.0 L370 176.6 L372 178.2 L374 179.9 L376 181.6 L378 183.3 L380 185.0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/>\n<text x=\"4\" y=\"49\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">AC in</text><text x=\"4\" y=\"112\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">half</text><text x=\"4\" y=\"126\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">wave</text><text x=\"4\" y=\"182\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">full</text><text x=\"4\" y=\"196\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">wave</text>\n<text x=\"250\" y=\"82\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">ripple 50 Hz</text><text x=\"250\" y=\"152\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">ripple 100 Hz</text></svg>",
+       "say": "The half-wave rectifier passes only the positive halves, giving one pulse per cycle. The full-wave rectifier turns both halves the same way, giving two pulses per cycle."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "16.2 Half-wave and full-wave rectifiers",
+     "items": [
+      "**Half-wave**: one diode in series with the load. In the positive half the diode is forward biased and conducts; in the negative half it is reverse biased and blocks.",
+      "Output: alternate positive pulses; half the input is wasted. Maximum efficiency **40.6 %**.",
+      "**Full-wave** (centre-tapped transformer, diodes D₁ and D₂): D₁ conducts in one half, D₂ in the other; current through the load is in the **same direction** both times.",
+      "Maximum efficiency **81.2 %** (twice), and less ripple.",
+      "Ripple (output) frequency for 50 Hz input: half-wave **50 Hz**, full-wave **100 Hz**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "16.2.3–16.2.4 Ripple and the capacitor filter",
+   "goal": "smoothing",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.2.3–16.2.4 Ripple and the capacitor filter",
+     "items": [
+      "**Ripple factor = rms value of AC component / DC component**; smaller is better.",
+      "A capacitor across the load charges to the peak voltage V(p) during the rising part of each pulse.",
+      "When the rectified voltage falls, the capacitor discharges slowly through the load, holding the voltage up until the next peak recharges it.",
+      "Result: a nearly steady (but unregulated) DC. Capacitor filters are cheap, small and light, good for small currents (battery eliminators).",
+      "**Unregulated supply**: output falls when a load is connected. **Regulated supply**: output stays steady — often made with a Zener diode."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "16.3.1 Zener breakdown and Zener diode",
+   "goal": "constant reverse voltage",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — Zener diode characteristic",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"90\" x2=\"385\" y2=\"90\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"240\" y1=\"210\" x2=\"240\" y2=\"10\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"370\" y=\"106\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">V</text><text x=\"246\" y=\"18\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">I (forward)</text>\n<path d=\"M240 90 L285 88 C300 86 305 60 312 20\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><path d=\"M240 90 L110 92 C100 93 98 120 96 205\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<line x1=\"96\" y1=\"96\" x2=\"96\" y2=\"205\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"70\" y=\"84\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">−Vz</text><text x=\"290\" y=\"106\" fill=\"#222\" font-size=\"10\">knee ≈ 0.7 V</text>\n<text x=\"110\" y=\"150\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">breakdown: V stays at Vz</text><text x=\"110\" y=\"166\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">while I changes a lot</text><text x=\"246\" y=\"206\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">I (reverse)</text></svg>",
+       "say": "Forward biased, a Zener diode behaves like an ordinary diode. Reverse biased, almost no current flows until the Zener voltage, where the current rises sharply while the voltage stays nearly constant."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "16.3.1 Zener breakdown and Zener diode",
+     "items": [
+      "Breakdown of any material can be **avalanche** or **Zener** breakdown.",
+      "**Zener breakdown**: in a heavily doped diode the depletion layer is thin; the strong field (about 3 × 10⁷ V/m) pulls electrons out of covalent bonds, and the reverse current rises sharply.",
+      "It does **not** damage the diode (unlike breakdown of ordinary diodes).",
+      "Forward biased it acts like a normal diode. In reverse it breaks down at **Vz**, after which the voltage stays almost constant for a wide range of current.",
+      "Heavier doping → thinner depletion layer → lower Vz. Below about 6 V mostly Zener effect; above about 6 V mostly avalanche — both devices are called Zener diodes.",
+      "Data-sheet terms: Vz, maximum current I(ZM), power rating P(Z) = I(Z max) Vz, Zener resistance R(Z) (causes small changes in Vz)."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Zener voltage regulator",
+   "goal": "holds the load voltage",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Zener voltage regulator",
+     "items": [
+      "Zener in **reverse** across the load R(L), with a series resistor R(S) from the supply (V(in) > Vz). Load voltage = **Vz**.",
+      "Input rises: more current flows, the extra voltage drops across R(S); load voltage stays Vz.",
+      "Load current rises (R(L) falls): the Zener current falls by the same amount; supply current and load voltage stay the same.",
+      "With no load all current goes through the Zener — maximum dissipation; R(S) is chosen so the power rating is never exceeded. R(S) also **protects** the Zener.",
+      "5 V supply from 12 V with a 2 W Zener: I(Z max) = 2/5 = **0.4 A**; R(S) = (12 − 5)/0.4 = **17.5 Ω**.",
+      "With a 1 kΩ load: I(L) = **5 mA**, so I(Z) = 400 − 5 = **395 mA**.",
+      "Other uses: reference voltage for transistor biasing, peak clipper, meter protection."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "16.3.2 Photodiode",
+   "goal": "light controls reverse current",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.3.2 Photodiode",
+     "items": [
+      "A p-n junction in a glass window (rest covered), worked in **reverse bias**.",
+      "In the dark a small reverse saturation current flows from minority carriers: the **dark current**.",
+      "Light with photon energy above the band gap makes electron–hole pairs in the depletion region; the junction field separates them and the reverse current rises.",
+      "Reverse current is **proportional to light intensity** (linear), reaching a saturation value. Dark resistance R(d) = maximum reverse voltage / dark current.",
+      "Reverse bias is used because the small dark current makes the change due to light easy to detect.",
+      "Advantages: fast, linear, small, cheap, wide response (silicon: 190–1100 nm). Drawbacks: temperature dependence, tiny current in dim light.",
+      "Uses: counters and switches, burglar and smoke alarms, optical-fibre receivers, optocouplers, light meters."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "16.3.3 Solar cell",
+   "goal": "photovoltaic action",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.3.3 Solar cell",
+     "items": [
+      "A p-n junction with a thin n-side facing the light and a thicker p-side behind; front and back metal contacts; anti-reflection coating on top (passes visible light, reflects heat).",
+      "Light makes electron–hole pairs near the junction; the built-in field sweeps electrons to the n-side and holes to the p-side, preventing recombination.",
+      "Charges collect and give a **voltage**; with a load, a current flows — a DC source without any applied bias.",
+      "I–V curve is drawn in the **fourth quadrant**: short-circuit current I(sc) on the current axis, open-circuit voltage V(oc) on the voltage axis; power is zero at both ends and maximum in between.",
+      "Material: band gap **1.0–1.8 eV**, strong absorption, good conductivity, easily available — Si (1.1 eV), GaAs (1.43), CdTe (1.45), CuInSe₂ (1.04). Most cells use silicon.",
+      "Pros: no pollution, little maintenance, long life. Cons: high installation cost, low efficiency.",
+      "Uses: charging batteries by day, remote equipment, satellites and space stations, traffic signals, calculators, lux meters.",
+      "Photodiode vs solar cell: photodiode needs reverse bias and detects light; solar cell needs no bias and produces power."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "16.3.4 LED",
+   "goal": "light from recombination",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.3.4 LED",
+     "items": [
+      "A **forward-biased** junction in which electrons recombine with holes and give off light: **light emitting diode**.",
+      "The n-region is more heavily doped; the junction sits under a dome-shaped epoxy lens that sends light upwards. The longer leg is the anode.",
+      "Light output is proportional to forward current. Forward drop is about **1.5–3.5 V**; current only tens of mA, so a series resistor is needed.",
+      "Colour depends on the **band gap** of the compound semiconductor: AlGaAs infrared; GaAsP red or yellow; AlGaP red or green; ZnSe blue.",
+      "White LEDs: a blue LED excites a yellow phosphor; blue + yellow looks white. The blue LED earned the 2014 Nobel prize (Akasaki, Amano, Nakamura).",
+      "Advantages: efficient (about 135 lumens per watt), long life (50,000 h), rugged, instant on, no mercury, controllable. Drawbacks: harmful blue component, heat and voltage sensitivity, high initial cost.",
+      "Uses: indicators, seven-segment displays, phone and TV screens, head lamps, street and home lighting, optical communication."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "16.4 Bipolar junction transistor",
+   "goal": "structure",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.4 Bipolar junction transistor",
+     "items": [
+      "Two p-n junctions back to back, three terminals; both electrons and holes carry current — hence **bipolar**. Types: **n-p-n** and **p-n-p**.",
+      "In the symbol the arrow on the emitter shows conventional current: outwards for n-p-n, inwards for p-n-p.",
+      "**Emitter**: heavily doped, supplies majority carriers. **Base**: very **thin** and **lightly doped**. **Collector**: moderately doped, largest area, collects carriers and gets rid of heat.",
+      "Normal (active) biasing for amplification: **emitter–base forward biased**, **collector–base reverse biased**.",
+      "E–B junction has low resistance; C–B junction has high resistance.",
+      "Both junctions forward biased: transistor saturates (acts as a closed switch); both reverse biased: cut off (open switch)."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Working of an n-p-n transistor",
+   "goal": "IE = IB + IC",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Working of an n-p-n transistor",
+     "items": [
+      "With V(BE) above about 0.6–0.7 V (silicon), electrons are injected from the emitter into the base: emitter current IE.",
+      "The base is thin and lightly doped, so only a few (about 5 %) recombine there — a small **base current IB**.",
+      "Most (about 95 %) diffuse across into the collector–base depletion region, where the field sweeps them into the collector: **IC**.",
+      "**IE = IB + IC**, with IC ≈ IE. Largest current is in the **emitter**.",
+      "A p-n-p transistor works the same way with holes as majority carriers."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "16.4.1 Configurations; α and β",
+   "goal": "β = α/(1 − α)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.4.1 Configurations; α and β",
+     "items": [
+      "Common emitter (CE), common base (CB), common collector (CC) — the terminal shared by input and output.",
+      "CE is used most: low input impedance (forward-biased junction), high output impedance, highest current and power gain.",
+      "**α = IC/IE** (less than 1), **β = IC/IB** (typically 20–200).",
+      "From IE = IB + IC: **β = α/(1 − α)** and **α = β/(1 + β)**.",
+      "α = 0.967 with IE = 10 mA: IB = IE(1 − α) = **0.33 mA**.",
+      "IE = 10 mA, IC = 9.8 mA: IB = **0.2 mA**, α = 0.98, β = 49. IE = 6.28 mA, IC = 6.20 mA: α ≈ **0.987**.",
+      "With β = 100, one electron leaves by the base for every 100 going from emitter to collector."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "16.4.2 CE characteristics",
+   "goal": "input and output curves",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — common emitter output characteristics",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"50\" y1=\"180\" x2=\"385\" y2=\"180\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"50\" y1=\"195\" x2=\"50\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"350\" y=\"198\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">VCE</text><text x=\"8\" y=\"24\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">IC</text><path d=\"M50 180 C60 46 70 36 100 34 L370 26\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"300\" y=\"20\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">IB = 40 μA</text><path d=\"M50 180 C60 82 70 72 100 70 L370 62\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"300\" y=\"56\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">30 μA</text><path d=\"M50 180 C60 118 70 108 100 106 L370 98\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"300\" y=\"92\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">20 μA</text><path d=\"M50 180 C60 154 70 144 100 142 L370 134\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"300\" y=\"128\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">10 μA</text>\n<text x=\"120\" y=\"200\" fill=\"#222\" font-size=\"11\">IC nearly independent of VCE; set by IB</text></svg>",
+       "say": "In the common emitter output characteristics, the collector current rises quickly and then stays almost flat as collector voltage increases. A bigger base current gives a bigger collector current."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "16.4.2 CE characteristics",
+     "items": [
+      "**Input characteristic**: IB against V(BE) at fixed V(CE) — like a forward diode curve; little current until the barrier (about 0.7 V) is crossed.",
+      "Input dynamic resistance **r(i) = ΔV(BE)/ΔIB** at constant V(CE).",
+      "**Output characteristic**: IC against V(CE) at fixed IB; IC hardly changes with V(CE) once the C–B junction is reverse biased, and is larger for larger IB.",
+      "Output dynamic resistance **r(o) = ΔV(CE)/ΔIC** at constant IB."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "16.4.3 Transistor as an amplifier",
+   "goal": "A(v) = −β R(L)/r(i)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.4.3 Transistor as an amplifier",
+     "items": [
+      "n-p-n in CE: a small AC input is added to the DC bias on the base; a load R(L) in the collector circuit gives the output (a capacitor blocks the DC).",
+      "Output loop: **V(CC) = V(CE) + IC R(L)**; input loop: V(BB) = V(BE) + IB R(B).",
+      "A small change in IB gives a large change in IC; since V(CC) is fixed, V(CE) changes by −R(L)ΔIC — the amplified output.",
+      "AC current gain **β(AC) = ΔIC/ΔIB** (≈ β(DC)).",
+      "Voltage gain **A(v) = v(o)/v(i) = −β(AC) R(L)/r(i)**; the minus sign means output is **180° out of phase** with input.",
+      "Power gain **A(p) = β(AC) × |A(v)|**. Power comes from the DC supply V(CC); the transistor only controls it, so it cannot be a source of power."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "16.5 Logic gates: basics",
+   "goal": "digital signals",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.5 Logic gates: basics",
+     "items": [
+      "**Analog** signals vary continuously (a sine wave); **digital** signals have only two values — low (0, about 0 V) and high (1, about +5 V).",
+      "A **logic gate** has one or more inputs and one output following a fixed rule; a **truth table** lists all input combinations and outputs.",
+      "A **Boolean expression** writes the rule: NOT gives Y = NOT A, OR gives Y = A + B, AND gives Y = A · B.",
+      "Basic gates: NOT, OR, AND; derived: NAND, NOR, XOR."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Truth tables of the gates",
+   "goal": "all six",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Truth tables of the gates",
+     "items": [
+      "**NOT** (inverter): one input; output is the opposite: 0 → 1, 1 → 0.",
+      "**OR** (logical addition): output 1 if **any** input is 1.",
+      "**AND** (logical multiplication): output 1 only if **all** inputs are 1.",
+      "**NAND** = AND followed by NOT: output 0 only when all inputs are 1.",
+      "**NOR** = OR followed by NOT: output 1 only when all inputs are 0.",
+      "**XOR**: output 1 when the inputs **differ** (an odd number of 1s); Boolean form A·(NOT B) + (NOT A)·B.",
+      "NAND and NOR are **universal gates** — every other gate can be built from either one alone."
      ]
     },
     {
      "t": "table",
-     "title": "Truth tables (A, B → Y)",
+     "title": "Two-input truth tables (A, B → output)",
      "head": [
       "A B",
-      "AND",
       "OR",
+      "AND",
       "NAND",
       "NOR",
       "XOR"
@@ -119,16 +462,16 @@
       ],
       [
        "0 1",
-       "0",
        "1",
+       "0",
        "1",
        "0",
        "1"
       ],
       [
        "1 0",
-       "0",
        "1",
+       "0",
        "1",
        "0",
        "1"
@@ -144,25 +487,7 @@
      ]
     }
    ],
-   "n": 3
-  },
-  {
-   "t": "step",
-   "title": "Rectifiers and the transistor",
-   "goal": "understand, then use",
-   "min": 3,
-   "blocks": [
-    {
-     "t": "points",
-     "title": "Rectifiers and the transistor",
-     "items": [
-      "Half-wave: output frequency = input frequency; full-wave: twice the input frequency.",
-      "In a CE amplifier the output is 180° out of phase with the input.",
-      "Voltage gain Av = β × (RL/Rin)."
-     ]
-    }
-   ],
-   "n": 4
+   "n": 17
   },
   {
    "t": "step",
@@ -180,34 +505,49 @@
      ],
      "rows": [
       [
+       "Ripple frequency",
+       "half-wave f; full-wave 2f",
+       "50 Hz in → 50 or 100 Hz"
+      ],
+      [
+       "Rectifier efficiency",
+       "half-wave 40.6 %; full-wave 81.2 %",
+       "maximum values"
+      ],
+      [
+       "Zener regulator",
+       "R(S) = (V(in) − Vz)/I; I(S) = I(Z) + I(L)",
+       "P(Z) = I(Z max) Vz"
+      ],
+      [
        "Transistor currents",
        "IE = IB + IC",
-       "A"
-      ],
-      [
-       "α",
-       "α = IC/IE",
        ""
       ],
       [
-       "β",
-       "β = IC/IB = α/(1 − α)",
+       "Gains",
+       "α = IC/IE; β = IC/IB; β = α/(1 − α)",
        ""
       ],
       [
-       "Voltage gain",
-       "Av = β RL/Rin",
+       "Dynamic resistances",
+       "r(i) = ΔV(BE)/ΔIB; r(o) = ΔV(CE)/ΔIC",
        ""
       ],
       [
-       "Full-wave ripple",
-       "f(out) = 2 f(in)",
-       "Hz"
+       "Amplifier",
+       "A(v) = −β R(L)/r(i); A(p) = β |A(v)|",
+       "V(CC) = V(CE) + IC R(L)"
+      ],
+      [
+       "Boolean",
+       "OR A + B; AND A·B; XOR A·(NOT B) + (NOT A)·B",
+       ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 18
   },
   {
    "t": "step",
@@ -225,29 +565,39 @@
      ],
      "rows": [
       [
-       "Output of a gate combination",
-       "inputs and gates drawn",
-       "go gate by gate with a truth table"
+       "Rectifier output",
+       "input frequency",
+       "f or 2f"
       ],
       [
-       "β from α (or back)",
-       "α = 0.98",
-       "β = α/(1 − α)"
+       "Zener regulator",
+       "Vin, Vz, power, load",
+       "I = P/Vz; R(S); I(Z) = I(S) − I(L)"
       ],
       [
-       "Base / collector current",
-       "IE and β given",
+       "Device identification",
+       "bias and use",
+       "Zener, photodiode, solar cell, LED"
+      ],
+      [
+       "α–β problems",
+       "two currents or one gain",
        "IE = IB + IC"
       ],
       [
-       "Rectifier output frequency",
-       "50 Hz input, full wave",
-       "100 Hz"
+       "Amplifier gain",
+       "β, R(L), r(i)",
+       "−βR(L)/r(i)"
+      ],
+      [
+       "Truth tables",
+       "gate combinations",
+       "work column by column"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 19
   },
   {
    "t": "step",
@@ -264,21 +614,57 @@
      ],
      "rows": [
       [
-       "α = 0.98. β?",
-       "β = 0.98/0.02 = 49."
+       "50 Hz into half-wave and full-wave rectifiers. Output frequency?",
+       "**50 Hz** and **100 Hz**."
       ],
       [
-       "IB = 20 μA, β = 100. IC?",
-       "IC = 2 mA."
+       "5 V from 12 V with a 2 W Zener. I(Z max) and R(S)?",
+       "**0.4 A**, **17.5 Ω**."
       ],
       [
-       "Inputs A = 1, B = 1 to NAND?",
-       "AND gives 1 → NAND gives 0."
+       "Same circuit with 1 kΩ load. I(L) and I(Z)?",
+       "**5 mA**, **395 mA**."
+      ],
+      [
+       "α = 0.967, IE = 10 mA. IB?",
+       "**0.33 mA**."
+      ],
+      [
+       "IE = 10 mA, IC = 9.8 mA. IB, α, β?",
+       "**0.2 mA**, **0.98**, **49**."
+      ],
+      [
+       "IE = 6.28 mA, IC = 6.20 mA. α?",
+       "**≈ 0.987**."
+      ],
+      [
+       "β = 100. α?",
+       "100/101 ≈ **0.990**."
+      ],
+      [
+       "β = 50, R(L) = 4 kΩ, r(i) = 1 kΩ. Voltage and power gain?",
+       "A(v) = **−200**; A(p) = 50 × 200 = **10,000**."
+      ],
+      [
+       "Inputs 1 and 1 into NAND, then the output into NOT. Final output?",
+       "NAND gives 0, NOT gives **1** (AND behaviour)."
+      ],
+      [
+       "Which gate gives 1 only when both inputs are 0?",
+       "**NOR**."
+      ],
+      [
+       "XOR with inputs 1, 0?",
+       "**1**."
+      ],
+      [
+       "Band gap range suitable for solar cells?",
+       "**1.0–1.8 eV**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 20
   },
   {
    "t": "step",
@@ -321,7 +707,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 21
   },
   {
    "t": "step",
@@ -331,17 +717,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Universal gates? [NAND and NOR]",
-      "Output frequency of a half-wave rectifier on 50 Hz? [50 Hz]",
-      "Bias for an LED to glow? [forward]",
-      "Zener diode works in? [reverse breakdown]",
-      "Phase of CE output? [180°]"
+      "Ripple frequency of a full-wave rectifier on 50 Hz? [100 Hz]",
+      "Purpose of the filter? [remove ripple]",
+      "How is a Zener used in a regulator? [reverse biased in breakdown]",
+      "Why a series resistor with a Zener? [to limit current and protect it]",
+      "Bias of a photodiode? [reverse]",
+      "Bias of an LED? [forward]",
+      "What decides LED colour? [band gap of the material]",
+      "Which region of a BJT is thinnest and lightly doped? [base]",
+      "Where is the current largest in a BJT? [emitter]",
+      "Relation of β and α? [β = α/(1 − α)]",
+      "Phase of CE amplifier output? [180° to input]",
+      "Universal gates? [NAND and NOR]"
      ]
     }
    ],
-   "n": 9
+   "n": 22
   },
   {
    "t": "step",
@@ -353,14 +746,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Forward bias conducts; reverse blocks.",
-      "Full-wave output at 2f.",
-      "β = α/(1 − α); IE = IB + IC.",
-      "NAND, NOR universal."
+      "Power supply: transformer → rectifier → filter → regulator.",
+      "Half-wave 40.6 %, ripple f; full-wave 81.2 %, ripple 2f.",
+      "Capacitor filter: charges to peak, smooths output.",
+      "Zener: heavy doping, reverse breakdown, Vz constant; R(S) protects.",
+      "Photodiode: reverse bias, current ∝ light.",
+      "Solar cell: no bias, fourth-quadrant I–V, Eg 1–1.8 eV.",
+      "LED: forward bias, colour from band gap; white = blue + yellow phosphor.",
+      "BJT: E heavy, B thin/light, C large; EB forward, CB reverse.",
+      "IE = IB + IC; β = α/(1 − α); A(v) = −βR(L)/r(i).",
+      "Gates: OR any, AND all, NOT invert, NAND/NOR universal, XOR differ."
      ]
     }
    ],
-   "n": 10
+   "n": 23
   },
   {
    "t": "step",
@@ -372,26 +771,39 @@
      "t": "trick",
      "items": [
       [
-       "NAND",
-       "output 0 only when all inputs are 1."
+       "α ↔ β",
+       "α = 0.98 → β = 49; α = 0.99 → β = 99."
       ],
       [
-       "NOR",
-       "output 1 only when all inputs are 0."
+       "Gate test",
+       "try 1,1 and 0,0 first: they separate AND/OR/NAND/NOR at once."
+      ],
+      [
+       "Zener power",
+       "worst case is no load: all current through the Zener."
+      ],
+      [
+       "Combined gates",
+       "NOT after OR = NOR; NOT on both inputs of AND = NOR (De Morgan)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Giving the full-wave output the input frequency.",
-    "Mixing IB and IE in β.",
-    "Forgetting a photodiode works in reverse bias."
+    "Saying a full-wave rectifier gives 50 Hz ripple on 50 Hz mains.",
+    "Forward biasing a Zener for regulation.",
+    "Saying Zener breakdown destroys the diode.",
+    "Operating a photodiode in forward bias.",
+    "Thinking a solar cell needs an external battery.",
+    "Saying the collector is the most heavily doped region.",
+    "Writing β = α/(1 + α).",
+    "Confusing NAND (0 only for 1,1) with NOR (1 only for 0,0)."
    ]
   }
  ]

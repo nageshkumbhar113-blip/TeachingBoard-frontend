@@ -1115,6 +1115,94 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "A foreign substance that starts an immune response is called an",
+       "o": [
+        "antibody",
+        "antibiotic",
+        "antigen",
+        "anticoagulant"
+       ],
+       "k": 2,
+       "steps": [
+        "The antigen comes from outside.",
+        "The body answers by making antibodies."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which drug of the coca plant gives strong happiness, and in overdose irritability and paranoia?",
+       "o": [
+        "cannabinoids",
+        "opioids",
+        "cocaine",
+        "lysergic acid"
+       ],
+       "k": 2,
+       "steps": [
+        "Cocaine disturbs the transport of dopamine.",
+        "It is a stimulant. Opioids are depressants."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "In which disease does lymph collect in the tissues and swell the legs (lymphedema)?",
+       "o": [
+        "amoebiasis",
+        "malaria",
+        "filariasis",
+        "ascariasis"
+       ],
+       "k": 2,
+       "steps": [
+        "Filarial worms live in the lymph vessels and block them.",
+        "The swelling is called elephantiasis."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Virus-infected cells and some white cells release proteins that protect other cells from the virus. They are",
+       "o": [
+        "spermines",
+        "interferons",
+        "mannose-binding proteins",
+        "glycoprotein acids"
+       ],
+       "k": 1,
+       "steps": [
+        "Interferons \"interfere\" with the virus. They are cytokines."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "A baby gets antibodies from the mother in colostrum. Which immunity is this?",
+       "o": [
+        "natural active",
+        "natural passive",
+        "artificial active",
+        "artificial passive"
+       ],
+       "k": 1,
+       "steps": [
+        "Ready-made antibodies: passive.",
+        "No injection: natural."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 30
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -1139,7 +1227,7 @@
      ]
     }
    ],
-   "n": 30
+   "n": 31
   },
   {
    "t": "step",
@@ -1163,7 +1251,7 @@
      ]
     }
    ],
-   "n": 31
+   "n": 32
   },
   {
    "t": "step",
@@ -1194,7 +1282,7 @@
     }
    ],
    "quick": 1,
-   "n": 32
+   "n": 33
   },
   {
    "t": "trap",

@@ -2,9 +2,9 @@
  "id": "cm11_trig2",
  "lesson": "Trigonometry II (Std XI)",
  "title": "Trigonometry II (Std XI)",
- "sub": "compound angles, multiple angles, sum–product formulas",
- "read_min": 20,
- "paper_q": "",
+ "sub": "compound angles, allied angles, double, triple and half angles, exact values of 15°, 18°, 22.5°, 36°, 75°, product to sum, sum to product, angles of a triangle, greatest and least values",
+ "read_min": 60,
+ "paper_q": "about 1 to 2 questions in the paper; exact values, tan(A ± B), double and half angles, products such as cos 20° cos 40° cos 80°, and identities in a triangle are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,19 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Compound angles: sin(A ± B), cos(A ± B), tan(A ± B)"
+       "h": "3.1 Compound angles: A + B, A − B"
       },
       {
-       "h": "Allied angles"
+       "h": "Exact values of 15° and 75°"
       },
       {
-       "h": "Multiple angles: 2A, 3A"
+       "h": "3.2 Allied angles and quadrants"
       },
       {
-       "h": "Half angles"
+       "h": "3.3 Double angles"
       },
       {
-       "h": "Sum to product and product to sum"
+       "h": "Triple angles"
+      },
+      {
+       "h": "Half angles; 22.5°, 18°, 36°"
+      },
+      {
+       "h": "3.4 Sum to product"
+      },
+      {
+       "h": "Product to sum"
+      },
+      {
+       "h": "a cos x + b sin x: greatest and least"
+      },
+      {
+       "h": "3.5 Angles of a triangle"
       }
      ]
     }
@@ -61,12 +76,13 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "sin(A + B) = sin A cos B + cos A sin B.",
-      "cos(A + B) = cos A cos B − sin A sin B.",
-      "tan(A + B) = (tan A + tan B)/(1 − tan A tan B).",
-      "sin 2A = 2 sin A cos A; cos 2A = cos²A − sin²A = 1 − 2 sin²A = 2cos²A − 1.",
-      "sin 3A = 3 sin A − 4 sin³A; cos 3A = 4cos³A − 3 cos A.",
-      "sin C + sin D = 2 sin((C + D)/2) cos((C − D)/2)."
+      "**Compound angle**: the sum or difference of two or more angles, such as A + B or A − B.",
+      "**Allied angles**: two angles whose sum or difference is a multiple of 90°.",
+      "**Multiple angles**: 2A, 3A, 4A of an angle A.",
+      "**Submultiple angles**: A/2, A/3, 3A/2 of an angle A.",
+      "**Factorisation formulas**: change a sum or difference of sines or cosines into a product.",
+      "**Defactorisation formulas**: change a product into a sum or difference.",
+      "**Identity**: an equation true for every angle for which both sides have a meaning."
      ]
     }
    ],
@@ -74,10 +90,110 @@
   },
   {
    "t": "step",
-   "title": "Useful values",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "Where cos(A − B) comes from",
+   "goal": "One proof gives the whole chapter",
+   "min": 4,
    "blocks": [
+    {
+     "t": "show",
+     "title": "Two points on the unit circle",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"25\" y1=\"125\" x2=\"262\" y2=\"125\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"140\" y1=\"232\" x2=\"140\" y2=\"12\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><circle cx=\"140\" cy=\"125\" r=\"90\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"140\" y1=\"125\" x2=\"170.8\" y2=\"40.4\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"140\" y1=\"125\" x2=\"221.6\" y2=\"87\" stroke=\"#1e8449\" stroke-width=\"3\"/><line x1=\"170.8\" y1=\"40.4\" x2=\"221.6\" y2=\"87\" stroke=\"#7d3c98\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"170.8\" cy=\"40.4\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"221.6\" cy=\"87\" r=\"4\" fill=\"#1e8449\" stroke=\"#1e8449\" stroke-width=\"2\"/><text x=\"178.8\" y=\"34.4\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">P</text><text x=\"229.6\" y=\"87\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Q</text><path d=\"M161.8 114.9 A24 24 0 0 0 148.2 102.4\" fill=\"none\" stroke=\"#7d3c98\" stroke-width=\"2\"/><path d=\"M182 125 A42 42 0 0 0 178.1 107.3\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"2\"/><text x=\"186\" y=\"119\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">B</text><text x=\"160\" y=\"100\" font-weight=\"bold\" fill=\"#7d3c98\" font-size=\"11\">A − B</text><text x=\"254\" y=\"142\" fill=\"#222\" font-size=\"12\">X</text><text x=\"148\" y=\"22\" fill=\"#222\" font-size=\"12\">Y</text><text x=\"285\" y=\"50\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">P(cos A, sin A)</text><text x=\"285\" y=\"74\" fill=\"#1e8449\" font-size=\"13\">Q(cos B, sin B)</text><text x=\"285\" y=\"108\" fill=\"#222\" font-size=\"12\">PQ² found in</text><text x=\"285\" y=\"125\" fill=\"#222\" font-size=\"12\">two ways gives</text><text x=\"285\" y=\"142\" fill=\"#7d3c98\" font-size=\"13\">cos(A − B)</text></svg>",
+       "say": "P and Q lie on the unit circle at the angles A and B. The distance PQ is found in two ways, and the two answers are made equal."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Where cos(A − B) comes from",
+     "items": [
+      "By the distance formula, PQ² = (cos A − cos B)² + (sin A − sin B)² = 2 − 2(cos A cos B + sin A sin B).",
+      "Now measure angles from OQ. Then P is (cos(A − B), sin(A − B)) and Q is (1, 0).",
+      "So PQ² = (cos(A − B) − 1)² + sin²(A − B) = 2 − 2 cos(A − B).",
+      "Compare the two results: **cos(A − B) = cos A cos B + sin A sin B**."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "The six compound angle formulas",
+   "goal": "Learn these by heart",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "How the formulas are linked",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"150\" y=\"8\" width=\"130\" height=\"30\" fill=\"#fdebd0\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"28\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">cos(A − B)</text><line x1=\"215\" y1=\"38\" x2=\"215\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"222\" y=\"54\" fill=\"#222\" font-size=\"11\">B → −B, then 90° − A</text><rect x=\"95\" y=\"63\" width=\"240\" height=\"30\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"83\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">sin, cos, tan of A ± B</text><line x1=\"140\" y1=\"93\" x2=\"85\" y2=\"120\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"290\" y1=\"93\" x2=\"345\" y2=\"120\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"30\" y=\"110\" fill=\"#222\" font-size=\"11\">put B = A</text><text x=\"345\" y=\"112\" fill=\"#222\" font-size=\"11\">add, subtract</text><rect x=\"20\" y=\"123\" width=\"130\" height=\"30\" fill=\"#e9f7ef\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"85\" y=\"143\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">double angle 2A</text><rect x=\"270\" y=\"123\" width=\"150\" height=\"30\" fill=\"#f4ecf7\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"345\" y=\"143\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">product to sum</text><line x1=\"55\" y1=\"153\" x2=\"55\" y2=\"182\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"120\" y1=\"153\" x2=\"175\" y2=\"182\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"345\" y1=\"153\" x2=\"345\" y2=\"182\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"8\" y=\"185\" width=\"95\" height=\"30\" fill=\"#e9f7ef\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"55.5\" y=\"205\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">triple 3A</text><rect x=\"120\" y=\"185\" width=\"115\" height=\"30\" fill=\"#e9f7ef\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"177.5\" y=\"205\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">half angle A/2</text><rect x=\"270\" y=\"185\" width=\"150\" height=\"30\" fill=\"#f4ecf7\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"345\" y=\"205\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">sum to product</text><text x=\"215\" y=\"240\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">learn the top line well; the rest follows from it</text></svg>",
+       "say": "Every formula of the chapter grows from cos(A − B). If you forget one, you can build it again in a few seconds."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The six compound angle formulas",
+     "items": [
+      "Sine keeps the sign: a plus inside gives a plus outside.",
+      "Cosine changes the sign: a plus inside gives a minus outside.",
+      "The tan formula comes from dividing sin(A + B) by cos(A + B), and then dividing above and below by cos A cos B.",
+      "The tan formula needs tan A, tan B and tan(A + B) all to exist."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Sum and difference",
+     "head": [
+      "Ratio",
+      "A + B",
+      "A − B"
+     ],
+     "rows": [
+      [
+       "sin",
+       "sin A cos B + cos A sin B",
+       "sin A cos B − cos A sin B"
+      ],
+      [
+       "cos",
+       "cos A cos B − sin A sin B",
+       "cos A cos B + sin A sin B"
+      ],
+      [
+       "tan",
+       "(tan A + tan B)/(1 − tan A tan B)",
+       "(tan A − tan B)/(1 + tan A tan B)"
+      ],
+      [
+       "cot",
+       "(cot A cot B − 1)/(cot B + cot A)",
+       "(cot A cot B + 1)/(cot B − cot A)"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Exact values of 15° and 75°",
+   "goal": "Split into 45° and 30°",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Exact values of 15° and 75°",
+     "items": [
+      "cos 15° = cos(45° − 30°) = (1/√2)(√3/2) + (1/√2)(1/2) = (√3 + 1)/(2√2).",
+      "tan 15° = (1 − 1/√3)/(1 + 1/√3) = (√3 − 1)/(√3 + 1) = 2 − √3.",
+      "sin 75° = cos 15° and cos 75° = sin 15°, because 15° + 75° = 90°.",
+      "The other form is useful too: sin 15° = (√6 − √2)/4 and cos 15° = (√6 + √2)/4.",
+      "15° = π/12, 75° = 5π/12 and 105° = 7π/12."
+     ]
+    },
     {
      "t": "table",
      "title": "Exact values",
@@ -101,15 +217,584 @@
        "2 + √3"
       ],
       [
-       "18°",
-       "(√5 − 1)/4",
-       "—",
-       "—"
+       "105°",
+       "(√3 + 1)/(2√2)",
+       "−(√3 − 1)/(2√2)",
+       "−(2 + √3)"
       ]
      ]
     }
    ],
-   "n": 3
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Compound angles when ratios are given",
+   "goal": "Find the missing ratios with their signs",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Compound angles when ratios are given",
+     "items": [
+      "Step 1: use the quadrant to fix the sign of each ratio. Step 2: find the missing sine or cosine from sin² + cos² = 1. Step 3: put the values in the formula.",
+      "Example: sin A = −5/13 with A in quadrant III, and cos B = 3/5 with B in quadrant IV. Then cos A = −12/13 and sin B = −4/5.",
+      "sin(A + B) = (−5/13)(3/5) + (−12/13)(−4/5) = −15/65 + 48/65 = **33/65**.",
+      "cos(A − B) = (−12/13)(3/5) + (−5/13)(−4/5) = −36/65 + 20/65 = **−16/65**.",
+      "cos(A + B) = −36/65 − 20/65 = −56/65, so tan(A + B) = 33/65 ÷ (−56/65) = **−33/56**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "The tan 45° family",
+   "goal": "A favourite of the exam",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The tan 45° family",
+     "items": [
+      "tan(45° + A) = (1 + tan A)/(1 − tan A) and tan(45° − A) = (1 − tan A)/(1 + tan A). Their product is 1.",
+      "Divide by cos A to use it: (cos A + sin A)/(cos A − sin A) = tan(45° + A).",
+      "So (cos 27° + sin 27°)/(cos 27° − sin 27°) = tan(45° + 27°) = tan 72°.",
+      "If **A + B = 45°**, then tan A + tan B + tan A tan B = 1, and so **(1 + tan A)(1 + tan B) = 2**.",
+      "Example: tan 10° + tan 35° + tan 10° tan 35° = 1, because 10° + 35° = 45°.",
+      "Three angles with C = A + B: **tan C − tan A − tan B = tan A tan B tan C**. So tan 3x − tan 2x − tan x = tan 3x tan 2x tan x."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Two product identities",
+   "goal": "sin and cos of sum times difference",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Two product identities",
+     "items": [
+      "sin(A + B) sin(A − B) = sin²A − sin²B = cos²B − cos²A.",
+      "cos(A + B) cos(A − B) = cos²A − sin²B = cos²B − sin²A.",
+      "Example: sin²75° − sin²15° = sin 90° sin 60° = √3/2.",
+      "Example: cos²45° − sin²15° = cos 60° cos 30° = √3/4."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Allied angles",
+   "goal": "Quadrant gives the sign, 90° or 270° changes the ratio",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Which quadrant?",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"60\" y1=\"118\" x2=\"372\" y2=\"118\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"215\" y1=\"228\" x2=\"215\" y2=\"8\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"300\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">I: all positive</text><text x=\"300\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">90° − θ, 360° + θ</text><text x=\"130\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">II: sin positive</text><text x=\"130\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">90° + θ, 180° − θ</text><text x=\"130\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">III: tan positive</text><text x=\"130\" y=\"182\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">180° + θ, 270° − θ</text><text x=\"300\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">IV: cos positive</text><text x=\"300\" y=\"182\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">270° + θ, 360° − θ</text><text x=\"384\" y=\"122\" fill=\"#222\" font-size=\"12\">0°</text><text x=\"222\" y=\"20\" fill=\"#222\" font-size=\"12\">90°</text><text x=\"30\" y=\"122\" fill=\"#222\" font-size=\"12\">180°</text><text x=\"222\" y=\"226\" fill=\"#222\" font-size=\"12\">270°</text></svg>",
+       "say": "Think of theta as a small acute angle. Find the quadrant of the new angle, and that fixes the sign."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Allied angles",
+     "items": [
+      "With 90° and 270°, sin and cos change places, and tan changes to cot. With 180° and 360° the ratio stays the same.",
+      "For a big angle, first take away multiples of 360°: cos 930° = cos 210° = −cos 30° = −√3/2.",
+      "For a negative angle, use the first row: tan(−690°) = −tan 690° = −tan(−30°) = tan 30° = 1/√3."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Allied angles",
+     "head": [
+      "Angle",
+      "sin",
+      "cos",
+      "tan"
+     ],
+     "rows": [
+      [
+       "−θ",
+       "−sin θ",
+       "cos θ",
+       "−tan θ"
+      ],
+      [
+       "90° − θ",
+       "cos θ",
+       "sin θ",
+       "cot θ"
+      ],
+      [
+       "90° + θ",
+       "cos θ",
+       "−sin θ",
+       "−cot θ"
+      ],
+      [
+       "180° − θ",
+       "sin θ",
+       "−cos θ",
+       "−tan θ"
+      ],
+      [
+       "180° + θ",
+       "−sin θ",
+       "−cos θ",
+       "tan θ"
+      ],
+      [
+       "270° − θ",
+       "−cos θ",
+       "−sin θ",
+       "cot θ"
+      ],
+      [
+       "270° + θ",
+       "−cos θ",
+       "sin θ",
+       "−cot θ"
+      ],
+      [
+       "360° − θ",
+       "−sin θ",
+       "cos θ",
+       "−tan θ"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Pairs that cancel or add to 1",
+   "goal": "Look for supplements and complements",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Pairs that cancel or add to 1",
+     "items": [
+      "Supplements: cos(180° − θ) = −cos θ, so cos 55° + cos 125° = 0. Also sin(180° − θ) = sin θ.",
+      "Complements: sin²θ + sin²(90° − θ) = 1.",
+      "Example: sin²(π/8) + sin²(3π/8) + sin²(5π/8) + sin²(7π/8). Here 3π/8 is the complement of π/8, and the last two repeat the first two. The sum is 1 + 1 = 2.",
+      "Example: cos 1° cos 2° cos 3° … cos 179° = 0, because cos 90° is one of the factors.",
+      "Example: tan 1° tan 2° … tan 89° = 1, because tan θ tan(90° − θ) = 1 and tan 45° = 1."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Double angle formulas",
+   "goal": "Put B = A",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "A and 2A in one picture",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"10\" y1=\"110\" x2=\"215\" y2=\"110\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"110\" y1=\"200\" x2=\"110\" y2=\"10\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><circle cx=\"110\" cy=\"110\" r=\"80\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"30\" y1=\"110\" x2=\"166.6\" y2=\"53.4\" stroke=\"#1e8449\" stroke-width=\"3\"/><line x1=\"110\" y1=\"110\" x2=\"166.6\" y2=\"53.4\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"166.6\" y1=\"53.4\" x2=\"166.6\" y2=\"110\" stroke=\"#7d3c98\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M136 110 A26 26 0 0 0 128.4 91.6\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"140\" y=\"104\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">2A</text><path d=\"M64 110 A34 34 0 0 0 61.4 97\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"2\"/><text x=\"68\" y=\"106\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"12\">A</text><text x=\"196\" y=\"90\" fill=\"#7d3c98\" font-size=\"12\">sin 2A</text><text x=\"240\" y=\"45\" fill=\"#222\" font-size=\"13\">Angle at the circle = A,</text><text x=\"240\" y=\"63\" fill=\"#222\" font-size=\"13\">angle at the centre = 2A.</text><text x=\"240\" y=\"95\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">tan A = sin 2A/(1 + cos 2A)</text><text x=\"240\" y=\"127\" fill=\"#222\" font-size=\"13\">With 2A = 45°:</text><text x=\"240\" y=\"147\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">tan 22.5° = √2 − 1</text></svg>",
+       "say": "An arc makes an angle A at the circle and twice that angle at the centre. The right triangle on the left gives tan A from sin 2A and cos 2A."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Double angle formulas",
+     "items": [
+      "Used backwards: **1 + cos 2A = 2cos²A** and **1 − cos 2A = 2sin²A**. These remove the 1 from an expression.",
+      "1 + sin 2A = (sin A + cos A)² and 1 − sin 2A = (sin A − cos A)².",
+      "(1 − cos 2A)/(1 + cos 2A) = tan²A.",
+      "tan A + cot A = 2 cosec 2A and cot A − tan A = 2 cot 2A.",
+      "cos⁴A − sin⁴A = cos 2A, and sin⁴A + cos⁴A = 1 − ½ sin²2A."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Double angles",
+     "head": [
+      "Formula",
+      "Other forms"
+     ],
+     "rows": [
+      [
+       "sin 2A = 2 sin A cos A",
+       "2 tan A/(1 + tan²A)"
+      ],
+      [
+       "cos 2A = cos²A − sin²A",
+       "2cos²A − 1; 1 − 2sin²A; (1 − tan²A)/(1 + tan²A)"
+      ],
+      [
+       "tan 2A = 2 tan A/(1 − tan²A)",
+       "needs tan²A ≠ 1"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Double angles again and again",
+   "goal": "Products of cosines and nested roots",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Double angles again and again",
+     "items": [
+      "cos θ cos 2θ cos 4θ: multiply and divide by 2 sin θ. Each step doubles the angle.",
+      "Result for n factors: **cos θ cos 2θ cos 4θ … = sin(2ⁿθ)/(2ⁿ sin θ)**.",
+      "Example: cos 20° cos 40° cos 80° = sin 160°/(8 sin 20°) = sin 20°/(8 sin 20°) = **1/8**.",
+      "Nested roots: √(2 + 2cos 2A) = 2 cos A when cos A is positive.",
+      "So √(2 + √(2 + 2cos 4θ)) = √(2 + 2cos 2θ) = 2 cos θ, for a small positive θ."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Triple angle formulas",
+   "goal": "3A = 2A + A",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Triple angle formulas",
+     "items": [
+      "**sin 3A = 3 sin A − 4 sin³A**.",
+      "**cos 3A = 4cos³A − 3 cos A**.",
+      "**tan 3A = (3 tan A − tan³A)/(1 − 3 tan²A)**.",
+      "Cubes from them: sin³A = (3 sin A − sin 3A)/4 and cos³A = (3 cos A + cos 3A)/4.",
+      "Three equal steps of 60° give neat products. sin A sin(60° − A) sin(60° + A) = ¼ sin 3A.",
+      "cos A cos(60° − A) cos(60° + A) = ¼ cos 3A.",
+      "tan A tan(60° − A) tan(60° + A) = tan 3A.",
+      "Example: tan 20° tan 40° tan 80° = tan 60° = √3. Then tan 20° tan 40° tan 60° tan 80° = 3."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Half angles",
+   "goal": "Halve the angle, keep an eye on the quadrant",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Half angles",
+     "items": [
+      "sin²(A/2) = (1 − cos A)/2 and cos²(A/2) = (1 + cos A)/2.",
+      "tan(A/2) = (1 − cos A)/sin A = sin A/(1 + cos A).",
+      "Put t = tan(A/2). Then sin A = 2t/(1 + t²) and cos A = (1 − t²)/(1 + t²). Also tan A = 2t/(1 − t²).",
+      "Sign: first find the quadrant of A/2. If A is in quadrant II, then A/2 lies between 45° and 90°, so all its ratios are positive.",
+      "If A is in quadrant III, then A/2 lies between 90° and 135°. So sin(A/2) is positive and cos(A/2) is negative.",
+      "Example: tan x = −4/3 in quadrant II. Then cos x = −3/5, sin(x/2) = √(4/5) = 2/√5, cos(x/2) = 1/√5, tan(x/2) = 2."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Exact values of 22.5°, 18° and 36°",
+   "goal": "Two short proofs and a table",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Exact values of 22.5°, 18° and 36°",
+     "items": [
+      "22.5°: let y = tan 22.5°. From tan 45° = 1 = 2y/(1 − y²) we get y² + 2y − 1 = 0, so y = √2 − 1.",
+      "18°: let θ = 18°, so 2θ = 90° − 3θ. Then sin 2θ = cos 3θ.",
+      "Cancel cos θ: 2 sin θ = 4cos²θ − 3, that is 4sin²θ + 2 sin θ − 1 = 0. The positive root is sin 18° = (√5 − 1)/4.",
+      "cos 36° = 1 − 2sin²18° = (√5 + 1)/4.",
+      "Useful pair: cos 36° − sin 18° = ½ and cos 36° × sin 18° = ¼."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "More exact values",
+     "head": [
+      "Angle",
+      "sin",
+      "cos"
+     ],
+     "rows": [
+      [
+       "22.5° = π/8",
+       "½√(2 − √2)",
+       "½√(2 + √2)"
+      ],
+      [
+       "18° = π/10",
+       "(√5 − 1)/4",
+       "¼√(10 + 2√5)"
+      ],
+      [
+       "36° = π/5",
+       "¼√(10 − 2√5)",
+       "(√5 + 1)/4"
+      ],
+      [
+       "54°",
+       "(√5 + 1)/4",
+       "¼√(10 − 2√5)"
+      ],
+      [
+       "72°",
+       "¼√(10 + 2√5)",
+       "(√5 − 1)/4"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Sum to product",
+   "goal": "Half the sum, half the difference",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sum to product",
+     "items": [
+      "Only the last one has a minus sign. You may also write cos C − cos D = 2 sin((C + D)/2) sin((D − C)/2).",
+      "To add a sine and a cosine, first change one of them. So sin 40° − cos 70° = cos 50° − cos 70° = 2 sin 60° sin 10° = √3 sin 10°.",
+      "Fractions often reduce at once: (sin A + sin B)/(cos A + cos B) = tan((A + B)/2).",
+      "With three terms, pair the first and the last. Example: sin x + sin 3x + sin 5x = 2 sin 3x cos 2x + sin 3x. This is sin 3x(2 cos 2x + 1)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Factorisation formulas",
+     "head": [
+      "Sum",
+      "Product"
+     ],
+     "rows": [
+      [
+       "sin C + sin D",
+       "2 sin((C + D)/2) cos((C − D)/2)"
+      ],
+      [
+       "sin C − sin D",
+       "2 cos((C + D)/2) sin((C − D)/2)"
+      ],
+      [
+       "cos C + cos D",
+       "2 cos((C + D)/2) cos((C − D)/2)"
+      ],
+      [
+       "cos C − cos D",
+       "−2 sin((C + D)/2) sin((C − D)/2)"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Product to sum",
+   "goal": "The same formulas read backwards",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Product to sum",
+     "items": [
+      "Take care: in 2 sin A sin B the difference comes first.",
+      "Example: 2 sin 4x cos 2x = sin 6x + sin 2x.",
+      "Example: 2 cos 35° cos 75° = cos 110° + cos 40°.",
+      "These formulas are needed again to integrate products such as sin 3x cos x."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Defactorisation formulas",
+     "head": [
+      "Product",
+      "Sum"
+     ],
+     "rows": [
+      [
+       "2 sin A cos B",
+       "sin(A + B) + sin(A − B)"
+      ],
+      [
+       "2 cos A sin B",
+       "sin(A + B) − sin(A − B)"
+      ],
+      [
+       "2 cos A cos B",
+       "cos(A + B) + cos(A − B)"
+      ],
+      [
+       "2 sin A sin B",
+       "cos(A − B) − cos(A + B)"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Sum of angles in arithmetic progression",
+   "goal": "A ready formula",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sum of angles in arithmetic progression",
+     "items": [
+      "sin a + sin(a + d) + … to n terms = [sin(nd/2)/sin(d/2)] × sin(a + (n − 1)d/2).",
+      "For cosines replace the last sine by a cosine: [sin(nd/2)/sin(d/2)] × cos(a + (n − 1)d/2).",
+      "In words: the last factor uses the average of the first and the last angle.",
+      "Example: cos(π/7) + cos(3π/7) + cos(5π/7). Here d = 2π/7 and the average angle is 3π/7.",
+      "The sum is sin(3π/7) cos(3π/7)/sin(π/7) = sin(6π/7)/(2 sin(π/7)) = **½**.",
+      "Example: cos(2π/7) + cos(4π/7) + cos(6π/7) = **−½**."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Greatest and least values",
+   "goal": "Turn a cos x + b sin x into one cosine",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "The helping angle",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M40 150 H190 V40 Z\" fill=\"#eaf4fb\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"178\" y=\"138\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"115\" y=\"170\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">a</text><text x=\"200\" y=\"100\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">b</text><text x=\"82\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">r = √(a² + b²)</text><path d=\"M74 150 A34 34 0 0 0 67.5 130\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"80\" y=\"142\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">α</text><text x=\"235\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">a cos x + b sin x</text><text x=\"235\" y=\"74\" fill=\"#222\" font-size=\"12\">= r cos α cos x + r sin α sin x</text><text x=\"235\" y=\"98\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">= r cos(x − α)</text><text x=\"235\" y=\"130\" fill=\"#222\" font-size=\"13\">largest value: r</text><text x=\"235\" y=\"150\" fill=\"#222\" font-size=\"13\">smallest value: −r</text></svg>",
+       "say": "Put a and b on the sides of a right triangle. The longest side r is the greatest value of the expression."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Greatest and least values",
+     "items": [
+      "a cos x + b sin x lies between **−√(a² + b²) and √(a² + b²)**.",
+      "With a constant: a cos x + b sin x + c lies between c − r and c + r.",
+      "Example: 3 cos x + 4 sin x + 5 lies between 0 and 10.",
+      "Example: sin x + cos x has greatest value √2, at x = 45°.",
+      "Example: sin x cos x = ½ sin 2x lies between −½ and ½.",
+      "First reduce squares by double angles: sin⁴x + cos⁴x = 1 − ½ sin²2x lies between ½ and 1."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Angles of a triangle",
+   "goal": "Use A + B + C = 180°",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Facts for any triangle",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M40 150 H210 L100 30 Z\" fill=\"#fef9e7\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"56\" y=\"143\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">B</text><text x=\"182\" y=\"143\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">C</text><text x=\"96\" y=\"58\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">A</text><text x=\"240\" y=\"45\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">A + B + C = 180°</text><text x=\"240\" y=\"75\" fill=\"#222\" font-size=\"13\">sin(A + B) = sin C</text><text x=\"240\" y=\"97\" fill=\"#222\" font-size=\"13\">cos(A + B) = −cos C</text><text x=\"240\" y=\"119\" fill=\"#222\" font-size=\"13\">tan(A + B) = −tan C</text><text x=\"240\" y=\"141\" fill=\"#222\" font-size=\"13\">sin((A + B)/2) = cos(C/2)</text><text x=\"240\" y=\"163\" fill=\"#222\" font-size=\"13\">cos((A + B)/2) = sin(C/2)</text></svg>",
+       "say": "The sum of two angles is the supplement of the third. Half the sum of two angles is the complement of half the third."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Angles of a triangle",
+     "items": [
+      "Method: join two terms by sum to product, change A + B into C, take out the common factor, and join again.",
+      "sin²A + sin²B + sin²C = 2 + 2 cos A cos B cos C.",
+      "If tan A = 1 and tan B = 2, then tan C = −tan(A + B) = −3/(1 − 2) = 3. Check: 1 + 2 + 3 = 1 × 2 × 3.",
+      "Quick check of an option: put A = B = C = 60°. For example sin 2A + sin 2B + sin 2C = 3√3/2 and 4 sin³60° = 3√3/2."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Identities in a triangle ABC",
+     "head": [
+      "Left side",
+      "Right side"
+     ],
+     "rows": [
+      [
+       "sin 2A + sin 2B + sin 2C",
+       "4 sin A sin B sin C"
+      ],
+      [
+       "cos 2A + cos 2B + cos 2C",
+       "−1 − 4 cos A cos B cos C"
+      ],
+      [
+       "sin A + sin B + sin C",
+       "4 cos(A/2) cos(B/2) cos(C/2)"
+      ],
+      [
+       "cos A + cos B + cos C",
+       "1 + 4 sin(A/2) sin(B/2) sin(C/2)"
+      ],
+      [
+       "tan A + tan B + tan C",
+       "tan A tan B tan C (no right angle)"
+      ],
+      [
+       "cot A cot B + cot B cot C + cot C cot A",
+       "1"
+      ],
+      [
+       "tan(A/2) tan(B/2) + two more such",
+       "1"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "How to attack an identity",
+   "goal": "A plan for the exam",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How to attack an identity",
+     "items": [
+      "Look at the angles first. If they are 2A and A, use double angles. If they are 5A and 3A, use sum to product.",
+      "See 1 ± cos, use half angles. See 1 ± sin, use a perfect square.",
+      "See tan or cot mixed with sin and cos, write everything in sin and cos.",
+      "In an MCQ, put a simple angle such as 30° in the question and in the options. Drop every option that does not agree.",
+      "Choose an angle for which nothing becomes 0 in a denominator and the options stay different."
+     ]
+    }
+   ],
+   "n": 21
   },
   {
    "t": "step",
@@ -128,33 +813,73 @@
      "rows": [
       [
        "sin sum",
-       "sin(A + B) = sinA cosB + cosA sinB",
-       ""
+       "sin(A ± B) = sin A cos B ± cos A sin B",
+       "same sign"
       ],
       [
        "cos sum",
-       "cos(A + B) = cosA cosB − sinA sinB",
-       ""
+       "cos(A ± B) = cos A cos B ∓ sin A sin B",
+       "opposite sign"
       ],
       [
        "tan sum",
-       "(tanA + tanB)/(1 − tanA tanB)",
+       "tan(A ± B) = (tan A ± tan B)/(1 ∓ tan A tan B)",
        ""
       ],
       [
-       "Double",
-       "sin2A = 2sinA cosA",
+       "sin 2A",
+       "2 sin A cos A = 2t/(1 + t²)",
+       "t = tan A"
+      ],
+      [
+       "cos 2A",
+       "cos²A − sin²A = 2cos²A − 1 = 1 − 2sin²A = (1 − t²)/(1 + t²)",
+       "t = tan A"
+      ],
+      [
+       "tan 2A",
+       "2t/(1 − t²)",
+       "t = tan A"
+      ],
+      [
+       "Triple angles",
+       "sin 3A = 3 sin A − 4 sin³A; cos 3A = 4cos³A − 3 cos A",
        ""
       ],
       [
-       "Triple",
-       "sin3A = 3sinA − 4sin³A",
+       "tan 3A",
+       "(3t − t³)/(1 − 3t²)",
+       "t = tan A"
+      ],
+      [
+       "Half angle",
+       "tan(A/2) = (1 − cos A)/sin A = sin A/(1 + cos A)",
        ""
+      ],
+      [
+       "Product of cosines",
+       "cos θ cos 2θ … (n factors) = sin(2ⁿθ)/(2ⁿ sin θ)",
+       "angles double"
+      ],
+      [
+       "Difference of squares",
+       "sin(A + B) sin(A − B) = sin²A − sin²B",
+       ""
+      ],
+      [
+       "Greatest value",
+       "a cos x + b sin x ≤ √(a² + b²)",
+       ""
+      ],
+      [
+       "Triangle",
+       "tan A + tan B + tan C = tan A tan B tan C",
+       "A + B + C = 180°"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 22
   },
   {
    "t": "step",
@@ -173,23 +898,53 @@
      "rows": [
       [
        "Exact value",
-       "sin 75°, tan 15°",
-       "split into known angles"
+       "sin 75°, tan 15°, cos 105°",
+       "split into 45°, 30°, 60°"
       ],
       [
-       "Simplify",
-       "expression in 2A or 3A",
-       "multiple angle formulas"
+       "Value with quadrants",
+       "sin A, cos B and the quadrants given",
+       "missing ratios with signs, then formula"
       ],
       [
-       "Sum to product",
-       "sin 5x + sin 3x",
-       "C + D formulas"
+       "A + B = 45° or a fixed sum",
+       "tan A + tan B + tan A tan B",
+       "expand tan(A + B)"
+      ],
+      [
+       "Big or negative angles",
+       "cos 930°, tan(−690°)",
+       "remove 360°, then quadrant rule"
+      ],
+      [
+       "Doubling product",
+       "cos 20° cos 40° cos 80°",
+       "sin(2ⁿθ)/(2ⁿ sin θ)"
+      ],
+      [
+       "60° ± A product",
+       "sin 20° sin 40° sin 80°",
+       "¼ sin 3A"
+      ],
+      [
+       "Fraction with sums",
+       "(sin 5x + sin 3x)/(cos 5x + cos 3x)",
+       "sum to product, then cancel"
+      ],
+      [
+       "Greatest and least",
+       "3 cos x + 4 sin x + 5",
+       "c ± √(a² + b²)"
+      ],
+      [
+       "Triangle identity",
+       "A + B + C = 180°",
+       "replace A + B by 180° − C; test 60°"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 23
   },
   {
    "t": "step",
@@ -206,21 +961,97 @@
      ],
      "rows": [
       [
-       "tan 15°?",
-       "tan(45° − 30°) = 2 − √3."
+       "Find sin 105° + cos 105°.",
+       "sin 105° = (√3 + 1)/(2√2), cos 105° = −(√3 − 1)/(2√2).\nSum = 2/(2√2) = 1/√2."
       ],
       [
-       "sin 2A when sin A = 3/5 (A acute)?",
-       "2 × 3/5 × 4/5 = 24/25."
+       "Find tan(13π/12).",
+       "13π/12 = π + π/12, and tan(π + θ) = tan θ.\nSo it is tan 15° = 2 − √3."
       ],
       [
-       "cos 3A at A = 60°?",
-       "4/8 − 3/2 = −1."
+       "If tan A = 5/6 and tan B = 1/11, both acute, find A + B.",
+       "tan(A + B) = (5/6 + 1/11)/(1 − 5/66) = (61/66)/(61/66) = 1.\nA + B = 45°."
+      ],
+      [
+       "If A + B = 45°, find (1 + tan A)(1 + tan B).",
+       "tan A + tan B = 1 − tan A tan B.\nProduct = 1 + tan A + tan B + tan A tan B = 1 + 1 = 2."
+      ],
+      [
+       "Find (1 + tan 1°)(1 + tan 2°) … (1 + tan 45°).",
+       "Pairs with sum 45°: (1°, 44°), (2°, 43°) … (22°, 23°). There are 22 pairs, each giving 2.\nThe last factor is 1 + tan 45° = 2.\nAnswer: 2²³."
+      ],
+      [
+       "Find tan 50° − tan 40° in terms of tan 10°.",
+       "tan 10° = (tan 50° − tan 40°)/(1 + tan 50° tan 40°).\ntan 50° tan 40° = 1, so tan 50° − tan 40° = 2 tan 10°."
+      ],
+      [
+       "If sin A + sin B = x and cos A + cos B = y, find sin(A + B) and cos(A − B).",
+       "Divide: x/y = tan((A + B)/2) = t. sin(A + B) = 2t/(1 + t²) = 2xy/(x² + y²).\nSquare and add: x² + y² = 2 + 2 cos(A − B), so cos(A − B) = (x² + y² − 2)/2."
+      ],
+      [
+       "Find cos 24° + cos 55° + cos 125° + cos 204° + cos 300°.",
+       "cos 125° = −cos 55° and cos 204° = −cos 24°.\nOnly cos 300° = cos 60° = ½ is left. Answer: ½."
+      ],
+      [
+       "Find sin 2x, cos 2x and tan 2x if sec x = −13/5 and x is in quadrant II.",
+       "cos x = −5/13, sin x = 12/13.\nsin 2x = 2 × (12/13)(−5/13) = −120/169.\ncos 2x = 2 × 25/169 − 1 = −119/169. tan 2x = 120/119."
+      ],
+      [
+       "If sin A + cos A = 1/5, find sin 2A.",
+       "Square: 1 + sin 2A = 1/25.\nsin 2A = −24/25."
+      ],
+      [
+       "Find the value of cosec 10° − √3 sec 10°.",
+       "= (cos 10° − √3 sin 10°)/(sin 10° cos 10°).\nTop = 2(½ cos 10° − (√3/2) sin 10°) = 2 sin(30° − 10°) = 2 sin 20°. Bottom = ½ sin 20°.\nAnswer: 4."
+      ],
+      [
+       "Find sin 20° sin 40° sin 60° sin 80°.",
+       "sin 20° sin 40° sin 80° = ¼ sin 60° = √3/8.\nTimes sin 60°: (√3/8)(√3/2) = 3/16."
+      ],
+      [
+       "Find sin 10° sin 30° sin 50° sin 70°.",
+       "sin 10° sin 50° sin 70° = ¼ sin 30° = 1/8, with A = 10°.\nTimes sin 30°: 1/16."
+      ],
+      [
+       "Find cos(2π/15) cos(4π/15) cos(8π/15) cos(16π/15).",
+       "θ = 2π/15 = 24°, n = 4: value = sin(16 × 24°)/(16 sin 24°).\n16 × 24° = 384° = 360° + 24°, so sin 384° = sin 24°. Answer: 1/16."
+      ],
+      [
+       "Find cos²x + cos²(x + 60°) + cos²(x − 60°).",
+       "= ½[3 + cos 2x + cos(2x + 120°) + cos(2x − 120°)].\nThe last two add to 2 cos 2x cos 120° = −cos 2x.\nAnswer: 3/2."
+      ],
+      [
+       "Simplify (sin 7x + sin 5x)/(cos 7x + cos 5x).",
+       "= (2 sin 6x cos x)/(2 cos 6x cos x) = tan 6x."
+      ],
+      [
+       "Simplify (sin 3A/sin A) − (cos 3A/cos A).",
+       "= (3 − 4sin²A) − (4cos²A − 3) = 6 − 4 = 2."
+      ],
+      [
+       "If 2 cos θ = x + 1/x, find 2 cos 3θ.",
+       "2 cos 3θ = 8cos³θ − 6 cos θ = (x + 1/x)³ − 3(x + 1/x).\n= x³ + 1/x³."
+      ],
+      [
+       "Find the greatest and least values of 5 cos x + 12 sin x − 3.",
+       "r = √(25 + 144) = 13.\nGreatest: 13 − 3 = 10. Least: −13 − 3 = −16."
+      ],
+      [
+       "Find the greatest value of cos²x + 4 sin x cos x + 5 sin²x.",
+       "= (1 + cos 2x)/2 + 2 sin 2x + 5(1 − cos 2x)/2 = 3 − 2 cos 2x + 2 sin 2x.\nGreatest value = 3 + √(4 + 4) = 3 + 2√2."
+      ],
+      [
+       "In a triangle, tan A = 2 and tan B = 3. Find angle C.",
+       "tan(A + B) = 5/(1 − 6) = −1, so A + B = 135°.\nC = 45°."
+      ],
+      [
+       "In triangle ABC, simplify sin 2A + sin 2B − sin 2C.",
+       "sin 2A + sin 2B = 2 sin(A + B) cos(A − B) = 2 sin C cos(A − B).\nsin 2C = 2 sin C cos C = −2 sin C cos(A + B).\nTotal = 2 sin C[cos(A − B) + cos(A + B)] = 4 cos A cos B sin C."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 24
   },
   {
    "t": "step",
@@ -249,7 +1080,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 25
   },
   {
    "t": "step",
@@ -259,16 +1090,30 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "18 questions — answers in brackets",
      "items": [
-      "cos 2A in terms of sin A? [1 − 2sin²A]",
-      "sin 75°? [(√3 + 1)/(2√2)]",
-      "tan(A + B) when tanA = ½, tanB = ⅓? [1]",
-      "sin 3A formula? [3sinA − 4sin³A]"
+      "cos 75°? [(√3 − 1)/(2√2)]",
+      "tan 75° + cot 75°? [4]",
+      "cos 70° cos 10° + sin 70° sin 10°? [½]",
+      "tan A = ½, tan B = ⅓, both acute; A + B? [45°]",
+      "(1 + tan 20°)(1 + tan 25°)? [2]",
+      "cos 600°? [−½]",
+      "sin 495°? [1/√2]",
+      "cos 2A when sin A = 1/3? [7/9]",
+      "sin 2A when tan A = 3/4? [24/25]",
+      "tan 2A when tan A = 1/3? [3/4]",
+      "cos 3A when cos A = 1/3? [−23/27]",
+      "tan 22.5°? [√2 − 1]",
+      "cos 36° − cos 72°? [½]",
+      "3 sin 10° − 4 sin³10°? [½]",
+      "(cos 5x − cos 7x)/(sin 7x − sin 5x)? [tan 6x]",
+      "Greatest value of 8 cos x + 15 sin x? [17]",
+      "cos 40° + cos 80° + cos 160°? [0]",
+      "In a triangle, cos(B + C) + cos A? [0]"
      ]
     }
    ],
-   "n": 8
+   "n": 26
   },
   {
    "t": "step",
@@ -280,13 +1125,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Sum formulas for sin, cos, tan.",
-      "sin2A, cos2A (three forms).",
-      "sin3A, cos3A."
+      "sin keeps the sign, cos changes it.",
+      "tan 45° family: A + B = 45° gives (1 + tan A)(1 + tan B) = 2.",
+      "1 + cos 2A = 2cos²A; 1 − cos 2A = 2sin²A.",
+      "sin 3A = 3 sin A − 4 sin³A; cos 3A = 4cos³A − 3 cos A.",
+      "sin 18° = (√5 − 1)/4; cos 36° = (√5 + 1)/4; tan 22.5° = √2 − 1.",
+      "Only cos C − cos D carries a minus sign.",
+      "a cos x + b sin x lies between −r and r.",
+      "Triangle: sin(A + B) = sin C, cos(A + B) = −cos C."
      ]
     }
    ],
-   "n": 9
+   "n": 27
   },
   {
    "t": "step",
@@ -298,21 +1148,42 @@
      "t": "trick",
      "items": [
       [
-       "tan(45° + A)",
-       "= (1 + tanA)/(1 − tanA)."
+       "Three cosines doubling",
+       "cos θ cos 2θ cos 4θ with θ = 20° is 1/8; four factors with θ = 24° give 1/16."
+      ],
+      [
+       "60° trick",
+       "sin A sin(60° − A) sin(60° + A) = ¼ sin 3A; the same shape works for cos."
+      ],
+      [
+       "Test with a value",
+       "Put 30° or 60° in the question and in every option."
+      ],
+      [
+       "Equal spacing of 120°",
+       "cos x + cos(x + 120°) + cos(x + 240°) = 0, and the squares add to 3/2."
+      ],
+      [
+       "A nice triangle",
+       "tan values 1, 2, 3 belong to one triangle, since 1 + 2 + 3 = 1 × 2 × 3."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 28
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "cos(A + B) with a plus sign.",
-    "Writing sin 2A = 2 sin A."
+    "Writing cos(A + B) with a plus sign.",
+    "Writing sin 2A = 2 sin A, or sin(A + B) = sin A + sin B.",
+    "Forgetting the quadrant of A/2 when taking a square root.",
+    "Leaving out the minus sign in cos C − cos D.",
+    "Using tan(A + B) when A + B = 90°: the tangent does not exist, but tan A tan B = 1.",
+    "Taking √(1 + cos x) as cos(x/2); it is √2 |cos(x/2)|.",
+    "Changing sin to cos for 180° ± θ. The change is only for 90° and 270°."
    ]
   }
  ]

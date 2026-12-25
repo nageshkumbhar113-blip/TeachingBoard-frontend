@@ -2,9 +2,9 @@
  "id": "cm12_mat",
  "lesson": "Matrices",
  "title": "Matrices",
- "sub": "elementary transformations, inverse by adjoint and by transformations, solving equations",
- "read_min": 20,
- "paper_q": "",
+ "sub": "elementary transformations, minors, cofactors, adjoint, inverse by three methods, properties, solving linear equations by inversion and reduction, word problems",
+ "read_min": 60,
+ "paper_q": "about 2 questions in the paper; inverse of a matrix, A(adj A), |adj A|, unknown entries, A⁻¹ from an equation in A, and systems of equations are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Kinds of matrices; transpose"
+       "h": "Recall: products and transpose"
       },
       {
-       "h": "Elementary row and column transformations"
+       "h": "2.1 Elementary transformations"
+      },
+      {
+       "h": "2.2 Inverse: meaning and existence"
+      },
+      {
+       "h": "Inverse by transformations"
       },
       {
        "h": "Minors, cofactors, adjoint"
       },
       {
-       "h": "Inverse A⁻¹ = adj A / |A|"
+       "h": "Inverse by adjoint"
       },
       {
-       "h": "Properties of inverse and adjoint"
+       "h": "Properties and determinants"
       },
       {
-       "h": "Solving linear equations by inverse"
+       "h": "2.3 Equations by inversion"
+      },
+      {
+       "h": "Equations by reduction"
+      },
+      {
+       "h": "Word problems"
       }
      ]
     }
@@ -64,12 +76,15 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Singular matrix**: |A| = 0 — it has no inverse.",
-      "**Adjoint** = transpose of the cofactor matrix.",
-      "A⁻¹ = (1/|A|) adj A, |A| ≠ 0.",
-      "2 × 2: for [a b; c d], A⁻¹ = (1/(ad − bc)) [d −b; −c a].",
-      "(AB)⁻¹ = B⁻¹A⁻¹; (Aᵀ)⁻¹ = (A⁻¹)ᵀ.",
-      "|adj A| = |A|ⁿ⁻¹ for an n × n matrix."
+      "**Singular matrix**: a square matrix with |A| = 0. It has no inverse.",
+      "**Non-singular matrix**: |A| ≠ 0. It has exactly one inverse.",
+      "**Inverse**: the matrix B with AB = BA = I. It is written A⁻¹.",
+      "**Elementary transformation**: exchange two rows, multiply a row by a non-zero number, or add a multiple of one row to another. The same for columns.",
+      "**Minor** of an entry: the determinant left after deleting its row and column.",
+      "**Cofactor**: the minor with the sign (−1)ⁱ⁺ʲ.",
+      "**Adjoint** (adj A): the transpose of the matrix of cofactors.",
+      "**Transpose** Aᵀ: rows written as columns.",
+      "**Orthogonal matrix**: AAᵀ = I, so A⁻¹ = Aᵀ."
      ]
     }
    ],
@@ -77,21 +92,422 @@
   },
   {
    "t": "step",
-   "title": "Solving AX = B",
-   "goal": "understand, then use",
+   "title": "Recall: product and transpose",
+   "goal": "Row into column",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Solving AX = B",
+     "title": "Recall: product and transpose",
      "items": [
-      "Write the system as AX = B.",
-      "If |A| ≠ 0, X = A⁻¹ B — a unique solution.",
-      "Row transformations on [A | I] turn it into [I | A⁻¹]."
+      "We write a matrix in one line as [a b; c d]. The semicolon starts a new row.",
+      "AB exists only if the columns of A equal the rows of B. An m × n matrix times an n × p matrix is m × p.",
+      "In general AB ≠ BA. But A(BC) = (AB)C.",
+      "AB = O does not mean A = O or B = O.",
+      "(AB)ᵀ = BᵀAᵀ.",
+      "Every square matrix is a sum: A = ½(A + Aᵀ) + ½(A − Aᵀ). The first is symmetric, the second skew-symmetric."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Determinant in one minute",
+   "goal": "Needed for every inverse",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Determinant in one minute",
+     "items": [
+      "2 × 2: |a b; c d| = ad − bc.",
+      "3 × 3: open along the row or column with most zeros. The signs are + − +.",
+      "Example: A = [1 2 3; 0 1 4; 5 6 0]. |A| = 1(0 − 24) − 2(0 − 20) + 3(0 − 5) = −24 + 40 − 15 = 1.",
+      "**|AB| = |A||B|**, |Aᵀ| = |A|, **|kA| = kⁿ|A|** for order n.",
+      "Example: order 3, |A| = 4. Then |2A| = 8 × 4 = 32."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Elementary transformations",
+   "goal": "Three legal moves",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Elementary transformations",
+     "items": [
+      "The new matrix is equivalent to the old one, not equal to it.",
+      "Example: A = [1 2; 3 4]. R₂ → R₂ − 3R₁ gives [1 2; 0 −2].",
+      "On a product AB = C, a row move is done on A and on C. A column move is done on B and on C."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Moves",
+     "head": [
+      "Move",
+      "Rows",
+      "Columns"
+     ],
+     "rows": [
+      [
+       "exchange",
+       "R₁ ↔ R₂",
+       "C₁ ↔ C₂"
+      ],
+      [
+       "multiply by k ≠ 0",
+       "R₁ → kR₁",
+       "C₁ → kC₁"
+      ],
+      [
+       "add a multiple",
+       "R₁ → R₁ + kR₂",
+       "C₁ → C₁ + kC₂"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "When does the inverse exist?",
+   "goal": "|A| must not be zero",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "When does the inverse exist?",
+     "items": [
+      "A must be square and |A| ≠ 0.",
+      "The inverse is unique. If B and C both work, then B = BI = B(AC) = (BA)C = C.",
+      "Example: [1 2; 3 6] has |A| = 0, so there is no inverse.",
+      "Example: [λ 1; −1 −λ] has no inverse if −λ² + 1 = 0, so λ = ±1.",
+      "A matrix with two equal or proportional rows is always singular."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Inverse of a 2 × 2 matrix",
+   "goal": "Do it in your head",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "The two by two rule",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"18\" y=\"62\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A =</text><path d=\"M51 34 L45 34 L45 82 L51 82\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M103 34 L109 34 L109 82 L103 82\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"50\" y=\"36\" width=\"26\" height=\"20\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><text x=\"63\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">a</text><rect x=\"78\" y=\"36\" width=\"26\" height=\"20\" fill=\"#fad7a0\" stroke=\"#fad7a0\" stroke-width=\"2\"/><text x=\"91\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">b</text><rect x=\"50\" y=\"60\" width=\"26\" height=\"20\" fill=\"#fad7a0\" stroke=\"#fad7a0\" stroke-width=\"2\"/><text x=\"63\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">c</text><rect x=\"78\" y=\"60\" width=\"26\" height=\"20\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><text x=\"91\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">d</text><line x1=\"125\" y1=\"58\" x2=\"185\" y2=\"58\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"204\" y=\"63\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">1/(ad − bc)</text><path d=\"M296 34 L290 34 L290 82 L296 82\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M360 34 L366 34 L366 82 L360 82\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"295\" y=\"36\" width=\"32\" height=\"20\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><text x=\"311\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">d</text><rect x=\"329\" y=\"36\" width=\"32\" height=\"20\" fill=\"#fad7a0\" stroke=\"#fad7a0\" stroke-width=\"2\"/><text x=\"345\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−b</text><rect x=\"295\" y=\"60\" width=\"32\" height=\"20\" fill=\"#fad7a0\" stroke=\"#fad7a0\" stroke-width=\"2\"/><text x=\"311\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−c</text><rect x=\"329\" y=\"60\" width=\"32\" height=\"20\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><text x=\"345\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">a</text><text x=\"215\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">blue corners change places</text><text x=\"215\" y=\"126\" text-anchor=\"middle\" fill=\"#a04000\" font-size=\"12\">orange corners change sign</text><text x=\"215\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">then divide by the determinant</text></svg>",
+       "say": "Exchange the main diagonal, change the signs of the other two, and divide by the determinant."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Inverse of a 2 × 2 matrix",
+     "items": [
+      "Example: A = [2 1; 5 3]. |A| = 1, so A⁻¹ = [3 −1; −5 2].",
+      "Example: A = [2 −3; 4 1]. |A| = 14, so A⁻¹ = (1/14)[1 3; −4 2].",
+      "Rotation matrix [cos α −sin α; sin α cos α] has |A| = 1. Its inverse is its transpose. This is the same as putting −α for α."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Minors and cofactors",
+   "goal": "Delete, evaluate, sign",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "From the matrix to its adjoint",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 208\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"75\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><path d=\"M31 24 L25 24 L25 96 L31 96\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M123 24 L129 24 L129 96 L123 96\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"45\" y=\"41\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><rect x=\"62\" y=\"26\" width=\"30\" height=\"20\" fill=\"#f5b7b1\" stroke=\"#f5b7b1\" stroke-width=\"2\"/><text x=\"77\" y=\"41\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">2</text><text x=\"109\" y=\"41\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">3</text><rect x=\"30\" y=\"50\" width=\"30\" height=\"20\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><text x=\"45\" y=\"65\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">0</text><text x=\"77\" y=\"65\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><rect x=\"94\" y=\"50\" width=\"30\" height=\"20\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><text x=\"109\" y=\"65\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">4</text><rect x=\"30\" y=\"74\" width=\"30\" height=\"20\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><text x=\"45\" y=\"89\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">5</text><text x=\"77\" y=\"89\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">6</text><rect x=\"94\" y=\"74\" width=\"30\" height=\"20\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><text x=\"109\" y=\"89\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">0</text><text x=\"150\" y=\"40\" fill=\"#222\" font-size=\"12\">cofactor of the red 2:</text><text x=\"150\" y=\"60\" fill=\"#222\" font-size=\"12\">delete its row and column,</text><text x=\"150\" y=\"80\" fill=\"#222\" font-size=\"12\">minor = 0 × 0 − 4 × 5 = −20</text><text x=\"150\" y=\"100\" fill=\"#222\" font-size=\"12\">sign for row 1, column 2 is −</text><text x=\"150\" y=\"120\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">cofactor = +20</text><text x=\"370\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">signs</text><path d=\"M334 34 L328 34 L328 106 L334 106\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M408 34 L414 34 L414 106 L408 106\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"345\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">+</text><text x=\"371\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−</text><text x=\"397\" y=\"51\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">+</text><text x=\"345\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−</text><text x=\"371\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">+</text><text x=\"397\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−</text><text x=\"345\" y=\"99\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">+</text><text x=\"371\" y=\"99\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−</text><text x=\"397\" y=\"99\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">+</text><text x=\"28\" y=\"145\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">cofactors</text><path d=\"M106 128 L100 128 L100 200 L106 200\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M210 128 L216 128 L216 200 L210 200\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"122\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−24</text><rect x=\"141\" y=\"130\" width=\"34\" height=\"20\" fill=\"#f5b7b1\" stroke=\"#f5b7b1\" stroke-width=\"2\"/><text x=\"158\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">20</text><text x=\"194\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−5</text><text x=\"122\" y=\"169\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">18</text><text x=\"158\" y=\"169\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−15</text><text x=\"194\" y=\"169\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">4</text><text x=\"122\" y=\"193\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">5</text><text x=\"158\" y=\"193\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−4</text><text x=\"194\" y=\"193\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"222\" y1=\"164\" x2=\"262\" y2=\"164\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"242\" y=\"154\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">turn</text><path d=\"M274 128 L268 128 L268 200 L274 200\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M378 128 L384 128 L384 200 L378 200\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"290\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−24</text><text x=\"326\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">18</text><text x=\"362\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">5</text><rect x=\"273\" y=\"154\" width=\"34\" height=\"20\" fill=\"#f5b7b1\" stroke=\"#f5b7b1\" stroke-width=\"2\"/><text x=\"290\" y=\"169\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">20</text><text x=\"326\" y=\"169\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−15</text><text x=\"362\" y=\"169\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−4</text><text x=\"290\" y=\"193\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−5</text><text x=\"326\" y=\"193\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">4</text><text x=\"362\" y=\"193\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><text x=\"388\" y=\"168\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">adj A</text></svg>",
+       "say": "Find all nine cofactors, then turn rows into columns. The result is the adjoint."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Minors and cofactors",
+     "items": [
+      "Sign pattern: + − + in the first row, − + − in the second, + − + in the third.",
+      "An entry times its own cofactor, added along any row, gives |A|.",
+      "Entries of one row with the cofactors of another row add up to 0.",
+      "Check here: 1(−24) + 2(20) + 3(−5) = 1 = |A|."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Inverse by the adjoint",
+   "goal": "A⁻¹ = adj A ÷ |A|",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Inverse by the adjoint",
+     "items": [
+      "The base is **A(adj A) = (adj A)A = |A| I**.",
+      "So **A⁻¹ = (1/|A|) adj A**.",
+      "For the matrix in the figure |A| = 1, so A⁻¹ = [−24 18 5; 20 −15 −4; −5 4 1].",
+      "Check one row: [1 2 3] times the first column is −24 + 40 − 15 = 1. Good.",
+      "If A(adj A) = [10 0; 0 10] then |A| = 10.",
+      "If A = [1 2; 2 1] and A(adj A) = kI then k = |A| = −3."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Inverse by row transformations",
+   "goal": "Turn A into I",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Row method for [2 1; 5 3]",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M26 14 L20 14 L20 62 L26 62\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M158 14 L164 14 L164 62 L158 62\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"41\" y=\"31\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">2</text><text x=\"75\" y=\"31\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><rect x=\"93\" y=\"16\" width=\"32\" height=\"20\" fill=\"#fdebd0\" stroke=\"#fdebd0\" stroke-width=\"2\"/><text x=\"109\" y=\"31\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><rect x=\"127\" y=\"16\" width=\"32\" height=\"20\" fill=\"#fdebd0\" stroke=\"#fdebd0\" stroke-width=\"2\"/><text x=\"143\" y=\"31\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">0</text><text x=\"41\" y=\"55\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">5</text><text x=\"75\" y=\"55\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">3</text><rect x=\"93\" y=\"40\" width=\"32\" height=\"20\" fill=\"#fdebd0\" stroke=\"#fdebd0\" stroke-width=\"2\"/><text x=\"109\" y=\"55\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">0</text><rect x=\"127\" y=\"40\" width=\"32\" height=\"20\" fill=\"#fdebd0\" stroke=\"#fdebd0\" stroke-width=\"2\"/><text x=\"143\" y=\"55\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><line x1=\"91\" y1=\"14\" x2=\"91\" y2=\"62\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"180\" y=\"42\" fill=\"#222\" font-size=\"13\">start: [A | I]</text><path d=\"M26 76 L20 76 L20 124 L26 124\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M158 76 L164 76 L164 124 L158 124\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"41\" y=\"93\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">2</text><text x=\"75\" y=\"93\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><rect x=\"93\" y=\"78\" width=\"32\" height=\"20\" fill=\"#fdebd0\" stroke=\"#fdebd0\" stroke-width=\"2\"/><text x=\"109\" y=\"93\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><rect x=\"127\" y=\"78\" width=\"32\" height=\"20\" fill=\"#fdebd0\" stroke=\"#fdebd0\" stroke-width=\"2\"/><text x=\"143\" y=\"93\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">0</text><text x=\"41\" y=\"117\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><text x=\"75\" y=\"117\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><rect x=\"93\" y=\"102\" width=\"32\" height=\"20\" fill=\"#fdebd0\" stroke=\"#fdebd0\" stroke-width=\"2\"/><text x=\"109\" y=\"117\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−2</text><rect x=\"127\" y=\"102\" width=\"32\" height=\"20\" fill=\"#fdebd0\" stroke=\"#fdebd0\" stroke-width=\"2\"/><text x=\"143\" y=\"117\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><line x1=\"91\" y1=\"76\" x2=\"91\" y2=\"124\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"180\" y=\"104\" fill=\"#222\" font-size=\"13\">R₂ → R₂ − 2R₁</text><path d=\"M26 138 L20 138 L20 186 L26 186\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M158 138 L164 138 L164 186 L158 186\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"41\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><text x=\"75\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">0</text><rect x=\"93\" y=\"140\" width=\"32\" height=\"20\" fill=\"#fdebd0\" stroke=\"#fdebd0\" stroke-width=\"2\"/><text x=\"109\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">3</text><rect x=\"127\" y=\"140\" width=\"32\" height=\"20\" fill=\"#fdebd0\" stroke=\"#fdebd0\" stroke-width=\"2\"/><text x=\"143\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−1</text><text x=\"41\" y=\"179\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><text x=\"75\" y=\"179\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><rect x=\"93\" y=\"164\" width=\"32\" height=\"20\" fill=\"#fdebd0\" stroke=\"#fdebd0\" stroke-width=\"2\"/><text x=\"109\" y=\"179\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−2</text><rect x=\"127\" y=\"164\" width=\"32\" height=\"20\" fill=\"#fdebd0\" stroke=\"#fdebd0\" stroke-width=\"2\"/><text x=\"143\" y=\"179\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><line x1=\"91\" y1=\"138\" x2=\"91\" y2=\"186\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"180\" y=\"166\" fill=\"#222\" font-size=\"13\">R₁ → R₁ − R₂</text><text x=\"300\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">last step</text><text x=\"300\" y=\"58\" fill=\"#222\" font-size=\"13\">R₂ → R₂ − R₁</text><path d=\"M291 70 L285 70 L285 118 L291 118\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M415 70 L421 70 L421 118 L415 118\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"305\" y=\"87\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><text x=\"337\" y=\"87\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">0</text><rect x=\"354\" y=\"72\" width=\"30\" height=\"20\" fill=\"#a9dfbf\" stroke=\"#a9dfbf\" stroke-width=\"2\"/><text x=\"369\" y=\"87\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">3</text><rect x=\"386\" y=\"72\" width=\"30\" height=\"20\" fill=\"#a9dfbf\" stroke=\"#a9dfbf\" stroke-width=\"2\"/><text x=\"401\" y=\"87\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−1</text><text x=\"305\" y=\"111\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">0</text><text x=\"337\" y=\"111\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">1</text><rect x=\"354\" y=\"96\" width=\"30\" height=\"20\" fill=\"#a9dfbf\" stroke=\"#a9dfbf\" stroke-width=\"2\"/><text x=\"369\" y=\"111\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">−5</text><rect x=\"386\" y=\"96\" width=\"30\" height=\"20\" fill=\"#a9dfbf\" stroke=\"#a9dfbf\" stroke-width=\"2\"/><text x=\"401\" y=\"111\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">2</text><line x1=\"352\" y1=\"70\" x2=\"352\" y2=\"118\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"318\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">I</text><text x=\"385\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A⁻¹</text><text x=\"215\" y=\"208\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">the same row step is applied to both halves</text></svg>",
+       "say": "Whatever we do to the left half we also do to the right half. When the left half is the unit matrix, the right half is the inverse."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Inverse by row transformations",
+     "items": [
+      "Start from AA⁻¹ = I. Use **row** moves only.",
+      "If you start from A⁻¹A = I, use **column** moves only. Never mix them.",
+      "Order of work for 3 × 3: make the first corner 1, then zeros below it. Repeat for the next corner.",
+      "If a whole row becomes zero, the inverse does not exist."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Properties of the inverse",
+   "goal": "Reverse the order",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Properties of the inverse",
+     "items": [
+      "**(AB)⁻¹ = B⁻¹A⁻¹**.",
+      "For three matrices also the order turns round: (ABC)⁻¹ = C⁻¹B⁻¹A⁻¹.",
+      "(A⁻¹)⁻¹ = A, and (Aᵀ)⁻¹ = (A⁻¹)ᵀ.",
+      "(kA)⁻¹ = (1/k) A⁻¹, and |A⁻¹| = 1/|A|.",
+      "The inverse of a symmetric matrix is symmetric.",
+      "The inverse of a diagonal matrix with entries 2, 3, 4 is diagonal with entries ½, ⅓, ¼.",
+      "If A² = I then A⁻¹ = A."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Determinants with the adjoint",
+   "goal": "Powers of |A|",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Determinants with the adjoint",
+     "items": [
+      "Example: order 3, |A| = 4. |adj A| = 16.",
+      "Example: order 3, |adj A| = 25. Then |A| = ±5.",
+      "adj(AB) = (adj B)(adj A). The order is reversed here also.",
+      "For order 2, adj(adj A) = A."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Order n",
+     "head": [
+      "Expression",
+      "General",
+      "n = 3"
+     ],
+     "rows": [
+      [
+       "|adj A|",
+       "|A| to the power n − 1",
+       "|A|²"
+      ],
+      [
+       "|A(adj A)|",
+       "|A| to the power n",
+       "|A|³"
+      ],
+      [
+       "adj(adj A)",
+       "|A| to the power n − 2, times A",
+       "|A| A"
+      ],
+      [
+       "|adj(adj A)|",
+       "power (n − 1)²",
+       "|A|⁴"
+      ],
+      [
+       "adj(kA)",
+       "k to the power n − 1, times adj A",
+       "k² adj A"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Inverse from an equation in A",
+   "goal": "Multiply by A⁻¹",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Inverse from an equation in A",
+     "items": [
+      "If A² − 5A + 7I = O, multiply by A⁻¹: A − 5I + 7A⁻¹ = O.",
+      "So A⁻¹ = (1/7)(5I − A).",
+      "Every 2 × 2 matrix satisfies **A² − (a + d)A + |A| I = O**. Here a + d is the sum of the main diagonal.",
+      "Example: A = [3 1; −1 2]. Sum 5, determinant 7. So A² − 5A + 7I = O.",
+      "If (A + B)² = A² + 2AB + B², then AB = BA. Open the brackets carefully."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Matrix equations AX = B",
+   "goal": "Multiply on the correct side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Matrix equations AX = B",
+     "items": [
+      "AX = B gives X = A⁻¹B. The inverse goes on the left.",
+      "XA = B gives X = BA⁻¹. The inverse goes on the right.",
+      "AXB = C gives X = A⁻¹CB⁻¹.",
+      "Example: [2 1; 5 3] X = [1 0; 2 1]. X = [3 −1; −5 2][1 0; 2 1] = [1 −1; −1 2]."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Equations by inversion",
+   "goal": "Write AX = B and use A⁻¹",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "How many solutions?",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"145\" y=\"8\" width=\"140\" height=\"32\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">AX = B. Find |A|</text><line x1=\"180\" y1=\"40\" x2=\"100\" y2=\"68\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"250\" y1=\"40\" x2=\"330\" y2=\"68\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"105\" y=\"52\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">|A| ≠ 0</text><text x=\"330\" y=\"52\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">|A| = 0</text><rect x=\"20\" y=\"72\" width=\"160\" height=\"46\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"100\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">one solution</text><text x=\"100\" y=\"109\" text-anchor=\"middle\" fill=\"#222\" font-size=\"13\">X = A⁻¹B</text><rect x=\"235\" y=\"72\" width=\"180\" height=\"46\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"325\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">none or infinitely many</text><text x=\"325\" y=\"109\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">reduce the rows and see</text><text x=\"215\" y=\"146\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">row 0 0 0 = 5: no solution.   Row 0 0 0 = 0: infinitely many</text></svg>",
+       "say": "First look at the determinant. It tells you how many solutions to expect."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Equations by inversion",
+     "items": [
+      "Example: x + 2y = 2, 2x + 3y = 3. |A| = −1 and A⁻¹ = [−3 2; 2 −1].",
+      "X = [−6 + 6; 4 − 3] = [0; 1]. So x = 0, y = 1.",
+      "Example: x + y + z = 6, y + 3z = 11, x − 2y + z = 0.",
+      "|A| = 9 and adj A = [7 −3 2; 3 0 −3; −1 3 1].",
+      "X = (1/9)[42 − 33; 18; −6 + 33] = [1; 2; 3]."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Equations by reduction",
+   "goal": "Make a triangle of zeros",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Equations by reduction",
+     "items": [
+      "Use row moves on A and B together till A is upper triangular.",
+      "Example: x − y + z = 1, 2x − y = 1, 3x + 3y − 4z = 2.",
+      "R₂ → R₂ − 2R₁ gives y − 2z = −1. R₃ → R₃ − 3R₁ gives 6y − 7z = −1.",
+      "R₃ → R₃ − 6R₂ gives 5z = 5, so z = 1.",
+      "Go back up: y = 1, then x = 1.",
+      "Only row moves are allowed here. A column move would change the unknowns."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "No solution or many",
+   "goal": "When |A| = 0",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "No solution or many",
+     "items": [
+      "2x + 6y = 8, x + 3y = 5: |A| = 0. Twice the second is 2x + 6y = 10. This clashes with 8, so there is no solution.",
+      "x + 3y = 4, 2x + 6y = 8: the same line twice, so infinitely many solutions.",
+      "With adj A: if (adj A)B ≠ O there is no solution.",
+      "Homogeneous system AX = O always has the zero solution. It has other solutions only if |A| = 0.",
+      "Example: kx + y = 0, 4x + ky = 0 has a non-zero solution if k² = 4, so k = ±2."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Word problems",
+   "goal": "One equation for each sentence",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Word problems",
+     "items": [
+      "4 pencils, 3 pens, 2 erasers cost ₹60. 2, 4, 6 of them cost ₹90. 6, 2, 3 of them cost ₹70.",
+      "Solving gives pencil ₹5, pen ₹8, eraser ₹8.",
+      "Three numbers have the sum 2. The sum of the first and third minus twice the second is 8. Three times the first plus the others is 4.",
+      "Subtract the first equation from the second: −3y = 6, so y = −2. Subtract the first from the third: 2x = 2, so x = 1. Then z = 3.",
+      "In the examination put the four options into the equations. This is faster than the inverse."
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -110,33 +526,63 @@
      "rows": [
       [
        "Inverse",
-       "A⁻¹ = adj A / |A|",
-       ""
+       "A⁻¹ = adj A/|A|",
+       "|A| ≠ 0"
       ],
       [
        "2 × 2 inverse",
-       "swap a, d; change signs of b, c; divide by ad − bc",
+       "[a b; c d]⁻¹ = (1/(ad − bc)) [d −b; −c a]",
        ""
       ],
       [
-       "Product inverse",
+       "Base identity",
+       "A(adj A) = (adj A)A = |A| I",
+       ""
+      ],
+      [
+       "Product",
        "(AB)⁻¹ = B⁻¹A⁻¹",
        ""
       ],
       [
-       "Adjoint determinant",
-       "|adj A| = |A|ⁿ⁻¹",
+       "Transpose",
+       "(Aᵀ)⁻¹ = (A⁻¹)ᵀ",
        ""
       ],
       [
-       "Solution",
-       "X = A⁻¹B",
+       "Determinant of inverse",
+       "|A⁻¹| = 1/|A|",
+       ""
+      ],
+      [
+       "Determinant of adjoint",
+       "|adj A| = |A|ⁿ⁻¹",
+       "n = order"
+      ],
+      [
+       "Adjoint of adjoint",
+       "adj(adj A) = |A|ⁿ⁻² A",
+       ""
+      ],
+      [
+       "Scalar multiple",
+       "|kA| = kⁿ|A|",
+       ""
+      ],
+      [
+       "2 × 2 identity",
+       "A² − (a + d)A + |A| I = O",
+       "a + d = diagonal sum"
+      ],
+      [
+       "System",
+       "AX = B, so X = A⁻¹B",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 19
   },
   {
    "t": "step",
@@ -154,29 +600,54 @@
      ],
      "rows": [
       [
-       "Inverse of a 2 × 2 matrix",
-       "matrix given",
-       "swap, change signs, divide"
+       "Inverse of 2 × 2",
+       "numbers or sin, cos",
+       "exchange, change signs, divide"
       ],
       [
-       "Value making A singular",
-       "|A| = 0",
-       "solve for the unknown"
+       "Inverse of 3 × 3",
+       "one entry or the whole",
+       "only the cofactors needed"
       ],
       [
-       "Adjoint determinant",
-       "|A| and order given",
-       "|A|ⁿ⁻¹"
+       "No inverse",
+       "an unknown entry",
+       "|A| = 0"
       ],
       [
-       "System of equations",
-       "two or three equations",
-       "X = A⁻¹B"
+       "A(adj A) = kI",
+       "find k",
+       "k = |A|"
+      ],
+      [
+       "Determinant powers",
+       "|adj A|, |2A|, |A⁻¹|",
+       "use the order n"
+      ],
+      [
+       "Equation in A",
+       "A² − 5A + 7I = O",
+       "multiply by A⁻¹"
+      ],
+      [
+       "Find x, y in A⁻¹",
+       "A and A⁻¹ given",
+       "AA⁻¹ = I, take one row"
+      ],
+      [
+       "Matrix equation",
+       "AXB = C",
+       "inverse on the correct side"
+      ],
+      [
+       "Linear system",
+       "three equations",
+       "inversion, reduction or options"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 20
   },
   {
    "t": "step",
@@ -193,21 +664,93 @@
      ],
      "rows": [
       [
-       "Inverse of [2 1; 5 3]?",
-       "|A| = 1 → [3 −1; −5 2]."
+       "Find the inverse of [4 7; 2 6].",
+       "|A| = 24 − 14 = 10.\nA⁻¹ = (1/10)[6 −7; −2 4]."
       ],
       [
-       "|A| = 4 for a 3 × 3 matrix. |adj A|?",
-       "4² = 16."
+       "A⁻¹ = [−½ 2; ½ −1]. Find A.",
+       "|A⁻¹| = ½ − 1 = −½.\nA = −2[−1 −2; −½ −½] = [2 4; 1 1]."
       ],
       [
-       "For which k is [k 2; 3 6] singular?",
-       "6k − 6 = 0 → k = 1."
+       "For which k has [k 2 1; 0 1 3; 2 1 1] no inverse?",
+       "|A| = k(1 − 3) − 2(0 − 6) + 1(0 − 2) = −2k + 10.\nk = 5."
+      ],
+      [
+       "Find the entry in row 2, column 3 of A⁻¹ for A = [1 0 2; 2 1 0; 0 3 1].",
+       "|A| = 1(1) + 2(6) = 13.\nWe need the cofactor of row 3, column 2: −(0 − 4) = 4.\nAnswer 4/13."
+      ],
+      [
+       "A is of order 3 and |A| = 5. Find |adj A|, |2A⁻¹| and |A adj A|.",
+       "25, then 8/5, then 5³ = 125."
+      ],
+      [
+       "A is of order 3 and |A| = −2. Find |adj(adj A)|.",
+       "Power (3 − 1)² = 4.\n(−2)⁴ = 16."
+      ],
+      [
+       "A = [1 2; 3 4] and A(adj A) = kI. Find k.",
+       "k = |A| = 4 − 6 = −2."
+      ],
+      [
+       "A² = 3A − 2I and |A| ≠ 0. Find A⁻¹.",
+       "Multiply by A⁻¹: A = 3I − 2A⁻¹.\nA⁻¹ = ½(3I − A)."
+      ],
+      [
+       "A = [2 3; 1 2]. Find x and y if A² + xA + yI = O.",
+       "Diagonal sum 4, determinant 1.\nx = −4, y = 1."
+      ],
+      [
+       "A = [1 tan θ; −tan θ 1]. Show AᵀA⁻¹ is a rotation matrix.",
+       "|A| = sec² θ. A⁻¹ = cos² θ [1 −tan θ; tan θ 1] and Aᵀ is the same matrix without cos² θ.\nProduct = cos² θ [1 − tan² θ, −2 tan θ; 2 tan θ, 1 − tan² θ]\n= [cos 2θ −sin 2θ; sin 2θ cos 2θ]."
+      ],
+      [
+       "A = [1 2; 0 1]. Find A⁻¹ and Aⁿ.",
+       "A⁻¹ = [1 −2; 0 1].\nA² = [1 4; 0 1], so Aⁿ = [1 2n; 0 1]."
+      ],
+      [
+       "A = [0 1 0; 1 0 0; 0 0 1]. Find A⁻¹.",
+       "A² = I, so A⁻¹ = A."
+      ],
+      [
+       "F(α) = [cos α −sin α 0; sin α cos α 0; 0 0 1]. Find its inverse.",
+       "|F| = 1 and it is a rotation.\nF(α)⁻¹ = F(−α)."
+      ],
+      [
+       "Find X if [1 2; 1 3] X [1 0; 1 1] = [1 0; 0 1].",
+       "X = A⁻¹B⁻¹ = [3 −2; −1 1][1 0; −1 1] = [5 −2; −2 1]."
+      ],
+      [
+       "Solve 5x + 2y = 4, 7x + 3y = 5.",
+       "|A| = 1, A⁻¹ = [3 −2; −7 5].\nx = 12 − 10 = 2, y = −28 + 25 = −3."
+      ],
+      [
+       "Solve x + y + z = −1, y + z = 2, x + y − z = 3.",
+       "First − second: x = −3. First − third: 2z = −4, z = −2.\ny = 4."
+      ],
+      [
+       "Solve x + 2y + z = 8, 2x + 3y − z = 1, 3x − y − 2z = 5.",
+       "Add first two: 3x + 5y = 9. Twice first + third: 5x + 3y = 21.\nx = 78/16 = 39/8, y = −9/8.\nz = 8 − 39/8 + 18/8 = 43/8."
+      ],
+      [
+       "The sum of three numbers is 6. Three times the third plus the second is 11. The first plus the third is twice the second. Find them.",
+       "x + z = 2y with x + y + z = 6 gives y = 2.\n3z = 9, z = 3, x = 1."
+      ],
+      [
+       "One Maths, one Physics and one Chemistry book cost ₹210. With 2 Physics books the cost is ₹240. For 1, 3 and 2 books it is ₹300. Find each price.",
+       "Second − first: p = 30.\nm + c = 180 and m + 2c = 210, so c = 30, m = 150."
+      ],
+      [
+       "3 TV sets and 2 VCRs cost ₹35,000. With profits of ₹1,000 and ₹500, 2 TV sets and 1 VCR sell for ₹21,500. Find the cost prices.",
+       "3t + 2v = 35000. 2t + v = 21500 − 2500 = 19000.\nt = 3000, v = 13000."
+      ],
+      [
+       "For which k has x + y + z = 1, x + 2y + 4z = k, x + 4y + 10z = k² a solution?",
+       "|A| = 0. R₂ − R₁: y + 3z = k − 1. R₃ − R₂: 2y + 6z = k² − k.\nSo k² − k = 2(k − 1), which gives k = 1 or 2."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -236,7 +779,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -246,16 +789,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Inverse exists when? [|A| ≠ 0]",
-      "(AB)⁻¹ = ? [B⁻¹A⁻¹]",
-      "|adj A| for 2 × 2 with |A| = 5? [5]",
-      "A A⁻¹ = ? [I]"
+      "Inverse of [1 0; 0 5]? [1 0; 0 ⅕]",
+      "|A| for [3 −2; 4 1]? [11]",
+      "k if [k 4; 9 k] is singular? [±6]",
+      "|adj A| for order 3 and |A| = 6? [36]",
+      "|adj A| for order 2 and |A| = 6? [6]",
+      "|3A| for order 2 and |A| = 5? [45]",
+      "(BA)⁻¹? [A⁻¹B⁻¹]",
+      "A(adj A) for |A| = 7? [7I]",
+      "|A⁻¹| if |A| = −4? [−¼]",
+      "Cofactor sign for row 2, column 3? [−]",
+      "A³ = I; A⁻¹? [A²]",
+      "Column moves start from which equation? [A⁻¹A = I]",
+      "x + y = 4, 2x − y = 5? [x = 3, y = 1]",
+      "2x + y = 5, 3x + 5y = −3? [x = 4, y = −3]",
+      "adj of [1 2; 3 4]? [4 −2; −3 1]",
+      "Number of solutions if |A| ≠ 0? [exactly one]",
+      "XA = B; X? [BA⁻¹]"
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -267,13 +823,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "A⁻¹ = adj A/|A|.",
-      "2 × 2: swap diagonal, negate the others.",
-      "|adj A| = |A|ⁿ⁻¹."
+      "Inverse exists only if |A| ≠ 0.",
+      "2 × 2: exchange the diagonal, change the other signs, divide by |A|.",
+      "adj A is the transpose of the cofactors.",
+      "A(adj A) = |A| I.",
+      "|adj A| = |A|² for order 3, and |A| for order 2.",
+      "(AB)⁻¹ = B⁻¹A⁻¹.",
+      "Row moves with AA⁻¹ = I, column moves with A⁻¹A = I.",
+      "X = A⁻¹B, never BA⁻¹."
      ]
     }
    ],
-   "n": 9
+   "n": 24
   },
   {
    "t": "step",
@@ -285,21 +846,43 @@
      "t": "trick",
      "items": [
       [
-       "Check",
-       "multiply A by your answer — you must get I."
+       "Check an option",
+       "Multiply only one row of A by one column of the option. It must give 1 or 0."
+      ],
+      [
+       "One entry of A⁻¹",
+       "For row i, column j find the cofactor of row j, column i. No need for the other eight."
+      ],
+      [
+       "Systems",
+       "Put the options into the easiest equation first."
+      ],
+      [
+       "A⁻¹ from A²",
+       "Use the diagonal sum and the determinant for any 2 × 2 matrix."
+      ],
+      [
+       "Unknown in A⁻¹",
+       "Use a row of A that has a zero in it."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
+    "Forgetting to turn the cofactor matrix.",
     "Writing (AB)⁻¹ = A⁻¹B⁻¹.",
-    "Forgetting to transpose the cofactor matrix."
+    "Taking |kA| = k|A|. It is kⁿ|A|.",
+    "Using row and column moves together for an inverse.",
+    "Leaving out the minus sign in odd places of the cofactors.",
+    "Taking |adj A| = |A|² for a 2 × 2 matrix.",
+    "Writing X = BA⁻¹ for AX = B.",
+    "Saying \"no solution\" as soon as |A| = 0. There may be infinitely many."
    ]
   }
  ]

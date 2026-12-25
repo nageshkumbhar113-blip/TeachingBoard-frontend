@@ -2,9 +2,9 @@
  "id": "cm12_lpp",
  "lesson": "Linear Programming",
  "title": "Linear Programming",
- "sub": "formulating an LPP, feasible region, corner-point method",
- "read_min": 20,
- "paper_q": "",
+ "sub": "linear inequations and their graphs, feasible region, formulation of an LPP, corner-point method, unbounded regions, many optimal solutions, no solution",
+ "read_min": 45,
+ "paper_q": "about 1 to 2 questions in the paper; maximum or minimum of Z, corner points, the shaded region, and the constraints of a word problem are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,19 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Linear inequalities and their graphs"
+       "h": "7.1 Linear inequations in two variables"
       },
       {
-       "h": "Objective function and constraints"
+       "h": "Region of one inequation"
       },
       {
-       "h": "Feasible region (bounded / unbounded)"
+       "h": "Region of a system"
       },
       {
-       "h": "Corner-point (vertex) method"
+       "h": "Feasible region"
+      },
+      {
+       "h": "7.2 Meaning of an LPP"
       },
       {
        "h": "Formulating word problems"
+      },
+      {
+       "h": "7.3 Corner-point method"
+      },
+      {
+       "h": "Unbounded region"
+      },
+      {
+       "h": "Many solutions, no solution"
+      },
+      {
+       "h": "Constraints from a graph"
       }
      ]
     }
@@ -61,12 +76,16 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Objective function** Z = ax + by — to be made largest or smallest.",
-      "**Constraints**: linear inequalities; x ≥ 0, y ≥ 0 (non-negativity).",
-      "**Feasible region**: points satisfying all constraints.",
-      "The optimum (if it exists) lies at a corner point of the feasible region.",
-      "An unbounded region may have no maximum.",
-      "If two corners give the same optimum, every point on the edge joining them is optimal."
+      "**Linear inequation**: ax + by ≤ c, or with <, ≥, >.",
+      "**Half plane**: one side of a line. It is the graph of a linear inequation.",
+      "**Decision variables**: the unknown amounts x and y that we must choose.",
+      "**Objective function**: Z = ax + by, the quantity to be made largest or smallest.",
+      "**Constraints**: the inequations that limit x and y.",
+      "**Non-negativity constraints**: x ≥ 0, y ≥ 0.",
+      "**Feasible solution**: a pair (x, y) that satisfies all constraints.",
+      "**Feasible region**: the set of all feasible solutions. It is always a convex region.",
+      "**Optimal solution**: a feasible solution that gives the best Z.",
+      "**Bounded region**: it can be put inside a circle. Otherwise it is unbounded."
      ]
     }
    ],
@@ -74,17 +93,292 @@
   },
   {
    "t": "step",
-   "title": "Corner-point method",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "Graph of one inequation",
+   "goal": "Draw the line, test the origin",
+   "min": 4,
    "blocks": [
     {
      "t": "show",
-     "title": "",
+     "title": "Two half planes of one line",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 240 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"150\" x2=\"230\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"150\" x2=\"30\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><path d=\"M30 150 L30 60 L110 40 L180 150 Z\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"30\" y1=\"60\" x2=\"200\" y2=\"20\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"110\" y1=\"40\" x2=\"190\" y2=\"165\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"30\" cy=\"150\" r=\"4\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"60\" r=\"4\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"40\" r=\"4\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"150\" r=\"4\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"80\" y=\"110\" fill=\"#222\">feasible</text></svg>",
-       "say": "Shade the region that obeys every inequality; the best value of Z is found at one of its corners."
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M45 150 L149 150 L45 72 Z\" fill=\"#d5f5e3\" stroke=\"#d5f5e3\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"29.4\" y1=\"150\" x2=\"180.2\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"45\" y1=\"165.6\" x2=\"45\" y2=\"30.4\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"176.2\" y=\"165\" fill=\"#222\" font-size=\"12\">X</text><text x=\"52\" y=\"40.4\" fill=\"#222\" font-size=\"12\">Y</text><line x1=\"32\" y1=\"62.3\" x2=\"164.6\" y2=\"161.7\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"146\" y=\"165\" fill=\"#222\" font-size=\"12\">4</text><text x=\"33\" y=\"76\" fill=\"#222\" font-size=\"12\">3</text><text x=\"50.2\" y=\"139.6\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"11\">3x + 4y ≤ 12</text><text x=\"110\" y=\"180\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">origin side</text>\n<path d=\"M374 150 L400 150 L400 40.8 L270 40.8 L270 72 Z\" fill=\"#d5f5e3\" stroke=\"#d5f5e3\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"254.4\" y1=\"150\" x2=\"405.2\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"270\" y1=\"165.6\" x2=\"270\" y2=\"30.4\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"401.2\" y=\"165\" fill=\"#222\" font-size=\"12\">X</text><text x=\"277\" y=\"40.4\" fill=\"#222\" font-size=\"12\">Y</text><line x1=\"257\" y1=\"62.3\" x2=\"389.6\" y2=\"161.7\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"371\" y=\"165\" fill=\"#222\" font-size=\"12\">4</text><text x=\"258\" y=\"76\" fill=\"#222\" font-size=\"12\">3</text><text x=\"322\" y=\"72\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"11\">3x + 4y ≥ 12</text><text x=\"335\" y=\"180\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">other side</text></svg>",
+       "say": "The same line cuts the plane into two sides. The origin tells which side belongs to the inequation."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Graph of one inequation",
+     "items": [
+      "Draw ax + by = c with its two intercepts.",
+      "Put (0, 0) in the inequation. If it is true, shade the side of the origin. If not, shade the other side.",
+      "3x + 4y ≤ 12: 0 ≤ 12 is true. Shade the origin side.",
+      "If the line goes through the origin, test another point such as (1, 0).",
+      "5x − 3y ≤ 0: test (1, 0). 5 ≤ 0 is false. So shade the side without (1, 0).",
+      "For ≤ and ≥ the line itself is included. For < and > it is not."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Simple regions",
+   "goal": "Lines parallel to the axes",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Simple regions",
+     "items": [
+      "x ≥ 0 and y ≤ 0 is the fourth quadrant.",
+      "In almost every LPP the region is in the first quadrant."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Special cases",
+     "head": [
+      "Inequation",
+      "Region"
+     ],
+     "rows": [
+      [
+       "x ≥ 0",
+       "right of the Y-axis"
+      ],
+      [
+       "y ≥ 0",
+       "above the X-axis"
+      ],
+      [
+       "x ≥ 0, y ≥ 0",
+       "first quadrant"
+      ],
+      [
+       "x ≤ 4",
+       "left of the line x = 4"
+      ],
+      [
+       "y ≥ 2",
+       "above the line y = 2"
+      ],
+      [
+       "x ≥ y",
+       "below the line y = x"
+      ],
+      [
+       "|x| ≤ 3",
+       "strip from x = −3 to x = 3"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Region of a system",
+   "goal": "The common part",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Region of a system",
+     "items": [
+      "Shade each inequation lightly. The part shaded by all is the answer.",
+      "3x + 2y ≤ 18, 2x + y ≤ 10, x, y ≥ 0: corners (0, 0), (5, 0), (2, 6), (0, 9).",
+      "(2, 6) comes from solving the two line equations together.",
+      "2x + 3y ≤ 6 and x + y ≥ 2 in the first quadrant: corners (2, 0), (3, 0), (0, 2).",
+      "Sometimes there is no common part. Then the system has no solution."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "What makes a problem an LPP",
+   "goal": "Three parts",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "What makes a problem an LPP",
+     "items": [
+      "A linear objective function, to be maximised or minimised.",
+      "Linear constraints, written with ≤ or ≥.",
+      "Non-negative variables.",
+      "So a term like xy or x² is not allowed.",
+      "Profit and output are usually maximised. Cost, time and distance are usually minimised."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Formulate a production problem",
+   "goal": "Make a table first",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Formulate a production problem",
+     "items": [
+      "Let x and y be the numbers of A and B.",
+      "Maximise Z = 30x + 20y.",
+      "Each row gives one constraint: 10x + 6y ≤ 60 and 5x + 4y ≤ 35. Also x, y ≥ 0.",
+      "\"At most\", \"not more than\", \"available\": use ≤.",
+      "\"At least\", \"not less than\", \"minimum need\": use ≥."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Gadgets A and B",
+     "head": [
+      "Shop",
+      "A",
+      "B",
+      "Hours available"
+     ],
+     "rows": [
+      [
+       "foundry",
+       "10",
+       "6",
+       "60"
+      ],
+      [
+       "machine shop",
+       "5",
+       "4",
+       "35"
+      ],
+      [
+       "profit in ₹",
+       "30",
+       "20",
+       "maximise"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Formulate a diet problem",
+   "goal": "Needs give ≥",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Formulate a diet problem",
+     "items": [
+      "One animal needs at least 14, 22 and 1 units of A, B and C.",
+      "Fodder 1 has 2, 2, 1 units and costs ₹3. Fodder 2 has 1, 3, 1 units and costs ₹2.",
+      "Minimise Z = 3x + 2y.",
+      "Constraints: 2x + y ≥ 14, 2x + 3y ≥ 22, x + y ≥ 1, x, y ≥ 0.",
+      "Here x + y ≥ 1 adds nothing. The other two already force it. Such a constraint is called redundant."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Special sentences",
+   "goal": "Turn words into signs",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Special sentences",
+     "items": [
+      "Divide by common factors: 1500x + 750y ≤ 150000 becomes 2x + y ≤ 200.",
+      "Keep the units equal. Change hours into minutes if needed."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Translate",
+     "head": [
+      "Words",
+      "Inequation"
+     ],
+     "rows": [
+      [
+       "at most 60 pieces",
+       "x + y ≤ 60"
+      ],
+      [
+       "x is at least twice y",
+       "x ≥ 2y"
+      ],
+      [
+       "y is not more than half of x",
+       "y ≤ x/2"
+      ],
+      [
+       "at least 5 of A",
+       "x ≥ 5"
+      ],
+      [
+       "the numbers differ by at most 3",
+       "|x − y| ≤ 3"
+      ],
+      [
+       "total money 1,50,000; prices 1500 and 750",
+       "1500x + 750y ≤ 150000"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Why the corners?",
+   "goal": "Slide a line",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Lines of equal Z",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M45 165 L141 165 L93 93 L45 69 Z\" fill=\"#d5f5e3\" stroke=\"#1e7e34\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30.6\" y1=\"165\" x2=\"198.6\" y2=\"165\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"45\" y1=\"179.4\" x2=\"45\" y2=\"21\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"194.6\" y=\"180\" fill=\"#222\" font-size=\"12\">X</text><text x=\"52\" y=\"31\" fill=\"#222\" font-size=\"12\">Y</text><line x1=\"45\" y1=\"133\" x2=\"77\" y2=\"165\" stroke=\"#8e44ad\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"45\" y1=\"101\" x2=\"109\" y2=\"165\" stroke=\"#8e44ad\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"45\" y1=\"69\" x2=\"141\" y2=\"165\" stroke=\"#8e44ad\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"45\" y1=\"45\" x2=\"165\" y2=\"165\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><circle cx=\"93\" cy=\"93\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"102\" y=\"89\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">(2, 3)</text><text x=\"235\" y=\"40\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"12\">broken lines: Z = constant</text><text x=\"235\" y=\"62\" fill=\"#222\" font-size=\"12\">all are parallel</text><text x=\"235\" y=\"90\" fill=\"#222\" font-size=\"12\">Z grows as the line moves</text><text x=\"235\" y=\"107\" fill=\"#222\" font-size=\"12\">away from the origin</text><text x=\"235\" y=\"137\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">the last point it touches</text><text x=\"235\" y=\"154\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">is a corner</text></svg>",
+       "say": "All lines of equal Z are parallel. Slide such a line outward. The last point where it touches the region is a corner."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Why the corners?",
+     "items": [
+      "For a fixed value of Z, the equation ax + by = Z is a line. Its slope is −a/b.",
+      "If the best value exists, it is found at a corner of the feasible region.",
+      "If the region is bounded, both a maximum and a minimum exist."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Corner-point method",
+   "goal": "Find the corners, compare Z",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Maximise Z = 7x + 11y",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M45 180 L171 180 L139.5 127.5 L45 70.8 Z\" fill=\"#d5f5e3\" stroke=\"#1e7e34\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30.3\" y1=\"180\" x2=\"246.6\" y2=\"180\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"45\" y1=\"194.7\" x2=\"45\" y2=\"20.4\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"242.6\" y=\"195\" fill=\"#222\" font-size=\"12\">X</text><text x=\"52\" y=\"30.4\" fill=\"#222\" font-size=\"12\">Y</text><line x1=\"32.4\" y1=\"63.2\" x2=\"238.2\" y2=\"186.7\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"91.2\" y1=\"47.1\" x2=\"179.4\" y2=\"194.1\" stroke=\"#d35400\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"180\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"171\" cy=\"180\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"139.5\" cy=\"127.5\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"70.8\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"148.5\" y=\"125.5\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">(4.5, 2.5)</text><text x=\"143\" y=\"196\" fill=\"#222\" font-size=\"11\">(6, 0)</text><text x=\"53\" y=\"62.8\" fill=\"#222\" font-size=\"11\">(0, 5.2)</text><text x=\"66\" y=\"146.4\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"11\">feasible region</text><text x=\"265\" y=\"32\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">3x + 5y ≤ 26</text><text x=\"265\" y=\"50\" font-weight=\"bold\" fill=\"#d35400\" font-size=\"12\">5x + 3y ≤ 30</text><text x=\"265\" y=\"78\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Z = 7x + 11y</text><text x=\"265\" y=\"100\" fill=\"#222\" font-size=\"12\">(0, 0): 0</text><text x=\"265\" y=\"117\" fill=\"#222\" font-size=\"12\">(6, 0): 42</text><text x=\"265\" y=\"134\" fill=\"#222\" font-size=\"12\">(0, 5.2): 57.2</text><text x=\"265\" y=\"151\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">(4.5, 2.5): 59</text><text x=\"265\" y=\"178\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">maximum 59</text></svg>",
+       "say": "Put each corner in Z. The largest number is the maximum."
       }
      ]
     },
@@ -92,13 +386,103 @@
      "t": "points",
      "title": "Corner-point method",
      "items": [
-      "Draw each line, shade the allowed side, find the common region.",
-      "Find the corners (intersections of the boundary lines).",
-      "Put each corner in Z; pick the largest (or smallest)."
+      "Step 1: draw the lines and find the region.",
+      "Step 2: find all corners. Solve two line equations for each.",
+      "Step 3: put the corners in Z and compare.",
+      "Here 3x + 5y = 26 and 5x + 3y = 30 give x = 4.5, y = 2.5.",
+      "Do not round the answer unless whole numbers are asked for."
      ]
     }
    ],
-   "n": 3
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Unbounded region",
+   "goal": "Be careful with the maximum",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Minimise Z = 8x + 10y",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M45 24.6 L45 33 L76.5 96 L139.5 138 L225.6 138 L225.6 24.6 Z\" fill=\"#d5f5e3\" stroke=\"#d5f5e3\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30.3\" y1=\"180\" x2=\"242.4\" y2=\"180\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"45\" y1=\"194.7\" x2=\"45\" y2=\"18.3\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"238.4\" y=\"195\" fill=\"#222\" font-size=\"12\">X</text><text x=\"52\" y=\"28.3\" fill=\"#222\" font-size=\"12\">Y</text><line x1=\"41.9\" y1=\"26.7\" x2=\"122.7\" y2=\"188.4\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"32.4\" y1=\"66.6\" x2=\"213\" y2=\"186.9\" stroke=\"#d35400\" stroke-width=\"2\"/><line x1=\"34.5\" y1=\"138\" x2=\"229.8\" y2=\"138\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"33\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"76.5\" cy=\"96\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"139.5\" cy=\"138\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"85.5\" y=\"92\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">(1.5, 4)</text><text x=\"143.5\" y=\"130\" fill=\"#222\" font-size=\"11\">(4.5, 2)</text><text x=\"54\" y=\"47\" fill=\"#222\" font-size=\"11\">(0, 7)</text><text x=\"129\" y=\"62.4\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"11\">goes on for ever</text><text x=\"262\" y=\"35\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">minimise Z = 8x + 10y</text><text x=\"262\" y=\"60\" fill=\"#222\" font-size=\"12\">(0, 7): 70</text><text x=\"262\" y=\"77\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">(1.5, 4): 52</text><text x=\"262\" y=\"94\" fill=\"#222\" font-size=\"12\">(4.5, 2): 56</text><text x=\"262\" y=\"124\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">minimum 52</text><text x=\"262\" y=\"150\" fill=\"#555\" font-size=\"12\">maximum: none,</text><text x=\"262\" y=\"167\" fill=\"#555\" font-size=\"12\">the region is unbounded</text></svg>",
+       "say": "This region has no end. Cost has a minimum at a corner, but there is no maximum."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Unbounded region",
+     "items": [
+      "Constraints: 2x + y ≥ 7, 2x + 3y ≥ 15, y ≥ 2, x, y ≥ 0.",
+      "Z = 8x + 10y with positive coefficients has its minimum at a corner.",
+      "To be sure of a minimum m, check that ax + by < m has no point in the region.",
+      "For a maximum M, check that ax + by > M has no point in the region. If it has, there is no maximum."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Many optimal solutions",
+   "goal": "Two corners with the same best Z",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Many optimal solutions",
+     "items": [
+      "If two corners give the same best value, every point of the segment joining them gives it.",
+      "So there are infinitely many optimal solutions.",
+      "This happens when the line of Z is parallel to an edge of the region.",
+      "Example: maximise Z = 10x + 15y with 2x + 3y ≤ 36, 5x + 2y ≤ 50, x + 3y ≤ 30.",
+      "The slope of Z is that of 2x + 3y = 36. The best value is 5 × 36 = 180 along that edge.",
+      "If Z = px + qy is best at both (15, 15) and (0, 20), then 15p + 15q = 20q. So q = 3p."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "No solution",
+   "goal": "Empty region or no limit",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "No solution",
+     "items": [
+      "Empty region: x + y ≤ 2 and x + y ≥ 5 have nothing in common. There is no feasible solution.",
+      "No limit: maximise x + y with x + y ≥ 5, x, y ≥ 0. Z can grow without end.",
+      "Say \"infeasible\" for the first and \"unbounded solution\" for the second."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Read the constraints from a graph",
+   "goal": "Intercepts and the origin",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Read the constraints from a graph",
+     "items": [
+      "From the intercepts p and q write x/p + y/q = 1.",
+      "If the region holds the origin, use ≤. Otherwise use ≥.",
+      "Example: a line with intercepts 6 and 4, shaded towards the origin: 2x + 3y ≤ 12.",
+      "A line through the origin and (1, 1), shaded below: y ≤ x.",
+      "Check your answer with one point inside the shaded part."
+     ]
+    }
+   ],
+   "n": 15
   },
   {
    "t": "step",
@@ -116,19 +500,49 @@
      ],
      "rows": [
       [
-       "Objective",
+       "Objective function",
        "Z = ax + by",
        ""
       ],
       [
-       "Non-negativity",
-       "x ≥ 0, y ≥ 0",
+       "Line from intercepts",
+       "x/p + y/q = 1",
+       "p, q intercepts"
+      ],
+      [
+       "Origin test",
+       "put (0, 0): true means origin side",
+       ""
+      ],
+      [
+       "Corner",
+       "solve two boundary lines",
+       ""
+      ],
+      [
+       "Optimum",
+       "best Z among the corners",
+       ""
+      ],
+      [
+       "Two equal best corners",
+       "every point of the segment is optimal",
+       ""
+      ],
+      [
+       "At most",
+       "≤",
+       ""
+      ],
+      [
+       "At least",
+       "≥",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 16
   },
   {
    "t": "step",
@@ -146,24 +560,49 @@
      ],
      "rows": [
       [
-       "Maximum / minimum of Z",
-       "constraints and Z given",
-       "corners → Z values"
+       "Maximum or minimum of Z",
+       "constraints given",
+       "corners, then compare"
       ],
       [
        "Corner points",
-       "region drawn",
-       "solve boundary lines"
+       "which point is a corner",
+       "solve the lines, test all constraints"
+      ],
+      [
+       "Region",
+       "which quadrant or shape",
+       "draw with the origin test"
+      ],
+      [
+       "Constraints from a figure",
+       "shaded region",
+       "intercepts and the origin"
       ],
       [
        "Formulation",
        "word problem",
-       "variables, Z, constraints"
+       "table, then ≤ or ≥"
+      ],
+      [
+       "Many solutions",
+       "Z equal at two corners",
+       "relation between p and q"
+      ],
+      [
+       "Nature",
+       "bounded, empty, unbounded",
+       "look for a common region"
+      ],
+      [
+       "Whole numbers",
+       "machines, people",
+       "check the points near the corner"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 17
   },
   {
    "t": "step",
@@ -180,21 +619,89 @@
      ],
      "rows": [
       [
-       "Max Z = 3x + 2y, x + y ≤ 4, x, y ≥ 0?",
-       "corners (0,0),(4,0),(0,4) → Z = 12 at (4,0)."
+       "Maximise Z = 11x + 8y with x ≤ 4, y ≤ 6, x + y ≤ 6, x, y ≥ 0.",
+       "Corners (0, 0), (4, 0), (4, 2), (0, 6).\nZ: 0, 44, 60, 48.\nMaximum 60 at (4, 2)."
       ],
       [
-       "Min Z = x + 2y, x + y ≥ 2, x, y ≥ 0?",
-       "corners (2,0),(0,2) → Z = 2 at (2,0)."
+       "Maximise Z = 4x + 6y with 3x + 2y ≤ 12, x + y ≥ 4, x, y ≥ 0.",
+       "Corners (4, 0), (0, 4), (0, 6). Z: 16, 24, 36.\nMaximum 36 at (0, 6)."
       ],
       [
-       "Where is the optimum found?",
-       "at a corner of the feasible region."
+       "Maximise Z = 10x + 25y with 0 ≤ x ≤ 3, 0 ≤ y ≤ 3, x + y ≤ 5.",
+       "Corners (3, 0), (3, 2), (2, 3), (0, 3). Z: 30, 80, 95, 75.\nMaximum 95 at (2, 3)."
+      ],
+      [
+       "Maximise Z = 3x + 5y with x + 4y ≤ 24, 3x + y ≤ 21, x + y ≤ 9, x, y ≥ 0.",
+       "Corners (0, 6), (4, 5), (6, 3), (7, 0). Z: 30, 37, 33, 21.\nMaximum 37 at (4, 5)."
+      ],
+      [
+       "Minimise Z = 7x + y with 5x + y ≥ 5, x + y ≥ 3, x, y ≥ 0.",
+       "Corners (0, 5), (½, 5/2), (3, 0). Z: 5, 6, 21.\nMinimum 5 at (0, 5)."
+      ],
+      [
+       "Minimise Z = 6x + 2y with x + 2y ≥ 3, x + 4y ≥ 4, 3x + y ≥ 3, x, y ≥ 0.",
+       "Corners (0, 3), (3/5, 6/5), (2, ½), (4, 0).\nZ: 6, 6, 13, 24.\nMinimum 6 at every point of the segment from (0, 3) to (3/5, 6/5)."
+      ],
+      [
+       "Gadgets: maximise 30x + 20y with 10x + 6y ≤ 60, 5x + 4y ≤ 35, x, y ≥ 0.",
+       "Corners (6, 0), (3, 5), (0, 35/4). Z: 180, 190, 175.\nMaximum ₹190 with 3 of A and 5 of B."
+      ],
+      [
+       "Chemicals: maximise 350x + 400y with 3x + 2y ≤ 120, 2x + 5y ≤ 160, x, y ≥ 0.",
+       "Lines meet at x = 280/11, y = 240/11.\nZ at (40, 0): 14000. At (0, 32): 12800.\nAt the meeting point: 194000/11 ≈ 17636. This is the maximum."
+      ],
+      [
+       "Diet: minimise 3x + 2y with 2x + y ≥ 14, 2x + 3y ≥ 22, x, y ≥ 0.",
+       "Corners (0, 14), (5, 4), (11, 0). Z: 28, 23, 33.\nMinimum ₹23 with 5 and 4 units."
+      ],
+      [
+       "A dealer has ₹1,50,000 and space for 60 pieces. A table costs ₹1500, a chair ₹750. The profits are ₹250 and ₹75. Find the best plan.",
+       "2x + y ≤ 200, x + y ≤ 60. The money limit is never reached, because 2x + y ≤ 120.\nCorners (60, 0), (0, 60). Z: 15000, 4500.\n60 tables, profit ₹15,000."
+      ],
+      [
+       "The corners of a region are (0, 2), (3, 0), (6, 0), (6, 8), (0, 5). Where is Z = 4x + 6y smallest?",
+       "Z: 12, 12, 24, 72, 30.\nSmallest 12 on the whole segment from (0, 2) to (3, 0)."
+      ],
+      [
+       "For the same region find maximum − minimum of Z = 4x + 6y.",
+       "72 − 12 = 60."
+      ],
+      [
+       "Z = px + qy (p, q > 0) is largest at both (3, 4) and (0, 5). Find the relation.",
+       "3p + 4q = 5q, so q = 3p."
+      ],
+      [
+       "Find the corner points for x + 2y ≤ 10, 3x + y ≤ 15, x, y ≥ 0.",
+       "(0, 0), (5, 0), (4, 3), (0, 5)."
+      ],
+      [
+       "Does x + y ≤ 1, 2x + 2y ≥ 6, x, y ≥ 0 have a solution?",
+       "x + y ≤ 1 and x + y ≥ 3 clash.\nNo feasible solution."
+      ],
+      [
+       "Maximise Z = −x + 2y with x ≥ 3, x + y ≥ 5, x + 2y ≥ 6, y ≥ 0.",
+       "Corners (6, 0), (4, 1), (3, 2): Z = −6, −2, 1.\nBut on x = 3 the value of y can grow without end.\nNo maximum."
+      ],
+      [
+       "Is (2, 3) in the region 2x + 3y ≤ 12, x − y ≤ 1?",
+       "4 + 9 = 13 > 12. No."
+      ],
+      [
+       "A shaded region touches the axes at (0, 0), (8, 0), (0, 4) only. Write the constraints.",
+       "x/8 + y/4 ≤ 1, that is x + 2y ≤ 8, with x, y ≥ 0."
+      ],
+      [
+       "Minimise Z = 2x + 3y with x + y ≥ 6, x ≥ 2y, y ≥ 1.",
+       "Corners (5, 1) and (4, 2). Z: 13, 14.\nMinimum 13 at (5, 1)."
+      ],
+      [
+       "Maximise Z = 5x + 4y in whole numbers with 6x + 4y ≤ 24, x + 2y ≤ 6, x, y ≥ 0.",
+       "Corner (3, 3/2) gives 21, but y is not whole.\nTry (4, 0): 20, (3, 1): 19, (2, 2): 18.\nBest whole answer 20 at (4, 0)."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 18
   },
   {
    "t": "step",
@@ -240,7 +747,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 19
   },
   {
    "t": "step",
@@ -250,16 +757,28 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "16 questions — answers in brackets",
      "items": [
-      "Max of Z = x + y with x + 2y ≤ 4, x, y ≥ 0? [4]",
-      "Name of the region obeying all constraints? [feasible region]",
-      "Is (5, 5) feasible for x + y ≤ 6? [no]",
-      "Two corners give the same max — then? [every point on that edge]"
+      "Does x + 2y ≤ 6 contain the origin? [yes]",
+      "Does 2x − 5y ≥ 10 contain the origin? [no]",
+      "Graph of x ≤ 0, y ≥ 0? [second quadrant]",
+      "Intercepts of 3x + 5y = 15? [5 and 3]",
+      "Meeting point of x + y = 9 and 3x + y = 21? [(6, 3)]",
+      "Max of 3x + 2y, x + y ≤ 4, x, y ≥ 0? [12]",
+      "Min of x + 2y, x + y ≥ 2, x, y ≥ 0? [2]",
+      "Min of 3x + 4y in x, y ≥ 0, x + y ≤ 5? [0]",
+      "Max of 5x + 3y at corners (0, 5), (3, 3), (4, 0)? [24]",
+      "Where is the optimum of a bounded region? [at a corner]",
+      "Best value at two corners means? [infinitely many solutions]",
+      "Sign for \"at least 40 kg\"? [≥]",
+      "Sign for \"not more than 8 hours\"? [≤]",
+      "Shape of every feasible region? [convex]",
+      "Name of x ≥ 0, y ≥ 0? [non-negativity constraints]",
+      "Constraint \"A is at least three times B\"? [x ≥ 3y]"
      ]
     }
    ],
-   "n": 8
+   "n": 20
   },
   {
    "t": "step",
@@ -271,13 +790,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Shade, find corners, test Z.",
-      "Optimum at a corner.",
-      "Unbounded region: check carefully."
+      "Draw the line, test the origin.",
+      "Feasible region: the part common to all constraints.",
+      "Table first, then constraints.",
+      "At most ≤, at least ≥.",
+      "The best value is at a corner.",
+      "Equal best values at two corners: the whole edge is optimal.",
+      "Unbounded region: a maximum may not exist.",
+      "No common part: no feasible solution."
      ]
     }
    ],
-   "n": 9
+   "n": 21
   },
   {
    "t": "step",
@@ -289,21 +813,42 @@
      "t": "trick",
      "items": [
       [
-       "Speed",
-       "only the corners matter — skip the inside points."
+       "Test the options",
+       "Drop the options that break a constraint. Then compute Z for the rest."
+      ],
+      [
+       "Only one line matters",
+       "For x + y ≤ c with x, y ≥ 0, Z = ax + by is largest on the axis with the larger coefficient."
+      ],
+      [
+       "Slope check",
+       "If the slope of Z equals the slope of an edge, expect many solutions."
+      ],
+      [
+       "Minimum at the origin",
+       "If the origin is feasible and a, b > 0, the minimum is 0."
+      ],
+      [
+       "Redundant constraint",
+       "Ignore a line that does not touch the region."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 22
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Testing points that are not corners.",
-    "Forgetting x ≥ 0, y ≥ 0."
+    "Taking the meeting point of two lines as a corner without testing the other constraints.",
+    "Shading the wrong side when the line passes through the origin.",
+    "Missing the corners on the axes.",
+    "Writing ≥ for \"at most\".",
+    "Giving a maximum for an unbounded region without a check.",
+    "Giving the point when the value of Z is asked, or the other way round.",
+    "Rounding (3, 3/2) to (3, 2), which is not feasible."
    ]
   }
  ]

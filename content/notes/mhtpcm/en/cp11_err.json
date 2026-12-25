@@ -2,9 +2,9 @@
  "id": "cp11_err",
  "lesson": "Error Analysis (Std XI)",
  "title": "Error Analysis (Std XI)",
- "sub": "accuracy, precision, errors in combined quantities, significant figures",
- "read_min": 20,
- "paper_q": "",
+ "sub": "accuracy, precision, sources of uncertainty, systematic and random errors, absolute, mean absolute, relative and percentage error, errors in sum, difference, product, quotient and power, least count, significant figures, rounding, order of magnitude",
+ "read_min": 30,
+ "paper_q": "about 1 question in the paper (Std XI part); error rules are also used in Std XII practical-type questions",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Percentage error; significant figures",
+     "topic": "Percentage error in a formula with powers; mean absolute error; significant figures",
      "form": "",
      "keys": [
       "cp_e11_err"
@@ -32,19 +32,28 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Accuracy and precision"
+       "h": "1.7 Accuracy, precision and uncertainty"
       },
       {
-       "h": "Kinds of errors: systematic, random, gross"
+       "h": "1.8 Errors: systematic (instrumental, technique, personal) and random"
       },
       {
-       "h": "Absolute, mean absolute, relative and percentage error"
+       "h": "1.8.1 Estimation of error: mean, absolute, mean absolute, relative, percentage error"
       },
       {
-       "h": "Errors in sums, products and powers"
+       "h": "1.8.2 Combination of errors: sum and difference; product and quotient; powers"
       },
       {
-       "h": "Significant figures and rounding"
+       "h": "1.9 Least count and significant figures"
+      },
+      {
+       "h": "Rules for counting significant figures; scientific notation"
+      },
+      {
+       "h": "Order of magnitude"
+      },
+      {
+       "h": "Significant figures in calculations and rounding off"
       }
      ]
     }
@@ -61,12 +70,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Accuracy**: how close a measurement is to the true value; **precision**: how close repeated readings are.",
-      "**Absolute error** = |measured − true (mean)|.",
-      "**Relative error** = mean absolute error ÷ mean value; × 100 gives the percentage error.",
-      "Sum or difference: absolute errors ADD.",
-      "Product, quotient or power: percentage errors ADD (each × its power).",
-      "**Significant figures**: all certain digits plus the first doubtful one."
+      "**Accuracy**: how close a measured value is to the **true** value.",
+      "**Precision**: how close **repeated** measurements are to each other (reproducibility).",
+      "**Error**: the difference between a measured value and the true value. Every measurement has some uncertainty.",
+      "**Absolute error** of a reading: |mean − reading| (magnitude only).",
+      "**Mean absolute error**: the average of all the absolute errors, written Δa_mean.",
+      "**Relative error** = mean absolute error ÷ mean value. **Percentage error** = relative error × 100.",
+      "**Least count**: the smallest measurement an instrument can make — 0.1 cm for a metre scale, 0.01 cm for the usual Vernier callipers.",
+      "**Significant figures**: all the digits we are sure of plus the first uncertain digit."
      ]
     }
    ],
@@ -74,23 +85,355 @@
   },
   {
    "t": "step",
-   "title": "Counting significant figures",
-   "goal": "understand, then use",
+   "title": "1.7 Accuracy, precision and uncertainty",
+   "goal": "two different ideas",
    "min": 3,
    "blocks": [
     {
+     "t": "show",
+     "title": "Own drawing — accuracy and precision",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"50\" cy=\"70\" r=\"44\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"70\" r=\"28\" fill=\"none\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"70\" r=\"10\" fill=\"#ffd6d6\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"48\" cy=\"71\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"52\" cy=\"68\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"51\" cy=\"73\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"47\" cy=\"69\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"70\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"50\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">accurate +</text><text x=\"50\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">precise</text>\n<circle cx=\"150\" cy=\"70\" r=\"44\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"70\" r=\"28\" fill=\"none\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"70\" r=\"10\" fill=\"#ffd6d6\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"174\" cy=\"52\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"177\" cy=\"55\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"172\" cy=\"56\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"176\" cy=\"50\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"175\" cy=\"54\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"150\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">precise,</text><text x=\"150\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">not accurate</text>\n<circle cx=\"250\" cy=\"70\" r=\"44\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"70\" r=\"28\" fill=\"none\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"70\" r=\"10\" fill=\"#ffd6d6\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"236\" cy=\"80\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"58\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"260\" cy=\"84\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"238\" cy=\"60\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"252\" cy=\"55\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"250\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">accurate on</text><text x=\"250\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">average, not precise</text>\n<circle cx=\"350\" cy=\"70\" r=\"44\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"350\" cy=\"70\" r=\"28\" fill=\"none\" stroke=\"#aaa\" stroke-width=\"2\"/><circle cx=\"350\" cy=\"70\" r=\"10\" fill=\"#ffd6d6\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"320\" cy=\"78\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"95\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"355\" cy=\"38\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"335\" cy=\"45\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"378\" cy=\"64\" r=\"3.5\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"350\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">neither</text></svg>",
+       "say": "Think of shots at a target. Close to the centre means accurate. Close to each other means precise. A good measurement is both."
+      }
+     ]
+    },
+    {
      "t": "points",
-     "title": "Counting significant figures",
+     "title": "1.7 Accuracy, precision and uncertainty",
      "items": [
-      "All non-zero digits count.",
-      "Zeros between non-zero digits count (2.05 → 3).",
-      "Leading zeros do not count (0.0045 → 2).",
-      "Trailing zeros after a decimal point count (2.50 → 3).",
-      "In × 10ⁿ form, count only the number in front (3.00 × 10⁸ → 3)."
+      "A measurement can be accurate and precise, precise but not accurate, or neither. Aim for **both**.",
+      "Precise but not accurate usually means a **systematic** error, for example a scale whose zero is shifted.",
+      "Sources of uncertainty: (1) quality of the instrument, (2) skill of the observer, (3) the method used, (4) outside or inside factors such as temperature.",
+      "Ten students measuring the same cloth with a metre scale to 1 mm will not all get the same answer — that spread is uncertainty."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "1.8 Systematic errors",
+   "goal": "errors that push one way",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.8 Systematic errors",
+     "items": [
+      "Systematic errors are **not due to chance**; each one tends to be in **one direction** (always positive or always negative).",
+      "They are reduced by a correct instrument, a proper method and removing personal error.",
+      "Repeating the reading does **not** remove a systematic error — the same push repeats."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Systematic errors",
+     "head": [
+      "Kind",
+      "Cause",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Instrumental error",
+       "faulty calibration or zero of the instrument",
+       "thermometer zero marked wrongly; balance pointer not at zero with no load; ammeter showing 0.5 A when not connected"
+      ],
+      [
+       "Error of technique",
+       "wrong setting or method",
+       "graduated tube not held vertical while reading a volume"
+      ],
+      [
+       "Personal error",
+       "fault or bias of the observer",
+       "**parallax**: reading a scale from an angle instead of straight above"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "1.8 Random errors",
+   "goal": "errors that go both ways",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.8 Random errors",
+     "items": [
+      "Random errors remain even after every systematic error is removed.",
+      "They can be **positive or negative**, and come from changing conditions: temperature, gas pressure, supply voltage changing during the experiment.",
+      "They **cannot be removed completely**, but they are reduced by taking **many readings and their mean**.",
+      "Compare: systematic → one direction, removed by better instrument and method; random → both directions, reduced by repeating and averaging."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "1.8.1 Estimation of error — step by step",
+   "goal": "mean, absolute and mean absolute error",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — what a ± Δa means",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 126\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"60\" x2=\"360\" y2=\"60\" stroke=\"#888\" stroke-width=\"2\"/>\n<rect x=\"110\" y=\"48\" width=\"160\" height=\"24\" fill=\"#e3f2ff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"190\" y1=\"40\" x2=\"190\" y2=\"80\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<text x=\"190\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">mean value</text><text x=\"110\" y=\"96\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">mean − Δa</text><text x=\"270\" y=\"96\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">mean + Δa</text>\n<text x=\"190\" y=\"120\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">the true value lies somewhere in the blue band</text></svg>",
+       "say": "The result is written as mean plus or minus mean absolute error. The true value lies in this band."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "1.8.1 Estimation of error — step by step",
+     "items": [
+      "Readings a₁, a₂, …, aₙ. **Mean** a_mean = (a₁ + a₂ + … + aₙ) / n — the **most probable value**.",
+      "Absolute error of each reading: Δa₁ = |a_mean − a₁|, Δa₂ = |a_mean − a₂|, and so on (always positive).",
+      "**Mean absolute error**: Δa_mean = (Δa₁ + Δa₂ + … + Δaₙ) / n.",
+      "Result: **a = a_mean ± Δa_mean**; the true value lies between a_mean − Δa_mean and a_mean + Δa_mean.",
+      "**Relative error** = Δa_mean / a_mean (no unit).",
+      "**Percentage error** = (Δa_mean / a_mean) × 100 %.",
+      "Absolute error has the **same unit** as the quantity; relative and percentage errors have **no unit**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "1.8.2 Errors in a sum and a difference",
+   "goal": "absolute errors add",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.8.2 Errors in a sum and a difference",
+     "items": [
+      "Z = A + B: Z ± ΔZ = (A ± ΔA) + (B ± ΔB), so ΔZ can be ±ΔA ± ΔB.",
+      "Z = A − B: the four possible values of the error are +ΔA − ΔB, +ΔA + ΔB, −ΔA − ΔB, −ΔA + ΔB.",
+      "The **maximum** absolute error in both cases: **ΔZ = ΔA + ΔB**.",
+      "Errors **never subtract**, even when the quantities are subtracted.",
+      "Example: masses (15.7 ± 0.2) kg and (27.3 ± 0.3) kg. Total = 43.0 kg, error = 0.2 + 0.3 = **± 0.5 kg**.",
+      "A difference of two nearly equal quantities has a **large percentage error**: (10.4 ± 0.1) − (10.0 ± 0.1) = 0.4 ± 0.2, that is 50 %."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "1.8.2 Errors in a product and a quotient",
+   "goal": "relative errors add",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.8.2 Errors in a product and a quotient",
+     "items": [
+      "Z = AB: Z ± ΔZ = AB ± AΔB ± BΔA ± ΔAΔB.",
+      "Divide by Z = AB: ΔZ / Z = ΔA / A + ΔB / B + (ΔA / A)(ΔB / B).",
+      "The last term is the product of two small numbers, so it is neglected.",
+      "**Maximum relative error: ΔZ / Z = ΔA / A + ΔB / B**.",
+      "The **same rule holds for division**, Z = A / B: relative errors still **add**.",
+      "In percentages: % error in Z = % error in A + % error in B.",
+      "Example: speed v = d / t with d = (5.2 ± 0.1) m, t = (100 ± 1) s. v = 0.052 m/s; relative error = 0.1 / 5.2 + 1 / 100 = 0.0192 + 0.01 = **0.0292**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "1.8.2 Errors in powers — the key rule",
+   "goal": "multiply by the power",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.8.2 Errors in powers — the key rule",
+     "items": [
+      "Z = A³ = A × A × A, so ΔZ / Z = 3 (ΔA / A).",
+      "In general, **Z = Aⁿ → ΔZ / Z = n (ΔA / A)**.",
+      "General formula: Z = A^p B^q / C^r → **ΔZ / Z = p (ΔA / A) + q (ΔB / B) + r (ΔC / C)**.",
+      "Every term is **added**, even for the quantity in the denominator; use the size of the power without its sign.",
+      "Square root: Z = √A → % error in Z = ½ × % error in A.",
+      "The quantity with the **largest power** gives the largest share of error, so it must be measured most carefully.",
+      "Pure numbers like 2, π, 4π² have no error."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Worked: g from a simple pendulum",
+   "goal": "the most asked error example",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Worked: g from a simple pendulum",
+     "items": [
+      "T = 2π √(l / g) → squaring, **g = 4π² l / T²**.",
+      "So % error in g = % error in l + 2 × % error in T.",
+      "With l = (100 ± 0.1) cm: % error in l = 0.1 / 100 × 100 = 0.1 %.",
+      "With T = (2 ± 0.01) s: % error in T = 0.01 / 2 × 100 = 0.5 %.",
+      "% error in g = 0.1 + 2 × 0.5 = **1.1 %**.",
+      "Same idea for volume V = m / ρ with m = (5 ± 0.15) kg and ρ = (5 ± 0.2) kg m⁻³: 3 % + 4 % = **7 %**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "1.9 Least count and significant figures",
+   "goal": "how many digits are meaningful",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.9 Least count and significant figures",
+     "items": [
+      "Accuracy is limited by the **least count** of the instrument.",
+      "A metre scale (least count 0.1 cm) gives readings 15.4, 15.4, 15.5 cm. Mean = 15.43 cm, but only 1, 5 are certain and 4 is the first uncertain digit.",
+      "So the length is reported to **three** significant figures: 15.4 cm.",
+      "More significant figures → greater accuracy. An instrument with a **smaller least count** gives more significant figures.",
+      "Least count of the usual Vernier callipers = 0.01 cm; of the usual micrometer screw gauge = 0.001 cm."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Rules for counting significant figures",
+   "goal": "count without mistakes",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rules for counting significant figures",
+     "items": [
+      "Changing units never changes the number of significant figures — 1.500 m = 150.0 cm = 1500 mm only if written 1.500 × 10³ mm.",
+      "To avoid confusion, write measurements in **scientific notation**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Counting rules",
+     "head": [
+      "Rule",
+      "Example",
+      "Significant figures"
+     ],
+     "rows": [
+      [
+       "All non-zero digits count",
+       "178.43",
+       "5"
+      ],
+      [
+       "Zeros between non-zero digits count",
+       "165.02",
+       "5"
+      ],
+      [
+       "In a number less than 1, zeros after the decimal point but before the first non-zero digit do not count",
+       "0.001405",
+       "4"
+      ],
+      [
+       "Zeros at the end count only when there is a decimal point",
+       "1.500 and 0.01500",
+       "4 each"
+      ],
+      [
+       "Zeros at the end of a whole number from a unit change do not count",
+       "125 m = 12500 cm = 125000 mm",
+       "3"
+      ],
+      [
+       "In scientific notation count only the number before × 10",
+       "6.4 × 10⁶ m; 1.6 × 10⁻¹⁹ C",
+       "2 each"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Order of magnitude (book convention)",
+   "goal": "the power of 10 that matters",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order of magnitude (book convention)",
+     "items": [
+      "Write the quantity as **A × 10ⁿ** with **0.5 ≤ A < 5**; then n is the **order of magnitude**.",
+      "Radius of the Earth 6400 km = 0.64 × 10⁷ m → order **7**, 2 significant figures.",
+      "Charge of an electron 1.6 × 10⁻¹⁹ C → order **−19**, 2 significant figures.",
+      "Because 0.5 ≤ A < 5: a number like 7 × 10³ is written 0.7 × 10⁴, so its order is 4.",
+      "Speed of light 3 × 10⁸ m/s: 3 is between 0.5 and 5, so the order is **8**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Significant figures in calculations and rounding",
+   "goal": "how many digits to keep in an answer",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Significant figures in calculations and rounding",
+     "items": [
+      "Rounding: drop a digit less than 5; raise the previous digit when the dropped digit is more than 5.",
+      "When the dropped digit is exactly 5: raise the previous digit if it is odd, leave it if it is even (2.745 → 2.74, 2.735 → 2.74).",
+      "Round only the **final** answer, not every middle step."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Calculation rules",
+     "head": [
+      "Operation",
+      "Keep",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Add or subtract",
+       "the **least number of decimal places** among the data",
+       "12.11 + 18.0 + 1.012 = 31.122 → **31.1**"
+      ],
+      [
+       "Multiply or divide",
+       "the **least number of significant figures** among the data",
+       "4.234 × 1.005 = 4.25517 → **4.255**"
+      ],
+      [
+       "Exact numbers (like 2 in 2πr, or a count)",
+       "do not limit the answer",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "n": 14
   },
   {
    "t": "step",
@@ -108,24 +451,69 @@
      ],
      "rows": [
       [
-       "Percentage error",
-       "(Δa/a) × 100",
-       "%"
-      ],
-      [
-       "X = a ± b",
-       "ΔX = Δa + Δb",
+       "Mean (most probable value)",
+       "a_mean = (a₁ + a₂ + … + aₙ) / n",
        ""
       ],
       [
-       "X = a² b³ / c (example)",
-       "%X = 2(%a) + 3(%b) + 1(%c)",
-       "%"
+       "Absolute error",
+       "Δaᵢ = |a_mean − aᵢ|",
+       "same unit as a"
+      ],
+      [
+       "Mean absolute error",
+       "Δa_mean = (Σ Δaᵢ) / n",
+       ""
+      ],
+      [
+       "Result",
+       "a = a_mean ± Δa_mean",
+       ""
+      ],
+      [
+       "Relative error",
+       "Δa_mean / a_mean",
+       "no unit"
+      ],
+      [
+       "Percentage error",
+       "(Δa_mean / a_mean) × 100 %",
+       ""
+      ],
+      [
+       "Sum or difference",
+       "Z = A ± B → ΔZ = ΔA + ΔB",
+       "absolute errors add"
+      ],
+      [
+       "Product or quotient",
+       "Z = AB or A / B → ΔZ / Z = ΔA / A + ΔB / B",
+       "relative errors add"
+      ],
+      [
+       "Power",
+       "Z = Aⁿ → ΔZ / Z = n ΔA / A",
+       ""
+      ],
+      [
+       "General",
+       "Z = A^p B^q / C^r → ΔZ / Z = p ΔA / A + q ΔB / B + r ΔC / C",
+       "all terms added"
+      ],
+      [
+       "Pendulum",
+       "g = 4π² l / T² → %g = %l + 2 %T",
+       ""
+      ],
+      [
+       "Order of magnitude",
+       "A × 10ⁿ, 0.5 ≤ A < 5",
+       "n = order"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 15
   },
   {
    "t": "step",
@@ -143,24 +531,54 @@
      ],
      "rows": [
       [
-       "Error in a formula",
-       "X = a² b / c, % errors given",
-       "multiply each by its power and add"
+       "% error in a formula",
+       "X = a² b³ / c, % errors given",
+       "multiply each by its power, add all"
       ],
       [
-       "Significant figures",
-       "how many in 0.00320",
-       "use the zero rules"
+       "Mean absolute and % error",
+       "a list of readings",
+       "mean → deviations → their mean → divide"
       ],
       [
-       "Error in a sum",
-       "lengths added",
-       "add absolute errors"
+       "Error in a sum or difference",
+       "two lengths or masses with ±",
+       "add the absolute errors"
+      ],
+      [
+       "Error in area or volume",
+       "\"error in side is 1 %\"",
+       "area 2 %, volume 3 %"
+      ],
+      [
+       "Pendulum / density",
+       "g = 4π² l / T², ρ = m / (πr² l)",
+       "power rule"
+      ],
+      [
+       "Count significant figures",
+       "0.00320, 2.500 × 10³",
+       "zero rules"
+      ],
+      [
+       "Answer to correct significant figures",
+       "product of lengths",
+       "least significant figures"
+      ],
+      [
+       "Systematic or random",
+       "zero error, parallax, voltage change",
+       "one direction → systematic"
+      ],
+      [
+       "Order of magnitude",
+       "write as A × 10ⁿ",
+       "0.5 ≤ A < 5 in the book"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 16
   },
   {
    "t": "step",
@@ -177,21 +595,65 @@
      ],
      "rows": [
       [
-       "X = a³/b; errors 1% and 2%. % error in X?",
-       "3 × 1 + 2 = 5%."
+       "Radius readings: 5.63, 5.54, 5.44, 5.40, 5.35 m. Find the mean, mean absolute error and % error.",
+       "Mean = 27.36 / 5 = **5.472 m**. Deviations 0.158, 0.068, 0.032, 0.072, 0.122; sum 0.452 → Δr = **0.0904 m**. Relative error = 0.0904 / 5.472 ≈ 0.0165 → **≈ 1.7 %**."
       ],
       [
-       "Significant figures in 0.05020?",
-       "4 (5, 0, 2, 0)."
+       "Lengths 3.11, 3.13, 3.14, 3.14 cm (least count 0.01 cm). Find the mean length, mean absolute error and % error.",
+       "Mean = 12.52 / 4 = **3.13 cm**. Deviations 0.02, 0, 0.01, 0.01 → mean 0.01 cm. % error = 0.01 / 3.13 × 100 ≈ **0.32 %**."
       ],
       [
-       "L₁ = 10 ± 0.1 cm, L₂ = 5 ± 0.2 cm. L₁ + L₂?",
-       "15 ± 0.3 cm."
+       "Resistances 6.12, 6.09, 6.22, 6.15 Ω. Find the mean absolute error and % error.",
+       "Mean = 24.58 / 4 = 6.145 Ω. Deviations 0.025, 0.055, 0.075, 0.005; mean ≈ **0.04 Ω**. % error = 0.04 / 6.145 × 100 ≈ **0.65 %**."
+      ],
+      [
+       "A = (10.0 ± 0.2) cm, B = (4.0 ± 0.1) cm. Find A − B with its error.",
+       "A − B = 6.0 cm; error = 0.2 + 0.1 → **(6.0 ± 0.3) cm**."
+      ],
+      [
+       "The side of a cube is measured with 1 % error. Find the % error in its volume and in its surface area.",
+       "V = a³ → **3 %**. S = 6a² → **2 %**."
+      ],
+      [
+       "X = a² b³ / (c √d). The % errors in a, b, c, d are 1 %, 2 %, 3 %, 4 %. Find the % error in X.",
+       "2(1) + 3(2) + 1(3) + ½(4) = 2 + 6 + 3 + 2 = **13 %**."
+      ],
+      [
+       "X = a b³ / (c √d). The % errors in a, b, c, d are 2 %, 3 %, 3 %, 4 %. Find the % error in X.",
+       "1(2) + 3(3) + 1(3) + ½(4) = 2 + 9 + 3 + 2 = **16 %**."
+      ],
+      [
+       "Kinetic energy: m = (60.0 ± 0.3) g, v = (25.0 ± 0.1) cm/s. Find the % error in KE.",
+       "KE = ½ m v². %m = 0.3 / 60 × 100 = 0.5 %; %v = 0.1 / 25 × 100 = 0.4 %. %KE = 0.5 + 2 × 0.4 = **1.3 %**."
+      ],
+      [
+       "In a pendulum, l is measured with 2 % error and T with 1 % error. Find the % error in g.",
+       "g = 4π² l / T² → 2 + 2 × 1 = **4 %**."
+      ],
+      [
+       "A resistance R = V / I with V = (100 ± 5) V and I = (10 ± 0.2) A. Find R with its % error.",
+       "R = 10 Ω. %V = 5 %, %I = 2 % → %R = **7 %**, so R = (10 ± 0.7) Ω."
+      ],
+      [
+       "How many significant figures: 0.003 m², 0.1250 g cm⁻², 6.4 × 10⁶ m?",
+       "**1, 4, 2**."
+      ],
+      [
+       "How many significant figures: 1.6 × 10⁻¹⁹ C, 9.1 × 10⁻³¹ kg?",
+       "**2 and 2**."
+      ],
+      [
+       "Diameter of a sphere = 2.14 cm. Find its volume to correct significant figures.",
+       "r = 1.07 cm; V = (4/3)π r³ = 4.18879 × 1.225043 ≈ 5.1314 cm³ → 3 significant figures → **5.13 cm³**."
+      ],
+      [
+       "A plate is 4.234 m long and 1.005 m wide. Find its area to correct significant figures.",
+       "4.234 × 1.005 = 4.25517 m² → both have 4 significant figures → **4.255 m²**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 17
   },
   {
    "t": "step",
@@ -220,7 +682,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 18
   },
   {
    "t": "step",
@@ -230,16 +692,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "% error in volume of a cube if side has 1%? [3%]",
-      "Significant figures in 6.020 × 10²³? [4]",
-      "Error in a difference of two readings? [sum of absolute errors]",
-      "Significant figures in 4700 (no decimal)? [2]"
+      "Error that repeating readings cannot remove? [systematic]",
+      "Reading a scale from an angle gives which error? [personal error — parallax]",
+      "Unit of relative error? [none]",
+      "Side of a square has 2 % error. Error in area? [4 %]",
+      "Z = A − B: absolute error? [ΔA + ΔB]",
+      "Significant figures in 0.0500? [3]",
+      "Significant figures in 5.00 × 10⁻³? [3]",
+      "% error in r is 1 %. % error in the volume of a sphere? [3 %]",
+      "Z = √A, % error in A is 4 %. % error in Z? [2 %]",
+      "Least count of the usual metre scale? [0.1 cm]",
+      "Add 2.5 + 3.42 to correct decimal places. [5.9]",
+      "Order of magnitude of 6400 km in metres (book rule)? [7]"
      ]
     }
    ],
-   "n": 8
+   "n": 19
   },
   {
    "t": "step",
@@ -251,13 +721,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Sums: absolute errors add; products/powers: % errors add.",
-      "Power p multiplies its % error.",
-      "Leading zeros never count."
+      "Accuracy = close to the true value; precision = close to each other.",
+      "Systematic: one direction (instrument, technique, personal/parallax); random: both ways, reduce by averaging.",
+      "Mean → absolute errors → mean absolute error → relative → percentage.",
+      "Sum or difference: absolute errors add; product or quotient: relative errors add.",
+      "Power n: multiply the relative error by n; every term is added.",
+      "g = 4π² l / T² → %g = %l + 2 %T.",
+      "Significant figures: non-zero, middle zeros, trailing zeros with a decimal point; not leading zeros.",
+      "Add/subtract → least decimal places; multiply/divide → least significant figures.",
+      "Order of magnitude: A × 10ⁿ with 0.5 ≤ A < 5 (book)."
      ]
     }
    ],
-   "n": 9
+   "n": 20
   },
   {
    "t": "step",
@@ -269,21 +745,39 @@
      "t": "trick",
      "items": [
       [
-       "Division",
-       "errors still ADD, never subtract."
+       "Power rule in one look",
+       "read the powers straight off the formula and multiply each % error; ignore 2, π, ½."
+      ],
+      [
+       "Area and volume",
+       "% error in side × 2 for area, × 3 for volume, × ½ for a square root."
+      ],
+      [
+       "Never subtract errors",
+       "even a quantity in the denominator adds its error."
+      ],
+      [
+       "Significant figures shortcut",
+       "write the number in scientific notation and count the digits in front."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 21
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Subtracting the error of the denominator.",
-    "Counting leading zeros as significant."
+    "Subtracting errors for a difference or a denominator — errors always add.",
+    "Adding absolute errors in a product — for products add relative (or %) errors.",
+    "Forgetting to multiply by the power (2 for T² in the pendulum).",
+    "Counting leading zeros as significant (0.0045 has 2, not 4).",
+    "Counting the zeros of 12500 as significant when they came only from a unit change.",
+    "Thinking repeating readings removes a zero error.",
+    "Giving relative error a unit.",
+    "Using 1 ≤ A < 10 for order of magnitude when the book question uses 0.5 ≤ A < 5."
    ]
   }
  ]

@@ -1632,6 +1632,109 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "What is the resting potential of an axon?",
+       "o": [
+        "−20 mV",
+        "−70 mV",
+        "+60 mV",
+        "+140 mV"
+       ],
+       "k": 1,
+       "steps": [
+        "The inside is negative to the outside.",
+        "The Na⁺–K⁺ pump sends out 3 Na⁺ for 2 K⁺."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which gland was once thought useless and was later found to make melatonin?",
+       "o": [
+        "thyroid",
+        "pineal",
+        "pituitary",
+        "parathyroid"
+       ],
+       "k": 1,
+       "steps": [
+        "The pineal gland makes melatonin.",
+        "Melatonin controls the sleep and wake rhythm."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which statement about the macula lutea is wrong?",
+       "o": [
+        "it has the fovea centralis at its centre",
+        "it has the most cone cells",
+        "the optic nerve leaves the eye from it",
+        "vision is sharpest here"
+       ],
+       "k": 2,
+       "steps": [
+        "The optic nerve leaves from the blind spot.",
+        "The blind spot has no rods or cones."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which hormone is a modified amino acid?",
+       "o": [
+        "thyroxine",
+        "oxytocin",
+        "estrogen",
+        "parathormone"
+       ],
+       "k": 0,
+       "steps": [
+        "Thyroxine is made from tyrosine.",
+        "Oxytocin and parathormone are peptides. Estrogen is a steroid."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "A bundle of axons inside the central nervous system is called a",
+       "o": [
+        "nerve fibre",
+        "nerve net",
+        "nerve tract",
+        "neurofibril"
+       ],
+       "k": 2,
+       "steps": [
+        "Inside the CNS: tract. Outside the CNS: nerve."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "A child has a low metabolic rate, a thick tongue, long jaundice after birth and constipation. The disease is",
+       "o": [
+        "myxoedema",
+        "Cushing's disease",
+        "Addison's disease",
+        "cretinism"
+       ],
+       "k": 3,
+       "steps": [
+        "Too little thyroid hormone from birth gives cretinism.",
+        "Myxoedema is the same lack in adults."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 41
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -1659,7 +1762,7 @@
      ]
     }
    ],
-   "n": 41
+   "n": 42
   },
   {
    "t": "step",
@@ -1682,7 +1785,7 @@
      ]
     }
    ],
-   "n": 42
+   "n": 43
   },
   {
    "t": "step",
@@ -1713,7 +1816,7 @@
     }
    ],
    "quick": 1,
-   "n": 43
+   "n": 44
   },
   {
    "t": "trap",

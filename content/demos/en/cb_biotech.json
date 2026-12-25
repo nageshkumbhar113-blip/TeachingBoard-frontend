@@ -1,0 +1,86 @@
+{
+ "kind": "cb_biotech",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Biotechnology: tools (enzymes, vectors), PCR, gene cloning, transgenic organisms, gene therapy, biosafety",
+   "goal": "Scissors = restriction enzyme; glue = ligase; PCR = Taq; plant vector = Ti plasmid; Bt cotton → bollworm.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The DNA inserted into a vector in genetic engineering is called",
+    "opts": {
+     "A": "host DNA",
+     "B": "foreign DNA (passenger DNA)",
+     "C": "vector DNA",
+     "D": "plasmid DNA"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Cut a gene (restriction enzyme), paste it into a vector (ligase), put it into a host, select, and let it make the product."
+      ],
+      "again": "Scissors = restriction enzyme; glue = ligase; PCR = Taq; plant vector = Ti plasmid; Bt cotton → bollworm."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "The vector is the vehicle that carries it."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, foreign DNA (passenger DNA).",
+    "trap": "Restriction enzyme (cuts) vs ligase (joins) — the paper swaps them.",
+    "tip": "Questions are \"which tool / which organism / which product\" — a list of firsts and names answers most."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Scissors = restriction enzyme; glue = ligase; PCR = Taq; plant vector = Ti plasmid; Bt cotton → bollworm.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "One PCR cycle takes about",
+    "opts": {
+     "A": "10 seconds",
+     "B": "3 to 4 minutes",
+     "C": "1 day",
+     "D": "1 to 3 hours"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Denaturation, annealing and extension; after n cycles there are 2ⁿ copies."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 3 to 4 minutes.",
+    "trap": "Restriction enzyme (cuts) vs ligase (joins) — the paper swaps them."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Scissors = restriction enzyme; glue = ligase; PCR = Taq; plant vector = Ti plasmid; Bt cotton → bollworm.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "The use of bioresources of a country by others without permission is called",
+    "opts": {
+     "A": "biosafety",
+     "B": "bioremediation",
+     "C": "biopatent",
+     "D": "biopiracy"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Basmati rice and turmeric are Indian examples."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, biopiracy.",
+    "trap": "Restriction enzyme (cuts) vs ligase (joins) — the paper swaps them."
+   }
+  }
+ ]
+}

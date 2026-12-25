@@ -2,9 +2,9 @@
  "id": "cp11_opt",
  "lesson": "Optics (Std XI)",
  "title": "Optics (Std XI)",
- "sub": "reflection, refraction, total internal reflection, prisms, lenses, power",
- "read_min": 20,
- "paper_q": "",
+ "sub": "nature of light, laws of reflection and refraction, Cartesian sign convention, plane and spherical mirrors, multiple images, mirror formula, power, magnification, spherical aberration, refractive index, real and apparent depth, total internal reflection and its uses, refraction at a spherical surface, lens maker’s equation, combinations of lenses, dispersion, prism, minimum deviation, thin prism, dispersive power, mirage, rainbow, chromatic and spherical aberration of lenses, achromatic doublet, simple and compound microscope, telescope",
+ "read_min": 45,
+ "paper_q": "about 1–2 questions in the paper (Std XI part); lens and mirror formulas, TIR, prism and instruments are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Lenses, mirrors, refraction",
+     "topic": "Mirror and lens formula, lens maker’s equation, TIR and critical angle, prism minimum deviation, dispersive power, microscope and telescope",
      "form": "",
      "keys": [
       "cp_o11_lens"
@@ -32,22 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Mirror formula and magnification"
+       "h": "9.2 Nature of light — dual nature; ray, wave and particle optics"
       },
       {
-       "h": "Refraction and refractive index"
+       "h": "9.3 Four laws of ray optics; Fermat’s principle; Cartesian sign convention"
       },
       {
-       "h": "Total internal reflection, critical angle"
+       "h": "9.4 Reflection: plane mirror, two inclined mirrors, spherical mirrors, mirror formula, power, magnification, spherical aberration"
       },
       {
-       "h": "Lens formula and lens maker's idea"
+       "h": "9.5 Refraction: absolute and relative index, real and apparent depth"
       },
       {
-       "h": "Power of a lens; lenses in contact"
+       "h": "9.6 Total internal reflection: critical angle, optical fibre, prism binoculars, periscope"
       },
       {
-       "h": "Prism and dispersion"
+       "h": "9.7 Refraction at a spherical surface; lens maker’s equation; lenses in contact"
+      },
+      {
+       "h": "9.8 Dispersion; prism; minimum deviation; thin prism; dispersive power"
+      },
+      {
+       "h": "9.9 Mirage and rainbow"
+      },
+      {
+       "h": "9.10 Chromatic and spherical aberration of lenses; achromatic doublet"
+      },
+      {
+       "h": "9.11 Simple microscope, compound microscope, telescope"
       }
      ]
     }
@@ -64,12 +76,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Mirror formula** 1/v + 1/u = 1/f; f = R/2.",
-      "**Lens formula** 1/v − 1/u = 1/f (sign convention).",
-      "**Refractive index** n = c/v = sin i / sin r.",
-      "**Critical angle** sin C = 1/n.",
-      "**Power** P = 1/f (f in metres), unit dioptre.",
-      "Lenses in contact: P = P₁ + P₂."
+      "**Light** has a dual nature: photons (particles carrying energy) guided by electromagnetic waves. Speed in vacuum c = 3 × 10⁸ m/s (exactly 299792458 m/s), the highest possible speed.",
+      "**Absolute refractive index** n = c / v (no unit); every material has n > 1. Optically denser ≠ physically denser (oils are optically denser than water).",
+      "**Relative refractive index** ₁n₂ = v₁ / v₂ = n₂ / n₁.",
+      "**Critical angle** ic: the angle of incidence in the denser medium for which the refracted angle is 90°; sin ic = 1 / μ.",
+      "**Power** of a lens or mirror P = 1 / f (f in metres); unit dioptre (D).",
+      "**Dispersion**: splitting of white light into colours because n depends on frequency (n larger for violet).",
+      "**Dispersive power** ω = (nᵥ − nᵣ) / (n(yellow) − 1), a property of the material only.",
+      "**Magnifying power** of an instrument = visual angle of the image ÷ visual angle of the object at the least distance of distinct vision (D = 25 cm)."
      ]
     }
    ],
@@ -77,30 +91,405 @@
   },
   {
    "t": "step",
-   "title": "Convex lens",
-   "goal": "understand, then use",
+   "title": "9.2–9.3 Nature of light and the laws of ray optics",
+   "goal": "four basic laws",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "9.2–9.3 Nature of light and the laws of ray optics",
+     "items": [
+      "Ray optics: reflection, refraction, TIR. Wave optics: interference, diffraction, polarisation, Doppler effect. Particle nature: photoelectric effect, spectra, Compton effect.",
+      "(i) Light travels in straight lines in a homogeneous, isotropic medium.",
+      "(ii) Rays can cross without affecting each other.",
+      "(iii) Reflection: incident ray, reflected ray and normal lie in one plane, on opposite sides of the normal; i = r.",
+      "(iv) Refraction: incident ray, refracted ray and normal in one plane; **Snell’s law n₁ sin θ₁ = n₂ sin θ₂**.",
+      "**Fermat’s principle**: light takes the path of least (extreme) time; all four laws follow from it.",
+      "Example: glass 2 mm thick, n = 1.5 → v = 2 × 10⁸ m/s → t = 10⁻¹¹ s = **10 ps**."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Cartesian sign convention",
+   "goal": "one rule for every case",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cartesian sign convention",
+     "items": [
+      "Measure every distance from the pole or optical centre; the principal axis is the x-axis.",
+      "Draw incident light travelling from **left to right**.",
+      "Distances to the **right** of the pole are positive, to the **left** negative; above the axis positive, below negative.",
+      "A real object is on the left (u negative). A diverging incident beam = real object; a converging beam = virtual object.",
+      "So f is **negative for a concave mirror**, positive for a convex mirror; **positive for a convex lens**, negative for a concave lens (glass lens in air)."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "9.4 Plane mirrors and inclined mirrors",
+   "goal": "number of images",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.4 Plane mirrors and inclined mirrors",
+     "items": [
+      "Plane mirror: image virtual, erect, laterally inverted, same size, as far behind as the object is in front.",
+      "Two mirrors at angle θ: find n = 360° / θ.",
+      "n even → N = n − 1 images (anywhere).",
+      "n odd, object on the bisector → N = n − 1; n odd, object off the bisector → N = n.",
+      "n not a whole number → N = the whole-number part of n.",
+      "θ = 90° → 3 images; θ = 60° → 5 images; parallel mirrors → infinitely many.",
+      "Book example: object on the bisector, θ from 38° to 41°. At 38°, n = 9.47 → 9 images (up to 40°); beyond 40°, n < 9 → 8 images."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Spherical mirrors — formula, power, magnification",
+   "goal": "1/v + 1/u = 1/f",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Spherical mirrors — formula, power, magnification",
+     "items": [
+      "**f = R / 2** (only for spherical mirrors).",
+      "**Mirror formula: 1/v + 1/u = 1/f**, for a small mirror (aperture much less than u, v, f).",
+      "**Lateral magnification m = h₂ / h₁ = −v / u**. m negative → real, inverted; m positive → virtual, erect.",
+      "Convex mirror: always virtual, erect, diminished (rear-view mirror).",
+      "Concave mirror: object at infinity → image at F (point); at C → image at C, same size; between C and F → beyond C, magnified, real; between F and pole → virtual, magnified (shaving mirror).",
+      "Book example: 20 cm pencil along the axis of a concave mirror (R = 30 cm), near end 20 cm away.",
+      "Near end: v = −60 cm; far end (u = −40): v = −24 cm → image length **36 cm**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Spherical aberration of mirrors",
+   "goal": "why searchlights use parabolic mirrors",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Spherical aberration of mirrors",
+     "items": [
+      "Mirror formulas assume **paraxial** rays (close to and nearly parallel to the axis).",
+      "Rays far from the axis focus closer to the pole → no single point image; a blurred circle.",
+      "Distance between the focus of marginal and paraxial rays = longitudinal spherical aberration; the smallest blur circle = **circle of least confusion**.",
+      "A **parabolic** mirror brings all parallel rays to one focus — no spherical aberration (searchlights, torches, headlights, telescopes)."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "9.5 Refraction, real and apparent depth",
+   "goal": "n = real depth / apparent depth",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.5 Refraction, real and apparent depth",
+     "items": [
+      "At normal incidence light is refracted (speed changes) but not deviated.",
+      "Looking down into water (small angles): **n = real depth / apparent depth**. The bottom seems raised; a stick in water looks bent.",
+      "Shift of the image = t (1 − 1/n) for a slab of thickness t.",
+      "Small-angle approximation sin θ ≈ tan θ ≈ θ (in radians) is good below about 10°.",
+      "Book example: a crane 6 m above water sees a fish 6 cm deep (apparent). Real depth = 6 × 4/3 = **8 cm**.",
+      "For the fish the crane seems 6 × 4/3 = **8 m** above the water (looking from the denser medium objects seem farther)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "9.6 Total internal reflection",
+   "goal": "two conditions and sin ic = 1/μ",
+   "min": 4,
+   "blocks": [
+    {
      "t": "show",
-     "title": "",
+     "title": "Own drawing — critical angle and total internal reflection",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 260 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"10\" y1=\"70\" x2=\"250\" y2=\"70\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M130 15 Q145 70 130 125 Q115 70 130 15\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"40\" x2=\"130\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"130\" y1=\"40\" x2=\"220\" y2=\"100\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"185\" cy=\"70\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"180\" y=\"88\" fill=\"#222\">F</text><text x=\"10\" y=\"22\" fill=\"#222\">ray parallel to axis</text></svg>",
-       "say": "A ray parallel to the axis bends through the focus of a convex lens."
+       "svg": "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"10\" y=\"90\" width=\"360\" height=\"105\" fill=\"#e3f2ff\" stroke=\"none\" stroke-width=\"2\"/><line x1=\"10\" y1=\"90\" x2=\"370\" y2=\"90\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<text x=\"16\" y=\"84\" fill=\"#222\" font-size=\"11\">rarer (air)</text><text x=\"16\" y=\"186\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">denser (water, glass)</text><circle cx=\"160\" cy=\"180\" r=\"4\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"150\" y=\"196\" fill=\"#222\" font-size=\"11\">O</text>\n<line x1=\"160\" y1=\"180\" x2=\"130\" y2=\"90\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"130\" y1=\"90\" x2=\"90\" y2=\"20\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"56\" y=\"30\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">i < ic</text>\n<line x1=\"160\" y1=\"180\" x2=\"230\" y2=\"90\" stroke=\"#e67e22\" stroke-width=\"2\"/><line x1=\"230\" y1=\"90\" x2=\"330\" y2=\"89\" stroke=\"#e67e22\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"250\" y=\"80\" font-weight=\"bold\" fill=\"#e67e22\" font-size=\"11\">i = ic: grazing (90°)</text>\n<line x1=\"160\" y1=\"180\" x2=\"300\" y2=\"90\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"300\" y1=\"90\" x2=\"360\" y2=\"130\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"250\" y=\"150\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">i > ic: total</text><text x=\"250\" y=\"164\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">internal reflection</text>\n<text x=\"160\" y=\"120\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">sin ic = 1 / μ</text></svg>",
+       "say": "Going from denser to rarer, the ray bends away from the normal. At the critical angle it grazes the surface. Beyond it, all the light reflects back inside."
       }
      ]
     },
     {
      "t": "points",
-     "title": "Convex lens",
+     "title": "9.6 Total internal reflection",
      "items": [
-      "Convex lens / concave mirror can form real images; concave lens / convex mirror only virtual, smaller images.",
-      "Light going from glass to air beyond C reflects totally (optical fibres, diamonds sparkle)."
+      "Conditions: light goes from **denser to rarer**, and the angle of incidence is **greater than the critical angle**.",
+      "At ic, μ sin ic = 1 × sin 90° → **sin ic = 1 / μ**.",
+      "Glass (μ = 1.5): ic ≈ 41°49′ ≈ 42°. Water (μ = 4/3): ic ≈ 48°35′.",
+      "In TIR all light is reflected, none refracted — brighter than mirror reflection.",
+      "Book example: LED at the centre of the base of a vessel 6 cm wide, 4 cm high, filled with liquid; it is just visible along the edge.",
+      "tan ic = 3/4 → sin ic = 3/5 → **μ = 5/3**."
      ]
     }
    ],
-   "n": 3
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Uses of total internal reflection",
+   "goal": "fibre, binoculars, periscope",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Uses of total internal reflection",
+     "items": [
+      "**Optical fibre**: thin flexible core of higher n inside a cladding of lower n; light travels by repeated TIR over kilometres.",
+      "Fibre advantages: huge bandwidth (over 90,000 TV channels), no electromagnetic interference, loss below 0.2 dB/km, electrical insulator, no costly copper to steal, secure.",
+      "**Prism binoculars**: right-angled isosceles prisms (ic ≈ 42° < 45°) turn light by TIR and widen the field of view.",
+      "**Periscope**: two right-angled prisms reflect light twice through 90° by TIR.",
+      "Also: sparkling of diamond (very small ic), mirage."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "9.7 Refraction at a spherical surface",
+   "goal": "n₂/v − n₁/u = (n₂ − n₁)/R",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.7 Refraction at a spherical surface",
+     "items": [
+      "For paraxial rays: **n₂ / v − n₁ / u = (n₂ − n₁) / R**.",
+      "n₁ = medium of the **real object**, n₂ = the other medium; use the sign convention for u, v and R.",
+      "R positive if the centre of curvature is on the right (the side light goes to).",
+      "Book example: air bubble 2 cm from the near surface of a glass sphere of radius 3 cm (n = 1.5), seen from the far side.",
+      "u = −4 cm, R = −3 cm: 1/v + 1.5/4 = (−0.5)/(−3) → v = **−4.8 cm**. It looks **deeper** than it is — the curved surface reverses the usual rule."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Lens maker’s equation and lens formula",
+   "goal": "1/f = (n − 1)(1/R₁ − 1/R₂)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Lens maker’s equation and lens formula",
+     "items": [
+      "Apply the single-surface formula twice (the first image acts as a virtual object for the second surface) and add.",
+      "**Lens maker’s equation: 1/f = (n − 1)(1/R₁ − 1/R₂)**, n = refractive index of the lens relative to the surrounding medium.",
+      "**Lens formula: 1/v − 1/u = 1/f**; **magnification m = v / u**.",
+      "Symmetric double convex lens (R₁ = R, R₂ = −R), n = 1.5: **f = R**. Plano-convex (n = 1.5): f = 2R.",
+      "A lens of a rarer material (air bubble in glass): a convex-shaped one diverges and a concave-shaped one converges.",
+      "A lens in water has a longer focal length than in air (n relative becomes smaller).",
+      "Book example: double convex lens, |R₁| : |R₂| = 1 : 5, n = 2; object 15 cm away gives a real image at 7.5 cm.",
+      "f = 5 cm, and 1/5 = (2 − 1)(1/R₁ + 1/(5R₁)) → **R₁ = 6 cm, R₂ = −30 cm**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Combinations of thin lenses",
+   "goal": "powers add",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Combinations of thin lenses",
+     "items": [
+      "Lenses in contact: **1/F = 1/f₁ + 1/f₂ + …** and **P = P₁ + P₂ + …** (with signs).",
+      "Two lenses separated by d in air: **1/F = 1/f₁ + 1/f₂ − d / (f₁ f₂)**.",
+      "Convex lens = converging, concave = diverging (for glass in air).",
+      "Concavo-convex lenses are used for spectacles of positive power, convexo-concave for negative power."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "9.8 Dispersion — slab and prism",
+   "goal": "angular and lateral dispersion",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.8 Dispersion — slab and prism",
+     "items": [
+      "n increases with frequency → violet bends most, red least → **angular dispersion** at a single surface.",
+      "A parallel-sided slab: colours come out **parallel** to each other and to the incident ray, slightly shifted (**lateral dispersion**) — too small to see.",
+      "A prism (two surfaces at an angle) gives large, visible angular dispersion.",
+      "The face not used for refraction is the base; a section perpendicular to the base is the principal section."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Prism — deviation and minimum deviation",
+   "goal": "prism formula",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawings — path through a prism and the deviation curve",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M190 20 L80 200 L300 200 Z\" fill=\"#eef5ff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"186\" y=\"44\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text>\n<line x1=\"20\" y1=\"140\" x2=\"130\" y2=\"118\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"130\" y1=\"118\" x2=\"250\" y2=\"118\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"250\" y1=\"118\" x2=\"360\" y2=\"160\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<line x1=\"130\" y1=\"118\" x2=\"330\" y2=\"78\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"250\" y1=\"118\" x2=\"205\" y2=\"101\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"250\" y=\"70\" fill=\"#888\" font-size=\"10\">incident ray extended</text>\n<text x=\"30\" y=\"132\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">i</text><text x=\"340\" y=\"146\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">e</text><text x=\"150\" y=\"112\" fill=\"#222\" font-size=\"11\">r₁</text><text x=\"228\" y=\"112\" fill=\"#222\" font-size=\"11\">r₂</text>\n<path d=\"M296.9 84.7 A90 90 0 0 1 292.7 134.3\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"1.5\"/><text x=\"304\" y=\"114\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"13\">δ</text>\n<text x=\"190\" y=\"222\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">base</text><text x=\"10\" y=\"20\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A = r₁ + r₂</text><text x=\"10\" y=\"38\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">δ = i + e − A</text></svg>",
+       "say": "The ray bends towards the base at both faces. The angle between the incident ray extended and the emergent ray is the deviation."
+      },
+      {
+       "svg": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"170\" x2=\"340\" y2=\"170\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"170\" x2=\"40\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"344\" y=\"174\" fill=\"#222\" font-size=\"12\">i</text><text x=\"30\" y=\"14\" fill=\"#222\" font-size=\"12\">δ</text>\n<path d=\"M70 40 Q150 175 320 70\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"40\" y1=\"112\" x2=\"340\" y2=\"112\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"44\" y=\"106\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">δm</text>\n<line x1=\"156\" y1=\"112\" x2=\"156\" y2=\"170\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"156\" y=\"186\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">i = e here</text>\n<text x=\"190\" y=\"40\" fill=\"#222\" font-size=\"11\">two values of i for each δ</text><text x=\"190\" y=\"56\" fill=\"#222\" font-size=\"11\">(i and e swap); one only at δm</text></svg>",
+       "say": "As the angle of incidence grows, deviation first falls to a minimum and then rises again. At the minimum, the angles of incidence and emergence are equal."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Prism — deviation and minimum deviation",
+     "items": [
+      "Geometry: **A = r₁ + r₂** and **δ = i + e − A**.",
+      "Deviation falls as i increases, reaches a **minimum δm**, then rises; the curve is not symmetric.",
+      "Except at δm, two values of i give the same δ (they are i and e of each other — reversibility).",
+      "At minimum deviation: i = e, r₁ = r₂ = A / 2, the ray inside is parallel to the base.",
+      "**Prism formula: n = sin ((A + δm) / 2) / sin (A / 2)**.",
+      "Grazing emergence (e = 90°) when r₂ = ic; this gives the least possible i for any emergent ray.",
+      "Glass 60° prism (n = 1.5): ic = 41°49′, r₁ = 18°11′ → i(min) ≈ **27°55′**.",
+      "Same prism: sin ((60° + δm)/2) = 0.75 → **δm = 37°10′** at i = e = 48°35′.",
+      "A ray deviates towards the base at both faces (prism denser than the surroundings)."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Thin prism, angular dispersion and dispersive power",
+   "goal": "δ = (n − 1)A",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Thin prism, angular dispersion and dispersive power",
+     "items": [
+      "Thin prism (A < 10°, small i): **δ = (n − 1) A**, independent of i.",
+      "Angular dispersion between violet and red: **δᵥ − δᵣ = (nᵥ − nᵣ) A**.",
+      "Mean deviation (yellow, the middle colour): δ(yellow) = (n(yellow) − 1) A, with n(yellow) ≈ (nᵥ + nᵣ)/2.",
+      "**Dispersive power ω = (δᵥ − δᵣ) / δ(yellow) = (nᵥ − nᵣ) / (n(yellow) − 1)**, no unit, depends only on the material (about 0.03 for common glass).",
+      "Book example: dense flint, A = 10°, nᵥ = 1.792, nᵣ = 1.712.",
+      "δᵥ = 7.92°, δᵣ = 7.12°, dispersion 0.8°; ω = 0.8 / 7.52 ≈ **0.106** — much more than crown glass."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "9.9 Mirage and rainbow",
+   "goal": "natural optics",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.9 Mirage and rainbow",
+     "items": [
+      "**Mirage**: on a hot road the air near the ground is hottest, so n increases with height. Light from the sky bends more and more, then turns up near the road and seems to come from a pool of water.",
+      "This is not TIR — the relative index is only slightly less than 1.",
+      "**Rainbow**: sunlight is refracted and dispersed entering raindrops, reflected inside (not totally), and refracted out.",
+      "**Primary bow**: one internal reflection; red outside at about 43°, violet inside at about 41°.",
+      "**Secondary bow**: two internal reflections; colours reversed — violet outside (about 53°), red inside (about 51°); fainter.",
+      "Seen opposite the Sun, mainly in the morning or evening (no bow if the Sun is higher than about 41°–53°); a full circle can be seen from an aeroplane.",
+      "Drops must not be too small, or diffraction spoils the bow."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "9.10 Aberrations of lenses and the achromatic doublet",
+   "goal": "chromatic and spherical",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.10 Aberrations of lenses and the achromatic doublet",
+     "items": [
+      "**Chromatic aberration**: a lens acts like prisms, so different colours focus at different points; violet focuses nearest the lens.",
+      "Example: concavo-convex lens with R₁ = 10 cm, R₂ = 50 cm, nᵥ = 1.53, nᵣ = 1.51: fᵥ ≈ 23.6 cm, fᵣ ≈ 24.5 cm; difference ≈ 0.9 cm.",
+      "**Achromatic doublet** (lenses in contact): **ω₁ / f₁ + ω₂ / f₂ = 0**. One lens must be convex, the other concave.",
+      "For a converging doublet: convex lens of **crown glass** (low ω), concave lens of **flint glass** (high ω).",
+      "**Spherical aberration** of lenses: reduce it with a plano-convex lens with its curved side towards the object, a suitable ratio of radii, two lenses separated by the difference of focal lengths, or a convex + concave pair."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "9.11 Simple microscope (magnifier)",
+   "goal": "M = 1 + D/f or D/f",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.11 Simple microscope (magnifier)",
+     "items": [
+      "Apparent size depends on the **visual angle**. The nearest point for clear vision is **D = 25 cm**.",
+      "A convex lens with the object inside its focus forms a virtual, erect, magnified image.",
+      "Image at D (maximum): **M = 1 + D / f**. Image at infinity (relaxed eye): **M = D / f**.",
+      "With f = 5 cm: M from 5 to 6.",
+      "Book example: f = 10 cm, letters 0.5 mm high at 8 cm: v = −40 cm; letters look 25 / 8 = 3.125 times bigger.",
+      "Held at 5 cm the image is at 10 cm — nearer than 25 cm, so the letters cannot be read clearly."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Compound microscope and telescope",
+   "goal": "magnifying powers and lengths",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Compound microscope and telescope",
+     "items": [
+      "**Compound microscope**: objective (short f) forms a real, magnified image; the eyepiece magnifies it further. Final image inverted.",
+      "**M = mₒ × Mₑ**, with mₒ = vₒ / uₒ and Mₑ = 1 + D / fₑ (image at D) or D / fₑ (at infinity). Length L = vₒ + |uₑ|.",
+      "Book example: fₑ = 6.25 cm, fₒ = 2 cm, length 15 cm, image at D: uₑ = −5 cm, vₒ = 10 cm, uₒ = −2.5 cm.",
+      "So mₒ = 4, Mₑ = 5 → **M = 20**.",
+      "**Astronomical telescope**: objective of long focal length and large aperture, eyepiece of short focal length.",
+      "Normal adjustment (final image at infinity): **M = fₒ / fₑ**, length **L = fₒ + fₑ**. Image at D: M = (fₒ / fₑ)(1 + fₑ / D).",
+      "Terrestrial telescopes and binoculars need an erect image: a concave eyepiece or an extra erecting lens."
+     ]
+    }
+   ],
+   "n": 20
   },
   {
    "t": "step",
@@ -118,39 +507,94 @@
      ],
      "rows": [
       [
+       "Snell’s law",
+       "n₁ sin θ₁ = n₂ sin θ₂",
+       "n = c / v"
+      ],
+      [
+       "Inclined mirrors",
+       "n = 360° / θ; N = n − 1 (n even)",
+       ""
+      ],
+      [
        "Mirror",
-       "1/v + 1/u = 1/f",
+       "1/v + 1/u = 1/f, f = R/2, m = −v/u",
+       "concave f negative"
+      ],
+      [
+       "Power",
+       "P = 1 / f (metre)",
+       "dioptre"
+      ],
+      [
+       "Apparent depth",
+       "n = real depth / apparent depth",
+       "shift t(1 − 1/n)"
+      ],
+      [
+       "Critical angle",
+       "sin ic = 1 / μ",
+       "glass ≈ 42°, water ≈ 48.6°"
+      ],
+      [
+       "Spherical surface",
+       "n₂/v − n₁/u = (n₂ − n₁)/R",
+       ""
+      ],
+      [
+       "Lens maker",
+       "1/f = (n − 1)(1/R₁ − 1/R₂)",
        ""
       ],
       [
        "Lens",
-       "1/v − 1/u = 1/f",
+       "1/v − 1/u = 1/f, m = v/u",
        ""
       ],
       [
-       "Magnification",
-       "m = v/u (lens), −v/u (mirror)",
+       "Combination",
+       "P = P₁ + P₂; separated: 1/F = 1/f₁ + 1/f₂ − d/(f₁f₂)",
        ""
       ],
       [
-       "Power",
-       "P = 1/f",
-       "D"
-      ],
-      [
-       "Critical angle",
-       "sin C = 1/n",
+       "Prism",
+       "A = r₁ + r₂, δ = i + e − A, n = sin((A + δm)/2) / sin(A/2)",
        ""
       ],
       [
-       "Apparent depth",
-       "real/apparent = n",
+       "Thin prism",
+       "δ = (n − 1)A",
        ""
+      ],
+      [
+       "Dispersive power",
+       "ω = (nᵥ − nᵣ)/(n(yellow) − 1)",
+       ""
+      ],
+      [
+       "Achromatic doublet",
+       "ω₁/f₁ + ω₂/f₂ = 0",
+       ""
+      ],
+      [
+       "Magnifier",
+       "M = 1 + D/f (at D), D/f (at infinity)",
+       "D = 25 cm"
+      ],
+      [
+       "Microscope",
+       "M = (vₒ/uₒ)(1 + D/fₑ)",
+       ""
+      ],
+      [
+       "Telescope",
+       "M = fₒ/fₑ, L = fₒ + fₑ",
+       "normal adjustment"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 21
   },
   {
    "t": "step",
@@ -168,29 +612,59 @@
      ],
      "rows": [
       [
-       "Image position",
-       "object distance and f",
-       "formula with signs"
+       "Number of images",
+       "two inclined mirrors",
+       "360 / θ and the rules"
       ],
       [
-       "Power of combination",
-       "two lenses in contact",
-       "add powers"
+       "Mirror / lens image",
+       "u and f given",
+       "formula with signs; m"
       ],
       [
-       "Critical angle",
-       "n given",
-       "sin C = 1/n"
+       "Extended object along axis",
+       "pencil on the axis",
+       "image of each end separately"
       ],
       [
        "Apparent depth",
-       "coin in water",
-       "real/n"
+       "fish and bird, coin in water",
+       "n = real / apparent (who looks from where)"
+      ],
+      [
+       "Critical angle",
+       "μ given or a light just visible",
+       "sin ic = 1 / μ"
+      ],
+      [
+       "Lens maker",
+       "radii, n; lens in water",
+       "(n − 1)(1/R₁ − 1/R₂) with relative n"
+      ],
+      [
+       "Combination",
+       "lenses in contact or apart",
+       "add powers"
+      ],
+      [
+       "Prism",
+       "A, δm or i",
+       "prism formula; i = e at δm"
+      ],
+      [
+       "Thin prism, dispersion",
+       "small A",
+       "δ = (n − 1)A; ω"
+      ],
+      [
+       "Instruments",
+       "focal lengths given",
+       "M and length formulas"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 22
   },
   {
    "t": "step",
@@ -207,21 +681,69 @@
      ],
      "rows": [
       [
-       "Convex lens f = 10 cm, object at 30 cm. v?",
-       "1/v = 1/10 − 1/30 → v = 15 cm."
+       "Two mirrors at 72°, object anywhere. Number of images?",
+       "n = 5 (odd). On the bisector 4, off it **5**."
       ],
       [
-       "Lenses of +4 D and −2 D in contact?",
-       "+2 D, f = 50 cm."
+       "An object 30 cm in front of a concave mirror of f = 20 cm. Image?",
+       "1/v = −1/20 + 1/30 = −1/60 → v = **−60 cm** (real, in front); m = −v/u = −2 → inverted, twice as big."
       ],
       [
-       "Critical angle for n = 2?",
-       "sin C = ½ → 30°."
+       "An object 20 cm from a convex mirror of R = 40 cm. Image?",
+       "f = +20: 1/v = 1/20 + 1/20 → v = **+10 cm** (virtual, behind); m = +0.5 erect."
+      ],
+      [
+       "A coin at the bottom of a 12 cm deep pool of water (n = 4/3) seems to be at what depth?",
+       "Apparent = 12 / (4/3) = **9 cm** (raised by 3 cm)."
+      ],
+      [
+       "Critical angle of a medium with μ = √2?",
+       "sin ic = 1/√2 → **ic = 45°**."
+      ],
+      [
+       "A convex lens forms a real image 20 cm away of an object 30 cm away. f and power?",
+       "1/f = 1/20 + 1/30 = 1/12 → f = **12 cm**, P = 100/12 ≈ **+8.3 D**."
+      ],
+      [
+       "Double convex lens, R = 20 cm each side, n = 1.5. f in air and in water (n = 4/3)?",
+       "Air: 1/f = 0.5 × 2/20 → **f = 20 cm**. Water: relative n = 1.125 → 1/f = 0.125 × 0.1 → **f = 80 cm**."
+      ],
+      [
+       "Lenses of +10 cm and −15 cm in contact. Focal length and power?",
+       "P = 10 − 6.67 = **3.33 D** → F = **30 cm** (converging)."
+      ],
+      [
+       "A 60° prism gives δm = 30°. Refractive index?",
+       "n = sin 45° / sin 30° = 0.707 / 0.5 ≈ **1.414**."
+      ],
+      [
+       "Thin prism, A = 5°, n = 1.6. Deviation?",
+       "δ = 0.6 × 5 = **3°**."
+      ],
+      [
+       "For a glass, nᵥ = 1.53, nᵣ = 1.51. Dispersive power?",
+       "n(yellow) ≈ 1.52 → ω = 0.02 / 0.52 ≈ **0.038**."
+      ],
+      [
+       "Achromatic doublet with ω₁ = 0.02 (convex, f₁ = 10 cm) and ω₂ = 0.04. f₂ and combined f?",
+       "f₂ = −f₁ ω₂/ω₁ = **−20 cm**; 1/F = 1/10 − 1/20 → **F = 20 cm**."
+      ],
+      [
+       "A magnifier of f = 5 cm. Magnifying power for image at D and at infinity?",
+       "At D: 1 + 25/5 = **6**; at infinity: **5**."
+      ],
+      [
+       "Microscope: fₑ = 6.25 cm, fₒ = 2 cm, length 15 cm, image at D. Object distance and M?",
+       "uₑ = −5 cm, vₒ = 10 cm, uₒ = **−2.5 cm**; M = 4 × 5 = **20**."
+      ],
+      [
+       "Telescope: fₒ = 100 cm, fₑ = 5 cm, normal adjustment. M and length?",
+       "M = **20**; L = **105 cm**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 23
   },
   {
    "t": "step",
@@ -250,7 +772,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 24
   },
   {
    "t": "step",
@@ -260,16 +782,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Power of a lens of f = 25 cm? [+4 D]",
-      "Image of a convex mirror is always? [virtual, small, erect]",
-      "Coin 12 cm deep in water (n = 4/3) appears at? [9 cm]",
-      "f of a concave mirror of R = 20 cm? [10 cm]"
+      "Principle from which reflection and refraction laws follow? [Fermat’s principle]",
+      "Sign of f for a concave mirror (Cartesian)? [negative]",
+      "Images in two mirrors at 90°? [3]",
+      "Image in a convex mirror is always? [virtual, erect, diminished]",
+      "Mirror with no spherical aberration? [parabolic]",
+      "Conditions for TIR? [denser to rarer, i > ic]",
+      "Critical angle of glass (n = 1.5)? [about 42°]",
+      "Power of a lens of f = −50 cm? [−2 D]",
+      "At minimum deviation i and e are? [equal]",
+      "Colour deviated most by a prism? [violet]",
+      "Primary rainbow: which colour is outside? [red]",
+      "Magnifying power of a telescope in normal adjustment? [fₒ / fₑ]"
      ]
     }
    ],
-   "n": 8
+   "n": 25
   },
   {
    "t": "step",
@@ -281,13 +811,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Mirror 1/v + 1/u = 1/f; lens 1/v − 1/u = 1/f.",
-      "P = 1/f (m); powers add.",
-      "sin C = 1/n."
+      "Laws of reflection and Snell’s law; Fermat’s principle; Cartesian signs (left negative).",
+      "Inclined mirrors: n = 360/θ rules.",
+      "Mirror 1/v + 1/u = 1/f, f = R/2, m = −v/u; parabolic mirror removes spherical aberration.",
+      "n = c/v = real/apparent depth.",
+      "TIR: denser → rarer and i > ic, sin ic = 1/μ; fibres, binoculars, periscope.",
+      "n₂/v − n₁/u = (n₂ − n₁)/R; lens maker 1/f = (n − 1)(1/R₁ − 1/R₂); 1/v − 1/u = 1/f.",
+      "Prism: A = r₁ + r₂, δ = i + e − A, n = sin((A + δm)/2)/sin(A/2); thin δ = (n − 1)A.",
+      "ω = (nᵥ − nᵣ)/(n(yellow) − 1); achromat ω₁/f₁ + ω₂/f₂ = 0 (crown convex, flint concave).",
+      "Rainbow: primary red out 43°, violet in 41°; secondary reversed.",
+      "Magnifier 1 + D/f; microscope mₒ Mₑ; telescope fₒ/fₑ, L = fₒ + fₑ."
      ]
     }
    ],
-   "n": 9
+   "n": 26
   },
   {
    "t": "step",
@@ -299,21 +836,43 @@
      "t": "trick",
      "items": [
       [
-       "Power",
-       "f in cm → P = 100/f."
+       "Mirror vs lens",
+       "mirror: 1/v + 1/u; lens: 1/v − 1/u. Magnification: mirror −v/u, lens +v/u."
+      ],
+      [
+       "Equi-convex glass lens",
+       "n = 1.5 → f = R; plano-convex → f = 2R."
+      ],
+      [
+       "Lens in a liquid",
+       "replace n by n(lens) / n(liquid); if they are equal the lens disappears (f infinite)."
+      ],
+      [
+       "Prism at δm",
+       "i = (A + δm)/2 directly."
+      ],
+      [
+       "Telescope length",
+       "normal adjustment: just add the focal lengths."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 27
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Taking f in cm inside P = 1/f.",
-    "Mixing the mirror and lens formulas."
+    "Using 1/v − 1/u for mirrors or 1/v + 1/u for lenses.",
+    "Forgetting that f of a concave mirror is negative.",
+    "Thinking optically denser means physically denser.",
+    "Saying a mirage or rainbow is due to TIR.",
+    "Using absolute n instead of relative n for a lens in water.",
+    "Using the thin-prism formula for a 60° prism.",
+    "Saying dispersive power depends on the angle of the prism.",
+    "Putting the flint lens as the convex part of a converging achromat."
    ]
   }
  ]

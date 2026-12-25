@@ -1,0 +1,86 @@
+{
+ "kind": "cb_nerve",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Control and co-ordination: neuron, impulse, synapse, brain, reflex, sense organs, endocrine glands",
+   "goal": "Cerebellum → balance; hypothalamus → temperature, hunger; medulla → breathing, heart. ADH lack → diabetes insipidus; thyroxine lack → cretinism.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The resting membrane potential of a neuron is about",
+    "opts": {
+     "A": "0 mV",
+     "B": "−70 mV",
+     "C": "−30 mV",
+     "D": "+70 mV"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Nerves carry fast electrical impulses (Na⁺ in, K⁺ out) and pass them chemically at synapses; hormones carry slow chemical messages in the blood."
+      ],
+      "again": "Cerebellum → balance; hypothalamus → temperature, hunger; medulla → breathing, heart. ADH lack → diabetes insipidus; thyroxine lack → cretinism."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "More Na⁺ outside and more K⁺ inside; the inside is negative."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, −70 mV.",
+    "trap": "Diabetes insipidus (ADH) vs diabetes mellitus (insulin).",
+    "tip": "Make two lists — \"part of brain → job\" and \"hormone → disease\" — the paper takes most questions from them."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Cerebellum → balance; hypothalamus → temperature, hunger; medulla → breathing, heart. ADH lack → diabetes insipidus; thyroxine lack → cretinism.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "The neurotransmitter released at the neuromuscular junction is",
+    "opts": {
+     "A": "acetylcholine",
+     "B": "dopamine",
+     "C": "GABA",
+     "D": "adrenaline only"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Acetylcholinesterase breaks it down."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, acetylcholine.",
+    "trap": "Diabetes insipidus (ADH) vs diabetes mellitus (insulin)."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Cerebellum → balance; hypothalamus → temperature, hunger; medulla → breathing, heart. ADH lack → diabetes insipidus; thyroxine lack → cretinism.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "Cretinism in children is due to",
+    "opts": {
+     "A": "hypersecretion of growth hormone",
+     "B": "lack of insulin",
+     "C": "hyposecretion of thyroxine",
+     "D": "excess of cortisol"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Stunted growth and mental retardation."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, hyposecretion of thyroxine.",
+    "trap": "Diabetes insipidus (ADH) vs diabetes mellitus (insulin)."
+   }
+  }
+ ]
+}

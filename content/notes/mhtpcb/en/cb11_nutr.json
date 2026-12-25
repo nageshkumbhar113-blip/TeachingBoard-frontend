@@ -841,6 +841,95 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Where does the small intestine open into the large intestine?",
+       "o": [
+        "duodenum and jejunum",
+        "stomach and duodenum",
+        "ileum and caecum",
+        "jejunum and ileum"
+       ],
+       "k": 2,
+       "steps": [
+        "The ileum is the last part of the small intestine.",
+        "The ileocaecal valve is at this junction."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "About what part of the starch changes to maltose in the mouth?",
+       "o": [
+        "10%",
+        "20%",
+        "30%",
+        "50%"
+       ],
+       "k": 2,
+       "steps": [
+        "Salivary amylase works on starch only for a short time.",
+        "Acid in the stomach stops it. The rest is digested in the intestine."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "A one-year-old child has no fat under the skin, clear ribs and dry skin. The disease is",
+       "o": [
+        "kwashiorkor",
+        "marasmus",
+        "nephritis",
+        "cretinism"
+       ],
+       "k": 1,
+       "steps": [
+        "Marasmus: lack of proteins and also of calories.",
+        "Kwashiorkor: lack of proteins, with a swollen belly."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "What does maltose give on digestion?",
+       "o": [
+        "glucose only",
+        "glucose and fructose",
+        "glucose and galactose",
+        "fructose only"
+       ],
+       "k": 0,
+       "steps": [
+        "Maltose = glucose + glucose.",
+        "Sucrose gives glucose and fructose. Lactose gives glucose and galactose."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "The mucosa forms folds in the stomach and finger-like growths in the intestine. They are",
+       "o": [
+        "rugae and villi",
+        "villi and rugae",
+        "gastric glands and villi",
+        "gastric glands and rugae"
+       ],
+       "k": 0,
+       "steps": [
+        "Rugae let the stomach stretch.",
+        "Villi increase the surface for absorption."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -865,7 +954,7 @@
      ]
     }
    ],
-   "n": 22
+   "n": 23
   },
   {
    "t": "step",
@@ -887,7 +976,7 @@
      ]
     }
    ],
-   "n": 23
+   "n": 24
   },
   {
    "t": "step",
@@ -918,7 +1007,7 @@
     }
    ],
    "quick": 1,
-   "n": 24
+   "n": 25
   },
   {
    "t": "trap",

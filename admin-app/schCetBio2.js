@@ -99,7 +99,7 @@
     if (f === 1) {
       const N = R.pick([200, 300, 500, 800, 1000]), b = R.pick([40, 60, 80, 100]), d = R.pick([10, 20, 30]), i = R.pick([0, 5, 10, 20]), e = R.pick([0, 5, 10]);
       const v = N + b + i - d - e;
-      return q4(R, `A population of ${N} has, in one year, ${b} births, ${d} deaths, ${i} immigrants and ${e} emigrants. The population after the year is`, String(v), [String(N + b - d), String(N + b + d + i + e), String(N + b - d - i + e), String(N - b + d)].filter(x => x !== String(v)), ['Nₜ₊₁ = Nₜ + (B + I) − (D + E).', `${N} + ${b} + ${i} − ${d} − ${e} = ${v}.`]);
+      return q4(R, `A population of ${N} has, in one year, ${b} births, ${d} deaths, ${i} immigrants and ${e} emigrants. The population after the year is`, String(v), [String(N + b - d), String(N + b + d + i + e), String(N + b - d - i + e), String(N - b + d)].filter(x => x !== String(v)), ['New number = old number + (B + I) − (D + E).', `${N} + ${b} + ${i} − ${d} − ${e} = ${v}.`]);
     }
     if (f === 2) {
       const n = R.pick([40, 60, 80, 120, 200]), a = R.pick([2, 4, 5, 10]);
@@ -108,7 +108,7 @@
     const P = R.pick([['commensalism', 'one gains, the other is neither harmed nor helped', 'an orchid growing on a mango branch'], ['mutualism', 'both partners gain', 'lichen (alga + fungus)'], ['parasitism', 'one gains, the other is harmed', 'Cuscuta on a host plant'], ['amensalism', 'one is harmed, the other is not affected', 'Penicillium killing bacteria'], ['predation', 'one kills and eats the other', 'a tiger eating a deer']]);
     const all = ['commensalism', 'mutualism', 'parasitism', 'amensalism', 'predation'];
     return q4(R, `An interaction in which ${P[1]} — e.g. ${P[2]} — is called`, P[0], all.filter(x => x !== P[0]), ['(+,0) commensalism, (+,+) mutualism, (+,−) parasitism / predation, (−,0) amensalism.', `Here: ${P[1]} ⇒ ${P[0]}.`]);
-  }, { idea: 'A population grows by births and immigration and falls by deaths and emigration; species living together gain (+), lose (−) or are not affected (0).', easy: 'Nₜ₊₁ = Nₜ + B + I − D − E. Rates = number ÷ population. Signs: mutualism ++, commensalism +0, amensalism −0, parasitism +−.', trap: 'Adding emigrants instead of taking them away.', tip: 'For an interaction, write the two signs first — the name follows.' });
+  }, { idea: 'A population grows by births and immigration and falls by deaths and emigration; species living together gain (+), lose (−) or are not affected (0).', easy: 'New number = old number + B + I − D − E. Rates = number ÷ population. Signs: mutualism ++, commensalism +0, amensalism −0, parasitism +−.', trap: 'Adding emigrants instead of taking them away.', tip: 'For an interaction, write the two signs first — the name follows.' });
 
   /* ── 14. Ecosystems and Energy Flow ── */
   kind('cb_eco', 'Ecosystems: 10% law, food chains, pyramids, productivity, nutrient cycles, succession', (R, L) => {

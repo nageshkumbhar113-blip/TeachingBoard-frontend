@@ -915,6 +915,95 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which water of the soil can the plant absorb?",
+       "o": [
+        "gravitational",
+        "capillary",
+        "hygroscopic",
+        "combined"
+       ],
+       "k": 1,
+       "steps": [
+        "Capillary water stays in the small spaces of the soil and is available.",
+        "Gravitational water drains away. Hygroscopic and combined water are held too tightly."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Statement I: water absorption is fastest at a soil temperature of 40 to 60 °C. Statement II: more solutes in the soil water increase absorption.",
+       "o": [
+        "both are correct",
+        "both are incorrect",
+        "only I is correct",
+        "only II is correct"
+       ],
+       "k": 1,
+       "steps": [
+        "The best soil temperature is about 20 to 30 °C.",
+        "More solutes make the soil water potential lower, so absorption falls."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Match osmotic absorption, non-osmotic absorption, capillarity theory and cohesion–tension theory with (a) Boehm, (b) Dixon and Joly, (c) Atkins and Priestley, (d) Kramer and Thimann.",
+       "o": [
+        "c, d, a, b",
+        "c, a, b, d",
+        "a, b, d, c",
+        "d, c, a, b"
+       ],
+       "k": 0,
+       "steps": [
+        "Osmotic: Atkins and Priestley. Non-osmotic: Kramer and Thimann.",
+        "Capillarity: Boehm. Cohesion–tension: Dixon and Joly."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "In which plant are the stomata NOT open for transpiration by day?",
+       "o": [
+        "lotus",
+        "mango",
+        "grass",
+        "cactus"
+       ],
+       "k": 3,
+       "steps": [
+        "Desert succulents open the stomata at night (scotoactive).",
+        "So less water is lost."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "How does abscisic acid work as an antitranspirant? One statement is wrong. Which?",
+       "o": [
+        "it makes the guard cells hypotonic",
+        "it makes the guard cells turgid",
+        "it stops the uptake of K⁺ by guard cells",
+        "K⁺ leaves the guard cells"
+       ],
+       "k": 1,
+       "steps": [
+        "Turgid guard cells open the stoma.",
+        "Abscisic acid makes them flaccid and closes the stoma."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 27
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -938,7 +1027,7 @@
      ]
     }
    ],
-   "n": 27
+   "n": 28
   },
   {
    "t": "step",
@@ -962,7 +1051,7 @@
      ]
     }
    ],
-   "n": 28
+   "n": 29
   },
   {
    "t": "step",
@@ -993,7 +1082,7 @@
     }
    ],
    "quick": 1,
-   "n": 29
+   "n": 30
   },
   {
    "t": "trap",

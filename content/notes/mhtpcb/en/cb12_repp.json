@@ -701,6 +701,112 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Bats carry the pollen of a plant. This pollination is called",
+       "o": [
+        "ornithophily",
+        "entomophily",
+        "anemophily",
+        "chiropterophily"
+       ],
+       "k": 3,
+       "steps": [
+        "Bats belong to the order Chiroptera, so the name is chiropterophily.",
+        "Ornithophily is by birds, entomophily by insects, anemophily by wind."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which cells guide the pollen tube inside the ovule by their secretion?",
+       "o": [
+        "polar nuclei",
+        "egg",
+        "antipodals",
+        "synergids"
+       ],
+       "k": 3,
+       "steps": [
+        "Synergids have a filiform apparatus.",
+        "Their secretion attracts and guides the pollen tube."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which pair has only haploid structures?",
+       "o": [
+        "nucellus and microspore",
+        "antipodal cells and megaspore mother cell",
+        "nucellus and antipodal cells",
+        "egg cell and antipodal cells"
+       ],
+       "k": 3,
+       "steps": [
+        "The embryo sac grows from a haploid megaspore. So the egg and the antipodals are n.",
+        "The nucellus and the megaspore mother cell are 2n."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "A microsporangium releases 80 pollen grains. Give the ratio male gametes : vegetative cells : generative cells : microspore mother cells.",
+       "o": [
+        "1 : 1 : 1 : 1",
+        "1 : 4 : 4 : 8",
+        "2 : 1 : 1 : 4",
+        "8 : 4 : 4 : 1"
+       ],
+       "k": 3,
+       "steps": [
+        "Each mother cell gives 4 grains, so 20 mother cells.",
+        "Each grain has 1 vegetative and 1 generative cell: 80 and 80.",
+        "Each generative cell gives 2 male gametes: 160.",
+        "160 : 80 : 80 : 20 = 8 : 4 : 4 : 1."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "In which kind of pollination is the largest amount of pollen wasted?",
+       "o": [
+        "hydrophily",
+        "anemophily",
+        "ornithophily",
+        "chiropterophily"
+       ],
+       "k": 1,
+       "steps": [
+        "Wind blows pollen in every direction, not to a stigma.",
+        "So wind-pollinated flowers make a very large number of light grains."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "How many pollen sacs does a dithecous anther have?",
+       "o": [
+        "one",
+        "three",
+        "two",
+        "four"
+       ],
+       "k": 3,
+       "steps": [
+        "Dithecous means two lobes (thecae).",
+        "Each lobe has two pollen sacs: 2 × 2 = 4."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -720,7 +826,7 @@
      ]
     }
    ],
-   "n": 20
+   "n": 21
   },
   {
    "t": "step",
@@ -740,7 +846,7 @@
      ]
     }
    ],
-   "n": 21
+   "n": 22
   },
   {
    "t": "step",
@@ -767,7 +873,7 @@
     }
    ],
    "quick": 1,
-   "n": 22
+   "n": 23
   },
   {
    "t": "trap",

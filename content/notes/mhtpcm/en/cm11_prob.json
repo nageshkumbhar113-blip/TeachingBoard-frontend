@@ -2,9 +2,9 @@
  "id": "cm11_prob",
  "lesson": "Probability (Std XI)",
  "title": "Probability (Std XI)",
- "sub": "sample space, events, addition theorem, conditional probability, Bayes theorem",
- "read_min": 20,
- "paper_q": "",
+ "sub": "sample space, kinds of events, classical probability, cards, dice and arrangements, addition theorem, conditional probability, multiplication theorem, independent events, total probability, Bayes theorem, odds",
+ "read_min": 60,
+ "paper_q": "about 1 to 2 questions in the paper; two dice, cards, balls from a bag, conditional probability, independent events, Bayes theorem and odds are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Random experiment and sample space"
-      },
-      {
-       "h": "Kinds of events"
+       "h": "9.1 Sample space and events"
       },
       {
        "h": "Classical probability"
       },
       {
-       "h": "Addition theorem"
+       "h": "Dice, cards, balls, arrangements"
       },
       {
-       "h": "Conditional probability and independence"
+       "h": "9.2 Addition theorem"
       },
       {
-       "h": "Bayes' theorem"
+       "h": "9.3 Conditional probability"
+      },
+      {
+       "h": "Multiplication theorem"
+      },
+      {
+       "h": "Independent events"
+      },
+      {
+       "h": "Total probability"
+      },
+      {
+       "h": "9.4 Bayes theorem"
+      },
+      {
+       "h": "9.5 Odds"
       }
      ]
     }
@@ -64,12 +76,15 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "P(A) = favourable outcomes / total outcomes.",
-      "P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
-      "P(A′) = 1 − P(A).",
-      "P(A | B) = P(A ∩ B)/P(B).",
-      "Independent: P(A ∩ B) = P(A) P(B).",
-      "Bayes: P(Eᵢ | A) = P(Eᵢ)P(A | Eᵢ)/Σ P(Eⱼ)P(A | Eⱼ)."
+      "**Random experiment**: all possible results are known, but the actual result cannot be predicted.",
+      "**Sample space S**: the set of all possible outcomes.",
+      "**Event**: a subset of the sample space.",
+      "**Equally likely outcomes**: no outcome is preferred over another.",
+      "**Mutually exclusive events**: they cannot happen together, A ∩ B is empty.",
+      "**Exhaustive events**: together they cover the whole sample space, A ∪ B = S.",
+      "**Complementary events**: mutually exclusive and exhaustive. A′ means \"not A\".",
+      "**Independent events**: the happening of one does not change the probability of the other.",
+      "**Odds in favour of A**: P(A) : P(A′)."
      ]
     }
    ],
@@ -77,21 +92,444 @@
   },
   {
    "t": "step",
-   "title": "Counting outcomes",
-   "goal": "understand, then use",
+   "title": "Sample spaces to know",
+   "goal": "Count n(S) first",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Counting outcomes",
+     "title": "Sample spaces to know",
      "items": [
-      "Two dice: 36 outcomes; sum 7 comes 6 times.",
-      "Pack of cards: 52 cards, 4 suits, 12 face cards.",
-      "Mutually exclusive: P(A ∩ B) = 0."
+      "Drawing r things together: use combinations. Drawing one by one with replacement: use powers.",
+      "Three coins: 8 outcomes. Exactly 0, 1, 2, 3 heads come in 1, 3, 3, 1 ways.",
+      "Do not count \"one head and one tail\" as a single outcome. HT and TH are two outcomes."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Number of outcomes",
+     "head": [
+      "Experiment",
+      "n(S)"
+     ],
+     "rows": [
+      [
+       "n coins",
+       "2ⁿ"
+      ],
+      [
+       "n dice",
+       "6ⁿ"
+      ],
+      [
+       "r cards together from 52",
+       "⁵²Cᵣ"
+      ],
+      [
+       "n different things in a row",
+       "n!"
+      ],
+      [
+       "n people round a table",
+       "(n − 1)!"
+      ],
+      [
+       "r letters into n boxes, no limit",
+       "nʳ"
+      ]
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Words into sets",
+   "goal": "Translate the question",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Three regions to know",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"8\" y=\"18\" width=\"128\" height=\"100\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"56\" cy=\"68\" r=\"32\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"68\" r=\"32\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><circle cx=\"56\" cy=\"68\" r=\"32\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"68\" r=\"32\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"32\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><text x=\"106\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">B</text><text x=\"72\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A ∪ B: at least one</text><rect x=\"151\" y=\"18\" width=\"128\" height=\"100\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M216 41 A32 32 0 0 1 216 95 A32 32 0 0 1 216 41 Z\" fill=\"#7dcea0\" stroke=\"#7dcea0\" stroke-width=\"2\"/><circle cx=\"199\" cy=\"68\" r=\"32\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"233\" cy=\"68\" r=\"32\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"175\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><text x=\"249\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">B</text><text x=\"215\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A ∩ B: both</text><rect x=\"294\" y=\"18\" width=\"128\" height=\"100\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"342\" cy=\"68\" r=\"32\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><circle cx=\"376\" cy=\"68\" r=\"32\" fill=\"#aed6f1\" stroke=\"#aed6f1\" stroke-width=\"2\"/><path d=\"M359 41 A32 32 0 0 1 359 95 A32 32 0 0 1 359 41 Z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"342\" cy=\"68\" r=\"32\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"376\" cy=\"68\" r=\"32\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"318\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><text x=\"392\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">B</text><text x=\"358\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">exactly one</text><text x=\"215\" y=\"165\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">the lens A ∩ B is counted twice in P(A) + P(B), so subtract it once</text></svg>",
+       "say": "The union means at least one of the events. The lens in the middle means both. Without the lens we get exactly one."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Language of events",
+     "head": [
+      "Words",
+      "Set"
+     ],
+     "rows": [
+      [
+       "not A",
+       "A′"
+      ],
+      [
+       "at least one of A and B",
+       "A ∪ B"
+      ],
+      [
+       "both A and B",
+       "A ∩ B"
+      ],
+      [
+       "A but not B",
+       "A ∩ B′"
+      ],
+      [
+       "exactly one of them",
+       "(A ∩ B′) ∪ (A′ ∩ B)"
+      ],
+      [
+       "neither A nor B",
+       "A′ ∩ B′ = (A ∪ B)′"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Probability of an event",
+   "goal": "Favourable by total",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Probability of an event",
+     "items": [
+      "For equally likely outcomes, **P(A) = n(A)/n(S)**.",
+      "0 ≤ P(A) ≤ 1. For the impossible event it is 0. For the certain event it is 1.",
+      "**P(A′) = 1 − P(A)**. So \"at least one\" is 1 − P(none).",
+      "If A is a part of B, then P(A) ≤ P(B).",
+      "For mutually exclusive and exhaustive events the probabilities add up to 1. So 0.4, 0.6 and 0.2 cannot be such a set."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Two dice",
+   "goal": "Know the table of sums",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Sums of two dice",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"22\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">1</text><text x=\"52\" y=\"24\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">1</text><rect x=\"37\" y=\"33\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"52\" y=\"50\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2</text><rect x=\"67\" y=\"33\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"82\" y=\"50\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">3</text><rect x=\"97\" y=\"33\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"112\" y=\"50\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">4</text><rect x=\"127\" y=\"33\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"142\" y=\"50\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">5</text><rect x=\"157\" y=\"33\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"172\" y=\"50\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">6</text><rect x=\"187\" y=\"33\" width=\"30\" height=\"25\" fill=\"#f9e79f\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"202\" y=\"50\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">7</text><text x=\"22\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">2</text><text x=\"82\" y=\"24\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">2</text><rect x=\"37\" y=\"58\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"52\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">3</text><rect x=\"67\" y=\"58\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"82\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">4</text><rect x=\"97\" y=\"58\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"112\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">5</text><rect x=\"127\" y=\"58\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"142\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">6</text><rect x=\"157\" y=\"58\" width=\"30\" height=\"25\" fill=\"#f9e79f\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"172\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">7</text><rect x=\"187\" y=\"58\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"202\" y=\"75\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">8</text><text x=\"22\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">3</text><text x=\"112\" y=\"24\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">3</text><rect x=\"37\" y=\"83\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"52\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">4</text><rect x=\"67\" y=\"83\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"82\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">5</text><rect x=\"97\" y=\"83\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"112\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">6</text><rect x=\"127\" y=\"83\" width=\"30\" height=\"25\" fill=\"#f9e79f\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"142\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">7</text><rect x=\"157\" y=\"83\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"172\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">8</text><rect x=\"187\" y=\"83\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"202\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">9</text><text x=\"22\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">4</text><text x=\"142\" y=\"24\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">4</text><rect x=\"37\" y=\"108\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"52\" y=\"125\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">5</text><rect x=\"67\" y=\"108\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"82\" y=\"125\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">6</text><rect x=\"97\" y=\"108\" width=\"30\" height=\"25\" fill=\"#f9e79f\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"112\" y=\"125\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">7</text><rect x=\"127\" y=\"108\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"142\" y=\"125\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">8</text><rect x=\"157\" y=\"108\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"172\" y=\"125\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">9</text><rect x=\"187\" y=\"108\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"202\" y=\"125\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">10</text><text x=\"22\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">5</text><text x=\"172\" y=\"24\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">5</text><rect x=\"37\" y=\"133\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"52\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">6</text><rect x=\"67\" y=\"133\" width=\"30\" height=\"25\" fill=\"#f9e79f\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"82\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">7</text><rect x=\"97\" y=\"133\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"112\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">8</text><rect x=\"127\" y=\"133\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"142\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">9</text><rect x=\"157\" y=\"133\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"172\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">10</text><rect x=\"187\" y=\"133\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"202\" y=\"150\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">11</text><text x=\"22\" y=\"175\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">6</text><text x=\"202\" y=\"24\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">6</text><rect x=\"37\" y=\"158\" width=\"30\" height=\"25\" fill=\"#f9e79f\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"52\" y=\"175\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">7</text><rect x=\"67\" y=\"158\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"82\" y=\"175\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">8</text><rect x=\"97\" y=\"158\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"112\" y=\"175\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">9</text><rect x=\"127\" y=\"158\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"142\" y=\"175\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">10</text><rect x=\"157\" y=\"158\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"172\" y=\"175\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">11</text><rect x=\"187\" y=\"158\" width=\"30\" height=\"25\" fill=\"#fff\" stroke=\"#999\" stroke-width=\"2\"/><text x=\"202\" y=\"175\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">12</text><text x=\"245\" y=\"45\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">sum of two dice</text><text x=\"245\" y=\"70\" fill=\"#222\" font-size=\"12\">sum:   2  3  4  5  6  7</text><text x=\"245\" y=\"88\" fill=\"#222\" font-size=\"12\">ways:  1  2  3  4  5  6</text><text x=\"245\" y=\"113\" fill=\"#222\" font-size=\"12\">sum:   8  9  10  11  12</text><text x=\"245\" y=\"131\" fill=\"#222\" font-size=\"12\">ways:  5  4   3    2    1</text><text x=\"245\" y=\"160\" fill=\"#222\" font-size=\"12\">total 36 outcomes</text><text x=\"245\" y=\"178\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">ways = 6 − |7 − sum|</text></svg>",
+       "say": "The most likely sum is seven. It comes in six ways out of thirty six."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Two dice",
+     "items": [
+      "Sum at least 8: 5 + 4 + 3 + 2 + 1 = 15 ways, probability 15/36 = 5/12.",
+      "Sum divisible by 3: sums 3, 6, 9, 12 come in 2 + 5 + 4 + 1 = 12 ways, probability 1/3.",
+      "Product 12: (2, 6), (3, 4), (4, 3), (6, 2). Probability 4/36 = 1/9.",
+      "Doublet: 6/36 = 1/6.",
+      "Product even: 1 − P(both odd) = 1 − 9/36 = 3/4."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Cards",
+   "goal": "The pack in numbers",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cards",
+     "items": [
+      "52 cards: 26 red and 26 black. Four suits of 13. Face cards (jack, queen, king): 12. Aces: 4.",
+      "King or queen: 8/52 = 2/13.",
+      "Two cards, both of the same suit: 4 × ¹³C₂/⁵²C₂ = 312/1326 = 4/17.",
+      "One face card and one ace: 12 × 4/1326 = 8/221.",
+      "King, queen and jack in three cards: ⁵²C₃ = 22100 and there are 4 × 4 × 4 = 64 ways. So the probability is 64/22100 = 16/5525.",
+      "At least one diamond in three cards: 1 − ³⁹C₃/⁵²C₃."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Balls, people and selection",
+   "goal": "Choose with combinations",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Balls, people and selection",
+     "items": [
+      "5 graduates among 20 people, 3 are selected. All graduates: ⁵C₃/²⁰C₃ = 10/1140 = 1/114.",
+      "At least one graduate: 1 − ¹⁵C₃/²⁰C₃ = 1 − 455/1140 = 137/228.",
+      "10 bulbs, 6 defective, 3 are fitted. The room is dark if all 3 are defective: ⁶C₃/¹⁰C₃ = 20/120 = 1/6. So it is lit with probability 5/6.",
+      "6 positive and 8 negative numbers, 4 are multiplied. The product is positive with 0, 2 or 4 negatives: (15 + 15 × 28 + 70)/1001 = 505/1001."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Arrangements",
+   "goal": "Permutations above and below",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Arrangements",
+     "items": [
+      "STORY, T and Y together: 4! × 2!/5! = 48/120 = 2/5.",
+      "MOTHER, vowels together: 5! × 2!/6! = 1/3. So never together: 2/3.",
+      "5 girls and 2 boys in a row, boys apart: 1 − 2 × 6!/7! = 1 − 2/7 = 5/7.",
+      "REGULATIONS, exactly 4 letters between R and E: the places can be chosen in 6 ways, and R and E can change places. Probability = 6 × 2/(11 × 10) = 6/55.",
+      "4 letters into 4 boxes, one in each: 4!/4⁴ = 24/256 = 3/32.",
+      "53 Sundays: in a leap year there are 2 extra days, so 2/7. In an ordinary year it is 1/7."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Addition theorem",
+   "goal": "Either A or B",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Addition theorem",
+     "items": [
+      "**P(A ∪ B) = P(A) + P(B) − P(A ∩ B)**.",
+      "Mutually exclusive: P(A ∪ B) = P(A) + P(B).",
+      "Only A: P(A ∩ B′) = P(A) − P(A ∩ B).",
+      "Exactly one: P(A) + P(B) − 2P(A ∩ B).",
+      "Neither: 1 − P(A ∪ B).",
+      "Three events: add the singles, subtract the three pairs, add the triple P(A ∩ B ∩ C).",
+      "Example: two dice, sum divisible by 3 or 4: 12/36 + 9/36 − 1/36 = 20/36 = 5/9."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Conditional probability",
+   "goal": "The sample space shrinks",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "A given B",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"10\" y=\"15\" width=\"180\" height=\"130\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"80\" r=\"42\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"125\" cy=\"80\" r=\"50\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><path d=\"M96 43.5 A42 42 0 0 1 96 116.5 A50 50 0 0 1 96 43.5 Z\" fill=\"#f5b041\" stroke=\"#f5b041\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"80\" r=\"42\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"42\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"150\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"165\" y=\"32\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">S</text><text x=\"215\" y=\"40\" fill=\"#222\" font-size=\"12\">B has happened, so only the</text><text x=\"215\" y=\"57\" fill=\"#222\" font-size=\"12\">coloured circle B is left.</text><text x=\"215\" y=\"84\" fill=\"#222\" font-size=\"12\">The part of A inside it is A ∩ B.</text><text x=\"215\" y=\"118\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">P(A|B) = P(A ∩ B)/P(B)</text></svg>",
+       "say": "When we know that B has happened, only the circle B is left as the sample space."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Conditional probability",
+     "items": [
+      "**P(A|B) = P(A ∩ B)/P(B)**, with P(B) not zero. In counting form it is n(A ∩ B)/n(B).",
+      "Example: a red card is drawn. The probability that it is a face card is 6/26 = 3/13.",
+      "Example: the sum of two dice is odd. There are 18 such outcomes, and 6 of them have a sum divisible by 3. So the probability is 1/3.",
+      "Example: two children, at least one is a girl. The space is GG, GB, BG. Both girls: 1/3.",
+      "If the elder child is a girl, the space is GG, GB. Both girls: 1/2.",
+      "P(A′|B) = 1 − P(A|B). But P(A|B) and P(A|B′) have no such link."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Multiplication theorem",
+   "goal": "Both, one after the other",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Multiplication theorem",
+     "items": [
+      "**P(A ∩ B) = P(A) P(B|A)**.",
+      "Two aces without replacement: 4/52 × 3/51 = 1/221. With replacement: 1/13 × 1/13 = 1/169.",
+      "4 black and 6 white balls, two drawn without replacement: both black 4/10 × 3/9 = 2/15.",
+      "One by one without replacement gives the same answer as drawing together.",
+      "One of each colour: count both orders. 10 red and 15 green: 2 × 10/25 × 15/24 = 1/2."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Independent events",
+   "goal": "Multiply directly",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Independent events",
+     "items": [
+      "A and B are independent if **P(A ∩ B) = P(A) P(B)**. Then P(A|B) = P(A).",
+      "If A and B are independent, so are A and B′, A′ and B, A′ and B′.",
+      "At least one: **P(A ∪ B) = 1 − P(A′) P(B′)**.",
+      "Example: hitting chances 3/4, 1/2 and 5/8. None hits: 1/4 × 1/2 × 3/8 = 3/64. So the target is hit with probability 61/64.",
+      "Exactly one hits: 9/64 + 3/64 + 5/64 = 17/64.",
+      "A speaks the truth in 80% and B in 60% of cases. They contradict each other: 0.8 × 0.4 + 0.2 × 0.6 = 0.44."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Independent is not mutually exclusive",
+   "goal": "Two different ideas",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Independent is not mutually exclusive",
+     "items": [
+      "Two events with non-zero probabilities cannot be both mutually exclusive and independent.",
+      "To test independence, find P(A), P(B) and P(A ∩ B) and compare the product."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compare",
+     "head": [
+      "Mutually exclusive",
+      "Independent"
+     ],
+     "rows": [
+      [
+       "cannot happen together",
+       "do not affect each other"
+      ],
+      [
+       "P(A ∩ B) = 0",
+       "P(A ∩ B) = P(A) P(B)"
+      ],
+      [
+       "seen from one experiment",
+       "usually two separate experiments"
+      ],
+      [
+       "head and tail of one toss",
+       "head on one coin, six on a die"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Total probability",
+   "goal": "Add the paths",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Tree for two bags",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><circle cx=\"25\" cy=\"105\" r=\"5\" fill=\"#333\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"30\" y1=\"102\" x2=\"118\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"108\" x2=\"118\" y2=\"155\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"50\" y=\"70\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1/2</text><text x=\"50\" y=\"148\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1/2</text><rect x=\"122\" y=\"38\" width=\"66\" height=\"32\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"59\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Bag 1</text><rect x=\"122\" y=\"140\" width=\"66\" height=\"32\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Bag 2</text><line x1=\"188\" y1=\"50\" x2=\"262\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"188\" y1=\"60\" x2=\"262\" y2=\"80\" stroke=\"#999\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"188\" y1=\"152\" x2=\"262\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"188\" y1=\"162\" x2=\"262\" y2=\"185\" stroke=\"#999\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"210\" y=\"32\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">3/7</text><text x=\"210\" y=\"134\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">5/11</text><text x=\"268\" y=\"32\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">red: 1/2 × 3/7 = 3/14</text><text x=\"268\" y=\"85\" fill=\"#222\" font-size=\"12\">black</text><text x=\"268\" y=\"134\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">red: 1/2 × 5/11 = 5/22</text><text x=\"268\" y=\"190\" fill=\"#222\" font-size=\"12\">black</text><text x=\"215\" y=\"210\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">multiply along a path, add the paths that end in red</text></svg>",
+       "say": "A bag is chosen first and then a ball. Multiply along each path and add the paths that end in a red ball."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Total probability",
+     "items": [
+      "If E₁, E₂, … are mutually exclusive and exhaustive, **P(A) = P(E₁)P(A|E₁) + P(E₂)P(A|E₂) + …**.",
+      "Example: bag 1 has 3 red and 4 black balls, bag 2 has 5 red and 6 black. P(red) = 3/14 + 5/22 = 34/77.",
+      "Transfer example: bag 1 has 6 red and 5 blue, bag 2 has 5 red and 8 blue. One ball is moved from bag 1 to bag 2. Then a ball is drawn from bag 2.",
+      "P(blue) = (6/11)(8/14) + (5/11)(9/14) = 93/154."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Bayes theorem",
+   "goal": "Go back from the result to the cause",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Bayes theorem",
+     "items": [
+      "**P(Eᵢ|A) = P(Eᵢ)P(A|Eᵢ) ÷ P(A)**, where P(A) is the total probability. In words: the wanted path divided by the sum of all paths.",
+      "P(Eᵢ) are the prior probabilities. P(Eᵢ|A) are the posterior probabilities.",
+      "Example with the two bags: the ball is red. P(bag 2) = (5/22) ÷ (34/77) = 35/68.",
+      "Example: a student knows the answer with probability 2/3, otherwise guesses with chance 1/4. Correct answer: 2/3 + 1/3 × 1/4 = 3/4. P(knew | correct) = (2/3)/(3/4) = 8/9.",
+      "Example: 60%, 30%, 10% of the cars come from X, Y, Z. Of these 9%, 20%, 6% need repairs. The paths are 0.054, 0.060, 0.006, with sum 0.12. P(Y | repairs) = 0.5.",
+      "Common factors can be dropped from all paths. With equal priors you may forget the priors."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "A rare disease",
+   "goal": "Why Bayes theorem surprises us",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "A rare disease",
+     "items": [
+      "0.5% of people have a disease. The test is positive for 95% of the sick and for 10% of the healthy.",
+      "Paths to a positive result: 0.005 × 0.95 = 0.00475 and 0.995 × 0.10 = 0.0995.",
+      "P(sick | positive) = 0.00475/0.10425 ≈ 0.046. So fewer than 5 in 100 positive people are really sick.",
+      "The reason: the healthy group is very large, so its false results outnumber the true ones."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Odds",
+   "goal": "Ratio of the two chances",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Odds",
+     "items": [
+      "Odds in favour a : b means **P(A) = a/(a + b)**. Odds against a : b means P(A) = b/(a + b).",
+      "Example: a perfect square on a die: P = 2/6. Odds in favour 1 : 2.",
+      "Example: odds against are 4 : 3 for one student and odds in favour are 7 : 5 for another. P(problem solved) = 1 − (4/7)(5/12) = 16/21.",
+      "Example: exactly one of A, B, C happens. Odds against A are 7 : 4 and against B are 5 : 3. P(C) = 1 − 4/11 − 3/8 = 23/88. Odds against C are 65 : 23."
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -109,9 +547,9 @@
      ],
      "rows": [
       [
-       "Addition",
-       "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
-       ""
+       "Classical",
+       "P(A) = n(A)/n(S)",
+       "equally likely outcomes"
       ],
       [
        "Complement",
@@ -119,19 +557,54 @@
        ""
       ],
       [
+       "Addition",
+       "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+       ""
+      ],
+      [
+       "Exactly one",
+       "P(A) + P(B) − 2P(A ∩ B)",
+       ""
+      ],
+      [
        "Conditional",
        "P(A|B) = P(A ∩ B)/P(B)",
+       "P(B) ≠ 0"
+      ],
+      [
+       "Multiplication",
+       "P(A ∩ B) = P(A) P(B|A)",
        ""
       ],
       [
        "Independent",
-       "P(A ∩ B) = P(A)P(B)",
+       "P(A ∩ B) = P(A) P(B)",
        ""
+      ],
+      [
+       "At least one, independent",
+       "1 − P(A′) P(B′) P(C′)",
+       ""
+      ],
+      [
+       "Total probability",
+       "P(A) = Σ P(Eᵢ) P(A|Eᵢ)",
+       ""
+      ],
+      [
+       "Bayes",
+       "P(Eᵢ|A) = P(Eᵢ) P(A|Eᵢ)/Σ P(Eⱼ) P(A|Eⱼ)",
+       ""
+      ],
+      [
+       "Odds in favour a : b",
+       "P(A) = a/(a + b)",
+       "against: b/(a + b)"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 19
   },
   {
    "t": "step",
@@ -149,29 +622,54 @@
      ],
      "rows": [
       [
-       "Dice / cards / coins",
-       "count outcomes",
-       "favourable ÷ total"
+       "Dice, coins, cards",
+       "count the outcomes",
+       "favourable by total"
       ],
       [
-       "Union",
-       "either A or B",
+       "Selection",
+       "balls, people, bulbs",
+       "combinations; at least one = 1 − none"
+      ],
+      [
+       "Arrangement",
+       "letters together or apart",
+       "permutations"
+      ],
+      [
+       "Union and neither",
+       "P(A), P(B), P(A ∩ B)",
        "addition theorem"
       ],
       [
-       "Conditional",
-       "given that",
-       "divide by P(B)"
+       "Given that",
+       "a condition is known",
+       "smaller sample space"
       ],
       [
-       "Bayes",
-       "from which bag / machine",
-       "Bayes formula"
+       "Problem solved, target hit",
+       "independent persons",
+       "1 − product of failures"
+      ],
+      [
+       "Two bags or machines",
+       "chosen at random",
+       "total probability"
+      ],
+      [
+       "Result known, cause asked",
+       "found to be red, found defective",
+       "Bayes theorem"
+      ],
+      [
+       "Odds",
+       "ratio given",
+       "change to a/(a + b)"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 20
   },
   {
    "t": "step",
@@ -188,21 +686,93 @@
      ],
      "rows": [
       [
-       "P(sum 7 with two dice)?",
-       "6/36 = 1/6."
+       "Two dice are thrown. Find P(first die shows 3 or the sum is 6).",
+       "First is 3: 6 ways. Sum 6: 5 ways. Both, (3, 3): 1 way.\nP = 10/36 = 5/18."
       ],
       [
-       "P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2. P(A ∪ B)?",
-       "0.7."
+       "P(A) = 3/8, P(B) = 1/2, P(A ∪ B) = 5/8. Find P(A ∩ B) and P(A′ ∪ B′).",
+       "P(A ∩ B) = 3/8 + 4/8 − 5/8 = 1/4.\nP(A′ ∪ B′) = 1 − P(A ∩ B) = 3/4."
       ],
       [
-       "P(king from a pack)?",
-       "4/52 = 1/13."
+       "A student solves problem A with probability 2/3 and B with 4/9. At least one is solved with probability 4/5. Find P(both).",
+       "2/3 + 4/9 − 4/5 = (30 + 20 − 36)/45 = 14/45."
+      ],
+      [
+       "A bag has 5 red, 4 blue and m green balls. Two are drawn; P(both green) = 1/7. Find m.",
+       "m(m − 1)/((m + 9)(m + 8)) = 1/7.\n6m² − 24m − 72 = 0, m² − 4m − 12 = 0.\nm = 6."
+      ],
+      [
+       "A number is drawn from 1 to 50. Find P(divisible by 2 or 3).",
+       "25 + 16 − 8 = 33.\nP = 33/50."
+      ],
+      [
+       "P(A′) = 0.7, P(B) = 0.7, P(B|A) = 0.5. Find P(A|B) and P(A ∪ B).",
+       "P(A) = 0.3, P(A ∩ B) = 0.15.\nP(A|B) = 0.15/0.7 = 3/14. P(A ∪ B) = 0.85."
+      ],
+      [
+       "Three coins are tossed. At least two show heads. Find P(three heads).",
+       "Given space: HHH, HHT, HTH, THH.\nP = 1/4."
+      ],
+      [
+       "Ten cards are numbered 1 to 10. The drawn number is more than 3. Find P(it is even).",
+       "Space 4 to 10: 7 numbers. Even: 4, 6, 8, 10.\nP = 4/7."
+      ],
+      [
+       "P(A) = 3/5 and P(B) = 2/3, independent. Find P(A ∩ B′) and P(A ∪ B).",
+       "P(A ∩ B′) = 3/5 × 1/3 = 1/5.\nP(A ∪ B) = 1 − 2/5 × 1/3 = 13/15."
+      ],
+      [
+       "Two persons solve a problem with chances 2/5 and 1/4. Find P(solved) and P(exactly one solves).",
+       "Solved: 1 − 3/5 × 3/4 = 11/20.\nExactly one: 2/5 × 3/4 + 3/5 × 1/4 = 9/20."
+      ],
+      [
+       "For independent A, B, C: P(A ∩ B) = 1/2, P(B ∩ C) = 1/3, P(C ∩ A) = 1/6. Find each.",
+       "P(A)² = (1/2)(1/6)/(1/3) = 1/4, P(A) = 1/2.\nP(B) = 1, P(C) = 1/3."
+      ],
+      [
+       "4 black, 5 white, 6 red balls; two are drawn without replacement. Find P(at least one black).",
+       "1 − (11/15)(10/14) = 1 − 11/21 = 10/21."
+      ],
+      [
+       "Jar I: 5 white, 7 black. Jar II: 3 white, 12 black. A coin chooses the jar and the ball is white. Find P(jar II).",
+       "Paths (equal priors dropped): 5/12 and 3/15 = 1/5.\nP = (1/5)/(5/12 + 1/5) = (12/60)/(37/60) = 12/37."
+      ],
+      [
+       "A box has two fair coins and one two-headed coin. One is tossed and shows a head. Find P(two-headed).",
+       "Paths: 2/3 × 1/2 = 1/3 and 1/3 × 1 = 1/3.\nP = 1/2."
+      ],
+      [
+       "80% of sick children have flu and 20% have measles. A rash appears in 8% of flu and 95% of measles cases. A child has a rash. Find P(measles).",
+       "Paths: 0.064 and 0.19.\nP = 0.19/0.254 = 95/127."
+      ],
+      [
+       "X, Y, Z become manager with chances 4 : 2 : 3. A bonus follows with 0.3, 0.5, 0.8. The bonus came. Find P(X).",
+       "Paths in ratio: 4 × 3 : 2 × 5 : 3 × 8 = 12 : 10 : 24.\nP = 12/46 = 6/23."
+      ],
+      [
+       "Bag A: 3 red, 2 white. Bag B: 2 red, 5 white. A bag is chosen, a ball is moved to the other bag, then a ball is drawn from that bag. Find P(both same colour).",
+       "From A: (3/5)(3/8) + (2/5)(6/8) = 21/40.\nFrom B: (2/7)(4/6) + (5/7)(3/6) = 23/42.\nMean: ½(21/40 + 23/42) = 901/1680."
+      ],
+      [
+       "Odds against an event are 5 : 3 and in favour of another independent event are 7 : 5. Find P(at least one).",
+       "1 − (5/8)(5/12) = 1 − 25/96 = 71/96."
+      ],
+      [
+       "Odds in favour of A winning a game are 3 : 2. Three games are played. Find the odds in favour of at least two wins.",
+       "p = 3/5. P = 3 × (9/25)(2/5) + 27/125 = 81/125.\nOdds 81 : 44."
+      ],
+      [
+       "P(A) = [P(B)]², and the odds against A are the cube of the odds against B. Find P(B).",
+       "Let p = P(B). (1 − p²)/p² = (1 − p)³/p³.\np(1 + p) = (1 − p)², so 3p = 1.\nP(B) = 1/3, P(A) = 1/9."
+      ],
+      [
+       "15 professors and the Vice Chancellor sit round a table. Find P(two particular professors sit on both sides of the Vice Chancellor).",
+       "2! × 13!/15! = 2/(15 × 14) = 1/105."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -231,7 +801,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -241,16 +811,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "P(at least one head in 2 tosses)? [¾]",
-      "P(A) = 0.3; P(A′)? [0.7]",
-      "Independent with P(A) = ½, P(B) = ⅓: P(A ∩ B)? [1/6]",
-      "Outcomes of two dice? [36]"
+      "P(at least one head in 3 tosses)? [7/8]",
+      "P(sum 9 with two dice)? [1/9]",
+      "P(red card or a king)? [28/52 = 7/13]",
+      "P(A) = 0.42, P(B) = 0.54, both 0.11; exactly one? [0.74]",
+      "P(both red) from 5 red, 4 black, without replacement? [5/18]",
+      "The same with replacement? [25/81]",
+      "P(6 on the first die and 2 on the second)? [1/36]",
+      "P(number less than 4 | odd) on a die? [2/3]",
+      "P(prime number) from 1 to 75? [21/75 = 7/25]",
+      "P(two diamonds) without replacement? [1/17]",
+      "P(A|B) when A and B are mutually exclusive? [0]",
+      "P(A) = ½, P(B) = ⅓, independent; P(neither)? [1/3]",
+      "Priors equal, P(A|E₁) = 0.2, P(A|E₂) = 0.3; P(E₁|A)? [2/5]",
+      "Odds against 3 or 4 on a die? [2 : 1]",
+      "P(event) if the odds in favour are 4 : 3? [4/7]",
+      "3 bags with 75, 60, 45 red of 100; P(red)? [3/5]",
+      "P(53 Sundays in a leap year)? [2/7]"
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -262,13 +845,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
+      "Together: combinations. In a row: permutations. With replacement: powers.",
+      "At least one = 1 − none.",
       "P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
-      "P(A|B) = P(A ∩ B)/P(B).",
-      "Independent: product."
+      "\"Given that\" means a smaller sample space.",
+      "Independent: multiply. Mutually exclusive: add.",
+      "Bayes: wanted path ÷ sum of all paths.",
+      "Odds in favour a : b gives a/(a + b).",
+      "Sums of two dice: ways = 6 − |7 − sum|."
      ]
     }
    ],
-   "n": 9
+   "n": 24
   },
   {
    "t": "step",
@@ -280,21 +868,42 @@
      "t": "trick",
      "items": [
       [
-       "At least one",
-       "1 − P(none)."
+       "Bayes in ratios",
+       "Write all paths as whole numbers in a ratio and divide. Priors that are equal can be dropped."
+      ],
+      [
+       "Same colour",
+       "Add the squares-like terms: all red + all black + …"
+      ],
+      [
+       "Problem solved",
+       "Always 1 − product of the failures."
+      ],
+      [
+       "Two draws together",
+       "Same as one by one without replacement."
+      ],
+      [
+       "Boys apart",
+       "For only two particular people, use 1 − P(together)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
     "Adding without subtracting P(A ∩ B).",
-    "Confusing independent with mutually exclusive."
+    "Mixing up independent and mutually exclusive.",
+    "Forgetting the second order: red then green, and green then red.",
+    "Reading \"odds against 5 : 3\" as P = 5/8. It is 3/8.",
+    "Dividing by P(A) in place of P(B) in P(A|B).",
+    "Counting an ace as a face card.",
+    "Forgetting that the number of balls changes when there is no replacement or when a ball is moved."
    ]
   }
  ]

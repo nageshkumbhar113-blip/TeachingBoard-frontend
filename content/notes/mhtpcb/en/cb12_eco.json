@@ -676,6 +676,94 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "What decides the pattern of succession in an area most of all?",
+       "o": [
+        "soil",
+        "water",
+        "light",
+        "minerals"
+       ],
+       "k": 1,
+       "steps": [
+        "Succession is named by water: hydrarch in wet and xerarch in dry places.",
+        "Both move towards a mesic climax."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which change does NOT take place during succession?",
+       "o": [
+        "the kinds of species change",
+        "the total biomass decreases",
+        "the total biomass increases",
+        "the number of species increases"
+       ],
+       "k": 1,
+       "steps": [
+        "From pioneers to the climax both biomass and variety increase."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Statement I: sediments and oceans are long-term stores (sinks) of carbon. Statement II: burning fuels and cutting forests have changed the carbon cycle.",
+       "o": [
+        "both are correct",
+        "both are incorrect",
+        "only I is correct",
+        "only II is correct"
+       ],
+       "k": 0,
+       "steps": [
+        "Oceans hold most of the active carbon.",
+        "Man adds CO₂ by fuel and lowers its use by cutting forests."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Statement I: a shorter food chain leaves more energy at each level. Statement II: a pyramid of energy can be inverted.",
+       "o": [
+        "both are correct",
+        "both are incorrect",
+        "only I is correct",
+        "only II is correct"
+       ],
+       "k": 2,
+       "steps": [
+        "Only about 10% passes to the next level. Fewer steps, less loss.",
+        "Energy is lost as heat at every step, so this pyramid is always upright."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Match stratification, zonation, productivity and decomposition with (a) horizontal distribution of species, (b) rate of making biomass, (c) breakdown of detritus, (d) vertical distribution of species.",
+       "o": [
+        "d, c, a, b",
+        "d, a, b, c",
+        "c, d, a, b",
+        "a, d, b, c"
+       ],
+       "k": 1,
+       "steps": [
+        "Strata are layers: vertical (d). Zones lie side by side: horizontal (a).",
+        "Productivity is a rate (b). Decomposition is breakdown (c)."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -699,7 +787,7 @@
      ]
     }
    ],
-   "n": 20
+   "n": 21
   },
   {
    "t": "step",
@@ -723,7 +811,7 @@
      ]
     }
    ],
-   "n": 21
+   "n": 22
   },
   {
    "t": "step",
@@ -754,7 +842,7 @@
     }
    ],
    "quick": 1,
-   "n": 22
+   "n": 23
   },
   {
    "t": "trap",

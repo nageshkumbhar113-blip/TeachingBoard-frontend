@@ -1,0 +1,86 @@
+{
+ "kind": "cb_evo_facts",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Origin and evolution: chemical evolution, Darwin, evidences, mechanisms, speciation, human evolution",
+   "goal": "Homologous = same origin (divergent); analogous = same function (convergent). Darwin → natural selection; Lamarck → acquired characters; de Vries → mutation.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The Miller-Urey experiment produced",
+    "opts": {
+     "A": "living cells from soup",
+     "B": "amino acids from CH₄, NH₃, H₂ and water vapour with electric sparks",
+     "C": "DNA from proteins",
+     "D": "ozone from oxygen"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Life began by chemical evolution; species change by variation and natural selection, drift and isolation."
+      ],
+      "again": "Homologous = same origin (divergent); analogous = same function (convergent). Darwin → natural selection; Lamarck → acquired characters; de Vries → mutation."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "It supported the Oparin-Haldane idea of chemical evolution."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, amino acids from CH₄, NH₃, H₂ and water vapour with electric sparks.",
+    "trap": "Calling bird and butterfly wings homologous.",
+    "tip": "Pair each scientist with his idea and example — that is half the chapter's questions."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Homologous = same origin (divergent); analogous = same function (convergent). Darwin → natural selection; Lamarck → acquired characters; de Vries → mutation.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "The mutation theory was proposed by",
+    "opts": {
+     "A": "Mendel, on pea",
+     "B": "Darwin, working on finches",
+     "C": "Lamarck, on giraffe",
+     "D": "Hugo de Vries, working on Oenothera"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "He saw sudden large changes (saltation)."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, Hugo de Vries, working on Oenothera.",
+    "trap": "Calling bird and butterfly wings homologous."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Homologous = same origin (divergent); analogous = same function (convergent). Darwin → natural selection; Lamarck → acquired characters; de Vries → mutation.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "A change in allele frequency by chance in a small population is called",
+    "opts": {
+     "A": "genetic drift",
+     "B": "natural selection",
+     "C": "mutation",
+     "D": "gene flow"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Founder effect and bottleneck effect are kinds of it."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, genetic drift.",
+    "trap": "Calling bird and butterfly wings homologous."
+   }
+  }
+ ]
+}

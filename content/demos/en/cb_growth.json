@@ -1,0 +1,86 @@
+{
+ "kind": "cb_growth",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Plant growth: phases, growth curve, hormones, photoperiodism, vernalization, minerals, nitrogen cycle",
+   "goal": "Auxin → elongation, apical dominance. GA → bolting. Cytokinin → division. Ethylene → ripening. ABA → stress, dormancy.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The stress hormone that closes stomata in drought is",
+    "opts": {
+     "A": "cytokinin",
+     "B": "IAA",
+     "C": "abscisic acid",
+     "D": "gibberellin"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Growth is a permanent increase; five hormones control it; light (photoperiod) and cold (vernalization) start flowering; nitrogen enters plants through fixation and nitrification."
+      ],
+      "again": "Auxin → elongation, apical dominance. GA → bolting. Cytokinin → division. Ethylene → ripening. ABA → stress, dormancy."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "ABA also keeps seeds and buds dormant."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, abscisic acid.",
+    "trap": "Thinking short-day plants need a short day — they need a long uninterrupted night.",
+    "tip": "Learn one job per hormone; the paper gives the job and asks the hormone."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Auxin → elongation, apical dominance. GA → bolting. Cytokinin → division. Ethylene → ripening. ABA → stress, dormancy.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "A short-day plant flowers when",
+    "opts": {
+     "A": "the dark period is longer than a critical length",
+     "B": "the day is longer than 14 hours always",
+     "C": "it gets no light at all",
+     "D": "it gets a cold treatment"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "It is really a long-night plant."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, the dark period is longer than a critical length.",
+    "trap": "Thinking short-day plants need a short day — they need a long uninterrupted night."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Auxin → elongation, apical dominance. GA → bolting. Cytokinin → division. Ethylene → ripening. ABA → stress, dormancy.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "The hormone that causes bolting in rosette plants and breaks seed dormancy is",
+    "opts": {
+     "A": "gibberellin",
+     "B": "ethylene",
+     "C": "abscisic acid",
+     "D": "auxin"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "GA also makes grapes larger."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, gibberellin.",
+    "trap": "Thinking short-day plants need a short day — they need a long uninterrupted night."
+   }
+  }
+ ]
+}

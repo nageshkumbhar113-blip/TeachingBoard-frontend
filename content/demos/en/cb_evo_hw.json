@@ -1,0 +1,104 @@
+{
+ "kind": "cb_evo_hw",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Hardy-Weinberg: allele and genotype frequencies",
+   "goal": "Start from the recessive: q² → q = √q² → p = 1 − q → 2pq carriers.",
+   "demo": {
+    "title": "Solved example",
+    "q": "In a population in Hardy-Weinberg equilibrium, 9% of people show a recessive trait. The frequency of heterozygotes (carriers) is",
+    "opts": {
+     "A": "0.49",
+     "B": "0.42",
+     "C": "0.21",
+     "D": "0.3"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "In a large random-mating population with no evolution, p + q = 1 and p² + 2pq + q² = 1."
+      ],
+      "again": "Start from the recessive: q² → q = √q² → p = 1 − q → 2pq carriers."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "q² = 0.09 ⇒ q = 0.3, p = 1 − q = 0.7."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "2pq = 2 × 0.7 × 0.3 = 0.42."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 0.42.",
+    "trap": "Using q² as q, i.e. forgetting the square root.",
+    "tip": "The % with the recessive trait is always q² — take its square root first."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Start from the recessive: q² → q = √q² → p = 1 − q → 2pq carriers.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "If the frequency of the recessive allele is 0.3, the frequency of homozygous dominant individuals (Hardy-Weinberg) is",
+    "opts": {
+     "A": "0.09",
+     "B": "0.7",
+     "C": "0.42",
+     "D": "0.49"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "p = 1 − 0.3 = 0.7."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "p² = 0.49."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 0.49.",
+    "trap": "Using q² as q, i.e. forgetting the square root."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Start from the recessive: q² → q = √q² → p = 1 − q → 2pq carriers.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "In a population, the frequency of homozygous recessive individuals is 0.01. The frequency of the dominant allele p is",
+    "opts": {
+     "A": "0.81",
+     "B": "0.9",
+     "C": "0.99",
+     "D": "0.1"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "q = √0.01 = 0.1."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "p = 1 − q = 0.9."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 0.9.",
+    "trap": "Using q² as q, i.e. forgetting the square root."
+   }
+  }
+ ]
+}

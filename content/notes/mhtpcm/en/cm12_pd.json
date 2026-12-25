@@ -2,9 +2,9 @@
  "id": "cm12_pd",
  "lesson": "Probability Distributions",
  "title": "Probability Distributions",
- "sub": "random variables, probability mass function, expectation, variance, distribution function",
- "read_min": 20,
- "paper_q": "",
+ "sub": "random variables, discrete and continuous, probability mass function, cumulative distribution function, expected value, variance, standard deviation, probability density function",
+ "read_min": 55,
+ "paper_q": "about 1 to 2 questions in the paper; value of k, mean and variance from a table, c.d.f., and probability from a density function are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -33,22 +33,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Random variable: discrete and continuous"
+       "h": "7.1 Random variables"
       },
       {
-       "h": "Probability mass function; ΣP = 1"
+       "h": "7.2 Types of random variables"
+      },
+      {
+       "h": "7.3 Probability mass function"
       },
       {
        "h": "Cumulative distribution function"
       },
       {
-       "h": "Expected value E(X)"
+       "h": "Expected value and variance"
       },
       {
-       "h": "Variance and standard deviation"
+       "h": "Standard deviation"
       },
       {
-       "h": "Probability density function (continuous)"
+       "h": "7.4 Probability density function"
+      },
+      {
+       "h": "c.d.f. of a continuous variable"
+      },
+      {
+       "h": "Mean and variance by integration"
       }
      ]
     }
@@ -65,12 +74,16 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**p.m.f.**: P(X = xᵢ) = pᵢ with every pᵢ ≥ 0 and Σpᵢ = 1.",
-      "**Mean** E(X) = Σ xᵢ pᵢ.",
-      "**Variance** Var(X) = Σ xᵢ² pᵢ − [E(X)]².",
-      "**c.d.f.** F(x) = P(X ≤ x).",
-      "Continuous: ∫ f(x) dx over the range = 1.",
-      "Standard deviation = √Var(X)."
+      "**Random variable X**: a rule that gives a number to every outcome of a random experiment.",
+      "**Discrete random variable**: its values can be counted, such as the number of heads.",
+      "**Continuous random variable**: it takes every value of an interval, such as a waiting time.",
+      "**Probability distribution**: the list of values with their probabilities.",
+      "**p.m.f.** (probability mass function): p(x) = P(X = x) for a discrete variable.",
+      "**p.d.f.** (probability density function): f(x) for a continuous variable. Area under it gives probability.",
+      "**c.d.f.**: F(x) = P(X ≤ x).",
+      "**Expected value** (mean) E(X) or μ: the long-run average.",
+      "**Variance** Var(X) or σ²: the mean of the squared distance from the mean.",
+      "**Standard deviation** σ: the square root of the variance."
      ]
     }
    ],
@@ -78,55 +91,340 @@
   },
   {
    "t": "step",
-   "title": "A table method",
-   "goal": "understand, then use",
+   "title": "Random variable",
+   "goal": "A number for each outcome",
    "min": 3,
    "blocks": [
     {
-     "t": "points",
-     "title": "A table method",
-     "items": [
-      "Var = 1.5 − 1² = 0.5."
+     "t": "show",
+     "title": "Two tosses of a coin",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"10\" y=\"20\" width=\"150\" height=\"145\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"85\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">outcomes of 2 tosses</text><rect x=\"270\" y=\"20\" width=\"70\" height=\"145\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"305\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">value X</text><text x=\"60\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">HH</text><line x1=\"80\" y1=\"45\" x2=\"288\" y2=\"45\" stroke=\"#1e6bd6\" stroke-width=\"1.8\" marker-end=\"url(#ar)\"/><text x=\"60\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">HT</text><line x1=\"80\" y1=\"75\" x2=\"288\" y2=\"92\" stroke=\"#1e6bd6\" stroke-width=\"1.8\" marker-end=\"url(#ar)\"/><text x=\"60\" y=\"110\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">TH</text><line x1=\"80\" y1=\"105\" x2=\"288\" y2=\"92\" stroke=\"#1e6bd6\" stroke-width=\"1.8\" marker-end=\"url(#ar)\"/><text x=\"60\" y=\"145\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">TT</text><line x1=\"80\" y1=\"140\" x2=\"288\" y2=\"142\" stroke=\"#1e6bd6\" stroke-width=\"1.8\" marker-end=\"url(#ar)\"/><text x=\"305\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">2</text><text x=\"305\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">1</text><text x=\"305\" y=\"147\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">0</text><text x=\"352\" y=\"50\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">P = 1/4</text><text x=\"352\" y=\"97\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">P = 1/2</text><text x=\"352\" y=\"147\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">P = 1/4</text><text x=\"215\" y=\"181\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">X = number of heads</text></svg>",
+       "say": "Each outcome is sent to a number. Two outcomes give the number one, so its probability is double."
+      }
      ]
     },
     {
-     "t": "table",
-     "title": "Example: X = number of heads in 2 tosses",
-     "head": [
-      "x",
-      "P(x)",
-      "x P(x)",
-      "x² P(x)"
-     ],
-     "rows": [
-      [
-       "0",
-       "¼",
-       "0",
-       "0"
-      ],
-      [
-       "1",
-       "½",
-       "½",
-       "½"
-      ],
-      [
-       "2",
-       "¼",
-       "½",
-       "1"
-      ],
-      [
-       "Total",
-       "1",
-       "E = 1",
-       "1.5"
-      ]
+     "t": "points",
+     "title": "Random variable",
+     "items": [
+      "X is written with a capital letter. Its value is a small x.",
+      "6 tosses, X = heads − tails (size of the difference): values 0, 2, 4, 6.",
+      "2 balls from 5 red and 2 black, X = number of black balls: 0, 1, 2.",
+      "Discrete: counted values. Continuous: measured values such as height, weight and time."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Probability mass function",
+   "goal": "Two conditions",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Probability mass function",
+     "items": [
+      "**Every p(x) ≥ 0, and Σ p(x) = 1**.",
+      "0.1, 0.5, 0.2, −0.1, 0.3: not a p.m.f., one value is negative.",
+      "0.6, 0.1, 0.2: not a p.m.f., the sum is 0.9.",
+      "0.3, 0.4, 0.3 is a p.m.f. The values of X may be negative; the probabilities may not.",
+      "p(x) = k × ⁴Cₓ for x = 0 to 4: 16k = 1, so k = 1/16."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Find k in a table",
+   "goal": "Sum = 1, reject the negative root",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Find k in a table",
+     "items": [
+      "Sum: 10k² + 9k = 1. So (10k − 1)(k + 1) = 0 and k = 1/10.",
+      "P(X < 3) = 0 + 0.1 + 0.2 = 0.3.",
+      "P(X > 4) = 10k² + k = 0.2.",
+      "P(0 < X < 5) = 8k = 0.8."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Given distribution",
+     "head": [
+      "x",
+      "P(X = x)",
+      "x",
+      "P(X = x)"
+     ],
+     "rows": [
+      [
+       "0",
+       "0",
+       "4",
+       "3k"
+      ],
+      [
+       "1",
+       "k",
+       "5",
+       "k²"
+      ],
+      [
+       "2",
+       "2k",
+       "6",
+       "2k²"
+      ],
+      [
+       "3",
+       "2k",
+       "7",
+       "7k² + k"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Write a distribution yourself",
+   "goal": "Count carefully",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Write a distribution yourself",
+     "items": [
+      "Heads in 3 tosses: 1/8, 3/8, 3/8, 1/8.",
+      "Biased coin, head 3 times as likely as tail, two tosses. Tails 0, 1, 2: 9/16, 6/16, 1/16.",
+      "4 bulbs drawn with replacement, 6 of 30 defective: p = 1/5. P(X = x) = ⁴Cₓ (1/5)ˣ (4/5)⁴⁻ˣ.",
+      "Without replacement use combinations. 2 cards, X = aces: ⁴Cₓ × ⁴⁸C₂₋ₓ/⁵²C₂.",
+      "Always check that the sum is 1."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Cumulative distribution function",
+   "goal": "Add as you go",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Three tosses: p.m.f. and c.d.f.",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"25\" y1=\"150\" x2=\"213\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"45\" y1=\"155.2\" x2=\"45\" y2=\"25.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"209\" y=\"165\" fill=\"#222\" font-size=\"12\">x</text><text x=\"52\" y=\"35.2\" fill=\"#222\" font-size=\"12\">P</text><rect x=\"34\" y=\"117.5\" width=\"22\" height=\"32.5\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"45\" y=\"112.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">1/8</text><text x=\"45\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0</text><rect x=\"74\" y=\"52.5\" width=\"22\" height=\"97.5\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"85\" y=\"47.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">3/8</text><text x=\"85\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1</text><rect x=\"114\" y=\"52.5\" width=\"22\" height=\"97.5\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"125\" y=\"47.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">3/8</text><text x=\"125\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2</text><rect x=\"154\" y=\"117.5\" width=\"22\" height=\"32.5\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"165\" y=\"112.5\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">1/8</text><text x=\"165\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">3</text><text x=\"115\" y=\"184\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">p.m.f.: heights add to 1</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"239.8\" y1=\"150\" x2=\"418.4\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"255\" y1=\"155.3\" x2=\"255\" y2=\"18.8\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"414.4\" y=\"165\" fill=\"#222\" font-size=\"12\">x</text><text x=\"262\" y=\"28.8\" fill=\"#222\" font-size=\"12\">F</text><line x1=\"255\" y1=\"136.9\" x2=\"293\" y2=\"136.9\" stroke=\"#c0392b\" stroke-width=\"3\"/><circle cx=\"255\" cy=\"136.9\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"255\" y1=\"150\" x2=\"255\" y2=\"136.9\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"255\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0</text><text x=\"264.5\" y=\"131.9\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">1/8</text><line x1=\"293\" y1=\"97.5\" x2=\"331\" y2=\"97.5\" stroke=\"#c0392b\" stroke-width=\"3\"/><circle cx=\"293\" cy=\"97.5\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"293\" y1=\"136.9\" x2=\"293\" y2=\"97.5\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"293\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1</text><text x=\"302.5\" y=\"92.5\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">4/8</text><line x1=\"331\" y1=\"58.1\" x2=\"369\" y2=\"58.1\" stroke=\"#c0392b\" stroke-width=\"3\"/><circle cx=\"331\" cy=\"58.1\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"331\" y1=\"97.5\" x2=\"331\" y2=\"58.1\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"331\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2</text><text x=\"340.5\" y=\"53.1\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">7/8</text><line x1=\"369\" y1=\"45\" x2=\"407\" y2=\"45\" stroke=\"#c0392b\" stroke-width=\"3\"/><circle cx=\"369\" cy=\"45\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"369\" y1=\"58.1\" x2=\"369\" y2=\"45\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"369\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">3</text><text x=\"378.5\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">1</text><text x=\"330\" y=\"184\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">c.d.f.: climbs to 1</text></svg>",
+       "say": "Each bar of the left picture becomes a step of the right picture."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Cumulative distribution function",
+     "items": [
+      "**F(x) = P(X ≤ x)**. It never decreases. It ends at 1.",
+      "Going back: **P(X = b) = F(b) − F(a)**, where a is the value just before b.",
+      "P(X > a) = 1 − F(a). P(a < X ≤ b) = F(b) − F(a).",
+      "F = 0.1, 0.3, 0.5, 0.65, 0.75, 1 at x = 1 to 6. Then P(X = 4) = 0.15 and P(X > 3) = 0.5.",
+      "Watch the difference between P(X < 3) and P(X ≤ 3)."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Expected value",
+   "goal": "Multiply and add",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "The mean as a balance point",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"110\" x2=\"240\" y2=\"110\" stroke=\"#333\" stroke-width=\"3\"/><rect x=\"28\" y=\"66\" width=\"24\" height=\"44\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"40\" y=\"61\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">0.2</text><text x=\"40\" y=\"126\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">-2</text><rect x=\"73\" y=\"44\" width=\"24\" height=\"66\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"85\" y=\"39\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">0.3</text><text x=\"85\" y=\"126\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">-1</text><rect x=\"118\" y=\"88\" width=\"24\" height=\"22\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"130\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">0.1</text><text x=\"146\" y=\"126\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0</text><rect x=\"163\" y=\"77\" width=\"24\" height=\"33\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"175\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">0.15</text><text x=\"175\" y=\"126\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1</text><rect x=\"208\" y=\"55\" width=\"24\" height=\"55\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"220\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">0.25</text><text x=\"220\" y=\"126\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2</text><path d=\"M127.8 112 L118.8 145 L136.8 145 Z\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"127.8\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">mean −0.05</text><text x=\"265\" y=\"45\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">mean = balance point</text><text x=\"265\" y=\"72\" fill=\"#222\" font-size=\"13\">E(X) = Σ x p</text><text x=\"265\" y=\"94\" fill=\"#222\" font-size=\"12\">E(X²) = 2.25</text><text x=\"265\" y=\"116\" fill=\"#222\" font-size=\"12\">Var = 2.25 − 0.0025</text><text x=\"265\" y=\"134\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">= 2.2475</text></svg>",
+       "say": "Think of the probabilities as weights on a rod. The mean is the point where the rod balances."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Expected value",
+     "items": [
+      "**E(X) = Σ x p(x)**.",
+      "One die: 3.5. Heads in 3 tosses: 1.5.",
+      "Sixes on two dice: 0 × 25/36 + 1 × 10/36 + 2 × 1/36 = 1/3.",
+      "Sum of two dice: 7.",
+      "**E(aX + b) = a E(X) + b**.",
+      "The mean need not be a possible value of X."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Variance",
+   "goal": "Mean of squares − square of mean",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Variance",
+     "items": [
+      "**Var(X) = E(X²) − [E(X)]²**, with E(X²) = Σ x² p(x).",
+      "One die: E(X²) = 91/6. Var = 91/6 − 49/4 = 35/12.",
+      "Sum of two dice: 35/6. Standard deviation ≈ 2.415.",
+      "**Var(aX + b) = a² Var(X)**. Adding a number does not change the spread.",
+      "Var(X) is never negative. Use this as a check.",
+      "Values 1 to n equally likely: mean (n + 1)/2, variance (n² − 1)/12."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Yes or no variable",
+   "goal": "The simplest case",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Yes or no variable",
+     "items": [
+      "X = 1 with probability p, X = 0 with probability q = 1 − p.",
+      "E(X) = p, Var(X) = pq.",
+      "70% favour a plan: E(X) = 0.7, Var(X) = 0.21.",
+      "The variance is largest when p = ½."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Games and money",
+   "goal": "Expected gain",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Games and money",
+     "items": [
+      "Write gains as positive and losses as negative.",
+      "A die: win ₹20 on a six, lose ₹3 otherwise. E = 20/6 − 15/6 = 5/6 of a rupee.",
+      "A game is fair if the expected gain is 0.",
+      "Win ₹x on a head, lose ₹5 on a tail with a coin of P(head) = 1/3: x/3 − 10/3 = 0, so x = 10."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Probability density function",
+   "goal": "Area is probability",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Probability as an area",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M45 150 L213 150 L213 45 Z\" fill=\"#eaf4fb\" stroke=\"#eaf4fb\" stroke-width=\"2\"/><path d=\"M87 150 L87 123.8 L129 97.5 L129 150 Z\" fill=\"#f5b041\" stroke=\"#d68910\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"32.4\" y1=\"150\" x2=\"250.8\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"45\" y1=\"156.3\" x2=\"45\" y2=\"19.8\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"246.8\" y=\"165\" fill=\"#222\" font-size=\"12\">x</text><text x=\"52\" y=\"29.8\" fill=\"#222\" font-size=\"12\">f(x)</text><line x1=\"45\" y1=\"150\" x2=\"213\" y2=\"45\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"213\" y1=\"150\" x2=\"213\" y2=\"45\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"87\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1</text><text x=\"129\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2</text><text x=\"171\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">3</text><text x=\"213\" y=\"165\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">4</text><text x=\"275\" y=\"40\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">f(x) = x/8, 0 < x < 4</text><text x=\"275\" y=\"68\" fill=\"#222\" font-size=\"12\">whole area = 1</text><text x=\"275\" y=\"95\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"12\">orange area</text><text x=\"275\" y=\"113\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"12\">= P(1 < X < 2) = 3/16</text><text x=\"275\" y=\"142\" fill=\"#555\" font-size=\"12\">one single point:</text><text x=\"275\" y=\"159\" fill=\"#555\" font-size=\"12\">probability 0</text></svg>",
+       "say": "For a continuous variable the area under the curve is the probability."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Probability density function",
+     "items": [
+      "**f(x) ≥ 0 and the whole area ∫ f(x) dx = 1**.",
+      "**P(a < X < b) = ∫[a, b] f(x) dx**.",
+      "P(X = a) = 0. So < and ≤ make no difference here.",
+      "f(x) itself may be more than 1. It is not a probability.",
+      "sin x on [0, π/2] is a p.d.f. The constant 2 on [0, 1] is not, its area is 2.",
+      "f(x) = x/8 on (0, 4): P(X < 1.5) = 9/64, P(X > 2) = 3/4."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Find k in a density",
+   "goal": "Area = 1",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Find k in a density",
+     "items": [
+      "kx on (0, 2): 2k = 1, k = ½. P(¼ < X < 3/2) = 35/64.",
+      "kx(1 − x) on (0, 1): k/6 = 1, k = 6. P(X < ½) = ½, P(¼ < X < ½) = 11/32.",
+      "k(4 − x²) on [−2, 2]: 32k/3 = 1, k = 3/32. P(−1 < X < 1) = 11/16.",
+      "c/x on (1, 3): c log 3 = 1, c = 1/log 3.",
+      "k e⁻ᵃˣ for x > 0: k = a."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "c.d.f. of a continuous variable",
+   "goal": "Integrate, or differentiate back",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "c.d.f. of a continuous variable",
+     "items": [
+      "**F(x) = ∫ f(t) dt from the lower end to x**, and **f(x) = F′(x)**.",
+      "f(x) = x²/3 on (−1, 2): F(x) = (x³ + 1)/9.",
+      "P(X < 1) = 2/9. P(X > 0) = 8/9. P(1 < X < 2) = 7/9.",
+      "Left of the interval F = 0. Right of it F = 1.",
+      "f(x) = x/8: F(x) = x²/16. F(0.5) = 1/64, F(5) = 1.",
+      "Median m: F(m) = ½. For x/8 it is 2√2."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Mean and variance by integration",
+   "goal": "Σ becomes ∫",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Mean and variance by integration",
+     "items": [
+      "**E(X) = ∫ x f(x) dx**, **Var(X) = ∫ x² f(x) dx − [E(X)]²**.",
+      "x/8 on (0, 4): E = 8/3, E(X²) = 8, Var = 8/9.",
+      "x²/3 on (−1, 2): E = 5/4, E(X²) = 11/5, Var = 51/80.",
+      "1/(x log 3) on (1, 3): E = 2/log 3, E(X²) = 4/log 3.",
+      "Equal density on (a, b): f = 1/(b − a), mean (a + b)/2, variance (b − a)²/12.",
+      "Bus waiting time equal on 0 to 5 minutes: P(1 to 3) = 2/5, mean 2.5, variance 25/12."
+     ]
+    }
+   ],
+   "n": 15
   },
   {
    "t": "step",
@@ -144,29 +442,64 @@
      ],
      "rows": [
       [
-       "Total probability",
-       "Σpᵢ = 1",
+       "p.m.f.",
+       "p(x) ≥ 0, Σ p(x) = 1",
        ""
       ],
       [
-       "Mean",
-       "E(X) = Σxp",
+       "Mean, discrete",
+       "E(X) = Σ x p(x)",
        ""
       ],
       [
        "Variance",
-       "Σx²p − (Σxp)²",
+       "Var(X) = E(X²) − [E(X)]²",
        ""
       ],
       [
-       "Continuous",
-       "∫f(x)dx = 1",
+       "Standard deviation",
+       "σ = √Var(X)",
+       ""
+      ],
+      [
+       "Change of scale",
+       "Var(aX + b) = a² Var(X)",
+       ""
+      ],
+      [
+       "c.d.f.",
+       "F(x) = P(X ≤ x)",
+       ""
+      ],
+      [
+       "p.d.f.",
+       "f(x) ≥ 0, ∫ f(x) dx = 1",
+       ""
+      ],
+      [
+       "Interval",
+       "P(a < X < b) = F(b) − F(a)",
+       "continuous"
+      ],
+      [
+       "Mean, continuous",
+       "E(X) = ∫ x f(x) dx",
+       ""
+      ],
+      [
+       "Values 1 to n",
+       "mean (n + 1)/2, variance (n² − 1)/12",
+       ""
+      ],
+      [
+       "Equal density on (a, b)",
+       "mean (a + b)/2, variance (b − a)²/12",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 16
   },
   {
    "t": "step",
@@ -184,24 +517,54 @@
      ],
      "rows": [
       [
-       "Unknown k in a p.m.f.",
-       "probabilities with k",
+       "Valid or not",
+       "four tables",
+       "no negative, sum 1"
+      ],
+      [
+       "Find k",
+       "table with k",
        "sum = 1"
       ],
       [
-       "Mean / variance",
-       "table given",
-       "table method"
+       "Probability from the table",
+       "P(X < 3), P(X ≥ 2)",
+       "add, or 1 − rest"
       ],
       [
-       "c.d.f. value",
-       "P(X ≤ a)",
-       "add up to a"
+       "c.d.f.",
+       "F given or asked",
+       "add or subtract"
+      ],
+      [
+       "Mean and variance",
+       "table or experiment",
+       "Σ xp, Σ x²p"
+      ],
+      [
+       "Scale",
+       "E(3X + 2), Var(3X + 2)",
+       "a, a² rules"
+      ],
+      [
+       "Density with k",
+       "interval given",
+       "area = 1"
+      ],
+      [
+       "Continuous probability",
+       "two limits",
+       "integrate"
+      ],
+      [
+       "Mean of a density",
+       "f(x) given",
+       "∫ x f(x) dx"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 17
   },
   {
    "t": "step",
@@ -218,21 +581,89 @@
      ],
      "rows": [
       [
-       "P(X) = k, 2k, 3k, 4k. k?",
-       "10k = 1 → k = 0.1."
+       "X takes −2, −1, 0, 1, 2 with 0.2, 0.3, 0.1, 0.15, 0.25. Find the mean and variance.",
+       "E(X) = −0.4 − 0.3 + 0.15 + 0.5 = −0.05.\nE(X²) = 0.8 + 0.3 + 0.15 + 1 = 2.25.\nVar = 2.2475."
       ],
       [
-       "Mean of the table above?",
-       "1."
+       "Two numbers are chosen without replacement from 1 to 6. X is the larger. Find E(X).",
+       "P(X = x) = (x − 1)/15 for x = 2 to 6.\nE = (2 + 6 + 12 + 20 + 30)/15 = 14/3."
       ],
       [
-       "Variance of the table above?",
-       "0.5."
+       "P(X = x) = kx for x = 1, 2, 3, 4. Find k and E(X).",
+       "10k = 1, k = 1/10.\nE = (1 + 4 + 9 + 16)/10 = 3."
+      ],
+      [
+       "P(X = x) = k/2ˣ for x = 0, 1, 2, 3. Find k.",
+       "k(1 + ½ + ¼ + ⅛) = 15k/8 = 1.\nk = 8/15."
+      ],
+      [
+       "F(x) is 0.1, 0.4, 0.8, 1 at x = 0, 1, 2, 3. Find the mean.",
+       "p: 0.1, 0.3, 0.4, 0.2.\nE = 0.3 + 0.8 + 0.6 = 1.7."
+      ],
+      [
+       "E(X) = 3 and E(X²) = 13. Find the variance and standard deviation of 2X − 5.",
+       "Var(X) = 4. Var(2X − 5) = 16.\nSD 4."
+      ],
+      [
+       "Two cards are drawn with replacement. X is the number of kings. Find E(X) and Var(X).",
+       "p = 1/13. P: 144/169, 24/169, 1/169.\nE = 26/169 = 2/13. E(X²) = 28/169.\nVar = 28/169 − 4/169 = 24/169."
+      ],
+      [
+       "Three balls are drawn at random from 4 white and 3 red. X is the number of red. Find E(X).",
+       "P(0, 1, 2, 3) = 4, 18, 12, 1 out of 35.\nE = (18 + 24 + 3)/35 = 9/7."
+      ],
+      [
+       "A coin is tossed until a head comes or 3 tosses are made. X is the number of tosses. Find E(X).",
+       "P(1) = ½, P(2) = ¼, P(3) = ¼.\nE = ½ + ½ + ¾ = 7/4."
+      ],
+      [
+       "X has 0, 1, 2 with P(0) = 3c³, P(1) = 4c − 10c², P(2) = 5c − 1. Find c.",
+       "3c³ − 10c² + 9c − 2 = 0: (c − 1)(c − 2)(3c − 1) = 0.\nOnly c = ⅓ keeps all probabilities between 0 and 1."
+      ],
+      [
+       "f(x) = 0.5x on [0, 2]. Find P(X ≤ 1), P(0.5 ≤ X ≤ 1.5) and P(X ≥ 1.5).",
+       "F(x) = x²/4.\n1/4, 1/2, 7/16."
+      ],
+      [
+       "f(x) = k(4 − x²) on [−2, 2]. Find P(X < −0.5 or X > 0.5).",
+       "k = 3/32. P(−½ < X < ½) = (3/32)(4 − 1/12) = 47/128.\n1 − 47/128 = 81/128."
+      ],
+      [
+       "f(x) = 3x² on (0, 1). Find a if P(X ≤ a) = P(X > a).",
+       "a³ = ½.\na = (½)^(1/3)."
+      ],
+      [
+       "f(x) = 1/(x log 3) on (1, 3). Find Var(X).",
+       "E(X) = 2/log 3, E(X²) = 4/log 3.\nVar = 4(log 3 − 1)/(log 3)²."
+      ],
+      [
+       "F(x) = x²/9 for 0 < x < 3. Find f(x) and E(X).",
+       "f(x) = 2x/9.\nE = (2/9)(27/3) = 2."
+      ],
+      [
+       "f(x) = 6x(1 − x) on (0, 1). Find the mean and variance.",
+       "E = 6(1/3 − 1/4) = ½.\nE(X²) = 6(1/4 − 1/5) = 3/10.\nVar = 1/20."
+      ],
+      [
+       "f(x) = x on [0, 1] and 2 − x on (1, 2]. Find P(0.5 < X < 1.5).",
+       "1 − 2 × ⅛ = ¾."
+      ],
+      [
+       "The life of a bulb has f(x) = (1/1000)e^(−x/1000), x > 0 hours. Find P(X > 1000).",
+       "e⁻¹ ≈ 0.368."
+      ],
+      [
+       "X is 1 to n, all equally likely, and Var(X) = E(X). Find n.",
+       "(n² − 1)/12 = (n + 1)/2, so n − 1 = 6.\nn = 7."
+      ],
+      [
+       "A box has 10 tickets, 2 worth ₹8 and the rest ₹3. One ticket is drawn. Find the expected value.",
+       "8 × 0.2 + 3 × 0.8 = ₹4."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 18
   },
   {
    "t": "step",
@@ -276,7 +707,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 19
   },
   {
    "t": "step",
@@ -286,16 +717,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Σ pᵢ equals? [1]",
-      "Mean of a fair die? [3.5]",
-      "f(x) = kx on [0, 2]: k? [½]",
-      "SD when Var = 4? [2]"
+      "Sum of all probabilities? [1]",
+      "k if p(x) = k for x = 1 to 5? [1/5]",
+      "E(X) for 0, 1, 2 with ¼, ½, ¼? [1]",
+      "Var(X) for the same? [½]",
+      "E(2X + 3) if E(X) = 4? [11]",
+      "Var(3X) if Var(X) = 2? [18]",
+      "Var(X + 7) if Var(X) = 5? [5]",
+      "E(X²) if mean 2, variance 5? [9]",
+      "P(X > 2) if F(2) = 0.7? [0.3]",
+      "P(X = 3) if F(2) = 0.4, F(3) = 0.65? [0.25]",
+      "k for kx on (0, 4)? [⅛]",
+      "k for kx² on (0, 3)? [1/9]",
+      "P(X = 1) for a continuous variable? [0]",
+      "f(x) if F(x) = x³ on (0, 1)? [3x²]",
+      "Mean for equal density on (2, 8)? [5]",
+      "Variance for equal density on (0, 6)? [3]",
+      "Is the number of calls in an hour discrete? [yes]"
      ]
     }
    ],
-   "n": 8
+   "n": 20
   },
   {
    "t": "step",
@@ -307,13 +751,17 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Σp = 1; E = Σxp.",
-      "Var = Σx²p − E².",
-      "Continuous: area = 1."
+      "Discrete: Σ. Continuous: ∫.",
+      "No negative probability, total 1.",
+      "F(x) = P(X ≤ x), it climbs from 0 to 1.",
+      "E(X) = Σ xp. Var = E(X²) − [E(X)]².",
+      "E(aX + b) = aE(X) + b. Var(aX + b) = a² Var(X).",
+      "f = F′.",
+      "A single point has probability 0 in the continuous case."
      ]
     }
    ],
-   "n": 9
+   "n": 21
   },
   {
    "t": "step",
@@ -325,21 +773,42 @@
      "t": "trick",
      "items": [
       [
-       "Variance",
-       "mean of squares minus square of the mean."
+       "Symmetric table",
+       "The mean is the middle value."
+      ],
+      [
+       "Two roots for k",
+       "Take the one that keeps every probability between 0 and 1."
+      ],
+      [
+       "1 − rest",
+       "For P(X ≥ 1) find P(X = 0) only."
+      ],
+      [
+       "Straight-line density",
+       "Use areas of triangles, no integration."
+      ],
+      [
+       "Draws of r from a mixed box",
+       "Mean = r × (share of that kind), with or without replacement."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 22
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Forgetting to subtract E² in the variance.",
-    "Probabilities that add to more than 1."
+    "Forgetting to subtract the square of the mean.",
+    "Taking Var(2X) = 2 Var(X). It is 4 Var(X).",
+    "Mixing P(X < 3) and P(X ≤ 3) in the discrete case.",
+    "Keeping a negative k.",
+    "Taking f(x) as a probability.",
+    "Integrating outside the given interval.",
+    "Giving the variance when the standard deviation is asked."
    ]
   }
  ]

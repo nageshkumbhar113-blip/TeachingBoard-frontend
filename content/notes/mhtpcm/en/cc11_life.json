@@ -2,9 +2,9 @@
  "id": "cc11_life",
  "lesson": "Chemistry in Everyday Life (Std XI)",
  "title": "Chemistry in Everyday Life (Std XI)",
- "sub": "food chemistry, antioxidants, drugs: analgesics, antipyretics, antiseptics, antibiotics",
- "read_min": 20,
- "paper_q": "",
+ "sub": "nutrients and cooking, food quality, browning of cut fruit, rancidity of fats, saturated, unsaturated and trans fats, omega-3 fatty acids, antioxidants, drugs and medicines, analgesics and antipyretics, antiseptics and disinfectants, antibiotics, active ingredients of medicinal plants, soaps, hard water, anionic, cationic and non-ionic detergents, cleansing action",
+ "read_min": 35,
+ "paper_q": "about 1 question in the paper; class of a drug, active ingredient, antioxidant and type of detergent are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,25 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Basic food components"
+       "h": "16.1 Food and cooking"
       },
       {
-       "h": "Food spoilage and antioxidants"
+       "h": "16.1.2 Browning, rancidity, types of fats"
       },
       {
-       "h": "Drugs and medicines"
+       "h": "16.1.2 Omega-3 fatty acids and antioxidants"
       },
       {
-       "h": "Analgesics and antipyretics"
+       "h": "16.2.1 Analgesics and antipyretics"
       },
       {
-       "h": "Antiseptics and disinfectants"
+       "h": "16.2.2 Antiseptics, disinfectants, antibiotics"
       },
       {
-       "h": "Antibiotics"
+       "h": "16.2.3 Medicinal plants"
+      },
+      {
+       "h": "16.3 Soaps and detergents; cleansing action"
       }
      ]
     }
@@ -64,12 +67,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Analgesic**: relieves pain (aspirin = acetylsalicylic acid).",
-      "**Antipyretic**: lowers fever (paracetamol).",
-      "**Antiseptic**: kills or stops microbes on living tissue (Dettol — chloroxylenol; boric acid for eyes; iodoform).",
-      "**Antibiotic**: substance of microbial origin acting on microbes (penicillin — Alexander Fleming).",
-      "**Antioxidant**: delays oxidation of food (BHT, vitamin E).",
-      "Generic medicines carry the active ingredient without the brand name."
+      "**Drug**: a chemical that acts on biomolecules and produces a biological response.",
+      "**Medicine**: a drug with a useful effect, mixed with other substances that make it fit for use.",
+      "**Analgesic**: relieves pain. **Antipyretic**: lowers fever.",
+      "**Antiseptic**: used on living tissue. **Disinfectant**: used on non-living surfaces.",
+      "**Antibiotic**: a drug against bacterial infection, from microbes or synthetic.",
+      "**Antioxidant**: slows down the oxidation of food.",
+      "**Rancidity**: bad smell and taste of old oils and fats.",
+      "**Saponification**: alkaline hydrolysis of a fat to soap and glycerol."
      ]
     }
    ],
@@ -77,48 +82,512 @@
   },
   {
    "t": "step",
-   "title": "Classes in one table",
-   "goal": "understand, then use",
+   "title": "16.1 Food and cooking",
+   "goal": "big molecules to small",
    "min": 3,
    "blocks": [
     {
-     "t": "table",
-     "title": "Medicines and additives",
-     "head": [
-      "Class",
-      "Use",
-      "Example"
-     ],
-     "rows": [
-      [
-       "Analgesic",
-       "pain",
-       "aspirin"
-      ],
-      [
-       "Antipyretic",
-       "fever",
-       "paracetamol"
-      ],
-      [
-       "Antiseptic",
-       "wounds, skin",
-       "Dettol, iodoform"
-      ],
-      [
-       "Antibiotic",
-       "infections",
-       "penicillin, chloramphenicol"
-      ],
-      [
-       "Antioxidant",
-       "food shelf life",
-       "BHT, vitamin E"
-      ]
+     "t": "points",
+     "title": "16.1 Food and cooking",
+     "items": [
+      "Nutrients: carbohydrates, lipids, proteins, vitamins, minerals and water.",
+      "Digestion: proteins → **α-amino acids**; carbohydrates → **glucose**, with enzymes.",
+      "**Cooking** partly hydrolyses the large polymers into smaller ones, so food is easier to digest.",
+      "Raw food mixture is a suspension; cooked food becomes **colloidal**."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Keeping food fresh",
+   "goal": "air, cold, boiling",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Keeping food fresh",
+     "items": [
+      "Food changes because of **enzymes, oxygen and microorganisms**.",
+      "Methods: air-tight box, removing air, filling with **N₂**, refrigeration (slower reactions), boiling (enzymes lose their action).",
+      "Some changes are useful: milk to curd, rising of dough."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Browning of cut fruit",
+   "goal": "polyphenol to quinone",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Browning of cut fruit",
+     "items": [
+      "Cutting breaks cells. Polyphenols meet air and an **enzyme** oxidises them to **quinones**.",
+      "Quinones polymerise to brown **tannins**.",
+      "Slowed down by reducing agents, **SO₂** or **vitamin C**, or by acid: lemon juice or vinegar."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Rancidity",
+   "goal": "two causes",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rancidity",
+     "items": [
+      "Butter and milk: **butanoic, hexanoic and octanoic** acids (4, 6 and 8 carbons).",
+      "Chocolate: palmitic, stearic and oleic acids. Coconut oil: **lauric acid**, a soapy taste.",
+      "More C=C bonds → faster oxidation, so polyunsaturated oils turn rancid first."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two kinds of rancidity",
+     "head": [
+      "Point",
+      "Hydrolytic",
+      "Oxidative"
+     ],
+     "rows": [
+      [
+       "Cause",
+       "water, helped by microbes and enzymes",
+       "oxygen of air, by free radicals"
+      ],
+      [
+       "Products",
+       "free fatty acids and glycerol",
+       "volatile aldehydes and acids"
+      ],
+      [
+       "Fats affected",
+       "milk, butter, chocolate, coconut oil",
+       "unsaturated oils"
+      ],
+      [
+       "Helped by",
+       "moisture",
+       "light, heat, metal ions, enzymes"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Saturated, unsaturated and trans fats",
+   "goal": "shape decides",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — chains of a fat",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M40 40 L52 31 L64 40 L76 31 L88 40 L100 31 L112 40 L124 31 L136 40 L148 31 L160 40 L172 31 L184 40\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M40 64 L52 55 L64 64 L76 55 L88 64 L100 55 L112 64 L124 55 L136 64 L148 55 L160 64 L172 55 L184 64\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M40 88 L52 79 L64 88 L76 79 L88 88 L100 79 L112 88 L124 79 L136 88 L148 79 L160 88 L172 79 L184 88\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"34\" y1=\"30\" x2=\"34\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"4\"/><text x=\"110\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">saturated: straight, packed</text><text x=\"110\" y=\"142\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">solid</text>\n<line x1=\"244\" y1=\"24\" x2=\"244\" y2=\"106\" stroke=\"#c0392b\" stroke-width=\"4\"/><path d=\"M250 34 L262 25 L274 34 L286 25 L298 34 L310 25\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"310\" y1=\"25\" x2=\"328\" y2=\"25\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"311\" y1=\"29\" x2=\"327\" y2=\"29\" stroke=\"#1e7d32\" stroke-width=\"2\"/><path d=\"M328 25 L338 36 L350 34 L360 45 L372 43\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M250 64 L262 55 L274 64 L286 55 L298 64 L310 55\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"310\" y1=\"55\" x2=\"328\" y2=\"55\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"311\" y1=\"59\" x2=\"327\" y2=\"59\" stroke=\"#1e7d32\" stroke-width=\"2\"/><path d=\"M328 55 L338 66 L350 64 L360 75 L372 73\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M250 94 L262 85 L274 94 L286 85 L298 94 L310 85\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"310\" y1=\"85\" x2=\"328\" y2=\"85\" stroke=\"#1e7d32\" stroke-width=\"2\"/><line x1=\"311\" y1=\"89\" x2=\"327\" y2=\"89\" stroke=\"#1e7d32\" stroke-width=\"2\"/><path d=\"M328 85 L338 96 L350 94 L360 105 L372 103\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"320\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">cis unsaturated: bent, loose</text><text x=\"320\" y=\"142\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">liquid; green = C=C</text></svg>",
+       "say": "Straight saturated chains pack closely, so the fat is solid. A cis double bond bends the chain, so the fat is a liquid oil."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Saturated, unsaturated and trans fats",
+     "items": [
+      "Fats are **triesters** of glycerol (propane-1,2,3-triol) with long-chain fatty acids.",
+      "More unsaturation → **lower melting point**. Natural fats are mixtures, so they melt over a range.",
+      "**Cis** is the common natural form. **Trans** occurs in animal fats and processed fats and is hard for the body to use.",
+      "Much saturated or trans fat raises the risk of cholesterol in blood vessels (LDL)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Natural fats",
+     "head": [
+      "Type",
+      "Examples",
+      "State"
+     ],
+     "rows": [
+      [
+       "Mainly saturated",
+       "coconut fat, butter, lard, vanaspati",
+       "solid"
+      ],
+      [
+       "Mainly mono-unsaturated",
+       "olive, peanut, canola oil",
+       "liquid"
+      ],
+      [
+       "Mainly polyunsaturated",
+       "safflower, sunflower, soyabean, corn, fish oil",
+       "liquid"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Omega-3 fatty acids",
+   "goal": "count from the end",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Omega-3 fatty acids",
+     "items": [
+      "Omega (ω) is the **last carbon** of the chain. In omega-3 the first C=C is between the third and fourth carbon from that end.",
+      "**Linolenic acid** = octadeca-9,12,15-trienoic acid, C₁₈H₃₀O₂, with **three C=C**.",
+      "Omega-3 fats raise **HDL**, the good cholesterol. Sources: walnuts, flaxseeds, chia seeds, soyabeans, cod liver oil."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Antioxidants",
+   "goal": "natural and synthetic",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Antioxidants",
+     "items": [
+      "They react with **free radicals** and stop oxidative rancidity.",
+      "**Vitamin E (tocopherol)**: the phenolic OH works; the long carbon chain makes it fat-soluble. It is added to edible oils.",
+      "**BHT** = 3,5-di-tert-butyl-4-hydroxytoluene, C₁₅H₂₄O. Common parts: phenolic OH and tert-butyl groups.",
+      "Vitamin C is a water-soluble antioxidant."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "16.2.1 Analgesics and antipyretics",
+   "goal": "aspirin and paracetamol",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — salicylic acid, aspirin and paracetamol",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M55.0 49.0 L77.5 62.0 L77.5 88.0 L55.0 101.0 L32.5 88.0 L32.5 62.0z\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"55\" cy=\"75\" r=\"14.3\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"78\" y1=\"62\" x2=\"92\" y2=\"54\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"94\" y=\"54\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">COOH</text><line x1=\"78\" y1=\"88\" x2=\"92\" y2=\"96\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"94\" y=\"104\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">OH</text><text x=\"70\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">salicylic acid</text>\n<line x1=\"136\" y1=\"76\" x2=\"176\" y2=\"76\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"156\" y=\"68\" text-anchor=\"middle\" fill=\"#555\" font-size=\"10\">acetylation</text>\n<path d=\"M210.0 49.0 L232.5 62.0 L232.5 88.0 L210.0 101.0 L187.5 88.0 L187.5 62.0z\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"210\" cy=\"75\" r=\"14.3\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"233\" y1=\"62\" x2=\"247\" y2=\"54\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"249\" y=\"54\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">COOH</text><line x1=\"233\" y1=\"88\" x2=\"247\" y2=\"96\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"249\" y=\"104\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">OCOCH₃</text><text x=\"230\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">aspirin</text>\n<path d=\"M365.0 49.0 L387.5 62.0 L387.5 88.0 L365.0 101.0 L342.5 88.0 L342.5 62.0z\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"365\" cy=\"75\" r=\"14.3\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"365\" y1=\"49\" x2=\"365\" y2=\"38\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"365\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">OH</text><line x1=\"365\" y1=\"101\" x2=\"365\" y2=\"110\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"365\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">NHCOCH₃</text><text x=\"365\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">paracetamol</text></svg>",
+       "say": "Acetylation of the O H group of salicylic acid gives aspirin. Paracetamol has an O H group and an amide group in para positions."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "16.2.1 Analgesics and antipyretics",
+     "items": [
+      "Willow bark contains **salicylic acid** (2-hydroxybenzoic acid).",
+      "**Aspirin** = acetylsalicylic acid: fewer side effects, but it still irritates the stomach.",
+      "**Paracetamol** is gentler: it reduces pain and fever.",
+      "About half of the analgesics are **anti-inflammatory**: they reduce swelling.",
+      "**Generic medicine**: sold under the name of the active ingredient after the patent ends."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Structure facts",
+     "head": [
+      "Drug",
+      "Formula",
+      "Functional groups"
+     ],
+     "rows": [
+      [
+       "Salicylic acid",
+       "C₇H₆O₃",
+       "phenol, carboxylic acid"
+      ],
+      [
+       "Aspirin",
+       "C₉H₈O₄",
+       "ester, carboxylic acid"
+      ],
+      [
+       "Paracetamol",
+       "C₈H₉NO₂",
+       "phenol, amide"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "16.2.2 Antiseptics and disinfectants",
+   "goal": "skin or floor",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.2.2 Antiseptics and disinfectants",
+     "items": [
+      "Phenol (carbolic acid) was one of the first antiseptics, but it is **corrosive**.",
+      "Chlorophenols are **stronger**, so a small amount is enough and the skin is not burnt.",
+      "Dettol also has isopropyl alcohol, pine oil, castor oil soap, caramel and water.",
+      "**Antimicrobial** is the general word: it covers disinfectants, antiseptics and antibiotics."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Common examples",
+     "head": [
+      "Substance",
+      "Detail",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Tincture of iodine",
+       "2–3% iodine in alcohol–water",
+       "antiseptic for wounds"
+      ],
+      [
+       "Iodoform",
+       "CHI₃",
+       "antiseptic for wounds"
+      ],
+      [
+       "Boric acid",
+       "dilute solution",
+       "weak antiseptic for eyes"
+      ],
+      [
+       "Chloroxylenol",
+       "4.8% w/v in Dettol",
+       "antiseptic"
+      ],
+      [
+       "2,4,6-Trichlorophenol",
+       "TCP",
+       "antiseptic"
+      ],
+      [
+       "Thymol",
+       "from oil of thyme",
+       "non-toxic antiseptic"
+      ],
+      [
+       "p-Chloro-o-benzylphenol",
+       "in cleaners",
+       "disinfectant"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Antibiotics",
+   "goal": "spectrum and names",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Antibiotics",
+     "items": [
+      "**Salvarsan** (Paul Ehrlich): an **arsenic** compound, the first effective cure for syphilis.",
+      "**Prontosil**: an azo compound; the body changes it to **sulphanilamide**. This led to the sulpha drugs, such as sulphapyridine.",
+      "**Penicillin** (Alexander Fleming, from a fungus): the first antibiotic of microbial origin.",
+      "**Chloramphenicol** (1947): microbial origin, broad spectrum.",
+      "Broad-spectrum antibiotics also kill the **useful bacteria** of the intestine."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Spectrum",
+     "head": [
+      "Type",
+      "Works against"
+     ],
+     "rows": [
+      [
+       "Broad spectrum",
+       "a wide range of bacteria"
+      ],
+      [
+       "Narrow spectrum",
+       "one group of bacteria"
+      ],
+      [
+       "Limited spectrum",
+       "a single organism"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "16.2.3 Medicinal plants",
+   "goal": "match the pairs",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.2.3 Medicinal plants",
+     "items": [
+      "India won the case against the US patent on turmeric in **1997** (CSIR, Dr Raghunath Mashelkar)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Active ingredients",
+     "head": [
+      "Plant",
+      "Active ingredient",
+      "Property"
+     ],
+     "rows": [
+      [
+       "Turmeric",
+       "curcumin",
+       "antiseptic"
+      ],
+      [
+       "Wintergreen",
+       "methyl salicylate",
+       "analgesic"
+      ],
+      [
+       "Cinnamon",
+       "cinnamaldehyde",
+       "antimicrobial, for colds"
+      ],
+      [
+       "Clove",
+       "eugenol",
+       "antimicrobial, analgesic"
+      ],
+      [
+       "Citrus fruits",
+       "vitamin C",
+       "antioxidant"
+      ],
+      [
+       "Amla",
+       "vitamin C, gallic acid",
+       "antidiabetic, antioxidant"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "16.3 Soaps",
+   "goal": "fat + alkali",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "16.3 Soaps",
+     "items": [
+      "Soaps are **sodium or potassium salts of long-chain fatty acids**, for example sodium stearate C₁₇H₃₅COONa.",
+      "1 mol fat + **3 mol NaOH** → 3 mol soap + 1 mol glycerol.",
+      "**KOH** gives soft toilet soap. **NaOH** gives laundry soap, with fillers: sodium rosinate, sodium silicate, borax, sodium phosphate.",
+      "**Hard water**: Ca²⁺ and Mg²⁺ make an insoluble **scum**: 2RCOONa + CaCl₂ → (RCOO)₂Ca + 2NaCl.",
+      "**Washing soda** Na₂CO₃ removes Ca²⁺ as CaCO₃ and helps the soap."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Synthetic detergents",
+   "goal": "three types",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Synthetic detergents",
+     "items": [
+      "They work **even in hard water**, because their calcium salts are soluble.",
+      "**Anionic**: sodium salts of long-chain alkyl or alkylbenzene sulphonic acids, and alkyl sulphates.",
+      "**Cationic**: quaternary ammonium salts with one long chain.",
+      "**Non-ionic**: esters or ethers of polyethylene glycol; no charge."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Types of detergents",
+     "head": [
+      "Type",
+      "Example",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Anionic",
+       "sodium lauryl sulphate",
+       "household detergent, toothpaste"
+      ],
+      [
+       "Cationic",
+       "cetyltrimethylammonium bromide",
+       "hair conditioner, germicide"
+      ],
+      [
+       "Non-ionic",
+       "polyethylene glycol stearate",
+       "liquid dishwash"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Cleansing action",
+   "goal": "head and tail",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — soap around an oil drop",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"120\" cy=\"95\" r=\"34\" fill=\"#f5deb3\" stroke=\"#b7791f\" stroke-width=\"2\"/><line x1=\"144.0\" y1=\"95.0\" x2=\"178.0\" y2=\"95.0\" stroke=\"#b7791f\" stroke-width=\"2\"/><circle cx=\"184.0\" cy=\"95.0\" r=\"6\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"140.8\" y1=\"107.0\" x2=\"170.2\" y2=\"124.0\" stroke=\"#b7791f\" stroke-width=\"2\"/><circle cx=\"175.4\" cy=\"127.0\" r=\"6\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"132.0\" y1=\"115.8\" x2=\"149.0\" y2=\"145.2\" stroke=\"#b7791f\" stroke-width=\"2\"/><circle cx=\"152.0\" cy=\"150.4\" r=\"6\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"120.0\" y1=\"119.0\" x2=\"120.0\" y2=\"153.0\" stroke=\"#b7791f\" stroke-width=\"2\"/><circle cx=\"120.0\" cy=\"159.0\" r=\"6\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"108.0\" y1=\"115.8\" x2=\"91.0\" y2=\"145.2\" stroke=\"#b7791f\" stroke-width=\"2\"/><circle cx=\"88.0\" cy=\"150.4\" r=\"6\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"99.2\" y1=\"107.0\" x2=\"69.8\" y2=\"124.0\" stroke=\"#b7791f\" stroke-width=\"2\"/><circle cx=\"64.6\" cy=\"127.0\" r=\"6\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"96.0\" y1=\"95.0\" x2=\"62.0\" y2=\"95.0\" stroke=\"#b7791f\" stroke-width=\"2\"/><circle cx=\"56.0\" cy=\"95.0\" r=\"6\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"99.2\" y1=\"83.0\" x2=\"69.8\" y2=\"66.0\" stroke=\"#b7791f\" stroke-width=\"2\"/><circle cx=\"64.6\" cy=\"63.0\" r=\"6\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"108.0\" y1=\"74.2\" x2=\"91.0\" y2=\"44.8\" stroke=\"#b7791f\" stroke-width=\"2\"/><circle cx=\"88.0\" cy=\"39.6\" r=\"6\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"120.0\" y1=\"71.0\" x2=\"120.0\" y2=\"37.0\" stroke=\"#b7791f\" stroke-width=\"2\"/><circle cx=\"120.0\" cy=\"31.0\" r=\"6\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"132.0\" y1=\"74.2\" x2=\"149.0\" y2=\"44.8\" stroke=\"#b7791f\" stroke-width=\"2\"/><circle cx=\"152.0\" cy=\"39.6\" r=\"6\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"140.8\" y1=\"83.0\" x2=\"170.2\" y2=\"66.0\" stroke=\"#b7791f\" stroke-width=\"2\"/><circle cx=\"175.4\" cy=\"63.0\" r=\"6\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"120\" y=\"99\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">oil</text><text x=\"120\" y=\"182\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">micelle in water</text><circle cx=\"250\" cy=\"60\" r=\"7\" fill=\"#aed6f1\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M258 60 L270 52 L282 60 L294 52 L306 60 L318 52 L330 60 L342 52 L354 60 L366 52\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"2\"/><text x=\"250\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">head</text><text x=\"320\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#b7791f\" font-size=\"11\">tail</text><text x=\"235\" y=\"92\" fill=\"#222\" font-size=\"12\">head: polar, loves water</text><text x=\"235\" y=\"112\" fill=\"#222\" font-size=\"12\">tail: non-polar, loves oil</text><text x=\"235\" y=\"132\" fill=\"#555\" font-size=\"12\">rinsing takes the oil away</text></svg>",
+       "say": "The non polar tails go into the oil and the polar heads stay in the water. The oil drop is carried away as a micelle."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Cleansing action",
+     "items": [
+      "Dirt sticks to cloth by oil, so water alone cannot remove it.",
+      "**Tail** (hydrophobic) dissolves in oil. **Head** (hydrophilic) stays in water.",
+      "The drop surrounded by soap is a **micelle**; rubbing and rinsing take it away. Soaps and detergents work in the same way."
+     ]
+    }
+   ],
+   "n": 16
   },
   {
    "t": "step",
@@ -137,13 +606,38 @@
      "rows": [
       [
        "Aspirin",
-       "acetyl derivative of salicylic acid",
+       "C₉H₈O₄, molar mass 180 g mol⁻¹",
+       "acetylsalicylic acid"
+      ],
+      [
+       "Paracetamol",
+       "C₈H₉NO₂, molar mass 151 g mol⁻¹",
+       "4-hydroxyacetanilide"
+      ],
+      [
+       "BHT",
+       "C₁₅H₂₄O",
+       "3,5-di-tert-butyl-4-hydroxytoluene"
+      ],
+      [
+       "Saponification",
+       "fat + 3NaOH → 3 soap + glycerol",
        ""
+      ],
+      [
+       "Scum",
+       "2RCOONa + CaCl₂ → (RCOO)₂Ca + 2NaCl",
+       ""
+      ],
+      [
+       "Sodium lauryl sulphate",
+       "C₁₂H₂₅OSO₃Na",
+       "anionic"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 17
   },
   {
    "t": "step",
@@ -163,22 +657,37 @@
       [
        "Class of a drug",
        "name given",
-       "table"
+       "pain, fever, wound or infection?"
       ],
       [
-       "Example of a class",
-       "antiseptic for eyes",
-       "boric acid"
+       "Active ingredient",
+       "Dettol, turmeric, clove",
+       "learn the tables"
       ],
       [
-       "Discoverer",
-       "penicillin",
-       "Fleming"
+       "Type of detergent",
+       "formula given",
+       "charge on the long chain"
+      ],
+      [
+       "Functional groups",
+       "aspirin, paracetamol",
+       "read the side groups"
+      ],
+      [
+       "Number of C=C",
+       "omega-3 acid",
+       "count the locants in the name"
+      ],
+      [
+       "Odd one out",
+       "four substances",
+       "three belong to one class"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 18
   },
   {
    "t": "step",
@@ -195,21 +704,49 @@
      ],
      "rows": [
       [
-       "Aspirin is derived from?",
-       "salicylic acid."
+       "Odd one out: Dettol, chloroxylenol, paracetamol, trichlorophenol?",
+       "the others are antiseptics → **paracetamol**."
       ],
       [
-       "Active ingredient of Dettol?",
-       "chloroxylenol."
+       "Oxidative rancidity is what kind of reaction?",
+       "**free radical** reaction with oxygen."
       ],
       [
-       "Vitamin E in oils acts as?",
-       "antioxidant."
+       "Arsenic-based antibiotic?",
+       "**salvarsan**."
+      ],
+      [
+       "Which gas slows the browning of cut fruit?",
+       "**SO₂**, a reducing agent."
+      ],
+      [
+       "Percentage of carbon in aspirin C₉H₈O₄?",
+       "108/180 × 100 = **60%**."
+      ],
+      [
+       "Moles of NaOH to saponify 0.5 mol of fat?",
+       "3 × 0.5 = **1.5 mol**; soap formed 1.5 mol."
+      ],
+      [
+       "Mass of aspirin from 13.8 g salicylic acid (M = 138) in full reaction?",
+       "0.1 mol → 0.1 × 180 = **18 g**."
+      ],
+      [
+       "Type of CH₃(CH₂)₁₅N(CH₃)₃Br?",
+       "long chain carries + charge → **cationic detergent**."
+      ],
+      [
+       "Soap or detergent for borewell (hard) water?",
+       "**detergent**; soap forms scum."
+      ],
+      [
+       "Why is vitamin E fat-soluble?",
+       "its **long saturated carbon chain**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 19
   },
   {
    "t": "step",
@@ -251,7 +788,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 20
   },
   {
    "t": "step",
@@ -261,16 +798,27 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "15 questions — answers in brackets",
      "items": [
-      "Drug for fever? [antipyretic]",
-      "Broad-spectrum antibiotic example? [chloramphenicol]",
+      "Monomers from proteins? [α-amino acids]",
+      "Brown products of cut fruit? [tannins]",
+      "Acid giving coconut oil a soapy taste? [lauric acid]",
+      "C=C bonds in linolenic acid? [3]",
+      "Good cholesterol? [HDL]",
       "Synthetic antioxidant? [BHT]",
-      "Antiseptic for eyes? [boric acid]"
+      "Aspirin is made from? [salicylic acid]",
+      "Weak antiseptic for eyes? [boric acid]",
+      "Active ingredient of Dettol? [chloroxylenol]",
+      "Who discovered penicillin? [Alexander Fleming]",
+      "Prontosil changes in the body to? [sulphanilamide]",
+      "Active ingredient of clove? [eugenol]",
+      "Alkali for toilet soap? [KOH]",
+      "Detergent used in hair conditioner? [cationic]",
+      "By-product of saponification? [glycerol]"
      ]
     }
    ],
-   "n": 8
+   "n": 21
   },
   {
    "t": "step",
@@ -282,13 +830,22 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Analgesic pain; antipyretic fever.",
-      "Antiseptic on skin; antibiotic from microbes.",
-      "Antioxidants: BHT, vitamin E."
+      "Cooking → smaller polymers, colloidal.",
+      "Browning: polyphenol → quinone → tannin; stop with SO₂, vitamin C, lemon.",
+      "Rancidity: hydrolysis or oxidation.",
+      "Saturated solid; cis unsaturated liquid; trans harmful.",
+      "Omega-3: linolenic, 3 C=C.",
+      "Antioxidants: vitamin E, BHT.",
+      "Aspirin: ester + acid. Paracetamol: phenol + amide.",
+      "Antiseptic on skin, disinfectant on floor.",
+      "Salvarsan As; prontosil → sulphanilamide; penicillin from fungus.",
+      "Turmeric curcumin; clove eugenol; cinnamon cinnamaldehyde.",
+      "Soap fails in hard water; detergent does not.",
+      "Lauryl sulphate anionic; cetyl ammonium cationic; glycol non-ionic."
      ]
     }
    ],
-   "n": 9
+   "n": 22
   },
   {
    "t": "step",
@@ -301,20 +858,37 @@
      "items": [
       [
        "Word parts",
-       "a-nalgesic = no pain; anti-pyretic = against fever."
+       "an-algesic = no pain; anti-pyretic = against fever."
+      ],
+      [
+       "Detergent type",
+       "look at the long part: − anionic, + cationic, no charge non-ionic."
+      ],
+      [
+       "Spectrum",
+       "broad: many; narrow: one group; limited: one organism."
+      ],
+      [
+       "Omega number",
+       "count from the CH₃ end, not from COOH."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 23
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Mixing antiseptic with antibiotic.",
-    "Calling paracetamol an antibiotic."
+    "Using a disinfectant as an antiseptic.",
+    "Calling paracetamol an antibiotic.",
+    "Calling aspirin a phenol: its OH is already changed to an ester.",
+    "Saying soap works well in hard water.",
+    "Taking sodium lauryl sulphate as cationic.",
+    "Counting omega-3 from the COOH end.",
+    "Mixing vitamin E (fat-soluble) and vitamin C (water-soluble)."
    ]
   }
  ]

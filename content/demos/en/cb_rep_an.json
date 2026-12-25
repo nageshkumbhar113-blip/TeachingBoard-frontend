@@ -1,0 +1,86 @@
+{
+ "kind": "cb_rep_an",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Reproduction in animals: gametogenesis, menstrual cycle, fertilization, embryo, birth control",
+   "goal": "Leydig → testosterone, Sertoli → nourish. LH surge → ovulation. Corpus luteum → progesterone. Oxytocin → milk ejection and labour.",
+   "demo": {
+    "title": "Solved example",
+    "q": "One primary oocyte gives",
+    "opts": {
+     "A": "two ova",
+     "B": "one ovum and polar bodies",
+     "C": "one ovum and no polar body",
+     "D": "four ova"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Gametes form by meiosis (spermatogenesis: 4 sperms; oogenesis: 1 ovum); hormones (FSH, LH, estrogen, progesterone) run the cycle; fertilization in the fallopian tube; the embryo implants in the uterus."
+      ],
+      "again": "Leydig → testosterone, Sertoli → nourish. LH surge → ovulation. Corpus luteum → progesterone. Oxytocin → milk ejection and labour."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "Unequal division in oogenesis puts most of the cytoplasm in one cell."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, one ovum and polar bodies.",
+    "trap": "Prolactin makes milk, oxytocin ejects it — the paper swaps them.",
+    "tip": "Learn \"which cell / gland makes what\" as pairs; most questions are one such pair."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Leydig → testosterone, Sertoli → nourish. LH surge → ovulation. Corpus luteum → progesterone. Oxytocin → milk ejection and labour.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "In ZIFT (zygote intra-fallopian transfer), the zygote formed by IVF is transferred into the",
+    "opts": {
+     "A": "vagina",
+     "B": "fallopian tube",
+     "C": "ovary",
+     "D": "cervix"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Used when a blocked fallopian tube stops fertilization inside the body."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, fallopian tube.",
+    "trap": "Prolactin makes milk, oxytocin ejects it — the paper swaps them."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Leydig → testosterone, Sertoli → nourish. LH surge → ovulation. Corpus luteum → progesterone. Oxytocin → milk ejection and labour.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "The blastocyst stage is reached about",
+    "opts": {
+     "A": "the 28th day",
+     "B": "the 5th day after fertilization",
+     "C": "the 1st day",
+     "D": "the 14th day"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Implantation starts around day 7."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, the 5th day after fertilization.",
+    "trap": "Prolactin makes milk, oxytocin ejects it — the paper swaps them."
+   }
+  }
+ ]
+}

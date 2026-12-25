@@ -1,0 +1,86 @@
+{
+ "kind": "cb_gen_facts",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Inheritance: terms, linkage, chromosomes, sex determination, disorders",
+   "goal": "Incomplete dominance → 1 : 2 : 1; codominance → both show (AB); Down 21 trisomy; Turner XO; Klinefelter XXY.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The frequency of crossing over between two genes is",
+    "opts": {
+     "A": "more when the genes are farther apart",
+     "B": "the same for all gene pairs",
+     "C": "zero in females",
+     "D": "more when the genes are closer"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Genes sit on chromosomes; their behaviour in meiosis explains Mendel's laws, linkage and sex determination."
+      ],
+      "again": "Incomplete dominance → 1 : 2 : 1; codominance → both show (AB); Down 21 trisomy; Turner XO; Klinefelter XXY."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "This is how a chromosome map is made (1% = 1 map unit)."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, more when the genes are farther apart.",
+    "trap": "Codominance (both traits show) vs incomplete dominance (a blend).",
+    "tip": "Chromosome counts: Down 47, Turner 45, Klinefelter 47 — the paper asks the karyotype."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Incomplete dominance → 1 : 2 : 1; codominance → both show (AB); Down 21 trisomy; Turner XO; Klinefelter XXY.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "Sex in honey bees is decided by",
+    "opts": {
+     "A": "haplo-diploidy: males come from unfertilized eggs",
+     "B": "XX–XY type",
+     "C": "XX–XO type",
+     "D": "ZW–ZZ type"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Drones are haploid; queens and workers are diploid."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, haplo-diploidy: males come from unfertilized eggs.",
+    "trap": "Codominance (both traits show) vs incomplete dominance (a blend)."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Incomplete dominance → 1 : 2 : 1; codominance → both show (AB); Down 21 trisomy; Turner XO; Klinefelter XXY.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "Turner's syndrome has the chromosome condition",
+    "opts": {
+     "A": "45 + XX",
+     "B": "44 + XO",
+     "C": "44 + XYY",
+     "D": "44 + XXY"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "A female with one X missing: 45 chromosomes."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 44 + XO.",
+    "trap": "Codominance (both traits show) vs incomplete dominance (a blend)."
+   }
+  }
+ ]
+}

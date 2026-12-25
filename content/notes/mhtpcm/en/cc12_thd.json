@@ -2,9 +2,9 @@
  "id": "cc12_thd",
  "lesson": "Chemical Thermodynamics",
  "title": "Chemical Thermodynamics",
- "sub": "system and surroundings, work, first law, enthalpy, Hess's law, entropy, Gibbs energy",
- "read_min": 20,
- "paper_q": "",
+ "sub": "system and surroundings, extensive and intensive properties, state and path functions, kinds of processes, PV work, maximum work, internal energy, first law, enthalpy, ΔH and ΔU, enthalpies of physical and chemical changes, bond enthalpy, Hess's law, spontaneity, entropy, second law, Gibbs energy and equilibrium constant",
+ "read_min": 75,
+ "paper_q": "about 2 to 3 questions in the paper; work, ΔH from ΔU, enthalpy of reaction, bond enthalpy and spontaneity are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,25 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "System, surroundings, state functions"
+       "h": "4.2 Terms: systems, properties, processes"
       },
       {
-       "h": "Work of expansion W = −Pext ΔV"
+       "h": "4.3–4.5 Heat, work, maximum work"
       },
       {
-       "h": "First law ΔU = q + W"
+       "h": "4.6–4.7 Internal energy; first law"
       },
       {
-       "h": "Enthalpy, ΔH = ΔU + ΔnRT"
+       "h": "4.8 Enthalpy; ΔH and ΔU"
       },
       {
-       "h": "Hess's law and enthalpies of reaction"
+       "h": "4.9 Enthalpies of physical, atomic and molecular changes"
       },
       {
-       "h": "Entropy, Gibbs energy and spontaneity"
+       "h": "4.10 Thermochemistry: formation, combustion, bond enthalpy, Hess's law"
+      },
+      {
+       "h": "4.11 Spontaneity, entropy, second law, Gibbs energy"
       }
      ]
     }
@@ -64,12 +67,19 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**State function**: depends only on the state (U, H, S, G), not on the path.",
-      "**Extensive property**: depends on amount (mass, volume, H); **intensive**: does not (T, P, density).",
-      "**Sign (chemistry book)**: W is work done ON the system; expansion makes W negative.",
-      "**Hess's law**: the total ΔH is the same however the reaction is carried out.",
-      "**Entropy** S: measure of disorder; for a spontaneous change ΔS(total) > 0.",
-      "**Gibbs energy** ΔG = ΔH − TΔS; ΔG < 0 → spontaneous."
+      "**System**: the part of the universe under study. All the rest is the **surroundings**.",
+      "**Extensive property**: depends on the amount of matter. **Intensive property**: does not.",
+      "**State function**: depends only on the state, not on the path. **Path function**: depends on the path (Q and W).",
+      "**Reversible process**: driving and opposing forces differ by an infinitesimal amount at every stage.",
+      "**First law**: energy of the universe is constant; ΔU = Q + W.",
+      "**Enthalpy**: H = U + PV. At constant pressure ΔH = Q(p).",
+      "**Standard enthalpy of formation**: enthalpy change when 1 mole of a pure compound forms from its elements, all in standard states.",
+      "**Standard enthalpy of combustion**: enthalpy change when 1 mole of a substance is completely oxidised in standard states.",
+      "**Bond enthalpy**: enthalpy needed to break a particular covalent bond in one mole of gaseous molecules.",
+      "**Hess's law**: enthalpy change of a reaction is the sum of the enthalpy changes of its steps.",
+      "**Entropy** S: a measure of molecular disorder. ΔS = Q(rev)/T.",
+      "**Second law**: total entropy of system and surroundings increases in a spontaneous process.",
+      "**Gibbs energy**: G = H − TS."
      ]
     }
    ],
@@ -77,18 +87,26 @@
   },
   {
    "t": "step",
-   "title": "Work and the first law",
-   "goal": "understand, then use",
+   "title": "4.2 Three kinds of systems",
+   "goal": "what can cross?",
    "min": 3,
    "blocks": [
     {
+     "t": "show",
+     "title": "Own drawing — open, closed, isolated",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M35 55 L43 110 H97 L105 55 Z\" fill=\"#d7ccc8\" stroke=\"#5d4037\" stroke-width=\"2\"/><line x1=\"70\" y1=\"50\" x2=\"70\" y2=\"12\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"76\" y=\"26\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">matter</text><line x1=\"105\" y1=\"85\" x2=\"132\" y2=\"85\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"120\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">heat</text><text x=\"70\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">open</text><text x=\"70\" y=\"160\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">heat and matter</text><path d=\"M180 55 L188 110 H242 L250 55 Z\" fill=\"#d7ccc8\" stroke=\"#5d4037\" stroke-width=\"2\"/><rect x=\"177\" y=\"47\" width=\"76\" height=\"8\" fill=\"#8d6e63\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"250\" y1=\"85\" x2=\"277\" y2=\"85\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"265\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">heat</text><text x=\"215\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">closed</text><text x=\"215\" y=\"160\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">heat only</text><rect x=\"317\" y=\"40\" width=\"86\" height=\"80\" fill=\"none\" stroke=\"#7f8c8d\" stroke-width=\"2\"/><path d=\"M325 55 L333 110 H387 L395 55 Z\" fill=\"#d7ccc8\" stroke=\"#5d4037\" stroke-width=\"2\"/><rect x=\"322\" y=\"47\" width=\"76\" height=\"8\" fill=\"#8d6e63\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"360\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">isolated</text><text x=\"360\" y=\"160\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">nothing crosses</text></svg>",
+       "say": "An open cup of hot coffee loses heat and vapour. A covered cup loses only heat. An insulated covered cup loses nothing."
+      }
+     ]
+    },
+    {
      "t": "points",
-     "title": "Work and the first law",
+     "title": "4.2 Three kinds of systems",
      "items": [
-      "W = −Pext ΔV (1 L atm = 101.3 J).",
-      "Isothermal reversible: W = −2.303 nRT log₁₀(V₂/V₁).",
-      "ΔU = q + W; at constant volume ΔU = qv; at constant pressure ΔH = qp.",
-      "ΔH = ΔU + Δn(g) RT — count only gas moles."
+      "Universe = system + surroundings.",
+      "Thermodynamics tells **whether** a change can happen. It says nothing about how **fast** it is."
      ]
     }
    ],
@@ -96,24 +114,501 @@
   },
   {
    "t": "step",
-   "title": "Spontaneity table",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "4.2.3 Properties of a system",
+   "goal": "two ways to sort",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Spontaneity table",
+     "title": "4.2.3 Properties of a system",
      "items": [
-      "ΔG° = −2.303 RT log₁₀ K."
+      "Extensive ÷ extensive = **intensive**: mass/volume = density.",
+      "Q + W together is ΔU, so the **sum is a state function** though each part is not."
      ]
     },
     {
      "t": "table",
-     "title": "ΔG = ΔH − TΔS",
+     "title": "Sort them",
+     "head": [
+      "Kind",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Extensive",
+       "mass, volume, U, H, S, G, heat capacity, moles"
+      ],
+      [
+       "Intensive",
+       "P, T, density, viscosity, surface tension, m.p., b.p., specific heat"
+      ],
+      [
+       "State function",
+       "P, V, T, U, H, S, G"
+      ],
+      [
+       "Path function",
+       "Q, W"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "4.2.7 Kinds of processes",
+   "goal": "what stays constant",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.2.7 Kinds of processes",
+     "items": [
+      "**Reversible**: infinitely slow, infinite number of steps, always in mechanical equilibrium, gives the maximum work.",
+      "Adiabatic expansion cools the gas; adiabatic compression heats it."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Process",
+     "head": [
+      "Process",
+      "Constant",
+      "Result"
+     ],
+     "rows": [
+      [
+       "Isothermal",
+       "T",
+       "ΔU = 0 (ideal gas), W = −Q"
+      ],
+      [
+       "Isobaric",
+       "P",
+       "ΔH = Q(p)"
+      ],
+      [
+       "Isochoric",
+       "V",
+       "W = 0, ΔU = Q(v)"
+      ],
+      [
+       "Adiabatic",
+       "no heat exchange",
+       "Q = 0, ΔU = W"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "4.3 Signs of Q and W",
+   "goal": "look from the system",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — sign convention in chemistry",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"160\" y=\"45\" width=\"110\" height=\"60\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">system</text><text x=\"215\" y=\"92\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">ΔU = Q + W</text><line x1=\"70\" y1=\"60\" x2=\"155\" y2=\"60\" stroke=\"#1e8449\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"105\" y=\"50\" text-anchor=\"middle\" fill=\"#1e8449\" font-size=\"12\">+Q heat in</text><line x1=\"70\" y1=\"92\" x2=\"155\" y2=\"92\" stroke=\"#1e8449\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"105\" y=\"112\" text-anchor=\"middle\" fill=\"#1e8449\" font-size=\"12\">+W work on it</text><line x1=\"275\" y1=\"60\" x2=\"360\" y2=\"60\" stroke=\"#c0392b\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"325\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">−Q heat out</text><line x1=\"275\" y1=\"92\" x2=\"360\" y2=\"92\" stroke=\"#c0392b\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"325\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">−W work by it</text><text x=\"215\" y=\"138\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">entering the system: plus.  leaving: minus.</text></svg>",
+       "say": "Energy that enters the system is positive. Energy that leaves the system is negative."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.3 Signs of Q and W",
+     "items": [
+      "**Expansion**: W is negative. **Compression**: W is positive.",
+      "Physics often writes ΔU = Q − W, with W as work done **by** the gas. In chemistry use **ΔU = Q + W**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "4.4 Pressure–volume work",
+   "goal": "W = −P(ext) ΔV",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.4 Pressure–volume work",
+     "items": [
+      "**W = −P(ext)(V₂ − V₁)**. The **external** pressure is used, not the gas pressure.",
+      "**1 dm³ bar = 100 J**; 1 L atm = 101.3 J.",
+      "**Free expansion** into vacuum: P(ext) = 0, so **W = 0**.",
+      "3 mol gas from 15 to 20 dm³ at 1.2 bar: W = −1.2 × 5 = −6 dm³ bar = **−600 J**. The number of moles is not needed."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "4.5 Maximum work",
+   "goal": "reversible and isothermal",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — work as area",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"35\" y1=\"130\" x2=\"185\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"35\" y1=\"130\" x2=\"35\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M65 130 L65 32 Q85 82 165 98 L165 130 Z\" fill=\"#aed6f1\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M65 32 Q85 82 165 98\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text x=\"65\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">V₁</text><text x=\"165\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">V₂</text><text x=\"27\" y=\"28\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">P</text><text x=\"115\" y=\"163\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">reversible</text><text x=\"115\" y=\"179\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">full area: maximum work</text><line x1=\"250\" y1=\"130\" x2=\"400\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"250\" y1=\"130\" x2=\"250\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"280\" y=\"98\" width=\"100\" height=\"32\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M280 32 Q300 82 380 98\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text x=\"280\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">V₁</text><text x=\"380\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">V₂</text><text x=\"242\" y=\"28\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">P</text><text x=\"330\" y=\"163\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">against constant P(ext)</text><text x=\"330\" y=\"179\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">smaller area: less work</text></svg>",
+       "say": "The coloured area shows the size of the work. In a reversible expansion the area under the full curve is obtained, and this is the largest."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.5 Maximum work",
+     "items": [
+      "dW = −P dV and P = nRT/V. Adding all the small steps gives",
+      "**Wmax = −2.303 nRT log₁₀(V₂/V₁) = −2.303 nRT log₁₀(P₁/P₂)**.",
+      "2 mol at 300 K from 20 L to 30 L: −2.303 × 2 × 8.314 × 300 × 0.1761 = **−2.023 kJ**.",
+      "Expansion against a constant pressure always gives less work than this."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "4.7 First law",
+   "goal": "ΔU = Q + W",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.7 First law",
+     "items": [
+      "Three wordings: energy of the universe is constant; internal energy of an isolated system is constant; energy can only change its form.",
+      "System releases 10 kJ heat and does 15 kJ work: ΔU = −10 − 15 = **−25 kJ**.",
+      "25 kJ work is done on the system and it releases 10 kJ heat: ΔU = +25 − 10 = **+15 kJ**.",
+      "Adiabatic expansion against 2.5 bar from 2.5 L to 4.5 L: ΔU = W = −5 dm³ bar = **−500 J**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "4.8 Enthalpy; ΔH and ΔU",
+   "goal": "count gas moles only",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.8 Enthalpy; ΔH and ΔU",
+     "items": [
+      "At constant pressure ΔH = ΔU + PΔV.",
+      "**ΔH = ΔU + Δn(g)RT**, where Δn(g) = gas moles of products − gas moles of reactants.",
+      "**ΔH = ΔU** when Δn(g) = 0, or when only solids and liquids take part, or in a closed rigid vessel for the heat ΔU = Q(v).",
+      "2C(s) + 3H₂(g) → C₂H₆(g): Δn(g) = 1 − 3 = −2. ΔH = −84.4 kJ, so ΔU = −84.4 + 4.96 = **−79.44 kJ**.",
+      "At 298 K, RT = 2.48 kJ mol⁻¹."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "4.8.2 Work in a chemical reaction",
+   "goal": "W = −Δn(g)RT",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.8.2 Work in a chemical reaction",
+     "items": [
+      "Oxidation of 4 mol SO₂ at 298 K: 4SO₂ + 2O₂ → 4SO₃, Δn = −2, W = +2 × 8.314 × 298 = **+4.955 kJ**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Sign of W",
+     "head": [
+      "Gas moles",
+      "Δn(g)",
+      "W"
+     ],
+     "rows": [
+      [
+       "increase",
+       "+",
+       "negative: done by the system"
+      ],
+      [
+       "decrease",
+       "−",
+       "positive: done on the system"
+      ],
+      [
+       "same",
+       "0",
+       "zero"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "4.9.1 Phase changes",
+   "goal": "fusion, vaporisation, sublimation",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.9.1 Phase changes",
+     "items": [
+      "**ΔsubH = ΔfusH + ΔvapH** at the same temperature.",
+      "The reverse change has the same size and the opposite sign."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Water",
+     "head": [
+      "Change",
+      "Symbol",
+      "Value in kJ mol⁻¹"
+     ],
+     "rows": [
+      [
+       "ice → water, 0 °C",
+       "ΔfusH",
+       "+6.01"
+      ],
+      [
+       "water → vapour, 100 °C",
+       "ΔvapH",
+       "+40.7"
+      ],
+      [
+       "water → vapour, 0 °C",
+       "ΔvapH",
+       "+45.07"
+      ],
+      [
+       "ice → vapour, 0 °C",
+       "ΔsubH",
+       "+51.08"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "4.9.2 Atoms, ions and solutions",
+   "goal": "four enthalpies",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.9.2 Atoms, ions and solutions",
+     "items": [
+      "**Ionisation**: Na(g) → Na⁺(g) + e⁻, +494 kJ. **Electron gain**: Cl(g) + e⁻ → Cl⁻(g), −349 kJ.",
+      "**Atomisation**: Cl₂(g) → 2Cl(g), +242 kJ; CH₄(g) → C(g) + 4H(g), +1660 kJ. For a diatomic gas it equals the bond enthalpy.",
+      "**Solution**: ΔsolnH = lattice enthalpy (+) + hydration enthalpy (−).",
+      "NaCl: 790 − 786 = **+4 kJ mol⁻¹**. KCl: 699 − 681.8 = **+17.2 kJ mol⁻¹**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "4.10 Thermochemical equations",
+   "goal": "rules",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.10 Thermochemical equations",
+     "items": [
+      "ΔH(reaction) = sum of H of products − sum of H of reactants. Negative: exothermic. Positive: endothermic.",
+      "**Standard state**: most stable form at 1 bar and 298 K; 1 M for solutions.",
+      "Reverse the equation → **change the sign**. Multiply the equation → **multiply ΔH**.",
+      "Physical states must be written, because ΔH changes with the state."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "4.10.5 Formation and combustion",
+   "goal": "products minus reactants",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.10.5 Formation and combustion",
+     "items": [
+      "ΔfH° of an **element** in its standard state = **0**.",
+      "**ΔrH° = ΣΔfH°(products) − ΣΔfH°(reactants)**.",
+      "CH₄ + 2O₂ → CO₂ + 2H₂O(l): −393.5 + 2(−285.8) − (−74.8) = **−890.3 kJ**.",
+      "The value −286 kJ for H₂ + ½O₂ → H₂O(l) is **both** the formation enthalpy of water and the combustion enthalpy of H₂.",
+      "From combustion values the order turns round: ΔrH = Σ ΔcH(reactants) − Σ ΔcH(products)."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "4.10.8 Bond enthalpy",
+   "goal": "broken minus formed",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.10.8 Bond enthalpy",
+     "items": [
+      "**ΔrH° = Σ bond enthalpies of reactants − Σ bond enthalpies of products.**",
+      "Bonds broken absorb energy; bonds formed release it.",
+      "In H₂O the two O–H bonds need 499 and 428 kJ. **Average** = 927/2 = **463.5 kJ mol⁻¹**.",
+      "In CH₄ the average C–H value is 1665/4 = 416 kJ mol⁻¹.",
+      "N₂H₄ + H₂ → 2NH₃: 159 + 435 − 2 × 389 = **−184 kJ**.",
+      "Exact for diatomic molecules; only approximate for polyatomic ones."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "4.10.9 Hess's law",
+   "goal": "any path, same total",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — two paths to ammonia",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"25\" y=\"95\" width=\"130\" height=\"34\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"90\" y=\"117\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">N₂ + 3H₂</text><rect x=\"275\" y=\"95\" width=\"130\" height=\"34\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"340\" y=\"117\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">2NH₃</text><rect x=\"150\" y=\"18\" width=\"130\" height=\"34\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">N₂H₄ + H₂</text><line x1=\"158\" y1=\"112\" x2=\"270\" y2=\"112\" stroke=\"#c0392b\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"214\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">−92.2 kJ</text><line x1=\"95\" y1=\"92\" x2=\"150\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"80\" y=\"68\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">+95.4 kJ</text><line x1=\"282\" y1=\"48\" x2=\"335\" y2=\"91\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"355\" y=\"68\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">−187.6 kJ</text><text x=\"215\" y=\"156\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">95.4 + (−187.6) = −92.2: both paths agree</text></svg>",
+       "say": "Going directly or through hydrazine gives the same enthalpy change, because enthalpy is a state function."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.10.9 Hess's law",
+     "items": [
+      "Treat equations like algebra: add, subtract, reverse, multiply.",
+      "It gives ΔH of reactions that cannot be measured directly.",
+      "2Fe + 3/2 O₂ → Fe₂O₃: +847.6 − 1670 = **−822.4 kJ**."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "4.11 Spontaneous change and entropy",
+   "goal": "disorder",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.11 Spontaneous change and entropy",
+     "items": [
+      "A spontaneous change happens by itself in one direction, fast or slow, until equilibrium.",
+      "Exothermic is **not** enough as a test: ice melts and NaCl dissolves with absorption of heat.",
+      "**S(solid) < S(liquid) < S(gas)**.",
+      "**ΔS is positive** when gas moles rise, solids melt or dissolve, or molecules split. It is negative for 2H₂(g) + O₂(g) → 2H₂O(l).",
+      "**ΔS = Q(rev)/T**, in J K⁻¹. At a phase change ΔS = ΔH/T.",
+      "The same heat makes more disorder at a lower temperature."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "4.11.4 Second law",
+   "goal": "total entropy rises",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.11.4 Second law",
+     "items": [
+      "ΔS(total) = ΔS(system) + ΔS(surroundings), and **ΔS(surr) = −ΔH/T**.",
+      "2H₂ + O₂ → 2H₂O: ΔS(sys) = −327, ΔS(surr) = 572000/298 = +1919, total = **+1592 J K⁻¹** → spontaneous."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three cases",
+     "head": [
+      "ΔS(total)",
+      "ΔG",
+      "Process"
+     ],
+     "rows": [
+      [
+       "positive",
+       "negative",
+       "spontaneous"
+      ],
+      [
+       "negative",
+       "positive",
+       "not spontaneous"
+      ],
+      [
+       "zero",
+       "zero",
+       "at equilibrium"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "4.11.5 Gibbs energy",
+   "goal": "ΔG = ΔH − TΔS",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — ΔG against temperature",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"50\" y1=\"90\" x2=\"270\" y2=\"90\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"50\" y1=\"165\" x2=\"50\" y2=\"15\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"30\" y=\"22\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ΔG</text><text x=\"262\" y=\"105\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">T</text><text x=\"38\" y=\"94\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">0</text><line x1=\"50\" y1=\"40\" x2=\"250\" y2=\"140\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"50\" y1=\"140\" x2=\"250\" y2=\"40\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"150\" cy=\"90\" r=\"5\" fill=\"#333\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"150\" y=\"180\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">crossing at T = ΔH/ΔS</text><text x=\"60\" y=\"30\" fill=\"#555\" font-size=\"11\">above zero: not spontaneous</text><text x=\"60\" y=\"160\" fill=\"#555\" font-size=\"11\">below zero: spontaneous</text><text x=\"285\" y=\"135\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">red: ΔH +, ΔS +</text><text x=\"285\" y=\"150\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">spontaneous when hot</text><text x=\"285\" y=\"45\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">blue: ΔH −, ΔS −</text><text x=\"285\" y=\"60\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">spontaneous when cold</text></svg>",
+       "say": "When both signs are positive the reaction becomes spontaneous on heating. When both are negative it becomes spontaneous on cooling."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.11.5 Gibbs energy",
+     "items": [
+      "ΔG = −TΔS(total). At equilibrium ΔG = 0, so **T = ΔH/ΔS**.",
+      "ΔH = −224 kJ, ΔS = −153 J K⁻¹: T = 224000/153 = **1464 K**; spontaneous below it."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Signs decide",
      "head": [
       "ΔH",
       "ΔS",
-      "Spontaneous?"
+      "Spontaneous"
      ],
      "rows": [
       [
@@ -124,22 +619,41 @@
       [
        "+",
        "−",
-       "never"
+       "at no temperature"
       ],
       [
        "+",
        "+",
-       "at high T (T > ΔH/ΔS)"
+       "at high T, above ΔH/ΔS"
       ],
       [
        "−",
        "−",
-       "at low T (T < ΔH/ΔS)"
+       "at low T, below ΔH/ΔS"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "4.11.9 ΔG° and the equilibrium constant",
+   "goal": "log K",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.11.9 ΔG° and the equilibrium constant",
+     "items": [
+      "ΔG = ΔG° + RT ln Q. At equilibrium ΔG = 0 and Q = K.",
+      "**ΔG° = −2.303 RT log₁₀ K**. At 298 K, 2.303RT = 5.706 kJ mol⁻¹.",
+      "K > 1 → ΔG° negative. K = 1 → ΔG° = 0. K < 1 → ΔG° positive.",
+      "At equilibrium **ΔG** is zero, not ΔG°."
+     ]
+    }
+   ],
+   "n": 21
   },
   {
    "t": "step",
@@ -157,39 +671,64 @@
      ],
      "rows": [
       [
-       "Work",
-       "W = −PextΔV",
+       "Work at constant P(ext)",
+       "W = −P(ext)ΔV",
+       "dm³ bar × 100 = J"
+      ],
+      [
+       "Maximum work",
+       "W = −2.303 nRT log(V₂/V₁)",
        "J"
       ],
       [
        "First law",
-       "ΔU = q + W",
+       "ΔU = Q + W",
        "J"
       ],
       [
        "Enthalpy",
-       "ΔH = ΔU + ΔnRT",
+       "ΔH = ΔU + Δn(g)RT",
        "kJ"
       ],
       [
-       "Gibbs",
+       "Work in a reaction",
+       "W = −Δn(g)RT",
+       "J"
+      ],
+      [
+       "From formation values",
+       "ΔrH° = Σ products − Σ reactants",
+       "kJ"
+      ],
+      [
+       "From bond enthalpies",
+       "ΔrH° = Σ reactants − Σ products",
+       "kJ"
+      ],
+      [
+       "Entropy",
+       "ΔS = Q(rev)/T; ΔS(surr) = −ΔH/T",
+       "J K⁻¹"
+      ],
+      [
+       "Gibbs energy",
        "ΔG = ΔH − TΔS",
        "kJ"
       ],
       [
-       "Equilibrium",
-       "ΔG° = −2.303RT log K",
-       "kJ"
-      ],
-      [
-       "Switch temperature",
+       "Change-over temperature",
        "T = ΔH/ΔS",
        "K"
+      ],
+      [
+       "Equilibrium",
+       "ΔG° = −2.303RT log₁₀K",
+       "kJ mol⁻¹"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 22
   },
   {
    "t": "step",
@@ -208,28 +747,48 @@
      "rows": [
       [
        "Work of expansion",
-       "external pressure and volume change",
-       "−PΔV × 101.3"
+       "P(ext), V₁, V₂",
+       "−PΔV, then × 100 for bar"
       ],
       [
-       "ΔH from ΔU",
-       "gas moles change",
-       "add ΔnRT"
+       "Maximum work",
+       "n, T, volume or pressure ratio",
+       "−2.303nRT log"
       ],
       [
-       "Temperature of spontaneity",
-       "ΔH and ΔS",
-       "T = ΔH/ΔS (same units)"
+       "ΔU from Q and W",
+       "heat and work in words",
+       "fix the signs first"
       ],
       [
-       "Sign of ΔG",
-       "signs of ΔH, ΔS",
-       "use the table"
+       "ΔH and ΔU",
+       "balanced equation",
+       "Δn(g) of gases only"
+      ],
+      [
+       "Enthalpy of reaction",
+       "formation or combustion values",
+       "products − reactants, or the reverse"
+      ],
+      [
+       "Bond enthalpy",
+       "list of bonds",
+       "broken − formed"
+      ],
+      [
+       "Hess's law",
+       "two or three equations",
+       "reverse, multiply, add"
+      ],
+      [
+       "Spontaneity",
+       "ΔH, ΔS, T",
+       "ΔG or ΔH/ΔS"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 23
   },
   {
    "t": "step",
@@ -246,21 +805,97 @@
      ],
      "rows": [
       [
-       "Gas expands 2 L → 7 L at 1 atm. W?",
-       "−5 L atm = −506.5 J."
+       "2 mol gas is compressed from 25 to 13 dm³ with W = 4862.4 J. External pressure?",
+       "48.62/12 = **4.052 bar**."
       ],
       [
-       "ΔH = 40 kJ, ΔS = 100 J/K. Above what T?",
-       "400 K."
+       "200 mL C₂H₄ and 150 mL HCl form C₂H₅Cl at 1 bar. PV work?",
+       "150 mL of each react: 300 → 150 mL; W = +0.15 dm³ bar = **+15 J**."
       ],
       [
-       "N₂ + 3H₂ → 2NH₃: Δn?",
-       "2 − 4 = −2."
+       "22 g CO₂ is compressed isothermally and reversibly at 298 K from 100 kPa; W = 1.2 kJ. Final pressure?",
+       "log(P₂/P₁) = 1200/(2.303 × 0.5 × 8.314 × 298) = 0.4206; P₂ = **263 kPa**."
+      ],
+      [
+       "0.3 mol gas at 300 K expands from 13.7 to 16.0 dm³. W (a) against 0.3 bar, (b) reversibly, (c) into vacuum?",
+       "(a) −0.69 dm³ bar = **−69 J**; (b) **−116 J**; (c) **0**."
+      ],
+      [
+       "24 g O₂ expands isothermally and reversibly from 1.6 bar to 1 bar at 298 K. Work?",
+       "−2.303 × 0.75 × 8.314 × 298 × 0.2041 = **−873 J**."
+      ],
+      [
+       "1 mol gas is compressed from 500 cm³ by 1.2 × 10⁵ Pa; W = 36 J. Final volume?",
+       "ΔV = −36/(1.2 × 10⁵) = −3 × 10⁻⁴ m³ = −300 cm³ → **200 cm³**."
+      ],
+      [
+       "Work in the decomposition of 2 mol NH₄NO₃(s) → N₂O(g) + 2H₂O(g) at 100 °C?",
+       "Δn(g) = 6; W = −6 × 8.314 × 373 = **−18.6 kJ**, done by the system."
+      ],
+      [
+       "Work in oxidising 1 mol HCl(g) at 200 °C: 4HCl + O₂ → 2Cl₂ + 2H₂O(g)?",
+       "Δn = −1 for 4 mol, −0.25 for 1 mol; W = 0.25 × 8.314 × 473 = **+983 J**."
+      ],
+      [
+       "C₂H₄(g) + HCl(g) → C₂H₅Cl(g), ΔH = −72.3 kJ at 298 K. ΔU and W?",
+       "Δn = −1; ΔU = −72.3 + 2.48 = **−69.8 kJ**; W = **+2.48 kJ**."
+      ],
+      [
+       "System releases 2 kJ of heat at constant pressure and 6 kJ of work is done on it. ΔH and ΔU?",
+       "ΔH = Q(p) = **−2 kJ**; ΔU = **+4 kJ**."
+      ],
+      [
+       "2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O(l). ΔfH°: C₂H₆ −84.9, CO₂ −393.5, H₂O −285.8. ΔrH°?",
+       "−1574 − 1714.8 + 169.8 = **−3119 kJ**."
+      ],
+      [
+       "Fe₂O₃ + 3CO → 2Fe + 3CO₂. ΔfH°: −824, −110, −393 kJ. ΔrH°?",
+       "3(−393) − (−824 − 330) = **−25 kJ**."
+      ],
+      [
+       "Bond enthalpies H–H 434, Cl–Cl 242, H–Cl 431 kJ. ΔfH of HCl?",
+       "½(434 + 242) − 431 = **−93 kJ mol⁻¹**."
+      ],
+      [
+       "CH₄ + Cl₂ → CH₃Cl + HCl, ΔH = −104 kJ. C–H 414, Cl–Cl 243, H–Cl 431. C–Cl?",
+       "414 + 243 − x − 431 = −104 → x = **330 kJ mol⁻¹**."
+      ],
+      [
+       "Combustion of CH₃OH(l) −726, C −393, H₂ −286 kJ. ΔfH of CH₃OH?",
+       "−393 + 2(−286) + 726 = **−239 kJ mol⁻¹**."
+      ],
+      [
+       "SiO₂ + 3C → SiC + 2CO from: Si + O₂ → SiO₂ −911; 2C + O₂ → 2CO −221; Si + C → SiC −65.3 kJ?",
+       "+911 − 221 − 65.3 = **+624.7 kJ**."
+      ],
+      [
+       "Heat to change 180 g ice at 0 °C to steam at 100 °C?",
+       "10 × 6.01 + 180 × 4.18 × 100/1000 + 10 × 40.7 = 60.1 + 75.2 + 407 = **542.3 kJ**."
+      ],
+      [
+       "6.24 g ethanol needs 5.89 kJ to vaporise. ΔvapH?",
+       "5.89 × 46/6.24 = **43.4 kJ mol⁻¹**."
+      ],
+      [
+       "Water: ΔvapH = 40.63 kJ, ΔvapS = 108.8 J K⁻¹. When is ΔG = 0?",
+       "40630/108.8 = **373.4 K**."
+      ],
+      [
+       "ΔH = −110 kJ, ΔS = +40 J K⁻¹ at 400 K. ΔG?",
+       "−110 − 16 = **−126 kJ**, spontaneous."
+      ],
+      [
+       "Kp = 3.356 × 10¹⁷ at 298 K. ΔG°?",
+       "−5.706 × 17.526 = **−100 kJ mol⁻¹**."
+      ],
+      [
+       "CO + 2H₂ → CH₃OH(g), ΔG° = −24.8 kJ; pressures 4, 2 and 2 bar. ΔG at 298 K?",
+       "Q = 2/(4 × 4) = 0.125; −24.8 + 5.706 × (−0.903) = **−29.95 kJ mol⁻¹**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 24
   },
   {
    "t": "step",
@@ -318,7 +953,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 25
   },
   {
    "t": "step",
@@ -328,17 +963,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "W in free expansion (Pext = 0)? [zero]",
-      "Intensive property example? [temperature]",
-      "ΔH < 0, ΔS > 0: spontaneous when? [always]",
-      "For C(s) + O₂(g) → CO₂(g), Δn? [0]",
-      "ΔG at equilibrium? [zero]"
+      "Hot tea in a perfect thermos: which system? [isolated]",
+      "Is density extensive? [no, intensive]",
+      "Two path functions? [Q and W]",
+      "ΔU of an ideal gas in an isothermal process? [zero]",
+      "Sign of W in compression? [positive]",
+      "W in free expansion? [zero]",
+      "1 dm³ bar in joules? [100]",
+      "Q(p) equals? [ΔH]",
+      "Δn(g) for CaCO₃(s) → CaO(s) + CO₂(g)? [1]",
+      "ΔH − ΔU for H₂(g) + I₂(g) → 2HI(g)? [zero]",
+      "ΔfH° of O₂(g)? [zero]",
+      "Unit of entropy? [J K⁻¹]",
+      "Sign of ΔS for 2H(g) → H₂(g)? [negative]",
+      "ΔS(surr) in terms of ΔH? [−ΔH/T]",
+      "ΔH negative, ΔS positive: spontaneous when? [always]",
+      "ΔG at equilibrium? [zero]",
+      "Sign of ΔG° when K is less than 1? [positive]"
      ]
     }
    ],
-   "n": 9
+   "n": 26
   },
   {
    "t": "step",
@@ -350,13 +997,23 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "W = −PΔV; ΔU = q + W.",
-      "ΔH = ΔU + ΔnRT.",
-      "ΔG = ΔH − TΔS < 0 spontaneous."
+      "Open: matter and energy; closed: energy; isolated: none.",
+      "Entering is plus, leaving is minus.",
+      "W = −P(ext)ΔV; 1 dm³ bar = 100 J.",
+      "Reversible work is the maximum.",
+      "Isothermal ΔU = 0; adiabatic Q = 0; isochoric W = 0.",
+      "ΔH = ΔU + Δn(g)RT; W = −Δn(g)RT.",
+      "ΔsubH = ΔfusH + ΔvapH.",
+      "Formation: products − reactants.",
+      "Bonds: reactants − products.",
+      "Hess: add the steps.",
+      "ΔS(total) > 0 or ΔG < 0: spontaneous.",
+      "T = ΔH/ΔS.",
+      "ΔG° = −2.303RT log K."
      ]
     }
    ],
-   "n": 10
+   "n": 27
   },
   {
    "t": "step",
@@ -368,22 +1025,45 @@
      "t": "trick",
      "items": [
       [
-       "Units",
-       "ΔH in kJ, ΔS in J — divide ΔS by 1000 first."
+       "RT values",
+       "RT = 2.48 kJ at 298 K and 2.49 kJ at 300 K."
+      ],
+      [
+       "2.303RT",
+       "5.7 kJ at 298 K; each power of ten in K is worth 5.7 kJ."
+      ],
+      [
+       "Entropy sign",
+       "look at gas moles first; more gas means more entropy."
+      ],
+      [
+       "Both signs same",
+       "ΔH and ΔS both plus: hot. Both minus: cold."
+      ],
+      [
+       "Free check",
+       "magnitude of irreversible work must be less than the reversible work in expansion."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 28
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Counting solids or liquids in Δn.",
-    "Mixing kJ with J.",
-    "Giving W a positive sign for expansion (chemistry convention)."
+    "Counting solids or liquids in Δn(g).",
+    "Mixing kJ of ΔH with J of ΔS.",
+    "Giving a plus sign to work of expansion.",
+    "Using the gas pressure in place of the external pressure.",
+    "Using formation rule (products − reactants) with bond enthalpies.",
+    "Forgetting the coefficient or the sign on reversing an equation.",
+    "Dividing the enthalpy of 2 moles of product without noticing \"per mole\".",
+    "Saying ΔG° = 0 at equilibrium.",
+    "Thinking a spontaneous reaction must be fast.",
+    "Leaving temperature in °C."
    ]
   }
  ]

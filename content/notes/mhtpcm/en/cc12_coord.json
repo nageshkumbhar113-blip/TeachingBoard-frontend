@@ -2,9 +2,9 @@
  "id": "cc12_coord",
  "lesson": "Coordination Compounds",
  "title": "Coordination Compounds",
- "sub": "ligands, coordination number, oxidation state, IUPAC names, EAN rule, isomerism, bonding",
- "read_min": 20,
- "paper_q": "",
+ "sub": "ligands, coordination sphere, charge number, oxidation state, coordination number, double salt and complex, Werner theory, homoleptic and heteroleptic complexes, IUPAC names, EAN rule, geometrical, optical, linkage, ionisation, coordination and solvate isomers, stability constant, valence bond theory, crystal field theory, colour, applications",
+ "read_min": 75,
+ "paper_q": "about 2 questions in the paper; oxidation state, coordination number, EAN, IUPAC name, isomerism, hybridisation and number of unpaired electrons are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Double salts and complexes"
+       "h": "9.2 Types of ligands"
       },
       {
-       "h": "Ligands: mono-, bi-, polydentate, ambidentate"
+       "h": "9.3 Terms; Werner theory"
       },
       {
-       "h": "Coordination number and oxidation state"
+       "h": "9.4 Classification of complexes"
       },
       {
-       "h": "IUPAC naming"
+       "h": "9.5 IUPAC names"
       },
       {
-       "h": "EAN rule"
+       "h": "9.6 EAN rule"
       },
       {
-       "h": "Isomerism; valence bond and crystal field ideas"
+       "h": "9.7 Isomerism"
+      },
+      {
+       "h": "9.8 Stability"
+      },
+      {
+       "h": "9.9 Valence bond theory"
+      },
+      {
+       "h": "9.9.6 Crystal field theory; colour"
+      },
+      {
+       "h": "9.10 Applications"
       }
      ]
     }
@@ -64,12 +76,17 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Ligand**: ion or molecule that donates an electron pair to the metal.",
-      "**Coordination number**: number of donor atoms bonded to the metal.",
-      "**Bidentate** (en, oxalate) gives 2 donor atoms; **EDTA⁴⁻** is hexadentate.",
-      "**Ambidentate**: can bind through two different atoms (NO₂⁻, SCN⁻).",
-      "**EAN** = Z − oxidation state + 2 × C.N.; 36, 54 or 86 = rule obeyed.",
-      "**Chelate**: ring formed by a polydentate ligand — extra stable."
+      "**Coordination compound**: central metal atom or ion surrounded by ligands joined through coordinate bonds.",
+      "**Ligand**: ion or molecule that donates an electron pair to the metal (a Lewis base).",
+      "**Denticity**: number of donor atoms of one ligand joined to the metal.",
+      "**Ambidentate ligand**: has two different donor atoms but uses only one at a time, such as NO₂⁻ and SCN⁻.",
+      "**Coordination sphere**: metal and its ligands, written in square brackets.",
+      "**Counter ions**: ionisable ions outside the bracket.",
+      "**Coordination number**: number of ligand donor atoms joined directly to the metal ion.",
+      "**Homoleptic**: only one kind of ligand. **Heteroleptic**: more than one kind.",
+      "**Effective atomic number** (EAN): total number of electrons around the metal ion in the complex.",
+      "**Enantiomers**: mirror images that cannot be placed exactly on each other.",
+      "**Crystal field splitting** Δ₀: energy gap between the t(2g) and e(g) sets of d orbitals in an octahedral complex."
      ]
     }
    ],
@@ -77,26 +94,56 @@
   },
   {
    "t": "step",
-   "title": "An octahedral complex",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "9.2 Types of ligands",
+   "goal": "count the donor atoms",
+   "min": 5,
    "blocks": [
     {
      "t": "show",
-     "title": "",
+     "title": "Own drawing — kinds of ligands",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 220 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"110\" y1=\"85\" x2=\"110\" y2=\"20\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"20\" r=\"10\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"85\" x2=\"110\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"150\" r=\"10\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"85\" x2=\"40\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"85\" r=\"10\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"85\" x2=\"180\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"85\" r=\"10\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"85\" x2=\"65\" y2=\"45\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"45\" r=\"10\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"85\" x2=\"155\" y2=\"125\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"125\" r=\"10\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"85\" r=\"14\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"104\" y=\"90\" fill=\"#222\">M</text><text x=\"124\" y=\"22\" fill=\"#222\">L</text><text x=\"5\" y=\"15\" fill=\"#222\">C.N. 6</text></svg>",
-       "say": "Six ligands around the metal ion point to the corners of an octahedron."
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"60\" y1=\"75\" x2=\"35\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"75\" x2=\"85\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"35\" y1=\"38\" x2=\"85\" y2=\"38\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"80\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"60\" y=\"85\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">M</text><circle cx=\"30\" cy=\"38\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"30\" y=\"43\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H₂N</text><circle cx=\"90\" cy=\"38\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"90\" y=\"43\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NH₂</text><text x=\"60\" y=\"24\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">CH₂–CH₂</text><text x=\"60\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">ethylenediamine (en)</text><text x=\"60\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">bidentate: 2 N atoms</text>\n<circle cx=\"185\" cy=\"45\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"185\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">M</text><line x1=\"222\" y1=\"45\" x2=\"200\" y2=\"45\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"250\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NO₂</text><text x=\"215\" y=\"70\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">nitro: through N</text><circle cx=\"185\" cy=\"92\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"185\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">M</text><line x1=\"222\" y1=\"92\" x2=\"200\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"250\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">ONO</text><text x=\"215\" y=\"116\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">nitrito: through O</text><text x=\"215\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">ambidentate ligand</text>\n<line x1=\"365\" y1=\"65\" x2=\"365\" y2=\"23\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"365\" y1=\"65\" x2=\"365\" y2=\"107\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"365\" y1=\"65\" x2=\"325\" y2=\"51\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"365\" y1=\"65\" x2=\"405\" y2=\"51\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"365\" y1=\"65\" x2=\"325\" y2=\"81\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"365\" y1=\"65\" x2=\"405\" y2=\"81\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"365\" cy=\"23\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"365\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"365\" cy=\"107\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"365\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"325\" cy=\"51\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"325\" y=\"56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"405\" cy=\"51\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"405\" y=\"56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"325\" cy=\"81\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"325\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">N</text><circle cx=\"405\" cy=\"81\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"405\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">N</text><circle cx=\"365\" cy=\"65\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"365\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">M</text><path d=\"M330 87 Q365 112 400 87\" fill=\"none\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"365\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">EDTA⁴⁻: hexadentate</text><text x=\"365\" y=\"153\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">4 O atoms and 2 N atoms</text></svg>",
+       "say": "Ethylenediamine holds the metal at two places. The nitrite ion can use nitrogen or oxygen. E D T A holds the metal at six places."
       }
      ]
     },
     {
      "t": "points",
-     "title": "An octahedral complex",
+     "title": "9.2 Types of ligands",
      "items": [
-      "Oxidation state: charge on the bracket minus the ligand charges.",
-      "K₄[Fe(CN)₆]: bracket −4; 6 CN⁻ = −6 ⇒ Fe = +2."
+      "Metal ion = **Lewis acid**; ligand = **Lewis base**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Ligands",
+     "head": [
+      "Kind",
+      "Donor atoms",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Monodentate",
+       "1",
+       "Cl⁻, CN⁻, OH⁻, NH₃, H₂O, CO"
+      ],
+      [
+       "Bidentate",
+       "2",
+       "ethylenediamine (en), oxalate C₂O₄²⁻"
+      ],
+      [
+       "Hexadentate",
+       "6",
+       "EDTA⁴⁻"
+      ],
+      [
+       "Ambidentate",
+       "1 of 2",
+       "NO₂⁻ (N or O), SCN⁻ (S or N)"
+      ]
      ]
     }
    ],
@@ -104,18 +151,18 @@
   },
   {
    "t": "step",
-   "title": "Naming",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "9.3 Charge number and oxidation state",
+   "goal": "one equation",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Naming",
+     "title": "9.3 Charge number and oxidation state",
      "items": [
-      "Cation first, then anion; inside the bracket ligands in alphabetical order, then the metal with its oxidation state in Roman numerals.",
-      "An anionic complex ends in -ate: ferrate, cobaltate, cuprate, argentate.",
-      "Prefixes di, tri, tetra; for ligands with numbers inside: bis, tris.",
-      "Example: [Co(NH₃)₆]Cl₃ — hexaamminecobalt(III) chloride."
+      "Charge of the complex = oxidation state of the metal + sum of the charges of the ligands.",
+      "[Fe(CN)₆]⁴⁻: x − 6 = −4 → **x = +2**.",
+      "[Co(NH₃)₅Br]SO₄: the complex ion is 2+. x − 1 = +2 → **+3**.",
+      "Neutral ligands (NH₃, H₂O, CO, en) count as **0**."
      ]
     }
    ],
@@ -123,22 +170,556 @@
   },
   {
    "t": "step",
-   "title": "Isomerism",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "9.3.3 Coordination number",
+   "goal": "donor atoms, not ligands",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Isomerism",
+     "title": "9.3.3 Coordination number",
      "items": [
-      "Geometrical (cis/trans) in square planar [MA₂B₂] and octahedral [MA₄B₂].",
-      "Optical isomers in [Co(en)₃]³⁺.",
-      "Linkage isomers with ambidentate ligands (nitro and nitrito).",
-      "Ionisation isomers exchange ions inside and outside the bracket."
+      "Monodentate ligands: coordination number = number of ligands.",
+      "Each **en** or **C₂O₄²⁻ counts 2**; EDTA counts 6.",
+      "[Co(en)₃]³⁺ → 6. [CoCl₂(en)₂]⁺ → 2 + 4 = 6. [Pt(NO₂)₂(NH₃)₂] → 4."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Shape",
+     "head": [
+      "Coordination number",
+      "Shape"
+     ],
+     "rows": [
+      [
+       "2",
+       "linear"
+      ],
+      [
+       "4",
+       "tetrahedral or square planar"
+      ],
+      [
+       "6",
+       "octahedral"
+      ]
      ]
     }
    ],
    "n": 5
+  },
+  {
+   "t": "step",
+   "title": "9.3.4 Double salt and complex",
+   "goal": "test in water",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.3.4 Double salt and complex",
+     "items": [
+      "**Double salt**: breaks completely into simple ions. Mohr's salt FeSO₄·(NH₄)₂SO₄·6H₂O; carnallite KCl·MgCl₂·6H₂O.",
+      "**Complex**: at least one complex ion remains. K₄[Fe(CN)₆] → 4K⁺ + [Fe(CN)₆]⁴⁻, so it gives no test for Fe²⁺."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "9.3.5 Werner theory",
+   "goal": "two kinds of valency",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.3.5 Werner theory",
+     "items": [
+      "**AgNO₃ test**: only Cl⁻ ions **outside** the bracket give AgCl.",
+      "CoCl₃·6NH₃ = [Co(NH₃)₆]Cl₃ → 3 AgCl. CoCl₃·5NH₃ = [Co(NH₃)₅Cl]Cl₂ → 2 AgCl. CoCl₃·4NH₃ = [Co(NH₃)₄Cl₂]Cl → 1 AgCl.",
+      "Ions per formula: 4, 3 and 2."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two valencies",
+     "head": [
+      "Primary",
+      "Secondary"
+     ],
+     "rows": [
+      [
+       "ionisable",
+       "not ionisable"
+      ],
+      [
+       "equals the oxidation state",
+       "equals the coordination number"
+      ],
+      [
+       "satisfied by anions",
+       "satisfied by anions or neutral ligands"
+      ],
+      [
+       "no direction",
+       "fixed directions in space"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "9.4 Classification",
+   "goal": "ligands and charge",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.4 Classification",
+     "items": [
+      "Homoleptic: [Co(NH₃)₆]³⁺. Heteroleptic: [Co(NH₃)₄Cl₂]⁺.",
+      "**Cationic**: [Zn(NH₃)₄]²⁺. **Anionic**: [Ni(CN)₄]²⁻, K₃[Fe(CN)₆]. **Neutral**: [Ni(CO)₄], [Pt(NH₃)₂Cl₂]."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "9.5 IUPAC names",
+   "goal": "ligands first, then metal",
+   "min": 7,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.5 IUPAC names",
+     "items": [
+      "Cation first, then anion. In the complex: **ligands in alphabetical order**, then the metal with its oxidation state in Roman numbers.",
+      "Ignore di, tri, tetra while arranging. For en and similar names use **bis, tris** with brackets.",
+      "In an **anionic** complex the metal ends in **-ate**: ferrate, cuprate, aurate, platinate, zincate, nickelate.",
+      "K₃[Al(C₂O₄)₃]: potassium trioxalatoaluminate(III).",
+      "[Co(NH₃)₅CO₃]Cl: pentaamminecarbonatocobalt(III) chloride.",
+      "Fe(CO)₅: pentacarbonyliron(0).",
+      "[Co(H₂O)(NH₃)₅]I₃: pentaammineaquacobalt(III) iodide."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Ligand names (as in the book)",
+     "head": [
+      "Ligand",
+      "Name",
+      "Ligand",
+      "Name"
+     ],
+     "rows": [
+      [
+       "Cl⁻",
+       "chloro",
+       "NH₃",
+       "ammine"
+      ],
+      [
+       "CN⁻",
+       "cyano",
+       "H₂O",
+       "aqua"
+      ],
+      [
+       "OH⁻",
+       "hydroxo",
+       "CO",
+       "carbonyl"
+      ],
+      [
+       "NO₂⁻",
+       "nitro",
+       "ONO⁻",
+       "nitrito"
+      ],
+      [
+       "SCN⁻",
+       "thiocyanato",
+       "NCS⁻",
+       "isothiocyanato"
+      ],
+      [
+       "C₂O₄²⁻",
+       "oxalato",
+       "CO₃²⁻",
+       "carbonato"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "9.6 EAN rule",
+   "goal": "Z − X + Y",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.6 EAN rule",
+     "items": [
+      "**EAN = Z − X + Y**: atomic number − oxidation state + electrons given by ligands (2 per donor atom).",
+      "The rule is obeyed if EAN is that of a noble gas: 18, **36**, 54, 86.",
+      "[Co(NH₃)₆]³⁺: 27 − 3 + 12 = **36**. [Fe(CN)₆]⁴⁻: 26 − 2 + 12 = **36**.",
+      "**Not obeyed**: [Fe(CN)₆]³⁻ = 35, [Cu(NH₃)₄]²⁺ = 35.",
+      "Ni(CO)₄ = 28 + 8 = 36; Fe(CO)₅ = 26 + 10 = 36; Cr(CO)₆ = 24 + 12 = 36."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "9.7.1 Geometrical isomers",
+   "goal": "cis and trans",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — cis and trans isomers",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 255\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"75\" y1=\"55\" x2=\"43\" y2=\"27\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"75\" y1=\"55\" x2=\"107\" y2=\"27\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"75\" y1=\"55\" x2=\"107\" y2=\"83\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"75\" y1=\"55\" x2=\"43\" y2=\"83\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"43\" cy=\"27\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"43\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><circle cx=\"107\" cy=\"27\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"107\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NH₃</text><circle cx=\"107\" cy=\"83\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"107\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NH₃</text><circle cx=\"43\" cy=\"83\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"43\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><circle cx=\"75\" cy=\"55\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"75\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Pt</text><text x=\"75\" y=\"115\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">cis: cisplatin, polar</text><line x1=\"205\" y1=\"55\" x2=\"173\" y2=\"27\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"205\" y1=\"55\" x2=\"237\" y2=\"27\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"205\" y1=\"55\" x2=\"237\" y2=\"83\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"205\" y1=\"55\" x2=\"173\" y2=\"83\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"173\" cy=\"27\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"173\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><circle cx=\"237\" cy=\"27\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"237\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NH₃</text><circle cx=\"237\" cy=\"83\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"237\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><circle cx=\"173\" cy=\"83\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"173\" y=\"88\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NH₃</text><circle cx=\"205\" cy=\"55\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"205\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Pt</text><text x=\"205\" y=\"115\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">trans: zero dipole</text><text x=\"270\" y=\"50\" fill=\"#222\" font-size=\"11\">cis: same ligands side by side</text><text x=\"270\" y=\"68\" fill=\"#222\" font-size=\"11\">trans: same ligands opposite</text><line x1=\"75\" y1=\"185\" x2=\"75\" y2=\"143\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"75\" y1=\"185\" x2=\"75\" y2=\"227\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"75\" y1=\"185\" x2=\"35\" y2=\"171\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"75\" y1=\"185\" x2=\"115\" y2=\"171\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"75\" y1=\"185\" x2=\"35\" y2=\"201\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"75\" y1=\"185\" x2=\"115\" y2=\"201\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"143\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"75\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><circle cx=\"75\" cy=\"227\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"75\" y=\"232\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NH₃</text><circle cx=\"35\" cy=\"171\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"35\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NH₃</text><circle cx=\"115\" cy=\"171\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"115\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NH₃</text><circle cx=\"35\" cy=\"201\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"35\" y=\"206\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NH₃</text><circle cx=\"115\" cy=\"201\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"115\" y=\"206\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><circle cx=\"75\" cy=\"185\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"75\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Co</text><text x=\"75\" y=\"247\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">cis [Co(NH₃)₄Cl₂]⁺</text><line x1=\"230\" y1=\"185\" x2=\"230\" y2=\"143\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"230\" y1=\"185\" x2=\"230\" y2=\"227\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"230\" y1=\"185\" x2=\"190\" y2=\"171\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"230\" y1=\"185\" x2=\"270\" y2=\"171\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"230\" y1=\"185\" x2=\"190\" y2=\"201\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"230\" y1=\"185\" x2=\"270\" y2=\"201\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"143\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"230\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><circle cx=\"230\" cy=\"227\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"230\" y=\"232\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><circle cx=\"190\" cy=\"171\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"190\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NH₃</text><circle cx=\"270\" cy=\"171\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"270\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NH₃</text><circle cx=\"190\" cy=\"201\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"190\" y=\"206\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NH₃</text><circle cx=\"270\" cy=\"201\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"270\" y=\"206\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NH₃</text><circle cx=\"230\" cy=\"185\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"230\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Co</text><text x=\"230\" y=\"247\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">trans [Co(NH₃)₄Cl₂]⁺</text><text x=\"300\" y=\"185\" fill=\"#222\" font-size=\"11\">tetrahedral complexes</text><text x=\"300\" y=\"202\" fill=\"#222\" font-size=\"11\">have no cis and trans</text></svg>",
+       "say": "In the cis isomer the same ligands are side by side. In the trans isomer they are opposite to each other."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "9.7.1 Geometrical isomers",
+     "items": [
+      "**Square planar**: MA₂B₂ and MA₂BC. **Octahedral**: MA₄B₂, MA₄BC and M(AA)₂B₂.",
+      "MA₃B (square planar), MA₅B (octahedral) and **all tetrahedral** complexes do not show it.",
+      "**Cisplatin**, cis-[Pt(NH₃)₂Cl₂], is an anticancer drug. The trans form is not active.",
+      "cis: polar, more soluble. trans: zero dipole moment."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Optical isomers",
+   "goal": "no plane of symmetry",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — enantiomers",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"110\" y1=\"70\" x2=\"110\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"70\" x2=\"110\" y2=\"112\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"70\" x2=\"70\" y2=\"56\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"70\" x2=\"150\" y2=\"56\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"70\" x2=\"70\" y2=\"86\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"70\" x2=\"150\" y2=\"86\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M110 28 Q148 20 150 56\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3\"/><path d=\"M70 56 Q44 70 70 86\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3\"/><path d=\"M110 112 Q148 120 150 86\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3\"/><text x=\"148\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">en</text><text x=\"48\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">en</text><text x=\"148\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">en</text><circle cx=\"110\" cy=\"70\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"110\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Co</text><line x1=\"215\" y1=\"12\" x2=\"215\" y2=\"130\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"215\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">mirror</text><line x1=\"320\" y1=\"70\" x2=\"320\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"320\" y1=\"70\" x2=\"320\" y2=\"112\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"320\" y1=\"70\" x2=\"360\" y2=\"56\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"320\" y1=\"70\" x2=\"280\" y2=\"56\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"320\" y1=\"70\" x2=\"360\" y2=\"86\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"320\" y1=\"70\" x2=\"280\" y2=\"86\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M320 28 Q282 20 280 56\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3\"/><path d=\"M360 56 Q386 70 360 86\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3\"/><path d=\"M320 112 Q282 120 280 86\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3\"/><text x=\"282\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">en</text><text x=\"382\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">en</text><text x=\"282\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">en</text><circle cx=\"320\" cy=\"70\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"320\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Co</text><text x=\"110\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">d isomer</text><text x=\"320\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">l isomer</text><text x=\"215\" y=\"162\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">[Co(en)₃]³⁺: mirror images that do not fit on each other</text></svg>",
+       "say": "The two forms are mirror images. They cannot be placed one upon the other."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Optical isomers",
+     "items": [
+      "**[M(AA)₃]** such as [Co(en)₃]³⁺ and [Cr(C₂O₄)₃]³⁻ is optically active.",
+      "For **[M(AA)₂B₂]** only the **cis** form is optically active. So [Co(en)₂Cl₂]⁺ has 3 stereoisomers: trans, cis-d and cis-l.",
+      "d rotates plane-polarised light to the right, l to the left.",
+      "Square planar complexes have a mirror plane, so they are normally inactive."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "9.7.2 Structural isomers",
+   "goal": "four kinds",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.7.2 Structural isomers",
+     "items": [
+      "Ionisation isomers are told apart by tests: Br⁻ outside gives AgBr; SO₄²⁻ outside gives BaSO₄."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Same formula, different links",
+     "head": [
+      "Kind",
+      "What is exchanged",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Linkage",
+       "donor atom of the ligand",
+       "[Co(NH₃)₅(NO₂)]²⁺ and [Co(NH₃)₅(ONO)]²⁺"
+      ],
+      [
+       "Ionisation",
+       "ligand and counter ion",
+       "[Co(NH₃)₅SO₄]Br and [Co(NH₃)₅Br]SO₄"
+      ],
+      [
+       "Coordination",
+       "ligands between two metals",
+       "[Co(NH₃)₆][Cr(CN)₆] and [Cr(NH₃)₆][Co(CN)₆]"
+      ],
+      [
+       "Solvate (hydrate)",
+       "water inside and outside",
+       "[Cr(H₂O)₆]Cl₃ and [Cr(H₂O)₅Cl]Cl₂·H₂O"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "9.8 Stability",
+   "goal": "large K",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.8 Stability",
+     "items": [
+      "K = [complex]/([metal ion][ligand]ⁿ). **Higher K, more stable complex.**",
+      "[Ag(CN)₂]⁻ 5.5 × 10¹⁸; [Cu(CN)₄]²⁻ 2.0 × 10²⁷; [Co(NH₃)₆]³⁺ 5.0 × 10³³.",
+      "**Higher charge-to-size ratio** of the metal ion → more stable.",
+      "Irving–William order for M²⁺ ions, most stable first: **Cu, Ni, Co, Fe, Mn, Cd**.",
+      "**Stronger base** as ligand → more stable: CN⁻ better than NH₃."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "9.9 Valence bond theory",
+   "goal": "vacant hybrid orbitals",
+   "min": 7,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — four complexes",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"137\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">3d</text><text x=\"199\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">4s</text><text x=\"243\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">4p</text><text x=\"296\" y=\"14\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">4d</text><text x=\"5\" y=\"36\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">[Co(NH₃)₆]³⁺</text><rect x=\"92\" y=\"20\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"101\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"110\" y=\"20\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"119\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"128\" y=\"20\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"137\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"146\" y=\"20\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"164\" y=\"20\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"173\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"190\" y=\"20\" width=\"18\" height=\"22\" fill=\"#fef9e7\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"199\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"216\" y=\"20\" width=\"18\" height=\"22\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"234\" y=\"20\" width=\"18\" height=\"22\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"243\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"252\" y=\"20\" width=\"18\" height=\"22\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"261\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><text x=\"278\" y=\"36\" fill=\"#222\" font-size=\"11\">d²sp³, no unpaired</text><text x=\"5\" y=\"72\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">[CoF₆]³⁻</text><rect x=\"92\" y=\"56\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"101\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"110\" y=\"56\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"119\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑</text><rect x=\"128\" y=\"56\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"137\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑</text><rect x=\"146\" y=\"56\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑</text><rect x=\"164\" y=\"56\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"173\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑</text><rect x=\"190\" y=\"56\" width=\"18\" height=\"22\" fill=\"#fef9e7\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"199\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"216\" y=\"56\" width=\"18\" height=\"22\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"234\" y=\"56\" width=\"18\" height=\"22\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"243\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"252\" y=\"56\" width=\"18\" height=\"22\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"261\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"278\" y=\"56\" width=\"18\" height=\"22\" fill=\"#fdedec\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"287\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"296\" y=\"56\" width=\"18\" height=\"22\" fill=\"#fdedec\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"305\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><text x=\"320\" y=\"72\" fill=\"#222\" font-size=\"11\">sp³d², 4 unpaired</text><text x=\"5\" y=\"108\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">[NiCl₄]²⁻</text><rect x=\"92\" y=\"92\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"101\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"110\" y=\"92\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"119\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"128\" y=\"92\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"137\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"146\" y=\"92\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑</text><rect x=\"164\" y=\"92\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"173\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑</text><rect x=\"190\" y=\"92\" width=\"18\" height=\"22\" fill=\"#fef9e7\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"199\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"216\" y=\"92\" width=\"18\" height=\"22\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"234\" y=\"92\" width=\"18\" height=\"22\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"243\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"252\" y=\"92\" width=\"18\" height=\"22\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"261\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><text x=\"278\" y=\"108\" fill=\"#222\" font-size=\"11\">sp³, 2 unpaired</text><text x=\"5\" y=\"144\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">[Ni(CN)₄]²⁻</text><rect x=\"92\" y=\"128\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"101\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"110\" y=\"128\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"119\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"128\" y=\"128\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"137\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"146\" y=\"128\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"164\" y=\"128\" width=\"18\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"173\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"190\" y=\"128\" width=\"18\" height=\"22\" fill=\"#fef9e7\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"199\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"216\" y=\"128\" width=\"18\" height=\"22\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"234\" y=\"128\" width=\"18\" height=\"22\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"243\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">××</text><rect x=\"252\" y=\"128\" width=\"18\" height=\"22\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"261\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\"></text><text x=\"278\" y=\"144\" fill=\"#222\" font-size=\"11\">dsp², no unpaired</text><text x=\"215\" y=\"178\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">arrows: electrons of the metal     red ××: pairs given by ligands</text></svg>",
+       "say": "Arrows show the electrons of the metal. Red crosses show the pairs given by the ligands. Count the single arrows to find the unpaired electrons."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "9.9 Valence bond theory",
+     "items": [
+      "Steps: oxidation state → dⁿ → strong or weak ligand → pair if strong → hybridisation → unpaired electrons.",
+      "All paired → **diamagnetic**. Unpaired → **paramagnetic**.",
+      "[Cr(NH₃)₆]³⁺ is d²sp³ but has **3 unpaired** electrons, since Cr³⁺ is d³.",
+      "**Limits**: VBT cannot explain colour, or why a complex is high spin or low spin."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Hybridisation",
+     "head": [
+      "Coordination number",
+      "Hybridisation",
+      "Shape",
+      "Example"
+     ],
+     "rows": [
+      [
+       "4",
+       "sp³",
+       "tetrahedral",
+       "[NiCl₄]²⁻"
+      ],
+      [
+       "4",
+       "dsp²",
+       "square planar",
+       "[Ni(CN)₄]²⁻"
+      ],
+      [
+       "6",
+       "d²sp³ inner orbital",
+       "octahedral, low spin",
+       "[Co(NH₃)₆]³⁺"
+      ],
+      [
+       "6",
+       "sp³d² outer orbital",
+       "octahedral, high spin",
+       "[CoF₆]³⁻"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "9.9.6 Crystal field theory",
+   "goal": "splitting of d orbitals",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — splitting of the five d orbitals",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"78\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">octahedral</text><line x1=\"20\" y1=\"95\" x2=\"34\" y2=\"95\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"38\" y1=\"95\" x2=\"52\" y2=\"95\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"56\" y1=\"95\" x2=\"70\" y2=\"95\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"74\" y1=\"95\" x2=\"88\" y2=\"95\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"92\" y1=\"95\" x2=\"106\" y2=\"95\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text x=\"62\" y=\"112\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">five equal</text><line x1=\"140\" y1=\"40\" x2=\"160\" y2=\"40\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"164\" y1=\"40\" x2=\"184\" y2=\"40\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"130\" y1=\"128\" x2=\"150\" y2=\"128\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"154\" y1=\"128\" x2=\"174\" y2=\"128\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"178\" y1=\"128\" x2=\"198\" y2=\"128\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"112\" y1=\"95\" x2=\"136\" y2=\"42\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"112\" y1=\"95\" x2=\"126\" y2=\"126\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"162\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">e(g): +0.6Δ₀</text><text x=\"165\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">t(2g): −0.4Δ₀</text><line x1=\"212\" y1=\"126\" x2=\"212\" y2=\"46\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"224\" y=\"90\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Δ₀</text><line x1=\"290\" y1=\"70\" x2=\"310\" y2=\"70\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"314\" y1=\"70\" x2=\"334\" y2=\"70\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"338\" y1=\"70\" x2=\"358\" y2=\"70\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"302\" y1=\"109\" x2=\"322\" y2=\"109\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"326\" y1=\"109\" x2=\"346\" y2=\"109\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text x=\"323\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">t₂</text><text x=\"323\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">e</text><line x1=\"370\" y1=\"107\" x2=\"370\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"380\" y=\"95\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Δ(t)</text><text x=\"325\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">tetrahedral: Δ(t) = (4/9)Δ₀</text></svg>",
+       "say": "In an octahedral field the e g pair goes up and the t two g set goes down. In a tetrahedral field the order is reversed and the gap is smaller."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "9.9.6 Crystal field theory",
+     "items": [
+      "Ligands are taken as **point charges**. The bond is purely electrostatic.",
+      "**Octahedral**: d(x²−y²) and d(z²) face the ligands, so **e(g) is higher**. t(2g) = d(xy), d(yz), d(zx) is lower.",
+      "Δ₀ = 10 Dq. Each t(2g) electron gives −0.4Δ₀; each e(g) electron gives +0.6Δ₀.",
+      "**Tetrahedral**: order reversed, Δ(t) = (4/9)Δ₀. The gap is too small for pairing, so **low spin tetrahedral complexes are not found**.",
+      "**Spectrochemical series**, weakest first: I⁻, Br⁻, Cl⁻, S²⁻.",
+      "Next come F⁻, OH⁻ and C₂O₄²⁻.",
+      "Then H₂O, NCS⁻, EDTA, NH₃, en, CN⁻, and **CO is the strongest**.",
+      "Higher charge on the metal → larger Δ₀."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "High spin and low spin",
+   "goal": "only d⁴ to d⁷",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — d⁶ in two fields",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"20\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">e(g)</text><text x=\"20\" y=\"90\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">t(2g)</text><rect x=\"103\" y=\"25\" width=\"26\" height=\"22\" fill=\"#fdedec\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"116\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑</text><rect x=\"129\" y=\"25\" width=\"26\" height=\"22\" fill=\"#fdedec\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"142\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑</text><rect x=\"90\" y=\"75\" width=\"26\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"103\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"116\" y=\"75\" width=\"26\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"129\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑</text><rect x=\"142\" y=\"75\" width=\"26\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑</text><text x=\"129\" y=\"120\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">high spin d⁶</text><text x=\"129\" y=\"137\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">[CoF₆]³⁻, 4 unpaired</text><rect x=\"283\" y=\"25\" width=\"26\" height=\"22\" fill=\"#fdedec\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"296\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\"></text><rect x=\"309\" y=\"25\" width=\"26\" height=\"22\" fill=\"#fdedec\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"322\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\"></text><rect x=\"270\" y=\"75\" width=\"26\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"283\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"296\" y=\"75\" width=\"26\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"309\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><rect x=\"322\" y=\"75\" width=\"26\" height=\"22\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"335\" y=\"91\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">↑↓</text><text x=\"309\" y=\"120\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">low spin d⁶</text><text x=\"309\" y=\"137\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">[Co(NH₃)₆]³⁺, none</text><text x=\"210\" y=\"45\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">weak ligand:</text><text x=\"210\" y=\"60\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">small Δ₀</text><text x=\"390\" y=\"45\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">strong ligand:</text><text x=\"390\" y=\"60\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">large Δ₀</text></svg>",
+       "say": "With a weak ligand the electrons spread out. With a strong ligand they pair up in the lower set."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "High spin and low spin",
+     "items": [
+      "d¹, d², d³, d⁸, d⁹, d¹⁰ have only one arrangement: 1, 2, 3, 2, 1, 0 unpaired.",
+      "**Weak ligands**: halides, O and S donors. **Strong**: C, N and P donors."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Unpaired electrons in octahedral complexes",
+     "head": [
+      "d count",
+      "High spin",
+      "Low spin"
+     ],
+     "rows": [
+      [
+       "d⁴",
+       "4",
+       "2"
+      ],
+      [
+       "d⁵",
+       "5",
+       "1"
+      ],
+      [
+       "d⁶",
+       "4",
+       "0"
+      ],
+      [
+       "d⁷",
+       "3",
+       "1"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "9.9.8 Colour",
+   "goal": "d–d jump",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.9.8 Colour",
+     "items": [
+      "Light of energy Δ₀ is absorbed; the **complementary** colour is seen.",
+      "**[Ti(H₂O)₆]³⁺** (d¹) absorbs at 520 nm (20300 cm⁻¹, green region) and looks **violet**.",
+      "d⁰ and d¹⁰ complexes are colourless."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "9.10 Applications",
+   "goal": "match",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "9.10 Applications",
+     "items": [
+      "A stable complex releases metal ions slowly, so the metal coat is smooth."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Uses",
+     "head": [
+      "Complex or ligand",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Chlorophyll",
+       "Mg complex of plants"
+      ],
+      [
+       "Haemoglobin",
+       "Fe complex of blood"
+      ],
+      [
+       "Cisplatin",
+       "cancer treatment"
+      ],
+      [
+       "EDTA",
+       "lead poisoning; hardness of water"
+      ],
+      [
+       "K[Ag(CN)₂], K[Au(CN)₂]",
+       "electroplating"
+      ]
+     ]
+    }
+   ],
+   "n": 19
   },
   {
    "t": "step",
@@ -156,24 +737,44 @@
      ],
      "rows": [
       [
-       "EAN",
-       "Z − ox. state + 2 × C.N.",
-       ""
-      ],
-      [
        "Oxidation state",
-       "bracket charge − ligand charges",
+       "charge of complex − sum of ligand charges",
        ""
       ],
       [
-       "C.N.",
-       "sum of donor atoms",
+       "Coordination number",
+       "Σ (ligands × denticity)",
        ""
+      ],
+      [
+       "EAN",
+       "Z − X + Y",
+       "Y = 2 × coordination number"
+      ],
+      [
+       "Stability constant",
+       "K = [MLₙ]/([M][L]ⁿ)",
+       ""
+      ],
+      [
+       "Crystal field energy",
+       "(−0.4 × t + 0.6 × e)Δ₀",
+       "t, e = electrons in each set"
+      ],
+      [
+       "Tetrahedral splitting",
+       "Δ(t) = (4/9)Δ₀",
+       ""
+      ],
+      [
+       "Magnetic moment",
+       "√(n(n + 2))",
+       "BM"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -191,29 +792,49 @@
      ],
      "rows": [
       [
-       "Oxidation state of the metal",
-       "formula given",
-       "balance the charges"
+       "Oxidation state or coordination number",
+       "formula",
+       "charges; donor atoms"
       ],
       [
-       "Coordination number",
-       "en, EDTA present",
-       "count donor atoms"
+       "Moles of AgCl",
+       "CoCl₃·xNH₃",
+       "count Cl outside the bracket"
+      ],
+      [
+       "Formula ↔ name",
+       "IUPAC",
+       "alphabetical ligands, -ate for anions"
       ],
       [
        "EAN",
-       "Z given",
-       "Z − ox + 2 CN"
+       "Z, oxidation state",
+       "Z − X + Y"
       ],
       [
-       "Name / isomer",
-       "IUPAC name, cis–trans",
-       "naming rules"
+       "Kind of isomerism",
+       "two formulae",
+       "what is exchanged"
+      ],
+      [
+       "Cis–trans or optical",
+       "type of complex",
+       "MA₄B₂, M(AA)₃"
+      ],
+      [
+       "Hybridisation and unpaired electrons",
+       "metal, ligand",
+       "dⁿ and ligand strength"
+      ],
+      [
+       "CFT",
+       "high or low spin",
+       "fill t(2g) and e(g)"
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -230,21 +851,81 @@
      ],
      "rows": [
       [
-       "EAN of Co in [Co(NH₃)₆]³⁺ (Z = 27)?",
-       "27 − 3 + 12 = 36."
+       "Sum of coordination number and oxidation number of M in [M(en)₂C₂O₄]Cl?",
+       "C.N. = 6; x − 2 = +1 → 3; sum = **9**."
       ],
       [
-       "C.N. of Co in [Co(en)₃]³⁺?",
-       "6 (3 × 2)."
+       "Co(III) with four NH₃ and two Cl⁻. Formula of the ion?",
+       "3 − 2 = +1 → **[Co(NH₃)₄Cl₂]⁺**."
       ],
       [
-       "Oxidation state of Ni in [Ni(CO)₄]?",
-       "0."
+       "1 mol of CoCl₃·xNH₃ gives 2 mol AgCl. C.N. is 6. Formula?",
+       "one Cl inside → **[Co(NH₃)₅Cl]Cl₂**."
+      ],
+      [
+       "Green CoCl₃·4NH₃ gives 1 mol AgCl. Formula?",
+       "**[Co(NH₃)₄Cl₂]Cl**."
+      ],
+      [
+       "C.N. and oxidation state of Pt in [Pt(NH₃)Cl₅]⁻?",
+       "6; x − 5 = −1 → **+4**."
+      ],
+      [
+       "EAN of Zn in [Zn(NH₃)₄]²⁺?",
+       "30 − 2 + 8 = **36**."
+      ],
+      [
+       "Which obey the EAN rule: Cr(CO)₄, Ni(CO)₄, Mn(CO)₅, Fe(CO)₅?",
+       "32, 36, 35, 36 → **Ni(CO)₄ and Fe(CO)₅**."
+      ],
+      [
+       "Formula of sodium hexacyanoferrate(III)?",
+       "charge = 3 − 6 = −3 → **Na₃[Fe(CN)₆]**."
+      ],
+      [
+       "Formula of potassium amminetrichloroplatinate(II)?",
+       "2 − 3 = −1 → **K[Pt(NH₃)Cl₃]**."
+      ],
+      [
+       "Name [Pt(en)₂(SCN)₂]²⁺.",
+       "**bis(ethylenediamine)dithiocyanatoplatinum(IV) ion**."
+      ],
+      [
+       "Isomerism in [Cu(NH₃)₄][PtCl₄] and [Pt(NH₃)₄][CuCl₄]?",
+       "**Coordination isomerism**."
+      ],
+      [
+       "Which are chiral? (1) cis-[Co(en)₂Cl₂]⁺. (2) [Pt(en)Cl₂]. (3) [Cr(C₂O₄)₃]³⁻. (4) [Co(NH₃)₄Cl₂]⁺.",
+       "**First and third**."
+      ],
+      [
+       "Which show cis–trans forms? (1) [Cr(NH₃)₂Cl₄]⁻. (2) [Co(NH₃)₅Br]²⁺. (3) [PtCl₂Br₂]²⁻, square planar. (4) [FeCl₂(NCS)₂]²⁻, tetrahedral.",
+       "**First and third**."
+      ],
+      [
+       "Unpaired electrons in [CrF₆]³⁻?",
+       "Cr³⁺ is d³ → **3**."
+      ],
+      [
+       "Unpaired electrons and magnetism of [Fe(CN)₆]⁴⁻?",
+       "Fe²⁺ d⁶, strong ligand → t(2g)⁶, **0**, diamagnetic."
+      ],
+      [
+       "Hybridisation and unpaired electrons in [VCl₄]⁻?",
+       "V³⁺ is d² → **sp³, 2 unpaired**."
+      ],
+      [
+       "Magnetic moment of [CoF₆]³⁻?",
+       "4 unpaired → √24 = **4.90 BM**."
+      ],
+      [
+       "Crystal field energy of low spin d⁶ and high spin d⁶ (without pairing energy)?",
+       "6 × (−0.4) = **−2.4Δ₀**; 4(−0.4) + 2(0.6) = **−0.4Δ₀**."
       ]
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -286,7 +967,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -296,16 +977,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
       "Denticity of EDTA⁴⁻? [6]",
-      "Ambidentate ligand example? [NO₂⁻ or SCN⁻]",
-      "Name of K₃[Fe(CN)₆]? [potassium hexacyanoferrate(III)]",
-      "Which shows optical isomerism: [Co(en)₃]³⁺? [yes]"
+      "Donor atoms in SCN⁻? [S or N]",
+      "Oxidation state of Ni in Ni(CO)₄? [0]",
+      "C.N. of Fe in [Fe(C₂O₄)₃]³⁻? [6]",
+      "Mohr's salt is a complex or a double salt? [double salt]",
+      "Primary valency equals? [oxidation state]",
+      "Ligand name of NH₃? [ammine]",
+      "Name ending for copper in an anionic complex? [cuprate]",
+      "EAN of [Fe(CN)₆]³⁻? [35]",
+      "Do tetrahedral complexes show cis–trans isomers? [no]",
+      "Isomers with NO₂ and ONO? [linkage]",
+      "More stable: Cu²⁺ or Cd²⁺ complexes? [Cu²⁺]",
+      "Hybridisation in [Ni(CN)₄]²⁻? [dsp²]",
+      "Is [NiCl₄]²⁻ paramagnetic? [yes, 2 unpaired]",
+      "Strongest ligand in the series? [CO]",
+      "Set that is higher in an octahedral field? [e(g)]",
+      "Metal in chlorophyll? [magnesium]"
      ]
     }
    ],
-   "n": 10
+   "n": 24
   },
   {
    "t": "step",
@@ -317,14 +1011,24 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "C.N. = donor atoms (en counts 2).",
-      "Ox. state from charges; EAN = Z − ox + 2CN.",
-      "Anionic complex: -ate.",
-      "Isomers: geometrical, optical, linkage, ionisation."
+      "en and oxalate 2, EDTA 6.",
+      "O.S. = charge − ligand charges.",
+      "C.N. = donor atoms.",
+      "Only outside Cl⁻ gives AgCl.",
+      "Names: ligands alphabetical, metal(O.S.), -ate for anions.",
+      "EAN = Z − X + Y; 36 for the 3d row.",
+      "MA₂B₂ square planar and MA₄B₂ octahedral: cis–trans.",
+      "M(AA)₃ and cis-M(AA)₂B₂: optical.",
+      "Linkage, ionisation, coordination, hydrate.",
+      "sp³ tetrahedral, dsp² square planar, d²sp³ low spin, sp³d² high spin.",
+      "Octahedral: e(g) above t(2g).",
+      "Δ(t) = (4/9)Δ₀.",
+      "High or low spin only for d⁴ to d⁷.",
+      "I⁻ weakest, CO strongest."
      ]
     }
    ],
-   "n": 11
+   "n": 25
   },
   {
    "t": "step",
@@ -336,22 +1040,45 @@
      "t": "trick",
      "items": [
       [
-       "Neutral ligands",
-       "NH₃, H₂O, CO, en count 0 in the charge sum."
+       "Neutral carbonyls",
+       "EAN 36 needs (36 − Z)/2 CO molecules: Cr 6, Fe 5, Ni 4."
+      ],
+      [
+       "Ni²⁺ with four ligands",
+       "CN⁻ → square planar, 0 unpaired; Cl⁻ → tetrahedral, 2 unpaired."
+      ],
+      [
+       "Number of ions",
+       "ions = 1 complex ion + counter ions; more ions, more conductivity."
+      ],
+      [
+       "Low spin d⁶",
+       "always diamagnetic: Fe²⁺ and Co³⁺ with strong ligands."
+      ],
+      [
+       "Trans check",
+       "a trans octahedral M(AA)₂B₂ has a mirror plane, so it is inactive."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 12
+   "n": 26
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Counting en as one donor.",
-    "Forgetting the counter-ion charge.",
-    "Writing ferrate for a cationic complex."
+    "Counting en as one in the coordination number.",
+    "Counting Cl⁻ inside the bracket in the AgNO₃ test.",
+    "Giving a charge to NH₃, H₂O or CO.",
+    "Writing \"amine\" for the ligand NH₃; it is ammine.",
+    "Leaving out -ate in an anionic complex.",
+    "Expecting cis–trans isomers in tetrahedral complexes.",
+    "Saying geometrical isomers are mirror images.",
+    "Taking [CoF₆]³⁻ as low spin because Co³⁺ is d⁶.",
+    "Using the octahedral order for a tetrahedral field.",
+    "Pairing electrons in d³ complexes."
    ]
   }
  ]

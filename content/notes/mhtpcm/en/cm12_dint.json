@@ -2,9 +2,9 @@
  "id": "cm12_dint",
  "lesson": "Definite Integration",
  "title": "Definite Integration",
- "sub": "fundamental theorem, properties of definite integrals, even and odd functions",
- "read_min": 20,
- "paper_q": "",
+ "sub": "limit of a sum, fundamental theorem, change of limits, by parts, properties, a + b − x rule, even and odd functions, modulus and greatest integer, reduction formulas",
+ "read_min": 65,
+ "paper_q": "about 2 questions in the paper; the property with a + b − x, even and odd functions, modulus, and direct values with substitution are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Definite integral as a limit of a sum"
+       "h": "4.1 Integral as the limit of a sum"
       },
       {
-       "h": "Fundamental theorem of calculus"
+       "h": "4.2 Fundamental theorem"
       },
       {
-       "h": "Substitution with changed limits"
+       "h": "Change of limits"
       },
       {
-       "h": "Properties: ∫ₐᵇ f(x)dx = ∫ₐᵇ f(a + b − x)dx"
+       "h": "By parts with limits"
       },
       {
-       "h": "Even and odd functions on [−a, a]"
+       "h": "Properties I to VIII"
       },
       {
-       "h": "Standard results"
+       "h": "a + b − x rule"
+      },
+      {
+       "h": "Even and odd functions"
+      },
+      {
+       "h": "Modulus and step functions"
+      },
+      {
+       "h": "Reduction formulas"
+      },
+      {
+       "h": "Finding unknown limits"
       }
      ]
     }
@@ -64,12 +76,13 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "∫ₐᵇ f(x) dx = F(b) − F(a) where F′ = f.",
-      "Changing the variable changes the limits too.",
-      "∫₀ᵃ f(x) dx = ∫₀ᵃ f(a − x) dx.",
-      "Even f on [−a, a]: 2∫₀ᵃ f dx; odd f: 0.",
-      "Swapping limits changes the sign.",
-      "The interval can be split at any point c between a and b, and the two parts added."
+      "**Definite integral**: the number F(b) − F(a), where F is an integral of f. a is the lower limit, b the upper limit.",
+      "**Limit of a sum**: thin strips of width h are added and h goes to 0.",
+      "**Dummy variable**: the letter inside a definite integral does not matter.",
+      "**Even function**: f(−x) = f(x), such as x², cos x, |x|.",
+      "**Odd function**: f(−x) = −f(x), such as x³, sin x, tan x.",
+      "**Reduction formula**: it brings a power n down to n − 2.",
+      "**Notation here**: ∫[a, b] f(x) dx means from a to b."
      ]
     }
    ],
@@ -77,21 +90,348 @@
   },
   {
    "t": "step",
-   "title": "The king property",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "Limit of a sum",
+   "goal": "Area from thin strips",
+   "min": 4,
    "blocks": [
     {
+     "t": "show",
+     "title": "From strips to the exact area",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"60.2\" y=\"136.3\" width=\"21\" height=\"23.69999999999999\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"81.2\" y=\"129.9\" width=\"21\" height=\"30.099999999999994\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"102.2\" y=\"119.8\" width=\"21\" height=\"40.2\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"123.2\" y=\"105.9\" width=\"20.999999999999986\" height=\"54.099999999999994\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"144.2\" y=\"88.3\" width=\"21\" height=\"71.7\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"165.2\" y=\"66.9\" width=\"21\" height=\"93.1\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"22.4\" y1=\"160\" x2=\"211.4\" y2=\"160\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"35\" y1=\"169\" x2=\"35\" y2=\"28\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"207.4\" y=\"175\" fill=\"#222\" font-size=\"12\">X</text><text x=\"42\" y=\"38\" fill=\"#222\" font-size=\"12\">Y</text><path d=\"M43.4 138.7 L45.2 138.6 L47.1 138.4 L48.9 138.2 L50.8 137.9 L52.6 137.7 L54.4 137.4 L56.3 137.1 L58.1 136.7 L59.9 136.4 L61.8 136 L63.6 135.5 L65.5 135.1 L67.3 134.6 L69.1 134 L71 133.5 L72.8 132.9 L74.6 132.3 L76.5 131.7 L78.3 131 L80.2 130.3 L82 129.6 L83.8 128.9 L85.7 128.1 L87.5 127.3 L89.3 126.4 L91.2 125.6 L93 124.7 L94.9 123.8 L96.7 122.8 L98.5 121.8 L100.4 120.8 L102.2 119.8 L104 118.7 L105.9 117.6 L107.7 116.5 L109.6 115.4 L111.4 114.2 L113.2 113 L115.1 111.7 L116.9 110.5 L118.7 109.2 L120.6 107.9 L122.4 106.5 L124.3 105.1 L126.1 103.7 L127.9 102.3 L129.8 100.8 L131.6 99.3 L133.4 97.8 L135.3 96.2 L137.1 94.7 L139 93.1 L140.8 91.4 L142.6 89.8 L144.5 88.1 L146.3 86.3 L148.1 84.6 L150 82.8 L151.8 81 L153.7 79.1 L155.5 77.3 L157.3 75.4 L159.2 73.5 L161 71.5 L162.8 69.5 L164.7 67.5 L166.5 65.5 L168.4 63.4 L170.2 61.3 L172 59.2 L173.9 57 L175.7 54.8 L177.5 52.6 L179.4 50.4 L181.2 48.1 L183.1 45.8 L184.9 43.5 L186.7 41.1 L188.6 38.7 L190.4 36.3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><text x=\"60.2\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">a</text><text x=\"186.2\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">b</text><text x=\"120\" y=\"196\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">strips of width h</text><path d=\"M265.2 160 L265.2 136.3 L268.4 135.6 L271.5 134.8 L274.7 133.9 L277.8 132.9 L281 131.9 L284.1 130.7 L287.3 129.5 L290.4 128.2 L293.6 126.8 L296.7 125.3 L299.9 123.8 L303 122.1 L306.2 120.4 L309.3 118.6 L312.5 116.7 L315.6 114.7 L318.8 112.6 L321.9 110.5 L325.1 108.2 L328.2 105.9 L331.4 103.5 L334.5 101 L337.7 98.5 L340.8 95.8 L344 93.1 L347.1 90.2 L350.3 87.3 L353.4 84.3 L356.6 81.2 L359.7 78.1 L362.9 74.8 L366 71.5 L369.2 68.1 L372.3 64.6 L375.5 61 L378.6 57.3 L381.8 53.6 L384.9 49.7 L388 45.8 L391.2 41.8 L391.2 160 Z\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"227.4\" y1=\"160\" x2=\"416.4\" y2=\"160\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"240\" y1=\"169\" x2=\"240\" y2=\"28\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"412.4\" y=\"175\" fill=\"#222\" font-size=\"12\">X</text><text x=\"247\" y=\"38\" fill=\"#222\" font-size=\"12\">Y</text><path d=\"M248.4 138.7 L250.2 138.6 L252.1 138.4 L253.9 138.2 L255.8 137.9 L257.6 137.7 L259.4 137.4 L261.3 137.1 L263.1 136.7 L264.9 136.4 L266.8 136 L268.6 135.5 L270.5 135.1 L272.3 134.6 L274.1 134 L276 133.5 L277.8 132.9 L279.6 132.3 L281.5 131.7 L283.3 131 L285.2 130.3 L287 129.6 L288.8 128.9 L290.7 128.1 L292.5 127.3 L294.3 126.4 L296.2 125.6 L298 124.7 L299.9 123.8 L301.7 122.8 L303.5 121.8 L305.4 120.8 L307.2 119.8 L309 118.7 L310.9 117.6 L312.7 116.5 L314.6 115.4 L316.4 114.2 L318.2 113 L320.1 111.7 L321.9 110.5 L323.7 109.2 L325.6 107.9 L327.4 106.5 L329.3 105.1 L331.1 103.7 L332.9 102.3 L334.8 100.8 L336.6 99.3 L338.4 97.8 L340.3 96.2 L342.1 94.7 L344 93.1 L345.8 91.4 L347.6 89.8 L349.5 88.1 L351.3 86.3 L353.1 84.6 L355 82.8 L356.8 81 L358.7 79.1 L360.5 77.3 L362.3 75.4 L364.2 73.5 L366 71.5 L367.8 69.5 L369.7 67.5 L371.5 65.5 L373.4 63.4 L375.2 61.3 L377 59.2 L378.9 57 L380.7 54.8 L382.5 52.6 L384.4 50.4 L386.2 48.1 L388.1 45.8 L389.9 43.5 L391.7 41.1 L393.6 38.7 L395.4 36.3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><text x=\"265.2\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">a</text><text x=\"391.2\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">b</text><text x=\"330\" y=\"196\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">h → 0: exact area</text></svg>",
+       "say": "Add the areas of thin rectangles. When their width goes to zero, the sum becomes the exact area."
+      }
+     ]
+    },
+    {
      "t": "points",
-     "title": "The king property",
+     "title": "Limit of a sum",
      "items": [
-      "Take I = ∫₀^(π/2) sin x/(sin x + cos x) dx. Its king form has cos x on top.",
-      "Adding the two forms: 2I = π/2, so I = π/4.",
-      "Odd functions (x³, sin x, x cos x) over a symmetric interval give 0 at once."
+      "**∫[a, b] f(x) dx = lim h Σ f(a + rh)**, r from 1 to n, h = (b − a)/n, n → ∞.",
+      "Sums needed: Σr = n(n + 1)/2, Σr² = n(n + 1)(2n + 1)/6, Σr³ = [n(n + 1)/2]².",
+      "∫[0, 2] (3x − 1) dx: h = 2/n. h Σ (6r/n − 1) → 6 − 2 = 4.",
+      "The other way: lim Σ (1/n) f(r/n) = ∫[0, 1] f(x) dx.",
+      "lim [1/(n + 1) + 1/(n + 2) + … + 1/(2n)] = ∫[0, 1] dx/(1 + x) = log 2."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Fundamental theorem",
+   "goal": "Upper minus lower",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Fundamental theorem",
+     "items": [
+      "**∫[a, b] f(x) dx = F(b) − F(a)**. No constant c is needed.",
+      "∫[0, π/4] sec² x dx = 1.",
+      "∫[2, 3] dx/(x² + 5x + 6) = log[(x + 2)/(x + 3)] from 2 to 3 = log(25/24).",
+      "∫[0, 1] x²/(1 + x²) dx = 1 − π/4.",
+      "f must be defined on the whole interval. ∫[−1, 1] dx/x² is not −2."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Change the limits",
+   "goal": "Never go back to x",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Change the limits",
+     "items": [
+      "When you put t = g(x), change the limits too: a becomes g(a), b becomes g(b).",
+      "∫[0, π/2] cos x/(1 + sin² x) dx: t from 0 to 1. Value π/4.",
+      "∫[0, π/4] sin 2x/(sin⁴ x + cos⁴ x) dx: divide by cos⁴ x, t = tan² x. ∫[0, 1] dt/(1 + t²) = π/4.",
+      "∫[0, a] √(a² − x²) dx = πa²/4. It is a quarter circle.",
+      "∫[1, e] (log x)/x dx = ½.",
+      "∫[0, ∞) dx/(x² + a²) = π/(2a)."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "By parts with limits",
+   "goal": "Put the limits in both pieces",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "By parts with limits",
+     "items": [
+      "∫[0, 1] x eˣ dx = [x eˣ − eˣ] = 1.",
+      "∫[1, e] log x dx = [x log x − x] = 1.",
+      "∫[0, 1] tan⁻¹ x dx = π/4 − ½ log 2.",
+      "∫[0, π/2] eˣ(sin x + cos x) dx = [eˣ sin x] = e^(π/2).",
+      "∫[0, 1] x tan⁻¹ x dx = π/4 − ½."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Simple properties",
+   "goal": "Rules I to IV",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Simple properties",
+     "items": [
+      "∫[a, a] f = 0.",
+      "∫[a, b] f = −∫[b, a] f.",
+      "∫[a, b] f(x) dx = ∫[a, b] f(t) dt.",
+      "∫[a, b] f = ∫[a, c] f + ∫[c, b] f, for any c, even outside.",
+      "If ∫[0, 1] f = 3 and ∫[0, 4] f = 5, then ∫[1, 4] f = 2."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "The a + b − x rule",
+   "goal": "The most useful property",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Mirror image about the middle",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M35 150 L35 133 L39.1 132.9 L43.3 132.7 L47.4 132.3 L51.6 131.8 L55.7 131.1 L59.8 130.2 L64 129.2 L68.1 128.1 L72.3 126.8 L76.4 125.3 L80.5 123.7 L84.7 121.9 L88.8 120 L93 117.9 L97.1 115.6 L101.2 113.3 L105.4 110.7 L109.5 108 L113.7 105.2 L117.8 102.2 L121.9 99 L126.1 95.7 L130.2 92.2 L134.4 88.6 L138.5 84.8 L142.6 80.9 L146.8 76.8 L150.9 72.5 L155.1 68.1 L159.2 63.6 L163.3 58.9 L167.5 54 L171.6 49 L175.8 43.9 L179.9 38.5 L184 33.1 L188.2 27.4 L192.3 21.7 L196.5 15.7 L200.6 9.6 L200.6 150 Z\" fill=\"#d6eaf8\" stroke=\"#d6eaf8\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"21.2\" y1=\"150\" x2=\"228.2\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"35\" y1=\"160.2\" x2=\"35\" y2=\"3.8\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"224.2\" y=\"165\" fill=\"#222\" font-size=\"12\">X</text><text x=\"42\" y=\"13.8\" fill=\"#222\" font-size=\"12\">Y</text><path d=\"M35 133 L37.1 133 L39.1 132.9 L41.2 132.8 L43.3 132.7 L45.4 132.5 L47.4 132.3 L49.5 132.1 L51.6 131.8 L53.6 131.4 L55.7 131.1 L57.8 130.7 L59.8 130.2 L61.9 129.7 L64 129.2 L66.1 128.7 L68.1 128.1 L70.2 127.4 L72.3 126.8 L74.3 126 L76.4 125.3 L78.5 124.5 L80.5 123.7 L82.6 122.8 L84.7 121.9 L86.8 121 L88.8 120 L90.9 118.9 L93 117.9 L95 116.8 L97.1 115.6 L99.2 114.5 L101.2 113.3 L103.3 112 L105.4 110.7 L107.5 109.4 L109.5 108 L111.6 106.6 L113.7 105.2 L115.7 103.7 L117.8 102.2 L119.9 100.6 L121.9 99 L124 97.4 L126.1 95.7 L128.1 94 L130.2 92.2 L132.3 90.4 L134.4 88.6 L136.4 86.7 L138.5 84.8 L140.6 82.9 L142.6 80.9 L144.7 78.8 L146.8 76.8 L148.9 74.7 L150.9 72.5 L153 70.4 L155.1 68.1 L157.1 65.9 L159.2 63.6 L161.3 61.3 L163.3 58.9 L165.4 56.5 L167.5 54 L169.5 51.6 L171.6 49 L173.7 46.5 L175.8 43.9 L177.8 41.2 L179.9 38.5 L182 35.8 L184 33.1 L186.1 30.3 L188.2 27.4 L190.3 24.6 L192.3 21.7 L194.4 18.7 L196.5 15.7 L198.5 12.7 L200.6 9.6\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><path d=\"M35 9.6 L37.1 12.7 L39.1 15.7 L41.2 18.7 L43.3 21.7 L45.4 24.6 L47.4 27.4 L49.5 30.3 L51.6 33.1 L53.6 35.8 L55.7 38.5 L57.8 41.2 L59.8 43.9 L61.9 46.5 L64 49 L66.1 51.6 L68.1 54 L70.2 56.5 L72.3 58.9 L74.3 61.3 L76.4 63.6 L78.5 65.9 L80.5 68.1 L82.6 70.4 L84.7 72.5 L86.8 74.7 L88.8 76.8 L90.9 78.8 L93 80.9 L95 82.9 L97.1 84.8 L99.2 86.7 L101.2 88.6 L103.3 90.4 L105.4 92.2 L107.5 94 L109.5 95.7 L111.6 97.4 L113.7 99 L115.7 100.6 L117.8 102.2 L119.9 103.7 L121.9 105.2 L124 106.6 L126.1 108 L128.1 109.4 L130.2 110.7 L132.3 112 L134.4 113.3 L136.4 114.5 L138.5 115.6 L140.6 116.8 L142.6 117.9 L144.7 118.9 L146.8 120 L148.9 121 L150.9 121.9 L153 122.8 L155.1 123.7 L157.1 124.5 L159.2 125.3 L161.3 126 L163.3 126.8 L165.4 127.4 L167.5 128.1 L169.5 128.7 L171.6 129.2 L173.7 129.7 L175.8 130.2 L177.8 130.7 L179.9 131.1 L182 131.4 L184 131.8 L186.1 132.1 L188.2 132.3 L190.3 132.5 L192.3 132.7 L194.4 132.8 L196.5 132.9 L198.5 133 L200.6 133\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"117.8\" y1=\"150\" x2=\"117.8\" y2=\"14\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"37\" y=\"166\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">a</text><text x=\"200.6\" y=\"166\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">b</text><text x=\"161.3\" y=\"24.2\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">f(x)</text><text x=\"57.1\" y=\"32.7\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">f(a + b − x)</text><text x=\"245\" y=\"50\" fill=\"#222\" font-size=\"12\">turn the picture round</text><text x=\"245\" y=\"67\" fill=\"#222\" font-size=\"12\">the middle line</text><text x=\"245\" y=\"97\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">the area does not change</text><text x=\"245\" y=\"130\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">∫ f(x) = ∫ f(a + b − x)</text></svg>",
+       "say": "The red curve is the mirror image of the blue one. Both cover the same area."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The a + b − x rule",
+     "items": [
+      "**∫[a, b] f(x) dx = ∫[a, b] f(a + b − x) dx**. With a = 0: f(a − x).",
+      "Method: call the integral I. Write it again with a + b − x. Add. Then 2I is easy.",
+      "∫[0, π/4] log(1 + tan x) dx = (π/8) log 2.",
+      "∫[0, 1] x(1 − x)ⁿ dx = ∫[0, 1] (1 − x)xⁿ dx = 1/((n + 1)(n + 2)).",
+      "∫[0, π/2] log(tan x) dx = 0."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "The half-length result",
+   "goal": "Answer in one line",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The half-length result",
+     "items": [
+      "**∫[a, b] f(x)/[f(x) + f(a + b − x)] dx = (b − a)/2**.",
+      "∫[0, π/2] sinⁿ x/(sinⁿ x + cosⁿ x) dx = π/4 for every n.",
+      "∫[0, π/2] dx/(1 + tanⁿ x) = π/4. The same with cot x.",
+      "∫[2, 7] √x/(√x + √(9 − x)) dx = 5/2.",
+      "∫[π/6, π/3] dx/(1 + √(tan x)) = π/12.",
+      "Check first that the two terms really exchange when x becomes a + b − x."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "x times a function",
+   "goal": "Remove the x",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "x times a function",
+     "items": [
+      "**∫[0, π] x f(sin x) dx = (π/2) ∫[0, π] f(sin x) dx**.",
+      "∫[0, π] x sin² x dx = (π/2)(π/2) = π²/4.",
+      "∫[0, π] x sin x/(1 + cos² x) dx = (π/2)(π/2) = π²/4.",
+      "More general: if f(a + b − x) = f(x), then ∫[a, b] x f(x) dx = ((a + b)/2) ∫[a, b] f(x) dx.",
+      "∫[0, π] x/(1 + sin x) dx = (π/2) × 2 = π."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "From 0 to 2a",
+   "goal": "Halve the interval",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "From 0 to 2a",
+     "items": [
+      "∫[0, 2a] f(x) dx = ∫[0, a] f(x) dx + ∫[0, a] f(2a − x) dx.",
+      "So it is **2∫[0, a] f** if f(2a − x) = f(x), and **0** if f(2a − x) = −f(x).",
+      "∫[0, π] cos² x dx = 2 × π/4 = π/2.",
+      "∫[0, π] cos³ x dx = 0. ∫[0, 2π] sin³ x dx = 0.",
+      "∫[0, π/2] log(sin x) dx = **−(π/2) log 2**. The same with cos x."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Even and odd functions",
+   "goal": "From −a to a",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Limits −a and a",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M33 105 L33 52.1 L36.6 55.9 L40.2 59.5 L43.8 62.9 L47.4 66.1 L51 69.1 L54.6 71.9 L58.2 74.6 L61.8 77 L65.4 79.2 L69 81.3 L72.6 83.1 L76.2 84.8 L79.8 86.2 L83.4 87.5 L87 88.6 L90.6 89.4 L94.2 90.1 L97.8 90.6 L101.4 90.9 L105 91 L108.6 90.9 L112.2 90.6 L115.8 90.1 L119.4 89.4 L123 88.6 L126.6 87.5 L130.2 86.2 L133.8 84.8 L137.4 83.1 L141 81.3 L144.6 79.2 L148.2 77 L151.8 74.6 L155.4 71.9 L159 69.1 L162.6 66.1 L166.2 62.9 L169.8 59.5 L173.4 55.9 L177 52.1 L177 105 Z\" fill=\"#d5f5e3\" stroke=\"#d5f5e3\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"13\" y1=\"105\" x2=\"201\" y2=\"105\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"105\" y1=\"121\" x2=\"105\" y2=\"25\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><path d=\"M25 43 L27 45.4 L29 47.7 L31 49.9 L33 52.1 L35 54.3 L37 56.3 L39 58.3 L41 60.3 L43 62.2 L45 64 L47 65.8 L49 67.5 L51 69.1 L53 70.7 L55 72.3 L57 73.7 L59 75.1 L61 76.5 L63 77.8 L65 79 L67 80.2 L69 81.3 L71 82.3 L73 83.3 L75 84.3 L77 85.1 L79 85.9 L81 86.7 L83 87.4 L85 88 L87 88.6 L89 89.1 L91 89.5 L93 89.9 L95 90.3 L97 90.5 L99 90.7 L101 90.9 L103 91 L105 91 L107 91 L109 90.9 L111 90.7 L113 90.5 L115 90.3 L117 89.9 L119 89.5 L121 89.1 L123 88.6 L125 88 L127 87.4 L129 86.7 L131 85.9 L133 85.1 L135 84.3 L137 83.3 L139 82.3 L141 81.3 L143 80.2 L145 79 L147 77.8 L149 76.5 L151 75.1 L153 73.7 L155 72.3 L157 70.7 L159 69.1 L161 67.5 L163 65.8 L165 64 L167 62.2 L169 60.3 L171 58.3 L173 56.3 L175 54.3 L177 52.1 L179 49.9 L181 47.7 L183 45.4 L185 43\" fill=\"none\" stroke=\"#1e7e34\" stroke-width=\"2.5\"/><text x=\"33\" y=\"121\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−a</text><text x=\"177\" y=\"121\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">a</text><text x=\"105\" y=\"160\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"12\">even: two equal halves</text><text x=\"105\" y=\"180\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2 × ∫ from 0 to a</text><path d=\"M325 105 L325 105 L326.8 105 L328.6 105 L330.4 105 L332.2 104.9 L334 104.9 L335.8 104.8 L337.6 104.7 L339.4 104.6 L341.2 104.4 L343 104.2 L344.8 103.9 L346.6 103.6 L348.4 103.2 L350.2 102.8 L352 102.3 L353.8 101.7 L355.6 101.1 L357.4 100.3 L359.2 99.5 L361 98.6 L362.8 97.6 L364.6 96.5 L366.4 95.2 L368.2 93.9 L370 92.5 L371.8 90.9 L373.6 89.2 L375.4 87.4 L377.2 85.4 L379 83.3 L380.8 81.1 L382.6 78.7 L384.4 76.2 L386.2 73.5 L388 70.6 L389.8 67.6 L391.6 64.4 L393.4 61 L395.2 57.4 L397 53.7 L397 105 Z\" fill=\"#d6eaf8\" stroke=\"#d6eaf8\" stroke-width=\"2\"/><path d=\"M253 105 L253 156.3 L254.8 152.6 L256.6 149 L258.4 145.6 L260.2 142.4 L262 139.4 L263.8 136.5 L265.6 133.8 L267.4 131.3 L269.2 128.9 L271 126.7 L272.8 124.6 L274.6 122.6 L276.4 120.8 L278.2 119.1 L280 117.5 L281.8 116.1 L283.6 114.8 L285.4 113.5 L287.2 112.4 L289 111.4 L290.8 110.5 L292.6 109.7 L294.4 108.9 L296.2 108.3 L298 107.7 L299.8 107.2 L301.6 106.8 L303.4 106.4 L305.2 106.1 L307 105.8 L308.8 105.6 L310.6 105.4 L312.4 105.3 L314.2 105.2 L316 105.1 L317.8 105.1 L319.6 105 L321.4 105 L323.2 105 L325 105 L325 105 Z\" fill=\"#fadbd8\" stroke=\"#fadbd8\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"233\" y1=\"105\" x2=\"421\" y2=\"105\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"325\" y1=\"165\" x2=\"325\" y2=\"25\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><path d=\"M249 165.4 L250.9 160.9 L252.9 156.6 L254.8 152.6 L256.7 148.8 L258.6 145.2 L260.6 141.8 L262.5 138.6 L264.4 135.6 L266.3 132.8 L268.3 130.1 L270.2 127.7 L272.1 125.4 L274 123.2 L276 121.2 L277.9 119.4 L279.8 117.7 L281.7 116.1 L283.7 114.7 L285.6 113.4 L287.5 112.3 L289.4 111.2 L291.4 110.2 L293.3 109.4 L295.2 108.6 L297.1 108 L299.1 107.4 L301 106.9 L302.9 106.5 L304.8 106.1 L306.8 105.8 L308.7 105.6 L310.6 105.4 L312.5 105.3 L314.5 105.2 L316.4 105.1 L318.3 105 L320.2 105 L322.2 105 L324.1 105 L326 105 L327.9 105 L329.9 105 L331.8 105 L333.7 104.9 L335.6 104.8 L337.6 104.7 L339.5 104.6 L341.4 104.4 L343.3 104.2 L345.3 103.9 L347.2 103.5 L349.1 103.1 L351 102.6 L353 102 L354.9 101.3 L356.8 100.6 L358.7 99.7 L360.7 98.8 L362.6 97.7 L364.5 96.5 L366.4 95.2 L368.4 93.8 L370.3 92.2 L372.2 90.5 L374.1 88.7 L376 86.7 L378 84.6 L379.9 82.2 L381.8 79.8 L383.8 77.1 L385.7 74.3 L387.6 71.3 L389.5 68.1 L391.5 64.7 L393.4 61 L395.3 57.2 L397.2 53.2 L399.2 48.9 L401.1 44.5 L403 39.7\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"379\" y=\"93\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">+</text><text x=\"271\" y=\"124.2\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">−</text><text x=\"253\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−a</text><text x=\"397\" y=\"121\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">a</text><text x=\"325\" y=\"180\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">odd: the parts cancel, 0</text></svg>",
+       "say": "For an even function both halves are equal. For an odd function they cancel."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Even and odd functions",
+     "items": [
+      "Even: **2∫[0, a] f**. Odd: **0**.",
+      "∫[−1, 1] x²/(1 + x²) dx = 2(1 − π/4) = 2 − π/2.",
+      "∫[−π/4, π/4] x³ sin⁴ x dx = 0.",
+      "log((a − x)/(a + x)) is odd. So its integral from −k to k is 0.",
+      "log(x + √(x² + 1)) is odd too.",
+      "Mixed functions: keep only the even part. ∫[−1, 1] (x³ + 3x² + x) dx = 2.",
+      "∫[−a, a] f(x)/(1 + eˣ) dx = ∫[0, a] f(x) dx, if f is even."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Modulus",
+   "goal": "Break where the inside is zero",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "∫ |x − 2| dx from −1 to 4",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M20 150 L20 60 L140 150 Z\" fill=\"#fdebd0\" stroke=\"#fdebd0\" stroke-width=\"2\"/><path d=\"M140 150 L220 90 L220 150 Z\" fill=\"#d5f5e3\" stroke=\"#d5f5e3\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"8\" y1=\"150\" x2=\"248\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"60\" y1=\"162\" x2=\"60\" y2=\"24\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"244\" y=\"165\" fill=\"#222\" font-size=\"12\">X</text><text x=\"67\" y=\"34\" fill=\"#222\" font-size=\"12\">Y</text><line x1=\"12\" y1=\"54\" x2=\"140\" y2=\"150\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"140\" y1=\"150\" x2=\"236\" y2=\"78\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"20\" y=\"166\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">−1</text><text x=\"140\" y=\"166\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">2</text><text x=\"220\" y=\"166\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">4</text><text x=\"66\" y=\"135\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">9/2</text><text x=\"194\" y=\"138\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">2</text><text x=\"265\" y=\"45\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">y = |x − 2|</text><text x=\"265\" y=\"72\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">break at x = 2</text><text x=\"265\" y=\"98\" fill=\"#222\" font-size=\"12\">two triangles:</text><text x=\"265\" y=\"118\" fill=\"#222\" font-size=\"12\">½ × 3 × 3 + ½ × 2 × 2</text><text x=\"265\" y=\"142\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">= 13/2</text></svg>",
+       "say": "The graph has a corner at two. Break the integral there."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Modulus",
+     "items": [
+      "∫[−1, 4] |x − 2| dx = 9/2 + 2 = 13/2.",
+      "∫[0, π] |cos x| dx = 2.",
+      "∫[0, 2π] |sin x| dx = 4.",
+      "∫[0, 2] |x² − 1| dx = 2/3 + 4/3 = 2.",
+      "∫[1/e, e] |log x| dx = 2 − 2/e."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Greatest integer and pieces",
+   "goal": "Break at whole numbers",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Greatest integer and pieces",
+     "items": [
+      "[x] is constant between two whole numbers.",
+      "∫[0, 3] [x] dx = 0 + 1 + 2 = 3. In general n(n − 1)/2.",
+      "∫[0, 2] [x²] dx: break at 1, √2, √3. Value 5 − √2 − √3.",
+      "∫[0, n] (x − [x]) dx = n/2.",
+      "For a function given in pieces, use each rule on its own part."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Reduction formulas",
+   "goal": "sinⁿ x from 0 to π/2",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Reduction formulas",
+     "items": [
+      "**∫[0, π/2] sinⁿ x dx = ∫[0, π/2] cosⁿ x dx = ((n − 1)/n)((n − 3)/(n − 2)) …**",
+      "End with **½ × π/2** if n is even. End with **⅔** if n is odd.",
+      "n = 4: (3/4)(1/2)(π/2) = 3π/16. n = 5: (4/5)(2/3) = 8/15.",
+      "n = 7: (6/7)(4/5)(2/3) = 16/35.",
+      "∫[0, π/2] sinᵐ x cosⁿ x dx: above (m − 1)(m − 3)… × (n − 1)(n − 3)…. Below (m + n)(m + n − 2)….",
+      "Multiply by π/2 only if both m and n are even.",
+      "∫[0, π/2] sin⁴ x cos² x dx = (3 × 1 × 1)/(6 × 4 × 2) × π/2 = π/32."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Find the unknown",
+   "goal": "Integrate, then solve",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Find the unknown",
+     "items": [
+      "∫[0, a] 3x² dx = 8 gives a³ = 8, a = 2.",
+      "∫[0, k] dx/(2 + 8x²) = π/16: ¼ tan⁻¹ 2k = π/16, so k = ½.",
+      "∫[a, a + 1] |a + x| dx with a > 0 is 2a + ½.",
+      "∫[0, 1] (3x² + 2x + a) dx = 0 gives a = −2."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Bounds and derivative",
+   "goal": "Extra results",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Bounds and derivative",
+     "items": [
+      "If f(x) ≤ g(x) on [a, b], then ∫ f ≤ ∫ g.",
+      "If m ≤ f(x) ≤ M, then m(b − a) ≤ ∫ f ≤ M(b − a).",
+      "d/dx ∫[a, x] f(t) dt = f(x).",
+      "With a function above: d/dx ∫[0, x²] f(t) dt = 2x f(x²).",
+      "For a period T: ∫[0, nT] f = n ∫[0, T] f. So ∫[0, 10π] |sin x| dx = 20."
+     ]
+    }
+   ],
+   "n": 17
   },
   {
    "t": "step",
@@ -110,28 +450,63 @@
      "rows": [
       [
        "Fundamental theorem",
-       "∫ₐᵇ f dx = F(b) − F(a)",
+       "∫[a, b] f = F(b) − F(a)",
        ""
       ],
       [
-       "King",
-       "∫ₐᵇ f(x)dx = ∫ₐᵇ f(a + b − x)dx",
+       "Mirror rule",
+       "∫[a, b] f(x) = ∫[a, b] f(a + b − x)",
+       ""
+      ],
+      [
+       "Half length",
+       "∫[a, b] f(x)/[f(x) + f(a + b − x)] = (b − a)/2",
        ""
       ],
       [
        "Even",
-       "2∫₀ᵃ f dx",
+       "∫[−a, a] f = 2∫[0, a] f",
        ""
       ],
       [
        "Odd",
-       "0",
+       "∫[−a, a] f = 0",
+       ""
+      ],
+      [
+       "x f(sin x)",
+       "∫[0, π] = (π/2)∫[0, π] f(sin x)",
+       ""
+      ],
+      [
+       "log(1 + tan x)",
+       "∫[0, π/4] = (π/8) log 2",
+       ""
+      ],
+      [
+       "log(sin x)",
+       "∫[0, π/2] = −(π/2) log 2",
+       ""
+      ],
+      [
+       "Quarter circle",
+       "∫[0, a] √(a² − x²) = πa²/4",
+       ""
+      ],
+      [
+       "sin⁴ x",
+       "∫[0, π/2] = 3π/16",
+       ""
+      ],
+      [
+       "Sum as an integral",
+       "lim Σ (1/n) f(r/n) = ∫[0, 1] f",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 18
   },
   {
    "t": "step",
@@ -149,29 +524,54 @@
      ],
      "rows": [
       [
-       "Direct evaluation",
-       "simple integrand",
-       "F(b) − F(a)"
-      ],
-      [
-       "Symmetric interval",
-       "−a to a",
-       "even / odd"
-      ],
-      [
-       "King property",
-       "f(x) and f(a + b − x) add nicely",
-       "add the two forms"
+       "Direct value",
+       "standard form",
+       "integrate, put the limits"
       ],
       [
        "Substitution",
-       "change of variable",
+       "function and derivative",
        "change the limits"
+      ],
+      [
+       "a + b − x",
+       "two similar terms below",
+       "add the two forms"
+      ],
+      [
+       "x with a symmetric function",
+       "limits 0 and π",
+       "take out π/2"
+      ],
+      [
+       "−a to a",
+       "mixed function",
+       "keep the even part"
+      ],
+      [
+       "Modulus or [x]",
+       "corner inside",
+       "break the interval"
+      ],
+      [
+       "Powers of sin, cos",
+       "0 to π/2",
+       "reduction formula"
+      ],
+      [
+       "Unknown limit",
+       "value given",
+       "integrate and solve"
+      ],
+      [
+       "Limit of a sum",
+       "series with n",
+       "∫[0, 1] f(x) dx"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 19
   },
   {
    "t": "step",
@@ -188,21 +588,97 @@
      ],
      "rows": [
       [
-       "∫₀¹ x² dx?",
-       "1/3."
+       "Find ∫[1, 3] dx/(√(2 + x) + √x).",
+       "Rationalise: ½ ∫ (√(2 + x) − √x) dx\n= ⅓[5√5 − 6√3 + 1]."
       ],
       [
-       "∫₋₁¹ x³ dx?",
-       "0 (odd)."
+       "Find ∫[0, π/2] √(1 − cos 4x) dx.",
+       "= √2 ∫ sin 2x dx = √2."
       ],
       [
-       "∫₀^(π/2) sin²x dx?",
-       "π/4."
+       "Find ∫[0, π/2] dx/(5 + 4 cos x).",
+       "[(2/3) tan⁻¹((1/3) tan(x/2))]\n= (2/3) tan⁻¹(1/3)."
+      ],
+      [
+       "Find ∫[0, 1] √((1 − x)/(1 + x)) dx.",
+       "= ∫ (1 − x)/√(1 − x²) dx = [sin⁻¹ x + √(1 − x²)]\n= π/2 − 1."
+      ],
+      [
+       "Find ∫[0, 1] log(1 + x)/(1 + x²) dx.",
+       "x = tan θ: ∫[0, π/4] log(1 + tan θ) dθ\n= (π/8) log 2."
+      ],
+      [
+       "Find ∫[3, 8] (11 − x)²/(x² + (11 − x)²) dx.",
+       "3 + 8 = 11, so the terms exchange.\n5/2."
+      ],
+      [
+       "Find ∫[0, π/2] √(cot x)/(√(cot x) + √(tan x)) dx.",
+       "Terms exchange. π/4."
+      ],
+      [
+       "Find ∫[−π, π] x(1 + sin x)/(1 + cos² x) dx.",
+       "x/(1 + cos² x) is odd: 0.\n2∫[0, π] x sin x/(1 + cos² x) dx = 2 × π²/4 = π²/2."
+      ],
+      [
+       "Find ∫[−π/2, π/2] cos² x/(1 + eˣ) dx.",
+       "= ∫[0, π/2] cos² x dx = π/4."
+      ],
+      [
+       "Find ∫[−1, 1] (x³ + |x| + 1) dx.",
+       "Even part: 2∫[0, 1] (x + 1) dx = 3."
+      ],
+      [
+       "Find ∫[−5, 5] log((7 − x)/(7 + x)) dx.",
+       "Odd function: 0."
+      ],
+      [
+       "Find ∫[0, π] x/(1 + sin x) dx.",
+       "(π/2)∫[0, π] dx/(1 + sin x) = (π/2) × 2 = π."
+      ],
+      [
+       "Find ∫[0, π/2] (sin x − cos x)/(1 + sin x cos x) dx.",
+       "With π/2 − x the sign changes: I = −I.\n0."
+      ],
+      [
+       "Find ∫[0, 4] |x² − 4x + 3| dx.",
+       "Roots 1 and 3. The parts are 4/3, 4/3, 4/3.\n4."
+      ],
+      [
+       "Find ∫[0, 1.5] [x²] dx.",
+       "0 up to 1, value 1 from 1 to √2, value 2 from √2 to 1.5.\n(√2 − 1) + 2(1.5 − √2) = 2 − √2."
+      ],
+      [
+       "Find ∫[0, π/2] sin⁶ x dx and ∫[0, π] sin⁵ x dx.",
+       "(5/6)(3/4)(1/2)(π/2) = 5π/32.\n2 × 8/15 = 16/15."
+      ],
+      [
+       "Find ∫[0, 1] x⁴ √(1 − x²) dx.",
+       "x = sin θ: ∫ sin⁴ θ cos² θ dθ = π/32."
+      ],
+      [
+       "Find ∫[0, ∞) dx/((x² + 4)(x² + 9)).",
+       "(1/5)[π/4 − π/6] = π/60."
+      ],
+      [
+       "If ∫[0, a] √x dx = 2a ∫[0, π/2] sin³ x dx, find ∫[a, a + 1] x dx.",
+       "(2/3)a^(3/2) = 4a/3, so √a = 2, a = 4 (or a = 0).\n(25 − 16)/2 = 9/2."
+      ],
+      [
+       "Find lim n → ∞ of Σ n/(n² + r²), r from 1 to n.",
+       "= Σ (1/n) · 1/(1 + (r/n)²) → ∫[0, 1] dx/(1 + x²) = π/4."
+      ],
+      [
+       "Find ∫[0, π/4] sec⁴ x dx.",
+       "t = tan x: ∫[0, 1] (1 + t²) dt = 4/3."
+      ],
+      [
+       "Find ∫[1, 2] e²ˣ (1/x − 1/(2x²)) dx.",
+       "= [e²ˣ/(2x)] = e⁴/4 − e²/2."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -231,7 +707,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -241,16 +717,30 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "18 questions — answers in brackets",
      "items": [
-      "∫₀^π sin x dx? [2]",
-      "∫₋₂² x² dx? [16/3]",
-      "∫₁^e (1/x) dx? [1]",
-      "∫ₐᵃ f dx? [0]"
+      "∫[0, 1] x² dx? [1/3]",
+      "∫[0, π] sin x dx? [2]",
+      "∫[0, 1] dx/(1 + x²)? [π/4]",
+      "∫[0, 2] √(4 − x²) dx? [π]",
+      "∫[1, e] dx/x? [1]",
+      "∫[−2, 2] x⁵ dx? [0]",
+      "∫[−π/2, π/2] cos x dx? [2]",
+      "∫[0, π/2] dx/(1 + cot x)? [π/4]",
+      "∫[1, 4] √x/(√x + √(5 − x)) dx? [3/2]",
+      "∫[0, π/2] cos³ x dx? [2/3]",
+      "∫[0, π/2] sin² x dx? [π/4]",
+      "∫[−1, 1] |x| dx? [1]",
+      "∫[0, 2] [x] dx? [1]",
+      "∫[0, π] cos⁵ x dx? [0]",
+      "∫[0, 1] eˣ dx? [e − 1]",
+      "d/dx ∫[1, x] t³ dt? [x³]",
+      "∫[0, π/2] log(cot x) dx? [0]",
+      "a if ∫[0, a] 2x dx = 9, a > 0? [3]"
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -262,13 +752,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "F(b) − F(a).",
-      "Odd on symmetric interval → 0; even → double.",
-      "King property for f(x) + f(a + b − x)."
+      "F(upper) − F(lower). No c.",
+      "New letter, new limits.",
+      "a + b − x: write twice, add, divide by 2.",
+      "f(x) over f(x) + f(a + b − x): half the length.",
+      "Limits −a, a: test for even and odd.",
+      "Limits 0, π with x: take out π/2.",
+      "Modulus: break at the zero.",
+      "sinⁿ x on 0 to π/2: product of fractions, with π/2 only for even n."
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -280,21 +775,43 @@
      "t": "trick",
      "items": [
       [
-       "sin² and cos² on [0, π/2]",
-       "each gives π/4."
+       "Look at a + b",
+       "If a + b appears in the integrand, use the mirror rule."
+      ],
+      [
+       "Draw it",
+       "√(a² − x²) and |x − a| are circles and triangles."
+      ],
+      [
+       "Odd function",
+       "Limits −a and a: answer 0 without work."
+      ],
+      [
+       "Rough size",
+       "Height times length gives a check on the options."
+      ],
+      [
+       "Same power",
+       "sinⁿ x/(sinⁿ x + cosⁿ x): always π/4, whatever n is."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Forgetting to change limits after substitution.",
-    "Adding + c in a definite integral."
+    "Keeping the old limits after a substitution.",
+    "Adding c to a definite integral.",
+    "Integrating across a point where f is not defined.",
+    "Taking √(cos² x) = cos x where cos x is negative.",
+    "Using 2∫[0, a] without testing that f is even.",
+    "Multiplying by π/2 in the odd case of the reduction formula.",
+    "Using the half-length result when the terms do not exchange.",
+    "Changing the order of the limits without a minus sign."
    ]
   }
  ]

@@ -1181,6 +1181,110 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Two heterozygous plants (Tt × Tt) are crossed. What part of the offspring is heterozygous?",
+       "o": [
+        "all",
+        "half",
+        "3/4",
+        "1/4"
+       ],
+       "k": 1,
+       "steps": [
+        "Tt × Tt gives 1 TT : 2 Tt : 1 tt.",
+        "2 out of 4 are Tt, that is half."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "What does the ratio 9 : 3 : 3 : 1 show in a dihybrid cross?",
+       "o": [
+        "polygenic inheritance",
+        "the two genes are linked",
+        "the alleles of two genes separate independently",
+        "multiple alleles"
+       ],
+       "k": 2,
+       "steps": [
+        "It is (3 : 1) × (3 : 1). This needs independent assortment.",
+        "Linked genes give fewer recombinants."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "The genes on a chromosome are in the order A-B-C-D-E-O-T. Which pair is least likely to be inherited together?",
+       "o": [
+        "C and D",
+        "A and T",
+        "A and B",
+        "O and T"
+       ],
+       "k": 1,
+       "steps": [
+        "The farther two genes are, the more often crossing over separates them.",
+        "A and T are at the two ends."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Which is an example of pleiotropy?",
+       "o": [
+        "haemophilia",
+        "thalassemia",
+        "sickle cell anaemia",
+        "colour blindness"
+       ],
+       "k": 2,
+       "steps": [
+        "One gene has more than one effect.",
+        "The sickle cell gene changes haemoglobin and also gives anaemia and other effects."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "What is aneuploidy?",
+       "o": [
+        "one or more chromosomes added or lost",
+        "a whole set added",
+        "a single set of chromosomes",
+        "four sets of chromosomes"
+       ],
+       "k": 0,
+       "steps": [
+        "Aneuploidy is 2n ± 1 or 2n ± 2, as in Down syndrome.",
+        "A whole extra set is euploidy (polyploidy)."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "A character has many alleles in a population. How many of them can one diploid person have?",
+       "o": [
+        "one",
+        "three",
+        "two",
+        "four"
+       ],
+       "k": 2,
+       "steps": [
+        "A gene has one place on each of the two homologous chromosomes.",
+        "So a person has two alleles, as in ABO blood groups."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 28
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -1202,7 +1306,7 @@
      ]
     }
    ],
-   "n": 28
+   "n": 29
   },
   {
    "t": "step",
@@ -1226,7 +1330,7 @@
      ]
     }
    ],
-   "n": 29
+   "n": 30
   },
   {
    "t": "step",
@@ -1257,7 +1361,7 @@
     }
    ],
    "quick": 1,
-   "n": 30
+   "n": 31
   },
   {
    "t": "trap",

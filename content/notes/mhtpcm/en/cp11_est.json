@@ -2,9 +2,9 @@
  "id": "cp11_est",
  "lesson": "Electrostatics (Std XI)",
  "title": "Electrostatics (Std XI)",
- "sub": "charges, Coulomb's law, electric field, dipole",
- "read_min": 20,
- "paper_q": "",
+ "sub": "charging by friction, conduction and induction, gold leaf electroscope, properties of charge (additive, quantised, conserved), Coulomb’s law in scalar and vector form, permittivity and dielectric constant, unit charge, electric and gravitational forces, superposition, electric field and its lines, field of a point charge, uniform field E = V/d, flux, Gauss’ law, electric dipole, torque on a dipole, field on the axis and equator, charge densities",
+ "read_min": 40,
+ "paper_q": "about 1 question in the paper (Std XI part); Coulomb force, superposition, field of a dipole and Gauss’ law are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Coulomb's law and fields",
+     "topic": "Coulomb’s law with a medium, superposition, electric field and lines, flux and Gauss’ law, dipole torque and fields",
      "form": "",
      "keys": [
       "cp_e11_coul"
@@ -32,22 +32,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Charge: quantisation and conservation"
+       "h": "10.2 Electric charges; charging by friction, conduction, induction; electroscope"
       },
       {
-       "h": "Coulomb's law"
+       "h": "10.3 Properties of charge: additive, quantised, conserved; like charges repel"
       },
       {
-       "h": "Effect of a medium (dielectric constant)"
+       "h": "10.4 Coulomb’s law; relative permittivity; the coulomb; vector form; electric vs gravitational force"
       },
       {
-       "h": "Electric field of a point charge"
+       "h": "10.5 Superposition of forces"
       },
       {
-       "h": "Superposition"
+       "h": "10.6 Electric field: point charge, medium, uniform field E = V/d, lines of force"
       },
       {
-       "h": "Electric dipole"
+       "h": "10.7 Electric flux"
+      },
+      {
+       "h": "10.8 Gauss’ law and Gaussian surfaces"
+      },
+      {
+       "h": "10.9 Electric dipole: moment, polar molecules, torque, field on the axis and the equator"
+      },
+      {
+       "h": "10.10 Continuous charge: λ, σ, ρ"
       }
      ]
     }
@@ -64,12 +73,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Quantisation**: q = n e, e = 1.6 × 10⁻¹⁹ C.",
-      "**Coulomb's law** F = k q₁ q₂ / r², k = 9 × 10⁹ N m² C⁻².",
-      "In a medium of dielectric constant K the force becomes F/K.",
-      "**Electric field** E = F/q₀ = kq/r².",
-      "**Dipole moment** p = q × 2a.",
-      "Field lines start on + and end on −; they never cross."
+      "**Electric charge**: a basic property of protons (+) and electrons (−); neutrons have none. Most matter is neutral.",
+      "**Point charge**: a charged body whose size is negligible compared with the distances involved.",
+      "**Coulomb’s law**: F = (1 / 4πε₀) q₁q₂ / r² = k q₁q₂ / r², along the line joining the charges; k = 9 × 10⁹ N m² C⁻².",
+      "**Relative permittivity (dielectric constant) K = εr = ε / ε₀**; the force in a medium is K times smaller than in vacuum. ε₀ = 8.85 × 10⁻¹² C² N⁻¹ m⁻².",
+      "**Electric field E** = force per unit positive test charge, E = F / q₀; unit N/C = V/m.",
+      "**Electric flux** φ = ∫ E · dS (over the closed surface); unit V m (N m² C⁻¹).",
+      "**Gauss’ law**: total flux through a closed surface = (net charge inside) / ε₀.",
+      "**Electric dipole**: equal and opposite charges ±q a distance 2l apart; dipole moment p = q × 2l, from − to +; unit C m."
      ]
     }
    ],
@@ -77,21 +88,370 @@
   },
   {
    "t": "step",
-   "title": "Forces from several charges",
-   "goal": "understand, then use",
+   "title": "10.2 Charging a body",
+   "goal": "friction, conduction, induction",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Forces from several charges",
+     "title": "10.2 Charging a body",
      "items": [
-      "Find each force separately, then add them as vectors.",
-      "Distance doubled → force becomes one-fourth.",
-      "Charges touched and separated share the total charge equally (equal spheres)."
+      "Rubbing transfers **electrons**: the body that gains electrons becomes negative, the other equally positive (comb and dry hair, amber and fur, glass and silk).",
+      "Charges are also separated by chemical reactions (cells), convection (clouds) and diffusion (living cells).",
+      "**Induction**: a charged body near a conductor pulls opposite charge to the near side and pushes like charge to the far side — no contact, no transfer.",
+      "Charging by induction: bring the charged rod near, earth the conductor, remove the earth, then remove the rod → the conductor keeps a charge **opposite** to the rod.",
+      "Only two kinds of charge exist: positive and negative.",
+      "Petrol tankers are earthed while emptying and drag a chain to avoid sparks from collected charge."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Gold leaf electroscope",
+   "goal": "detecting charge",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Gold leaf electroscope",
+     "items": [
+      "A metal disc, rod and thin gold leaf, insulated from a case with a glass front.",
+      "Charge on the disc spreads to the leaf; like charges repel, so the leaf rises — more charge, larger divergence.",
+      "Touching the disc (earthing) makes the leaf fall.",
+      "Charging by contact gives the leaf the same charge as the rod; by induction it gives the opposite charge."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "10.3 Properties of charge",
+   "goal": "additive, quantised, conserved",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.3 Properties of charge",
+     "items": [
+      "**Additive**: total charge = algebraic sum (signs count). Unlike mass, total charge can be positive, zero or negative.",
+      "**Quantised**: q = ± n e, with e = 1.6 × 10⁻¹⁹ C (Millikan’s oil drop experiment).",
+      "Quantisation is not noticed in daily life because e is tiny: 1 μC is about 6.25 × 10¹² electrons; 1 C is 6.25 × 10¹⁸ electrons.",
+      "Quarks carry ±e/3 or ±2e/3 but are never free, so charge is still quantised (smaller step).",
+      "**Conserved**: in any process charge only moves from one part to another; the total charge of an isolated system stays constant.",
+      "Like charges repel, unlike charges attract.",
+      "Book example: 1 g of water has 10 × 6.02 × 10²³ / 18 ≈ 3.34 × 10²³ electrons.",
+      "So it holds about **5.35 × 10⁴ C** of positive charge and the same negative charge."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "10.4 Coulomb’s law and the medium",
+   "goal": "F = k q₁q₂ / r²",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.4 Coulomb’s law and the medium",
+     "items": [
+      "**F = (1 / 4πε₀) q₁ q₂ / r²**; repulsive for like charges, attractive for unlike.",
+      "In a medium: **F = (1 / 4πε₀K) q₁ q₂ / r²** — K times smaller.",
+      "K = εr = ε / ε₀ = F(vacuum) / F(medium); no unit; also called specific inductive capacity.",
+      "Water has K = 80, so the force in water is 1/80 of that in vacuum. Assumes a homogeneous, isotropic, very large medium.",
+      "**1 coulomb**: the charge that repels an equal charge 1 m away in vacuum with 9 × 10⁹ N (huge, so μC, nC, pC are used).",
+      "Dimensions of ε₀: [M⁻¹ L⁻³ T⁴ A²]."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Vector form; electric vs gravitational force",
+   "goal": "action–reaction, central force",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Vector form; electric vs gravitational force",
+     "items": [
+      "F₂₁ = (k q₁q₂ / r²) along the line from q₁ to q₂; F₁₂ = −F₂₁ — an action–reaction pair.",
+      "The electrostatic force is a **central** force (along the line joining the charges).",
+      "Two protons 10⁻¹⁵ m apart: electric force ≈ 230 N, gravitational ≈ 1.86 × 10⁻³⁴ N → ratio about **10³⁶**.",
+      "Similarities: both inverse-square, both central.",
+      "Differences: gravity is always attractive; electric force attracts or repels and is enormously stronger."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "10.5 Principle of superposition",
+   "goal": "add forces as vectors",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.5 Principle of superposition",
+     "items": [
+      "The total force on a charge = **vector sum** of the forces due to each other charge, each found as if the others were absent.",
+      "F on q₀ = Σ (k q₀ qₙ / r₀ₙ²) along the line from qₙ to q₀.",
+      "Equal charges at the corners of a regular polygon give zero force on a charge at its centre.",
+      "Book example: 2 μC at A, 3 μC at B, 4 μC at C; AB = 4 cm, BC = 3 cm, AC = 5 cm (right angle at B).",
+      "F(AB) = 9 × 10⁹ × 6 × 10⁻¹² / 16 × 10⁻⁴ ≈ 33.8 N; F(AC) = 9 × 10⁹ × 8 × 10⁻¹² / 25 × 10⁻⁴ = 28.8 N; angle between them has cos = 0.8.",
+      "Resultant = √(33.8² + 28.8² + 2 × 33.8 × 28.8 × 0.8) ≈ **59.3 N**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "10.6 Electric field",
+   "goal": "field of a point charge",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.6 Electric field",
+     "items": [
+      "A charge changes the space around it; another charge placed there feels a force — this region is the electric field.",
+      "Test charge: a small positive charge that does not disturb the field.",
+      "**E = F / q₀ = k Q / r²** (vacuum); in a medium **E = k Q / (K r²)**. Directed away from +Q, towards −Q.",
+      "E is the same in size on a sphere around a point charge; F and E both fall as 1 / r².",
+      "Force on a charge in a field: **F = q E** (an electron moves opposite to E).",
+      "Unit N/C = V/m; dimensions [M L T⁻³ A⁻¹].",
+      "Uniform field: same size and direction everywhere (between parallel plates). Non-uniform: point charge.",
+      "Hydrogen atom: E at 5.3 × 10⁻¹¹ m from the proton ≈ **5.1 × 10¹¹ N/C**; force on the electron ≈ 8.2 × 10⁻⁸ N."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Uniform field between plates: E = V / d",
+   "goal": "practical way",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Uniform field between plates: E = V / d",
+     "items": [
+      "Plates with potential difference V, separation d: moving +q from the negative to the positive plate needs work W = F d = q V.",
+      "So **E = F / q = V / d**.",
+      "A small voltage over a tiny gap gives a large field: spark plug gap 1.25 mm with 20 V → E = 1.6 × 10⁴ V/m.",
+      "A charge q, mass m in this field has acceleration a = qE / m."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Electric lines of force",
+   "goal": "properties",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Electric lines of force",
+     "items": [
+      "Imaginary curves whose **tangent** at any point gives the direction of E (Faraday).",
+      "They start on positive charges and end on negative charges.",
+      "They **never cross** (E would have two directions at one point).",
+      "They meet a conductor **at right angles** and do not pass through it — E inside a conductor is zero.",
+      "Crowded lines → strong field; spread lines → weak field. Number per unit area ∝ E.",
+      "Uniform field → parallel, equally spaced lines.",
+      "Two unlike charges: lines run from + to −. Two like charges: lines push apart, with a neutral point between them."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "10.7 Electric flux",
+   "goal": "φ = E · S",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — flux through a tilted area",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"40\" x2=\"330\" y2=\"40\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"20\" y1=\"70\" x2=\"330\" y2=\"70\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"20\" y1=\"100\" x2=\"330\" y2=\"100\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"20\" y1=\"130\" x2=\"330\" y2=\"130\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"26\" y=\"30\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">E</text>\n<path d=\"M170 30 L210 50 L210 150 L170 130 Z\" fill=\"#ffe9b3\" stroke=\"#e67e22\" stroke-width=\"2\"/><line x1=\"190\" y1=\"90\" x2=\"250\" y2=\"60\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"252\" y=\"56\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">dS (normal)</text>\n<path d=\"M222 90 A32 32 0 0 0 218 76\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"226\" y=\"84\" fill=\"#222\" font-size=\"12\">θ</text><text x=\"20\" y=\"164\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">dφ = E dS cos θ;  closed surface: φ = q / ε₀</text></svg>",
+       "say": "Flux through a small area is E times the area times the cosine of the angle between E and the normal to the area."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "10.7 Electric flux",
+     "items": [
+      "Flux = number of field lines crossing an area: **dφ = E · dS = E dS cos θ**, θ = angle between E and the normal (area vector).",
+      "Total flux **φ = ∫ E · dS (over the closed surface)**. Unit V m.",
+      "Maximum when the area faces the field (θ = 0); zero when the area is along the field (θ = 90°)."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "10.8 Gauss’ law",
+   "goal": "φ = q / ε₀",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.8 Gauss’ law",
+     "items": [
+      "For a charge q inside any closed surface: dφ = (q / 4πε₀) dΩ (dΩ = solid angle); the whole surface gives 4π → **φ = q / ε₀**.",
+      "**Statement**: the flux of the net electric field through any closed surface = (net charge enclosed) / ε₀.",
+      "Positive charge → flux outward; negative → inward; a charge **outside** gives **zero net flux**.",
+      "Flux does not depend on the shape or size of the surface (E ∝ 1/r², area ∝ r²).",
+      "Book example: 5 C at the centre of a sphere of 1 m radius: φ = 5 / 8.85 × 10⁻¹² ≈ **5.65 × 10¹¹ V m**; unchanged if the radius is doubled.",
+      "A charge at the centre of a cube: flux through one face = q / (6ε₀).",
+      "**Gaussian surface**: an imaginary closed surface chosen to match the symmetry (sphere for a point charge, cylinder for a line charge)."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "10.9 Electric dipole and polar molecules",
+   "goal": "p = q × 2l",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.9 Electric dipole and polar molecules",
+     "items": [
+      "Dipole axis = line through both charges; equatorial line = perpendicular bisector of the axis.",
+      "**p = q (2l)**, directed from −q to +q; unit C m; also the debye: 1 D = 3.33 × 10⁻³⁰ C m.",
+      "+e and −e 1 Å apart: p = 1.6 × 10⁻²⁹ C m = 4.8 D.",
+      "**Polar molecules** (H₂O, NH₃, SO₂, NaCl) have a permanent dipole; water: about 6.17 × 10⁻³⁰ C m (1.85 D), bond angle about 105°.",
+      "**Non-polar** molecules (H₂, Cl₂, CO₂, CH₄) have no permanent dipole; an external field induces one."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Dipole in a uniform field — torque",
+   "goal": "τ = p × E",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — couple on a dipole",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"40\" x2=\"340\" y2=\"40\" stroke=\"#bbb\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"20\" y1=\"80\" x2=\"340\" y2=\"80\" stroke=\"#bbb\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"20\" y1=\"120\" x2=\"340\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"20\" y1=\"160\" x2=\"340\" y2=\"160\" stroke=\"#bbb\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"300\" y=\"30\" fill=\"#777\" font-size=\"11\">uniform E →</text>\n<line x1=\"140\" y1=\"140\" x2=\"220\" y2=\"60\" stroke=\"#555\" stroke-width=\"3\"/><circle cx=\"140\" cy=\"140\" r=\"10\" fill=\"#d6ecff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"140\" y=\"144\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">−</text><circle cx=\"220\" cy=\"60\" r=\"10\" fill=\"#ffd6d6\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"220\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">+</text>\n<line x1=\"232\" y1=\"60\" x2=\"290\" y2=\"60\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"262\" y=\"52\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">qE</text><line x1=\"128\" y1=\"140\" x2=\"70\" y2=\"140\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"84\" y=\"132\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">qE</text>\n<path d=\"M180 100 L230 100\" fill=\"none\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M210 100 A30 30 0 0 0 201.2 78.8\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"214\" y=\"94\" fill=\"#222\" font-size=\"12\">θ</text>\n<text x=\"20\" y=\"184\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">τ = p E sin θ — turns the dipole to lie along E</text></svg>",
+       "say": "The two charges feel equal and opposite forces, so there is no net force but a couple. It turns the dipole to line up with the field."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Dipole in a uniform field — torque",
+     "items": [
+      "Forces +qE and −qE are equal and opposite → **net force zero**, but they form a **couple**.",
+      "τ = qE × 2l sin θ → **τ = p E sin θ**; vector form **τ = p × E**.",
+      "Maximum torque pE at θ = 90°; zero at θ = 0° (stable) and 180° (unstable).",
+      "The torque tries to align p with E.",
+      "In a non-uniform field there is also a net force."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Field of a dipole on the axis and on the equator",
+   "goal": "2kp/r³ and kp/r³",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — field of a dipole",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"150\" x2=\"370\" y2=\"150\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"140\" y1=\"20\" x2=\"140\" y2=\"210\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<circle cx=\"100\" cy=\"150\" r=\"11\" fill=\"#d6ecff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"100\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">−q</text><circle cx=\"180\" cy=\"150\" r=\"11\" fill=\"#ffd6d6\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"180\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">+q</text>\n<line x1=\"112\" y1=\"172\" x2=\"168\" y2=\"172\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"140\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"11\">p (− to +)</text>\n<circle cx=\"320\" cy=\"150\" r=\"4\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"320\" y1=\"150\" x2=\"365\" y2=\"150\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"296\" y=\"140\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">axial: 2kp / r³</text><text x=\"290\" y=\"170\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">along p</text>\n<circle cx=\"140\" cy=\"50\" r=\"4\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"140\" y1=\"50\" x2=\"100\" y2=\"50\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"150\" y=\"40\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">equatorial: kp / r³</text><text x=\"150\" y=\"66\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">opposite to p</text>\n<text x=\"200\" y=\"214\" fill=\"#555\" font-size=\"11\">same r: E(axial) = 2 E(equatorial)</text></svg>",
+       "say": "On the axis the field points along the dipole moment and is twice as strong as on the equator at the same distance, where it points opposite to the dipole moment."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Field of a dipole on the axis and on the equator",
+     "items": [
+      "**Axial point** at r from the centre: E = k q [1/(r − l)² − 1/(r + l)²] = **2k p r / (r² − l²)²**, along p.",
+      "For r much larger than l: **E(axial) = 2k p / r³**.",
+      "**Equatorial point**: the components along the equator cancel; the parts parallel to the axis add.",
+      "E = **k p / (r² + l²)^(3/2)**, directed **opposite to p**; for r much larger than l: **E(eq) = k p / r³**.",
+      "At the same distance **E(axial) = 2 × E(equatorial)**.",
+      "Dipole field falls as **1 / r³**, faster than a point charge (1 / r²)."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "10.10 Continuous charge distributions",
+   "goal": "λ, σ, ρ",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.10 Continuous charge distributions",
+     "items": [
+      "Closely spaced charges seen from far away act as a smooth (continuous) charge; the field is the sum of fields of small parts.",
+      "The Earth carries about −1.33 nC/m², too little for us to feel."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Charge densities",
+     "head": [
+      "Density",
+      "Meaning",
+      "Unit",
+      "Small part"
+     ],
+     "rows": [
+      [
+       "Linear λ",
+       "charge per unit length, q / l",
+       "C/m",
+       "dq = λ dl"
+      ],
+      [
+       "Surface σ",
+       "charge per unit area, q / A",
+       "C/m²",
+       "dq = σ dA"
+      ],
+      [
+       "Volume ρ",
+       "charge per unit volume, q / V",
+       "C/m³",
+       "dq = ρ dV"
+      ]
+     ]
+    }
+   ],
+   "n": 17
   },
   {
    "t": "step",
@@ -109,34 +469,74 @@
      ],
      "rows": [
       [
+       "Quantisation",
+       "q = n e, e = 1.6 × 10⁻¹⁹ C",
+       ""
+      ],
+      [
        "Coulomb",
-       "F = kq₁q₂/r²",
-       "N"
+       "F = k q₁q₂ / r², k = 1/4πε₀ = 9 × 10⁹",
+       "N m² C⁻²"
       ],
       [
-       "Field",
-       "E = kq/r²",
-       "N/C"
+       "In a medium",
+       "F = k q₁q₂ / (K r²), K = ε / ε₀",
+       "water K = 80"
       ],
       [
-       "Medium",
-       "F(medium) = F/K",
-       "N"
+       "Field of a point charge",
+       "E = k q / r²",
+       "N/C = V/m"
       ],
       [
-       "Dipole",
-       "p = 2qa",
-       "C m"
+       "Force in a field",
+       "F = q E",
+       ""
+      ],
+      [
+       "Uniform field",
+       "E = V / d",
+       ""
+      ],
+      [
+       "Flux",
+       "φ = ∫ E · dS (over the closed surface) = E S cos θ",
+       "V m"
+      ],
+      [
+       "Gauss",
+       "φ = q(enclosed) / ε₀",
+       ""
+      ],
+      [
+       "Dipole moment",
+       "p = q × 2l",
+       "C m, 1 D = 3.33 × 10⁻³⁰ C m"
       ],
       [
        "Torque on dipole",
-       "τ = pE sin θ",
-       "N m"
+       "τ = p E sin θ, τ = p × E",
+       ""
+      ],
+      [
+       "Axial field",
+       "E = 2kpr / (r² − l²)² ≈ 2kp / r³",
+       "along p"
+      ],
+      [
+       "Equatorial field",
+       "E = kp / (r² + l²)^(3/2) ≈ kp / r³",
+       "opposite p"
+      ],
+      [
+       "Densities",
+       "λ = q/l, σ = q/A, ρ = q/V",
+       ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 18
   },
   {
    "t": "step",
@@ -154,24 +554,49 @@
      ],
      "rows": [
       [
-       "Force when distance / charge changes",
-       "distance halved",
-       "F ∝ 1/r²"
+       "Number of electrons",
+       "charge given",
+       "n = q / e"
       ],
       [
-       "Charge from electrons",
-       "number of electrons removed",
-       "q = ne"
+       "Coulomb force changes",
+       "distance, charges or medium changed",
+       "F ∝ q₁q₂ / (K r²)"
       ],
       [
-       "Force after touching",
-       "two spheres touched",
-       "share charge, recalculate"
+       "Charges shared on touching",
+       "identical spheres touched",
+       "each gets (q₁ + q₂)/2"
+      ],
+      [
+       "Superposition",
+       "three charges on a line or triangle",
+       "vector sum"
+      ],
+      [
+       "Zero force point",
+       "third charge between two charges",
+       "equate forces; nearer the smaller charge"
+      ],
+      [
+       "Electric field",
+       "point charges, plates",
+       "kq/r², V/d"
+      ],
+      [
+       "Flux / Gauss",
+       "charge inside a sphere or cube",
+       "q / ε₀; cube face q / 6ε₀"
+      ],
+      [
+       "Dipole",
+       "torque, axial vs equatorial field",
+       "pE sin θ; 2 : 1"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 19
   },
   {
    "t": "step",
@@ -188,21 +613,65 @@
      ],
      "rows": [
       [
-       "Two 1 μC charges 0.1 m apart. F?",
-       "9 × 10⁹ × 10⁻¹² /10⁻² = 0.9 N."
+       "How many electrons make −1 C?",
+       "n = 1 / 1.6 × 10⁻¹⁹ = **6.25 × 10¹⁸**."
       ],
       [
-       "Electrons in 1 C?",
-       "1/1.6 × 10⁻¹⁹ = 6.25 × 10¹⁸."
+       "Two charges 2 μC and 3 μC are 30 cm apart in air. Force?",
+       "F = 9 × 10⁹ × 6 × 10⁻¹² / 0.09 = **0.6 N** (repulsive)."
       ],
       [
-       "Distance halved. Force?",
-       "4 times."
+       "The same two charges are put in a medium of K = 5 at the same distance. Force?",
+       "0.6 / 5 = **0.12 N**."
+      ],
+      [
+       "The force between two charges is F. Each charge is doubled and the distance halved. New force?",
+       "F × 4 × 4 = **16F**."
+      ],
+      [
+       "Identical spheres with +6 μC and −2 μC touch and are put back. Ratio of new force to old?",
+       "Each gets +2 μC. F(new) / F(old) = (2 × 2) / (6 × 2) = **1/3**, now repulsive."
+      ],
+      [
+       "Charges +4q and +q are 3 m apart. Where is the net force on a third charge zero?",
+       "4q / x² = q / (3 − x)² → 2(3 − x) = x → **x = 2 m** from 4q."
+      ],
+      [
+       "Ratio of electric to gravitational force between two protons?",
+       "Ratio = k e² / (G m²). Top: 9 × 10⁹ × 2.56 × 10⁻³⁸. Bottom: 6.67 × 10⁻¹¹ × 2.79 × 10⁻⁵⁴. Ratio ≈ **1.2 × 10³⁶**."
+      ],
+      [
+       "Field 0.2 m from a 4 μC charge?",
+       "E = 9 × 10⁹ × 4 × 10⁻⁶ / 0.04 = **9 × 10⁵ N/C**."
+      ],
+      [
+       "Plates 2 mm apart at 200 V. Field and force on an electron?",
+       "E = 200 / 0.002 = **10⁵ V/m**; F = 1.6 × 10⁻¹⁹ × 10⁵ = **1.6 × 10⁻¹⁴ N**."
+      ],
+      [
+       "A 5 C charge sits at the centre of a sphere of radius 1 m. Flux? If the radius is doubled?",
+       "φ = 5 / 8.85 × 10⁻¹² ≈ **5.65 × 10¹¹ V m**; the same when doubled."
+      ],
+      [
+       "A charge q is at the centre of a cube. Flux through one face?",
+       "**q / (6ε₀)**."
+      ],
+      [
+       "A dipole of p = 4 × 10⁻⁹ C m is at 30° to a field of 5 × 10⁴ N/C. Torque?",
+       "τ = 4 × 10⁻⁹ × 5 × 10⁴ × 0.5 = **10⁻⁴ N m**."
+      ],
+      [
+       "Charges ±2 μC are 2 mm apart. Dipole moment? Field 10 cm away on the axis?",
+       "p = 2 × 10⁻⁶ × 2 × 10⁻³ = **4 × 10⁻⁹ C m**. E = 2 × 9 × 10⁹ × 4 × 10⁻⁹ / 10⁻³ = **7.2 × 10⁴ N/C**."
+      ],
+      [
+       "Field at the same distance on the equator for that dipole?",
+       "Half: **3.6 × 10⁴ N/C**, opposite to p."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -231,7 +700,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -241,16 +710,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Force in water (K = 80) compared to air? [1/80]",
-      "Can a charge be 1.5 e? [no]",
-      "Field lines can cross? [never]",
-      "Torque on a dipole parallel to E? [zero]"
+      "Charge on an electron? [−1.6 × 10⁻¹⁹ C]",
+      "Which experiment measured e? [Millikan’s oil drop]",
+      "Is charge conserved in every process? [yes]",
+      "Dielectric constant of water? [80]",
+      "Do lines of force cross? [never]",
+      "Electric field inside a conductor? [zero]",
+      "Unit of electric flux? [V m]",
+      "Flux due to a charge outside a closed surface? [zero]",
+      "Direction of dipole moment? [from − to +]",
+      "Net force on a dipole in a uniform field? [zero]",
+      "Torque on a dipole is maximum at? [90°]",
+      "Dipole field falls as? [1 / r³]"
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -262,13 +739,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "F = kq₁q₂/r²; in a medium F/K.",
-      "q = ne.",
-      "E = kq/r²."
+      "Charging: friction (electron transfer), conduction, induction (opposite charge).",
+      "Charge: additive, quantised (ne), conserved.",
+      "F = kq₁q₂/r²; in a medium ÷ K; 1 C → 9 × 10⁹ N at 1 m.",
+      "Electric force about 10³⁶ times gravity; both inverse-square and central.",
+      "Superposition: vector sum.",
+      "E = F/q = kq/r²; E = V/d between plates; F = qE.",
+      "Lines: + to −, never cross, normal to conductors, none inside.",
+      "φ = E · S; Gauss: φ = q/ε₀; outside charge → 0.",
+      "p = q·2l; τ = pE sin θ; E axial 2kp/r³, equatorial kp/r³ (opposite p).",
+      "λ, σ, ρ."
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -280,21 +764,39 @@
      "t": "trick",
      "items": [
       [
-       "Touching",
-       "equal spheres end with (q₁ + q₂)/2 each."
+       "Touching spheres",
+       "add the charges with signs and share equally."
+      ],
+      [
+       "Null point",
+       "for like charges it lies between them, nearer the smaller; for unlike charges outside, nearer the smaller."
+      ],
+      [
+       "Cube trick",
+       "charge at the centre: each face gets one-sixth of q/ε₀."
+      ],
+      [
+       "Dipole ratio",
+       "axial : equatorial = 2 : 1 at the same large distance."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Forgetting to square the distance.",
-    "Using μC without × 10⁻⁶."
+    "Forgetting to divide by K in a medium.",
+    "Adding forces as plain numbers instead of vectors.",
+    "Using r instead of r² in Coulomb’s law.",
+    "Saying flux depends on the size of the Gaussian surface.",
+    "Counting a charge outside the surface in Gauss’ law.",
+    "Drawing the dipole moment from + to −.",
+    "Saying the equatorial field of a dipole points along p.",
+    "Thinking a dipole in a uniform field moves along the field — it only turns."
    ]
   }
  ]

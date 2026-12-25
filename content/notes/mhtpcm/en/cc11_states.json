@@ -2,9 +2,9 @@
  "id": "cc11_states",
  "lesson": "States of Matter: Gases and Liquids (Std XI)",
  "title": "States of Matter: Gases and Liquids (Std XI)",
- "sub": "gas laws, ideal gas equation, Dalton's law, kinetic theory, real gases, liquids",
- "read_min": 20,
- "paper_q": "",
+ "sub": "intermolecular forces: dipole-dipole, ion-dipole, dipole-induced dipole, London dispersion, hydrogen bond; properties of gases, units of pressure and temperature, Boyle law, Charles law, Gay-Lussac law, Avogadro law, ideal gas equation, gas constant R, combined gas law, density and molar mass, Dalton law of partial pressures, aqueous tension, kinetic molecular theory, real gases, compressibility factor, van der Waals equation, liquefaction and critical constants, vapour pressure, boiling point, surface tension, viscosity",
+ "read_min": 60,
+ "paper_q": "about 1 question in the paper; ideal gas equation, combined gas law, partial pressure, statement or graph of a gas law and type of intermolecular force are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Intermolecular forces"
+       "h": "10.2 Intermolecular forces: five types"
       },
       {
-       "h": "Boyle's, Charles' and Avogadro's laws"
+       "h": "10.3 Properties of gases and their units"
       },
       {
-       "h": "Ideal gas equation PV = nRT"
+       "h": "10.4.1 Boyle’s law"
       },
       {
-       "h": "Dalton's law of partial pressures"
+       "h": "10.4.2 Charles’ law; absolute zero"
       },
       {
-       "h": "Kinetic theory; real gases and van der Waals equation"
+       "h": "10.4.3 Gay-Lussac’s law; 10.4.4 Avogadro’s law"
       },
       {
-       "h": "Liquids: vapour pressure, surface tension, viscosity"
+       "h": "10.5 Ideal gas equation; R; combined gas law; density"
+      },
+      {
+       "h": "Dalton’s law; aqueous tension"
+      },
+      {
+       "h": "10.6 Kinetic molecular theory"
+      },
+      {
+       "h": "10.7 Real gases; compressibility factor"
+      },
+      {
+       "h": "Liquefaction and critical constants"
+      },
+      {
+       "h": "10.8 Liquids: vapour pressure, surface tension, viscosity"
       }
      ]
     }
@@ -64,12 +79,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Boyle**: PV = constant (T, n fixed).",
-      "**Charles**: V/T = constant (P, n fixed; T in kelvin).",
-      "**Avogadro**: equal volumes of gases at the same T and P have equal numbers of molecules.",
-      "**Ideal gas equation** PV = nRT; R = 0.0821 L atm K⁻¹ mol⁻¹ = 8.314 J K⁻¹ mol⁻¹.",
-      "**Dalton**: total pressure = sum of partial pressures; pA = xA × P.",
-      "Real gases behave ideally at high temperature and low pressure."
+      "**Intermolecular forces**: attractions between neighbouring molecules; strongest in solids, weakest in gases.",
+      "**Ideal gas**: obeys all gas laws at every temperature and pressure; no attraction, and molecules of negligible volume.",
+      "**Isotherm**: P–V graph at constant T. **Isobar**: V–T graph at constant P. **Isochore**: P–T graph at constant V.",
+      "**Absolute zero**: 0 K = −273.15 °C, the lowest temperature that can be imagined.",
+      "**Partial pressure**: pressure a gas of a mixture would exert if it were alone in the container.",
+      "**Critical temperature Tc**: above it a gas cannot be liquefied by any pressure.",
+      "**Vapour pressure**: pressure of the vapour in equilibrium with its liquid.",
+      "**Surface tension γ**: force per unit length at right angles to a line on the surface (N m⁻¹). **Viscosity η**: resistance of a liquid to flow."
      ]
     }
    ],
@@ -77,30 +94,613 @@
   },
   {
    "t": "step",
-   "title": "Boyle's law graph",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "10.2 Intermolecular forces: overview",
+   "goal": "compare the strengths",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.2 Intermolecular forces: overview",
+     "items": [
+      "Stronger forces → higher melting and boiling point, viscosity and surface tension, but **lower vapour pressure**.",
+      "Melting overcomes the forces partly; vaporisation overcomes them completely.",
+      "The state of matter is a balance: **intermolecular forces** pull together, **thermal energy** keeps molecules apart.",
+      "Cooling lowers the thermal energy, so gas → liquid → solid."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Intermolecular forces",
+     "head": [
+      "Force",
+      "Energy (kJ mol⁻¹)",
+      "Acts between",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Ion–dipole",
+       "10–50",
+       "ion and polar molecule",
+       "Na⁺ in water"
+      ],
+      [
+       "Hydrogen bond",
+       "10–40",
+       "H on N, O or F with N, O, F",
+       "H₂O, HF, NH₃"
+      ],
+      [
+       "Dipole–dipole",
+       "3–4",
+       "polar molecules",
+       "HCl, ICl"
+      ],
+      [
+       "London (dispersion)",
+       "1–10",
+       "all molecules",
+       "He, Cl₂, CH₄"
+      ],
+      [
+       "Dipole–induced dipole",
+       "weak",
+       "polar and non-polar",
+       "NH₃ and C₆H₆"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "10.2.1 Dipole and ion–dipole forces",
+   "goal": "polar molecules",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.2.1 Dipole and ion–dipole forces",
+     "items": [
+      "**Dipole–dipole**: the δ+ end of one polar molecule attracts the δ− end of another. It matters only at close contact (solid, liquid).",
+      "For similar molar mass, a larger dipole moment gives a higher boiling point.",
+      "Propane (0.1 D) boils at 231 K, dimethyl ether (1.3 D) at 248 K and CH₃CN (3.9 D) at **355 K**.",
+      "**Ion–dipole**: ions in water are surrounded by water molecules (**hydration**).",
+      "It is stronger for a higher charge and a smaller ion: **Na⁺ < Mg²⁺ < Al³⁺**.",
+      "**Dipole–induced dipole**: a polar molecule shifts the electron cloud of a non-polar one and makes a temporary dipole."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "London dispersion forces",
+   "goal": "even noble gases attract",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "London dispersion forces",
+     "items": [
+      "At any instant the electrons may be unevenly spread. This gives a **momentary dipole**, which induces dipoles in the neighbours (Fritz London, 1930).",
+      "They exist between **all** molecules, and are the **only** forces between non-polar molecules and noble gas atoms.",
+      "They grow with molecular size, molar mass and number of electrons, that is, with **polarisability**.",
+      "**Polarisability**: how easily an electron cloud is distorted.",
+      "Long molecules touch more: **n-pentane boils at 309.4 K**, compact **neo-pentane at 282.7 K**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Hydrogen bonding",
+   "goal": "N, O, F",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Hydrogen bonding",
+     "items": [
+      "Attraction between H joined to **N, O or F** and a lone pair of another N, O or F. Energy up to about 40 kJ mol⁻¹: stronger than dipole forces, weaker than a covalent bond.",
+      "**Intermolecular**: HF, H₂O, NH₃. **Intramolecular**: inside one molecule, such as ethylene glycol.",
+      "Each water molecule can form **four** hydrogen bonds: two through its H atoms and two through its lone pairs.",
+      "So water boils at **100 °C**, but H₂S at −60 °C and H₂Se at −41 °C, though they are heavier.",
+      "Hydrogen bonds also raise viscosity and hold proteins and nucleic acids in shape.",
+      "Which forces? CH₃OH: hydrogen bond. CHCl₃, CH₂Cl₂: dipole–dipole. C₂H₄, Ar, Cl₂, CCl₄: London only. HNO₃: hydrogen bond."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "10.3 Properties of gases and units",
+   "goal": "P, V, T and n",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.3 Properties of gases and units",
+     "items": [
+      "Gases have low density, no fixed shape or volume, are highly compressible, mix by **diffusion** and press equally in all directions.",
+      "**Moles**: n = m/M = N/N(A) = V(STP)/22.414 L.",
+      "**Vapour density** = molar mass/2.",
+      "Rate of diffusion = volume diffused/time. By **Graham’s law** it is proportional to 1/√M, so light gases diffuse faster.",
+      "Gas pressure is measured by a **manometer**, atmospheric pressure by a **barometer**.",
+      "Always change the temperature to **kelvin** before using a gas law."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Units",
+     "head": [
+      "Quantity",
+      "SI unit",
+      "Conversions"
+     ],
+     "rows": [
+      [
+       "Pressure",
+       "Pa = N m⁻²",
+       "1 atm = 760 mm Hg = 760 torr = 101325 Pa"
+      ],
+      [
+       "Pressure",
+       "bar",
+       "1 bar = 10⁵ Pa; 1 atm = 1.01325 bar"
+      ],
+      [
+       "Volume",
+       "m³",
+       "1 m³ = 1000 dm³ = 1000 L"
+      ],
+      [
+       "Temperature",
+       "K",
+       "K = °C + 273.15"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "10.4.1 Boyle’s law",
+   "goal": "P and V at constant T",
+   "min": 5,
    "blocks": [
     {
      "t": "show",
-     "title": "",
+     "title": "Own drawing — graphs of the gas laws",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"140\" x2=\"230\" y2=\"140\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"140\" x2=\"30\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"222\" y=\"155\" fill=\"#222\">V</text><text x=\"8\" y=\"18\" fill=\"#222\">P</text><path d=\"M45 20 Q70 120 220 128\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"120\" y=\"70\" fill=\"#222\">PV = constant</text></svg>",
-       "say": "At constant temperature, as the volume grows the pressure falls along a curve."
+       "svg": "<svg viewBox=\"0 0 430 370\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"125\" x2=\"40\" y2=\"33\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"40\" y1=\"125\" x2=\"162\" y2=\"125\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"34\" y=\"29\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">P</text><text x=\"140\" y=\"139\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">V</text><path d=\"M50 45 Q62 104 150 112\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M66 40 Q80 88 154 98\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"120\" y=\"88\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">T₂ > T₁</text><text x=\"100\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Boyle: isotherms</text>\n<line x1=\"180\" y1=\"125\" x2=\"180\" y2=\"33\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"180\" y1=\"125\" x2=\"302\" y2=\"125\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"174\" y=\"29\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">P</text><text x=\"280\" y=\"139\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">1/V</text><line x1=\"180\" y1=\"125\" x2=\"285\" y2=\"60\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"236\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Boyle: straight line</text>\n<line x1=\"320\" y1=\"125\" x2=\"320\" y2=\"33\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"320\" y1=\"125\" x2=\"425\" y2=\"125\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"314\" y=\"29\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">PV</text><text x=\"420\" y=\"139\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">P</text><line x1=\"320\" y1=\"75\" x2=\"415\" y2=\"75\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"368\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Boyle: flat line</text>\n<line x1=\"60\" y1=\"320\" x2=\"60\" y2=\"200\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"20\" y1=\"320\" x2=\"200\" y2=\"320\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"66\" y=\"206\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">V</text><text x=\"170\" y=\"336\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">t (°C)</text><line x1=\"24\" y1=\"320\" x2=\"60\" y2=\"285\" stroke=\"#1e6bd6\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"60\" y1=\"285\" x2=\"160\" y2=\"188\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"24\" y1=\"320\" x2=\"60\" y2=\"302\" stroke=\"#c0392b\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"60\" y1=\"302\" x2=\"185\" y2=\"240\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"10\" y=\"336\" fill=\"#555\" font-size=\"10\">−273.15 °C</text><text x=\"150\" y=\"206\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">P₁</text><text x=\"160\" y=\"268\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">P₂ > P₁</text><text x=\"110\" y=\"358\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Charles: isobars</text>\n<line x1=\"260\" y1=\"320\" x2=\"260\" y2=\"200\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"260\" y1=\"320\" x2=\"410\" y2=\"320\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"248\" y=\"196\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">P</text><text x=\"372\" y=\"336\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">T (K)</text><line x1=\"260\" y1=\"320\" x2=\"390\" y2=\"215\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"335\" y=\"358\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Gay-Lussac: isochore</text></svg>",
+       "say": "Boyle’s law gives curved isotherms, a straight line of P against one by V, and a flat line of P V against P. Charles’ law gives straight lines that meet at minus 273 degrees Celsius. Gay-Lussac’s law gives a straight line through zero kelvin."
       }
      ]
     },
     {
      "t": "points",
-     "title": "Boyle's law graph",
+     "title": "10.4.1 Boyle’s law",
      "items": [
-      "Combined: P₁V₁/T₁ = P₂V₂/T₂.",
-      "Density of a gas d = PM/(RT)."
+      "At constant temperature, the pressure of a fixed amount of gas is **inversely proportional** to its volume: **P₁V₁ = P₂V₂**.",
+      "Density rises with pressure: **d ∝ P** at constant temperature.",
+      "P against V: a curve (hyperbola), higher for a higher temperature.",
+      "P against 1/V: a straight line through the origin. PV against P: a line parallel to the P axis.",
+      "Example: 25 mL at 1 atm → at 1.25 atm, V = 25/1.25 = **20 mL**.",
+      "A gas bubble grows as it rises in the sea, because the pressure falls."
      ]
     }
    ],
-   "n": 3
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "10.4.2 Charles’ law",
+   "goal": "V and T at constant P",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.4.2 Charles’ law",
+     "items": [
+      "For each 1 °C rise, a gas expands by **1/273.15 of its volume at 0 °C**.",
+      "In kelvin: at constant pressure **V ∝ T**, so **V₁/T₁ = V₂/T₂**.",
+      "All V–t lines meet the temperature axis at **−273.15 °C** (absolute zero). Real gases liquefy before that.",
+      "Example: 1 × 10⁻⁴ dm³ at 300 K becomes **1.5 × 10⁻⁴ dm³** at 450 K.",
+      "Example: 22.4 L at 0 °C becomes 25.0 L at T = 273.15 × 25/22.4 = **304.9 K** (31.7 °C).",
+      "Hot air is less dense, so a hot-air balloon rises. 2800 m³ at 99 °C shrinks to **2657 m³** at 80 °C."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "10.4.3–10.4.4 Gay-Lussac’s and Avogadro’s laws",
+   "goal": "two more laws",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.4.3–10.4.4 Gay-Lussac’s and Avogadro’s laws",
+     "items": [
+      "**Gay-Lussac**: at constant volume, **P ∝ T**, so P₁/T₁ = P₂/T₂. Tyre pressure rises in summer for this reason.",
+      "**Avogadro**: at the same T and P, equal volumes of all gases contain equal numbers of molecules: **V ∝ n**.",
+      "**Molar volume**: **22.414 L** at 0 °C and 1 atm (old STP); **22.71 L** at 0 °C and 1 bar (IUPAC STP).",
+      "1 mol of CH₄, O₂, Cl₂ or Ne has the same volume and the same number of particles, 6.022 × 10²³.",
+      "At fixed T and P the density of a gas is proportional to its molar mass."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "10.5 Ideal gas equation",
+   "goal": "PV = nRT",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.5 Ideal gas equation",
+     "items": [
+      "V ∝ 1/P, V ∝ T and V ∝ n together give V = nRT/P, that is **PV = nRT**, the equation of state.",
+      "**R is the same for all gases**. Choose its value to match the units.",
+      "1 mol N₂ at 10 dm³ and 2.46 atm: T = 24.6/0.0821 = **299.6 K** (26.5 °C).",
+      "2.32 L of N₂ at 32 °C and 4.7 atm: n = 10.9/(0.0821 × 305) ≈ **0.435 mol**.",
+      "1.0 mol He in 2.0 dm³ at 20 °C: P = 0.0821 × 293/2 ≈ **12.0 atm**.",
+      "0.50 m³ of CH₄ at 200 kPa and 300 K: n = 10⁵/2494 = 40.1 mol → **2.4 × 10²⁵ molecules**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Values of the gas constant R",
+     "head": [
+      "Units of P and V",
+      "R"
+     ],
+     "rows": [
+      [
+       "Pa and m³",
+       "8.314 J K⁻¹ mol⁻¹"
+      ],
+      [
+       "atm and L (dm³)",
+       "0.0821 L atm K⁻¹ mol⁻¹"
+      ],
+      [
+       "bar and L",
+       "0.0831 L bar K⁻¹ mol⁻¹"
+      ],
+      [
+       "energy in calories",
+       "1.987 ≈ 2 cal K⁻¹ mol⁻¹"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "10.5.3–10.5.4 Combined law, molar mass, density",
+   "goal": "three useful forms",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.5.3–10.5.4 Combined law, molar mass, density",
+     "items": [
+      "**Combined gas law**: **P₁V₁/T₁ = P₂V₂/T₂** for a fixed amount.",
+      "Example: 9.0 L at 1.5 atm and 300 K is squeezed to 3.0 L and heated to 600 K. P₂ = 1.5 × 3 × 2 = **9 atm**.",
+      "Example: 600 mL at 760 mm and 25 °C becomes 640 mL at 10 °C. P₂ = 760 × (600/640) × (283/298) ≈ **677 mm Hg**.",
+      "**Molar mass**: M = mRT/(PV).",
+      "**Density**: **d = PM/(RT)**, so M = dRT/P. Density grows with pressure and molar mass and falls with temperature.",
+      "Density of O₂ at 1 atm and 273 K = 32/22.4 = **1.43 g L⁻¹**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Dalton’s law of partial pressures",
+   "goal": "mixtures of gases",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Dalton’s law of partial pressures",
+     "items": [
+      "For gases that **do not react**, the total pressure is the sum of the partial pressures: **P = P₁ + P₂ + P₃ + …**",
+      "**P₁ = x₁ × P(total)**, where x₁ = n₁/n(total) is the mole fraction.",
+      "Example: 28 g N₂, 8 g He, 40 g Ne at 20 bar → 1, 2, 2 mol. P(N₂) = **4 bar**, P(He) = **8 bar**, P(Ne) = **8 bar**.",
+      "Example: 70.6 g O₂ (2.21 mol) and 167.5 g Ne (8.30 mol) at 25 bar. x(O₂) = 0.21 → **5.25 bar**; Ne **19.75 bar**.",
+      "It does not hold for reacting gases, such as NH₃ with HCl."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Aqueous tension",
+   "goal": "gas collected over water",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Aqueous tension",
+     "items": [
+      "A gas collected over water is mixed with water vapour. The pressure of saturated water vapour is called **aqueous tension**.",
+      "**P(dry gas) = P(total) − aqueous tension**.",
+      "It increases with temperature: 0.0060 bar at 0 °C, 0.0230 bar at 20 °C, 0.0418 bar at 30 °C.",
+      "Example: moist gas at 1.000 bar and 20 °C → dry gas = 1.000 − 0.023 = **0.977 bar**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "10.6 Kinetic molecular theory",
+   "goal": "seven assumptions",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.6 Kinetic molecular theory",
+     "items": [
+      "Gases consist of tiny particles that are **far apart**. Their own volume is negligible compared with the container.",
+      "Attraction between them is **negligible** at ordinary T and P.",
+      "They move constantly and at random in straight lines, colliding with each other and the walls.",
+      "**Pressure** comes from collisions with the walls. Collisions are **perfectly elastic**: total energy is conserved.",
+      "Molecules have different speeds, but the **average kinetic energy is proportional to the kelvin temperature**.",
+      "Average kinetic energy of one mole = (3/2)RT. So at the same temperature all gases have the same average kinetic energy."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "10.7 Real gases",
+   "goal": "why gases deviate",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.7 Real gases",
+     "items": [
+      "Two assumptions fail: molecules **do attract** each other, and they **do have volume**.",
+      "Attraction makes molecules hit the wall less hard, so the pressure is **lower** than ideal.",
+      "At high pressure the volume of the molecules makes the gas volume **larger** than calculated.",
+      "Deviation is greatest at **high pressure and low temperature**.",
+      "**van der Waals equation**: (P + an²/V²)(V − nb) = nRT. The term a corrects for attraction and b for size.",
+      "A larger a means easier liquefaction, as for NH₃ and CO₂."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Ideal and real gases",
+     "head": [
+      "Point",
+      "Ideal gas",
+      "Real gas"
+     ],
+     "rows": [
+      [
+       "Gas laws",
+       "obeyed always",
+       "only at low P and high T"
+      ],
+      [
+       "PV/nRT",
+       "equal to 1",
+       "not equal to 1"
+      ],
+      [
+       "Attraction",
+       "none",
+       "present"
+      ],
+      [
+       "Volume of molecules",
+       "negligible",
+       "matters at high P"
+      ],
+      [
+       "Liquefaction",
+       "not possible",
+       "possible on cooling and compressing"
+      ],
+      [
+       "Existence",
+       "imaginary",
+       "H₂, O₂, CO₂, N₂, He"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Compressibility factor Z",
+   "goal": "measure the deviation",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own sketch — Z against pressure (not to scale)",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 410 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"50\" y1=\"215\" x2=\"50\" y2=\"15\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"50\" y1=\"215\" x2=\"395\" y2=\"215\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"20\" y=\"20\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Z</text><text x=\"330\" y=\"235\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">pressure P</text><line x1=\"50\" y1=\"120\" x2=\"385\" y2=\"120\" stroke=\"#555\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"24\" y=\"124\" fill=\"#222\" font-size=\"11\">1.0</text><text x=\"290\" y=\"136\" fill=\"#555\" font-size=\"11\">ideal gas, Z = 1</text>\n<path d=\"M50 120 L330 45\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"2\"/><text x=\"190\" y=\"73\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"12\">H₂</text><path d=\"M50 120 C80 128 110 126 140 114 C200 90 270 45 300 22\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"282\" y=\"20\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">N₂</text>\n<path d=\"M50 120 C75 145 100 152 130 144 C200 122 290 60 350 22\" fill=\"none\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"356\" y=\"26\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">CH₄</text><path d=\"M50 120 C70 175 85 200 105 192 C180 160 300 90 372 50\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"374\" y=\"64\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">CO₂</text>\n<text x=\"120\" y=\"208\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Z < 1: attraction wins</text><text x=\"70\" y=\"60\" fill=\"#555\" font-size=\"11\">Z > 1: size of molecules,</text><text x=\"70\" y=\"75\" fill=\"#555\" font-size=\"11\">repulsion wins</text></svg>",
+       "say": "For an ideal gas Z is one at all pressures. For carbon dioxide and methane Z first falls below one and then rises. For hydrogen Z is above one at all pressures."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Compressibility factor Z",
+     "items": [
+      "**Z = PV/(nRT) = V(real)/V(ideal)**. For an ideal gas Z = 1.",
+      "**Z < 1**: attraction dominates; the gas is easier to compress than an ideal gas.",
+      "**Z > 1**: repulsion and molecular size dominate; harder to compress. All gases show this at very high pressure.",
+      "H₂ and He have Z > 1 even at moderate pressure at room temperature, since their attraction is very weak.",
+      "As pressure approaches zero, every gas has Z → 1."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Liquefaction and critical constants",
+   "goal": "Tc, Pc, Vc",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own sketch — isotherms of CO₂",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 410 260\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"50\" y1=\"225\" x2=\"50\" y2=\"15\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"50\" y1=\"225\" x2=\"395\" y2=\"225\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"36\" y=\"14\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">P</text><text x=\"375\" y=\"243\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">V</text><path d=\"M92 225 C100 120 130 95 165 95 C215 95 250 150 275 225\" fill=\"none\" stroke=\"#999\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/>\n<path d=\"M105 25 C135 75 220 118 385 142\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"250\" y=\"30\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">50 °C: only gas</text><text x=\"250\" y=\"46\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"11\">30.98 °C: critical</text><text x=\"250\" y=\"62\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">20 °C: gas liquefies</text><path d=\"M88 25 C105 85 130 95 165 95 C225 97 290 145 385 165\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"2\"/>\n<path d=\"M80 25 L110 140 L240 140 C280 162 330 178 385 186\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"165\" cy=\"95\" r=\"4\" fill=\"#8e44ad\" stroke=\"#8e44ad\" stroke-width=\"2\"/><text x=\"166\" y=\"113\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"11\">critical point</text><text x=\"134\" y=\"158\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">liquid + gas</text><text x=\"56\" y=\"118\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">liquid</text><text x=\"56\" y=\"92\" fill=\"#555\" font-size=\"10\">73 atm</text><line x1=\"50\" y1=\"95\" x2=\"165\" y2=\"95\" stroke=\"#bbb\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/></svg>",
+       "say": "At fifty degrees carbon dioxide stays a gas. At twenty degrees the flat part shows liquid and gas together. At 30.98 degrees the flat part shrinks to a point, the critical point."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Liquefaction and critical constants",
+     "items": [
+      "Above **Tc** no pressure can liquefy the gas. **Pc** is the pressure needed at Tc; **Vc** is the molar volume there.",
+      "CO₂: Tc = 30.98 °C, Pc = 73 atm. At 50 °C it is one phase only; at 20 °C and about 50 atm liquid and gas can coexist.",
+      "**Higher Tc = stronger attraction = easier to liquefy**: H₂O > NH₃ > CO₂ > O₂ > N₂ > H₂ > He.",
+      "N₂ and O₂ have Tc far below 0 °C, so air must be both **cooled and compressed** to liquefy it."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Critical constants",
+     "head": [
+      "Gas",
+      "Tc (K)",
+      "Pc (bar)"
+     ],
+     "rows": [
+      [
+       "He",
+       "5.3",
+       "2.29"
+      ],
+      [
+       "H₂",
+       "33.2",
+       "12.97"
+      ],
+      [
+       "N₂",
+       "126.0",
+       "33.9"
+      ],
+      [
+       "O₂",
+       "154.3",
+       "50.4"
+      ],
+      [
+       "CO₂",
+       "304.1",
+       "73.9"
+      ],
+      [
+       "NH₃",
+       "405.5",
+       "113.0"
+      ],
+      [
+       "H₂O",
+       "647.1",
+       "220.6"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "10.8.1 Vapour pressure and boiling",
+   "goal": "evaporation in balance",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.8.1 Vapour pressure and boiling",
+     "items": [
+      "In a closed vessel evaporation and condensation reach equilibrium. The vapour then has a fixed **vapour pressure**.",
+      "It is higher for weak intermolecular forces (**volatile** liquids such as petrol) and at higher temperature. It does not depend on the amount of liquid.",
+      "**Boiling point**: temperature at which the vapour pressure equals the outside pressure.",
+      "**Normal** boiling point is at 1 atm (water 100 °C); **standard** boiling point is at 1 bar (water 99.6 °C).",
+      "Water boils at the highest temperature in a pressure cooker and at the lowest in an evacuated vessel. On a mountain it boils below 100 °C."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "10.8.2 Surface tension",
+   "goal": "a stretched skin",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — forces on a molecule at the surface and inside",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M60 40 V180 H340 V40\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"62\" y=\"70\" width=\"276\" height=\"108\" fill=\"#d6eaf8\" stroke=\"#d6eaf8\" stroke-width=\"2\"/><line x1=\"60\" y1=\"70\" x2=\"340\" y2=\"70\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<circle cx=\"140\" cy=\"78\" r=\"8\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"140\" y1=\"88\" x2=\"140\" y2=\"114\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"132\" y1=\"82\" x2=\"106\" y2=\"92\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"148\" y1=\"82\" x2=\"174\" y2=\"92\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"131\" y1=\"77\" x2=\"105\" y2=\"77\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"149\" y1=\"77\" x2=\"175\" y2=\"77\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/>\n<circle cx=\"260\" cy=\"132\" r=\"8\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"260\" y1=\"122\" x2=\"260\" y2=\"102\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"260\" y1=\"142\" x2=\"260\" y2=\"162\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"270\" y1=\"132\" x2=\"290\" y2=\"132\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"250\" y1=\"132\" x2=\"230\" y2=\"132\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"267\" y1=\"139\" x2=\"281\" y2=\"153\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"253\" y1=\"139\" x2=\"239\" y2=\"153\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"267\" y1=\"125\" x2=\"281\" y2=\"111\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"253\" y1=\"125\" x2=\"239\" y2=\"111\" stroke=\"#c0392b\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/>\n<text x=\"80\" y=\"58\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">surface: net pull inwards</text><text x=\"222\" y=\"192\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">bulk: pulls balance</text></svg>",
+       "say": "A molecule inside the liquid is pulled equally in all directions. A molecule at the surface is pulled inwards. So the liquid keeps its surface as small as possible."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "10.8.2 Surface tension",
+     "items": [
+      "Surface molecules feel a net inward pull, so a liquid takes the **smallest surface area**. Free drops are **spherical**.",
+      "SI unit **N m⁻¹**. It increases with intermolecular attraction and **decreases on heating**.",
+      "It explains capillary rise, as of oil in a lamp wick.",
+      "Soap and detergent **lower** the tension between water and oil, so dirt is washed away. Toothpaste, mouthwash and nasal drops spread better for the same reason."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "10.8.3 Viscosity",
+   "goal": "friction between layers",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.8.3 Viscosity",
+     "items": [
+      "In **laminar flow** the layer at the wall is at rest and the central layer moves fastest. Viscosity is the friction between the layers.",
+      "Coefficient η: SI unit **N s m⁻²** (Pa s). CGS unit **poise**; 1 poise = 0.1 N s m⁻².",
+      "It increases with intermolecular attraction and molecular size. It **decreases with temperature**. Spherical molecules flow more easily.",
+      "Lubricating oils are graded by viscosity. High blood viscosity may be a sign of heart and vessel disease."
+     ]
+    }
+   ],
+   "n": 21
   },
   {
    "t": "step",
@@ -118,9 +718,29 @@
      ],
      "rows": [
       [
+       "Boyle",
+       "P₁V₁ = P₂V₂",
+       "T, n constant"
+      ],
+      [
+       "Charles",
+       "V₁/T₁ = V₂/T₂",
+       "P, n constant; T in K"
+      ],
+      [
+       "Gay-Lussac",
+       "P₁/T₁ = P₂/T₂",
+       "V, n constant"
+      ],
+      [
+       "Avogadro",
+       "V₁/n₁ = V₂/n₂",
+       "T, P constant"
+      ],
+      [
        "Ideal gas",
        "PV = nRT",
-       ""
+       "R = 8.314 J or 0.0821 L atm K⁻¹ mol⁻¹"
       ],
       [
        "Combined",
@@ -128,19 +748,44 @@
        ""
       ],
       [
-       "Dalton",
-       "pA = xA P",
-       "atm"
+       "Molar mass",
+       "M = mRT/(PV) = dRT/P",
+       ""
       ],
       [
-       "Gas density",
-       "d = PM/RT",
-       "g L⁻¹"
+       "Density",
+       "d = PM/(RT)",
+       ""
+      ],
+      [
+       "Dalton",
+       "P = ΣPᵢ; P₁ = x₁P",
+       ""
+      ],
+      [
+       "Dry gas",
+       "P(dry) = P(total) − aqueous tension",
+       ""
+      ],
+      [
+       "Compressibility",
+       "Z = PV/(nRT)",
+       "1 for an ideal gas"
+      ],
+      [
+       "van der Waals",
+       "(P + an²/V²)(V − nb) = nRT",
+       ""
+      ],
+      [
+       "Average kinetic energy",
+       "(3/2)RT per mole",
+       "J mol⁻¹"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 22
   },
   {
    "t": "step",
@@ -158,24 +803,49 @@
      ],
      "rows": [
       [
-       "New volume / pressure",
-       "one variable changes",
+       "One law at a time",
+       "one quantity constant",
+       "Boyle, Charles or Gay-Lussac"
+      ],
+      [
+       "P, V and T all change",
+       "two states of the gas",
        "combined gas law"
       ],
       [
-       "Pressure from moles",
-       "n, V, T",
-       "PV = nRT"
+       "Find n, P, V or T",
+       "one state of the gas",
+       "PV = nRT with matching R"
+      ],
+      [
+       "Molar mass or density",
+       "d, P and T given",
+       "d = PM/RT"
       ],
       [
        "Partial pressure",
-       "moles of each gas",
-       "mole fraction × total"
+       "masses in a mixture",
+       "moles → mole fraction → xP"
+      ],
+      [
+       "Gas over water",
+       "moist gas",
+       "subtract aqueous tension"
+      ],
+      [
+       "Name the graph",
+       "P–V, V–T, P–T",
+       "isotherm, isobar, isochore"
+      ],
+      [
+       "Type of force; boiling point order",
+       "molecules given",
+       "H bond > dipole > London; size"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 23
   },
   {
    "t": "step",
@@ -192,21 +862,65 @@
      ],
      "rows": [
       [
-       "6 L at 1 atm compressed to 2 atm (T fixed). V?",
-       "3 L."
+       "25 mL at 1 atm; volume at 1.25 atm, same T?",
+       "25 × 1/1.25 = **20 mL**."
       ],
       [
-       "1 mol at 273 K in 22.4 L. P?",
-       "1 atm."
+       "22.4 dm³ at 105 kPa is pressed to 210 kPa. New volume?",
+       "pressure doubles → **11.2 dm³**."
       ],
       [
-       "2 mol N₂ + 2 mol O₂ at 4 atm. pN₂?",
-       "2 atm."
+       "2 dm³ at 0 °C: volume at 10 °C?",
+       "2 × 283.15/273.15 = **2.07 dm³**."
+      ],
+      [
+       "Balloon of 2.27 L at 1 bar; volume at 0.3 bar?",
+       "2.27/0.3 = **7.57 L**."
+      ],
+      [
+       "9.0 L, 300 K, 1.5 atm → 3.0 L, 600 K. P?",
+       "1.5 × (9/3) × (600/300) = **9 atm**."
+      ],
+      [
+       "T of 1 mol gas at 2.46 atm and 10 dm³?",
+       "24.6/0.0821 = **299.6 K**."
+      ],
+      [
+       "Volume of 1 mol gas at 20 °C and 101.35 kPa?",
+       "8.314 × 293.15/101.35 = **24.05 dm³**."
+      ],
+      [
+       "Molar mass of a gas of density 1.43 g L⁻¹ at 1 atm, 273 K?",
+       "1.43 × 0.0821 × 273 = **32 g mol⁻¹**."
+      ],
+      [
+       "Partial pressure of N₂ in 28 g N₂ + 8 g He + 40 g Ne at 20 bar?",
+       "x = 1/5 → **4 bar**."
+      ],
+      [
+       "Pressure of 10 cm³ gas at 1 atm must become 3.5 atm. Volume?",
+       "10/3.5 = **2.9 cm³**."
+      ],
+      [
+       "Convert 1.5 atm to pascal and 0.124 torr to atm.",
+       "1.5 × 101325 = **1.52 × 10⁵ Pa**; 0.124/760 = **1.63 × 10⁻⁴ atm**."
+      ],
+      [
+       "Z = 0.8 for 1 mol gas; ideal volume 22.4 L. Real volume?",
+       "0.8 × 22.4 = **17.9 L**."
+      ],
+      [
+       "Which diffuses faster, H₂ or O₂, and how much?",
+       "√(32/2) = 4 → H₂, **4 times**."
+      ],
+      [
+       "Phases of CO₂ at 50 °C and 73 atm?",
+       "above Tc (30.98 °C) → **one phase**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 24
   },
   {
    "t": "step",
@@ -234,7 +948,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 25
   },
   {
    "t": "step",
@@ -244,16 +958,28 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "16 questions — answers in brackets",
      "items": [
-      "Charles' law needs T in? [kelvin]",
-      "R in L atm units? [0.0821]",
-      "Real gases behave ideally at? [high T, low P]",
-      "Avogadro's law links V with? [number of moles]"
+      "Forces between argon atoms? [London]",
+      "Strongest hydration: Na⁺, Mg²⁺ or Al³⁺? [Al³⁺]",
+      "Boils higher: n-pentane or neo-pentane? [n-pentane]",
+      "V–T graph at constant P? [isobar]",
+      "−15 °C in kelvin? [258.15 K]",
+      "Law of hot-air balloons? [Charles]",
+      "Value of PV/nRT for an ideal gas? [1]",
+      "Molar volume at 1 bar and 0 °C? [22.71 L]",
+      "PV for 2 mol of ideal gas? [2RT]",
+      "R in calories? [about 2]",
+      "Conditions when real gases are nearly ideal? [low P, high T]",
+      "Easier to liquefy: NH₃ or N₂? [NH₃]",
+      "Water boils at the lowest temperature in: open, cooker, evacuated vessel? [evacuated]",
+      "CGS unit of viscosity? [poise]",
+      "Effect of heating on surface tension? [decreases]",
+      "Average kinetic energy depends on? [temperature only]"
      ]
     }
    ],
-   "n": 8
+   "n": 26
   },
   {
    "t": "step",
@@ -265,13 +991,21 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "PV = nRT.",
-      "P₁V₁/T₁ = P₂V₂/T₂.",
-      "pA = xA P."
+      "Forces: ion–dipole, H bond > dipole–dipole > London (for small molecules).",
+      "London forces grow with size and length.",
+      "Boyle PV; Charles V/T; Gay-Lussac P/T; Avogadro V/n are constant.",
+      "PV = nRT; R = 8.314 J, 0.0821 L atm, 2 cal.",
+      "d = PM/RT.",
+      "Dalton: P₁ = x₁P; subtract aqueous tension.",
+      "Kinetic theory: elastic collisions, KE ∝ T.",
+      "Real gases deviate at high P, low T; Z = PV/nRT.",
+      "Above Tc no liquefaction; CO₂ 30.98 °C.",
+      "Boiling: vapour pressure = outside pressure.",
+      "Surface tension (N m⁻¹) and viscosity (N s m⁻²) fall on heating."
      ]
     }
    ],
-   "n": 9
+   "n": 27
   },
   {
    "t": "step",
@@ -283,21 +1017,44 @@
      "t": "trick",
      "items": [
       [
-       "R",
-       "L and atm → 0.0821; SI → 8.314."
+       "Work with ratios",
+       "new P = old P × (volume ratio) × (temperature ratio); no need for R."
+      ],
+      [
+       "Pick R by units",
+       "atm and L → 0.0821; Pa and m³, or energy → 8.314."
+      ],
+      [
+       "24.6 trick",
+       "0.0821 × 300 ≈ 24.6 L atm mol⁻¹: use it for 27 °C problems."
+      ],
+      [
+       "Moles first",
+       "in partial pressure problems turn all masses into moles at once."
+      ],
+      [
+       "Critical temperature",
+       "higher Tc and larger a mean easier liquefaction."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 28
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using °C in gas laws.",
-    "Using the wrong R for the units."
+    "Using °C in place of K in the gas laws.",
+    "Using 22.4 L away from 0 °C and 1 atm.",
+    "Taking mass fraction for mole fraction in Dalton’s law.",
+    "Forgetting to subtract aqueous tension for a gas collected over water.",
+    "Mixing atm with R = 8.314.",
+    "Saying real gases deviate at low pressure; it is at high pressure.",
+    "Thinking a heavier gas has more average kinetic energy at the same temperature.",
+    "Applying Dalton’s law to gases that react.",
+    "Saying London forces exist only in non-polar molecules; they exist in all."
    ]
   }
  ]

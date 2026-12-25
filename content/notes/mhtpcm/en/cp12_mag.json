@@ -2,9 +2,9 @@
  "id": "cp12_mag",
  "lesson": "Magnetic Materials",
  "title": "Magnetic Materials",
- "sub": "bar magnet, magnetisation, susceptibility, dia-, para- and ferromagnetism, Curie law, hysteresis",
- "read_min": 20,
- "paper_q": "",
+ "sub": "torque and potential energy of a magnet in a uniform field, angular oscillations and the vibration magnetometer, poles of a current loop, orbital magnetic moment of an electron, gyromagnetic ratio and Bohr magneton, spin, magnetisation, magnetic intensity, susceptibility and permeability, diamagnetism, paramagnetism and Curie law, ferromagnetism and domains, Curie temperature, hysteresis, permanent magnets and electromagnets, magnetic shielding",
+ "read_min": 40,
+ "paper_q": "about 1–2 questions in the paper; classification by susceptibility, Curie law, magnet oscillation period, B–H relations and hysteresis are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,40 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Bar magnet as a dipole; torque in a field"
+       "h": "11.2 Torque and energy of a magnet in a field"
       },
       {
-       "h": "Magnetisation M, intensity H, B = μ₀(H + M)"
+       "h": "Angular oscillations; vibration magnetometer"
       },
       {
-       "h": "Susceptibility χ and permeability μr = 1 + χ"
+       "h": "Poles of a current loop"
       },
       {
-       "h": "Diamagnetic, paramagnetic, ferromagnetic materials"
+       "h": "11.3 Orbital magnetic moment; gyromagnetic ratio; Bohr magneton; spin"
       },
       {
-       "h": "Curie law and Curie temperature"
+       "h": "11.4 Magnetisation M, intensity H, susceptibility, permeability"
       },
       {
-       "h": "Hysteresis; soft and hard magnetic materials"
+       "h": "11.5.1 Diamagnetism"
+      },
+      {
+       "h": "11.5.2 Paramagnetism; Curie law"
+      },
+      {
+       "h": "11.5.3 Ferromagnetism; domains"
+      },
+      {
+       "h": "11.5.4 Curie temperature"
+      },
+      {
+       "h": "11.6 Hysteresis"
+      },
+      {
+       "h": "11.7 Permanent magnets and electromagnets"
+      },
+      {
+       "h": "11.8 Magnetic shielding"
       }
      ]
     }
@@ -64,12 +82,13 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Magnetisation** M = magnetic moment per unit volume.",
-      "**Susceptibility** χ = M/H.",
-      "**Relative permeability** μr = 1 + χ.",
-      "**Diamagnetic**: χ small and negative; weakly pushed away (Bi, Cu, water).",
-      "**Paramagnetic**: χ small and positive; weakly pulled (Al, Na, O₂); χ = C/T (Curie law).",
-      "**Ferromagnetic**: χ very large and positive (Fe, Co, Ni); above the Curie temperature it becomes paramagnetic."
+      "**Magnetisation M**: net magnetic moment per unit volume (A/m).",
+      "**Magnetic intensity H**: H = nI for a solenoid; it does not depend on the material inside (A/m).",
+      "**Magnetic susceptibility χ**: M = χH; a pure number telling how strongly a material is magnetised.",
+      "**Permeability**: μ = B/H = μ₀(1 + χ); relative permeability μr = 1 + χ.",
+      "**Bohr magneton**: eh/(4πm) ≈ 9.27 × 10⁻²⁴ A m², the natural unit of atomic magnetic moment.",
+      "**Curie temperature**: the temperature above which a ferromagnet becomes paramagnetic.",
+      "**Retentivity**: B left when H is brought back to zero. **Coercivity**: reverse H needed to bring B to zero."
      ]
     }
    ],
@@ -77,25 +96,209 @@
   },
   {
    "t": "step",
-   "title": "Compare the three kinds",
-   "goal": "understand, then use",
+   "title": "11.2 Torque on a magnet",
+   "goal": "τ = mB sin θ",
    "min": 3,
    "blocks": [
+    {
+     "t": "points",
+     "title": "11.2 Torque on a magnet",
+     "items": [
+      "A freely hung bar magnet settles north–south. Turn it east–west and it swings back: a torque acts.",
+      "Forces on its two poles are equal and opposite but along different lines — a **couple**: **τ = m × B**, magnitude **mB sin θ**.",
+      "This is the same law as for a current coil (m = NIA).",
+      "Another magnet brought near turns it through some angle; the hanging string supplies a restoring twist, and it comes to rest where the torques balance."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "11.2 Potential energy of a magnet",
+   "goal": "U = −mB cos θ",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — energy of a magnet against angle",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"110\" x2=\"380\" y2=\"110\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"195\" x2=\"40\" y2=\"20\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M40.0 180.0 L43.6 179.8 L47.2 179.3 L50.8 178.5 L54.4 177.3 L58.0 175.8 L61.6 173.9 L65.2 171.8 L68.8 169.4 L72.4 166.6 L76.0 163.6 L79.6 160.4 L83.2 156.8 L86.8 153.1 L90.4 149.1 L94.0 145.0 L97.6 140.7 L101.2 136.2 L104.8 131.6 L108.4 126.9 L112.0 122.2 L115.6 117.3 L119.2 112.4 L122.8 107.6 L126.4 102.7 L130.0 97.8 L133.6 93.1 L137.2 88.4 L140.8 83.8 L144.4 79.3 L148.0 75.0 L151.6 70.9 L155.2 66.9 L158.8 63.2 L162.4 59.6 L166.0 56.4 L169.6 53.4 L173.2 50.6 L176.8 48.2 L180.4 46.1 L184.0 44.2 L187.6 42.7 L191.2 41.5 L194.8 40.7 L198.4 40.2 L202.0 40.0 L205.6 40.2 L209.2 40.7 L212.8 41.5 L216.4 42.7 L220.0 44.2 L223.6 46.1 L227.2 48.2 L230.8 50.6 L234.4 53.4 L238.0 56.4 L241.6 59.6 L245.2 63.2 L248.8 66.9 L252.4 70.9 L256.0 75.0 L259.6 79.3 L263.2 83.8 L266.8 88.4 L270.4 93.1 L274.0 97.8 L277.6 102.7 L281.2 107.6 L284.8 112.4 L288.4 117.3 L292.0 122.2 L295.6 126.9 L299.2 131.6 L302.8 136.2 L306.4 140.7 L310.0 145.0 L313.6 149.1 L317.2 153.1 L320.8 156.8 L324.4 160.4 L328.0 163.6 L331.6 166.6 L335.2 169.4 L338.8 171.8 L342.4 173.9 L346.0 175.8 L349.6 177.3 L353.2 178.5 L356.8 179.3 L360.4 179.8 L364.0 180.0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/>\n<text x=\"364\" y=\"126\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">θ</text><text x=\"10\" y=\"30\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">U</text><text x=\"44\" y=\"194\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">−mB (θ = 0): stable</text><text x=\"170\" y=\"34\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">+mB (θ = 180°): unstable</text>\n<text x=\"110\" y=\"126\" fill=\"#222\" font-size=\"10\">90°</text><text x=\"196\" y=\"126\" fill=\"#222\" font-size=\"10\">180°</text><text x=\"276\" y=\"126\" fill=\"#222\" font-size=\"10\">270°</text><text x=\"240\" y=\"194\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">U = −mB cos θ</text></svg>",
+       "say": "The energy of a magnet in a field is lowest when it points along the field and highest when it points against it. At ninety degrees it is zero."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "11.2 Potential energy of a magnet",
+     "items": [
+      "Work done turning the magnet is stored: **U = −mB cos θ** (zero taken at θ = 90°).",
+      "θ = 0: U = −mB, **minimum — most stable**. θ = 180°: U = +mB, **maximum — most unstable**. θ = 90°: U = 0.",
+      "Work to turn from θ₁ to θ₂: **W = mB(cos θ₁ − cos θ₂)**.",
+      "From the meridian: through 90° needs mB; through 60° needs mB/2 — the ratio n = **2**.",
+      "Torque 0.014 N m at 30° in 700 gauss (0.07 T): m = 0.014/(0.07 × 0.5) = **0.4 A m²**.",
+      "Most stable to most unstable needs 2mB = **0.056 J**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Angular oscillations; vibration magnetometer",
+   "goal": "T = 2π√(I/mB)",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Angular oscillations; vibration magnetometer",
+     "items": [
+      "Turned slightly and released: I d²θ/dt² = −mB sin θ ≈ −mBθ — angular SHM.",
+      "ω² = mB/I → **T = 2π √(I/(mB))**.",
+      "A **vibration magnetometer** uses this to compare magnetic moments and to find the horizontal component of the Earth’s field.",
+      "I = 500 g cm² (5 × 10⁻⁵ kg m²), 10 oscillations a minute (T = 6 s), B(H) = 0.36 gauss.",
+      "Then m = 4π²I/(T²B) ≈ **1.52 A m²**.",
+      "Needle with m = 2 × 10⁻² A m² and I = 7.2 × 10⁻⁷ kg m² makes 10 swings in 6 s (T = 0.6 s).",
+      "So B = 4π²I/(mT²) ≈ **3.95 × 10⁻³ T**.",
+      "A magnet cut into two halves along its length: m halves, I falls to 1/8, so T becomes **T/2**."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Poles of a current loop",
+   "goal": "clockwise = south",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Poles of a current loop",
+     "items": [
+      "A current loop behaves like a short magnet.",
+      "Looking at a face: current **clockwise** → that face is a **south** pole; **anticlockwise** → **north** pole.",
+      "Turn the loop over and the same current looks anticlockwise, so the other face is north."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "11.3 Orbital magnetic moment of an electron",
+   "goal": "m = (e/2m) L",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.3 Orbital magnetic moment of an electron",
+     "items": [
+      "A revolving electron is a tiny current loop: I = e/T = eω/(2π) = ev/(2πr).",
+      "Orbital moment **m(orb) = IA = evr/2**.",
+      "Angular momentum L = m(e) v r, so **m(orb) = (e/2m(e)) L**. Because the electron is negative, m(orb) is **opposite** to L.",
+      "**Gyromagnetic ratio** e/(2m(e)) = 1.6 × 10⁻¹⁹/(2 × 9.1 × 10⁻³¹) ≈ **8.8 × 10¹⁰ C/kg**.",
+      "Bohr: L = nh/(2π) → m(orb) = neh/(4πm(e)). For n = 1: **Bohr magneton μB = eh/(4πm(e)) ≈ 9.27 × 10⁻²⁴ A m²**.",
+      "Orbit r = 5.3 × 10⁻¹¹ m and v = 2 × 10⁶ m/s.",
+      "Then m(orb) = evr/2 ≈ **8.48 × 10⁻²⁴ A m²**.",
+      "Its angular momentum L = m(e)vr ≈ **9.65 × 10⁻³⁵ J s**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "11.3 Spin and unpaired electrons",
+   "goal": "which atoms are magnetic",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.3 Spin and unpaired electrons",
+     "items": [
+      "An electron also has intrinsic **spin** angular momentum and a spin magnetic moment (again opposite to its spin).",
+      "Atom’s moment = vector sum of orbital and spin moments.",
+      "Paired electrons (same n, l, mₗ, opposite spins — Pauli principle) cancel. Filled inner shells give nothing.",
+      "Atoms with **unpaired** electrons in the outer shell have a net moment. Chlorine (3p⁵) has one unpaired electron.",
+      "Measured moments: Fe³⁺ (3d⁵) about 5.9 μB, Fe²⁺ 5.4, Co²⁺ 4.8, Ni²⁺ 3.2."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "11.4 M, H, χ and μ",
+   "goal": "B = μ₀(H + M)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.4 M, H, χ and μ",
+     "items": [
+      "**M = m(net)/volume**, unit A/m, dimensions [L⁻¹ A].",
+      "Rod inside a solenoid: B = B₀ + B(m) = μ₀nI + μ₀M. With **H = nI**: **B = μ₀(H + M)**, so H = B/μ₀ − M.",
+      "H and M have the same unit (A/m). For moderate H: **M = χH**.",
+      "Then B = μ₀(1 + χ)H = μH, with **μ = μ₀(1 + χ)** and **μr = 1 + χ**.",
+      "μ in magnetism is like ε in electrostatics; χ is like electric susceptibility.",
+      "For a superconductor χ = −1, so μ = 0: no field lines enter.",
+      "Toroid filled with aluminium (χ = 2.3 × 10⁻⁵): field rises by χ × 100 = **0.0023 %**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "B–H calculations",
+   "goal": "putting numbers in",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "B–H calculations",
+     "items": [
+      "Plate 10 cm × 0.5 cm × 0.2 cm (volume 10⁻⁶ m³) gets m = 0.5 A m² in H = 5 × 10³ A/m.",
+      "M = 0.5/10⁻⁶ = 5 × 10⁵ A/m → B = μ₀(H + M) ≈ **0.634 T**.",
+      "Rod of section 0.25 cm² carries flux 25 × 10⁻⁶ Wb in H = 4000 A/m.",
+      "So B = 1 T and μ = B/H = 2.5 × 10⁻⁴ T m/A.",
+      "So μr = μ/μ₀ ≈ **199**, χ ≈ **198**, M = χH ≈ **7.92 × 10⁵ A/m**.",
+      "H = 360 A/m produces B = 0.6 T: μ = 0.6/360 = **1/600 T m/A**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Three kinds of materials",
+   "goal": "by susceptibility",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Three kinds of materials",
+     "items": [
+      "Diamagnetism is present in every material, but stronger para- or ferromagnetism can hide it."
+     ]
+    },
     {
      "t": "table",
      "title": "Magnetic materials",
      "head": [
       "Property",
-      "Dia",
-      "Para",
-      "Ferro"
+      "Diamagnetic",
+      "Paramagnetic",
+      "Ferromagnetic"
      ],
      "rows": [
       [
        "χ",
-       "small, negative",
-       "small, positive",
-       "very large, positive"
+       "small negative (−10⁻⁵ to −10⁻³)",
+       "small positive (up to 10⁻³)",
+       "large positive (10² to 10³ and more)"
       ],
       [
        "μr",
@@ -104,39 +307,231 @@
        "much more than 1"
       ],
       [
-       "In a non-uniform field",
-       "moves to the weaker part",
-       "moves to the stronger part",
-       "strongly pulled"
+       "Atoms",
+       "all electrons paired",
+       "unpaired, random",
+       "unpaired, aligned in domains"
       ],
       [
-       "Effect of temperature",
-       "none",
-       "χ ∝ 1/T",
-       "becomes para above Curie T"
+       "In non-uniform B",
+       "moves to weaker field",
+       "moves to stronger field",
+       "strongly attracted"
+      ],
+      [
+       "Rod in field",
+       "sets across the field",
+       "sets along the field",
+       "sets along the field"
+      ],
+      [
+       "Temperature",
+       "χ independent of T",
+       "χ ∝ 1/T (Curie)",
+       "paramagnetic above Tc"
+      ],
+      [
+       "Examples",
+       "Bi, Cu, Au, Pb, Si, water, glass",
+       "Al, Mg, Li, Pt, O₂, MnSO₄",
+       "Fe, Co, Ni, Gd, some alloys"
       ]
      ]
     }
    ],
-   "n": 3
+   "n": 11
   },
   {
    "t": "step",
-   "title": "Hysteresis",
-   "goal": "understand, then use",
+   "title": "11.5.1 Diamagnetism",
+   "goal": "weak repulsion",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — field lines in diamagnetic and paramagnetic samples",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M20 40 C60 40 80 28 100 28 C120 28 140 40 180 40\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><path d=\"M20 70 C60 70 80 58 100 58 C120 58 140 70 180 70\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><path d=\"M20 100 C60 100 80 100 100 100 C120 100 140 100 180 100\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><path d=\"M20 130 C60 130 80 142 100 142 C120 142 140 130 180 130\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><path d=\"M20 160 C60 160 80 172 100 172 C120 172 140 160 180 160\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"1.5\"/><path d=\"M220 40 C250 40 270 85 290 85 C310 85 330 40 380 40\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><path d=\"M220 70 C250 70 270 92.5 290 92.5 C310 92.5 330 70 380 70\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><path d=\"M220 100 C250 100 270 100 290 100 C310 100 330 100 380 100\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><path d=\"M220 130 C250 130 270 107.5 290 107.5 C310 107.5 330 130 380 130\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><path d=\"M220 160 C250 160 270 115 290 115 C310 115 330 160 380 160\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"100\" r=\"30\" fill=\"#e8f1fb\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"290\" cy=\"100\" r=\"30\" fill=\"#fdecea\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<text x=\"40\" y=\"196\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">Diamagnetic: lines pushed out</text><text x=\"222\" y=\"196\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Paramagnetic: lines drawn in</text></svg>",
+       "say": "A diamagnetic sample pushes field lines out, so the field inside is weaker. A paramagnetic sample draws the lines in, so the field inside is stronger."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "11.5.1 Diamagnetism",
+     "items": [
+      "Atoms with all electrons paired have no net moment.",
+      "An applied field induces currents in the electron orbits (Lenz’s law): one orbit of each pair speeds up, the other slows down.",
+      "The net induced moment points **opposite** to the field — so χ is negative and the material is **repelled**.",
+      "Field lines are pushed out; the field inside is weaker. In a U-tube the liquid is pushed down in the arm inside the field.",
+      "A diamagnetic rod sets itself **perpendicular** to the field (lowest energy for an opposing dipole).",
+      "**Superconductors** are perfect diamagnets (χ = −1): they expel the field completely — the **Meissner effect**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "11.5.2 Paramagnetism and Curie law",
+   "goal": "χ ∝ 1/T",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.5.2 Paramagnetism and Curie law",
+     "items": [
+      "Atoms have permanent moments but thermal motion points them at random: no net M without a field.",
+      "A strong field at low temperature lines many of them up along the field; lines crowd in and the field inside is slightly stronger.",
+      "In a non-uniform field they move towards the **stronger** part; in a U-tube the liquid **rises** in the arm near the magnet.",
+      "Field removed → moments randomise again, M = 0.",
+      "**Curie law** (Pierre Curie, 1895): **M = C B/T**, so **χ = μ₀C/T** — susceptibility falls as temperature rises.",
+      "χ at 27 °C (300 K) falls to χ/3 at 900 K = **627 °C**.",
+      "2 × 10²⁶ atoms/m³ with 1.5 × 10⁻²³ A m² each: maximum M = 3 × 10³ A/m.",
+      "At 27 °C the thermal energy (3/2)kT ≈ 6.2 × 10⁻²¹ J.",
+      "This far exceeds mB = 4.5 × 10⁻²³ J at 3 T, so saturation is **not** reached."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "11.5.3 Ferromagnetism and domains",
+   "goal": "exchange interaction",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.5.3 Ferromagnetism and domains",
+     "items": [
+      "A strong **exchange interaction** lines up neighbouring atomic moments.",
+      "Small regions called **domains** (about 10⁻⁶–10⁻⁴ m, 10¹⁰–10¹⁷ atoms) are fully magnetised along a **domain axis**; boundaries are domain walls.",
+      "Unmagnetised iron: domains point at random, net M = 0.",
+      "In a field, favourable domains grow and others turn (**domain rotation**); a strong field makes nearly one giant domain.",
+      "After the field is removed much alignment remains — the basis of permanent magnets.",
+      "Iron domain as a cube of 1 μm: mass 7.9 × 10⁻¹² g → N ≈ 8.65 × 10¹⁰ atoms.",
+      "With 9.27 × 10⁻²⁴ A m² each: m(max) ≈ 8.0 × 10⁻¹³ A m², M ≈ **8.0 × 10⁵ A/m**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "11.5.4 Curie temperature",
+   "goal": "ferro becomes para",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Hysteresis",
+     "title": "11.5.4 Curie temperature",
      "items": [
-      "B lags behind H in a ferromagnet; the B–H loop area = energy lost per cycle.",
-      "Soft iron: narrow loop, small retentivity and coercivity — for transformer cores and electromagnets.",
-      "Steel: wide loop, large coercivity — for permanent magnets."
+      "Heating weakens the exchange coupling and disturbs the domains.",
+      "At the **Curie temperature Tc** the domains collapse and the material becomes paramagnetic.",
+      "Above Tc: **χ = C/(T − Tc)** (Curie–Weiss form).",
+      "Tc values: cobalt 1394 K, iron 1043 K, Fe₂O₃ 893 K, nickel 631 K, gadolinium 317 K."
      ]
     }
    ],
-   "n": 4
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "11.6 Hysteresis",
+   "goal": "B lags behind H",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — hysteresis loop of a ferromagnet",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"115\" x2=\"370\" y2=\"115\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"200\" y1=\"215\" x2=\"200\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"360\" y=\"132\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H</text><text x=\"206\" y=\"22\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">B</text>\n<path d=\"M200 115 C230 80 270 50 330 40\" fill=\"none\" stroke=\"#888\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/>\n<path d=\"M330 40 C270 40 220 55 200 65 C185 72 172 95 160 115 C140 150 110 175 70 190\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/>\n<path d=\"M70 190 C130 190 180 175 200 165 C215 158 228 135 240 115 C260 80 290 55 330 40\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/>\n<circle cx=\"330\" cy=\"40\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"336\" y=\"38\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">a saturation</text><circle cx=\"200\" cy=\"65\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"206\" y=\"62\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">b retentivity</text>\n<circle cx=\"160\" cy=\"115\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"80\" y=\"108\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">c coercivity</text><circle cx=\"70\" cy=\"190\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"40\" y=\"206\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">d</text>\n<text x=\"206\" y=\"176\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">e</text><text x=\"246\" y=\"132\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">f</text>\n<text x=\"250\" y=\"200\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Area of loop = energy lost</text><text x=\"250\" y=\"216\" fill=\"#222\" font-size=\"11\">per unit volume per cycle</text></svg>",
+       "say": "Starting from zero, B rises along the dashed curve to saturation at a. Bringing H back to zero leaves B at b, the retentivity. A reverse H at c, the coercivity, makes B zero. The loop closes through d, e and f."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "11.6 Hysteresis",
+     "items": [
+      "Ferromagnetic rod in a solenoid: raise H and B rises along a curve to **saturation** (point a) — all domains aligned.",
+      "Reduce H to zero: B does not return to zero; the value left is the **retentivity (remanence)** (point b).",
+      "Reverse H until B = 0: that H is the **coercivity** (point c).",
+      "Further reverse H gives reverse saturation (d); back to H = 0 gives reverse remanence (e); then f and back to a.",
+      "The closed curve is the **hysteresis loop**; its **area is the energy lost** per unit volume in one cycle (as heat).",
+      "B lags behind H — the material “remembers” its magnetic history."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "11.7 Permanent magnets and electromagnets",
+   "goal": "hard vs soft",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.7 Permanent magnets and electromagnets",
+     "items": [
+      "**Electromagnet**: soft iron (μr above 1000) in a solenoid multiplies the field about a thousand times and loses it when the current stops.",
+      "Uses: electric bells, loudspeakers, circuit breakers, cranes lifting iron scrap, laboratories.",
+      "Superconducting magnets give fields of several tesla for NMR.",
+      "**Permanent magnet**: a hard ferromagnet magnetised in a solenoid keeps its magnetism after the current stops.",
+      "Soft materials have a narrow (thin) loop; hard materials a wide (fat) loop."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Choosing a ferromagnet",
+     "head": [
+      "Use",
+      "Need",
+      "Material"
+     ],
+     "rows": [
+      [
+       "Permanent magnet",
+       "high retentivity, high coercivity",
+       "hard steel, alnico"
+      ],
+      [
+       "Electromagnet",
+       "high permeability, low retentivity",
+       "soft iron"
+      ],
+      [
+       "Transformer / motor core",
+       "low coercivity, thin loop, low loss",
+       "soft iron"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "11.8 Magnetic shielding",
+   "goal": "soft iron boxes",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.8 Magnetic shielding",
+     "items": [
+      "A soft ferromagnet crowds the field lines into itself.",
+      "A closed shell of soft iron leaves very little field inside: **magnetic shielding**. So the Earth’s field inside a hollow iron box is less than outside.",
+      "Used in spacecraft and in laboratories to protect sensitive instruments.",
+      "Other shields: electrical insulation around wires, acoustic panels in recording studios."
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -154,34 +549,54 @@
      ],
      "rows": [
       [
-       "Field relation",
-       "B = μ₀(H + M)",
-       "T"
-      ],
-      [
-       "Susceptibility",
-       "χ = M/H",
+       "Torque",
+       "τ = mB sin θ",
        ""
       ],
       [
-       "Permeability",
-       "μr = 1 + χ",
+       "Energy",
+       "U = −mB cos θ; W = mB(cos θ₁ − cos θ₂)",
        ""
+      ],
+      [
+       "Oscillation",
+       "T = 2π √(I/mB)",
+       ""
+      ],
+      [
+       "Orbital moment",
+       "m = evr/2 = (e/2m) L",
+       "gyromagnetic ratio e/2m"
+      ],
+      [
+       "Bohr magneton",
+       "μB = eh/4πm ≈ 9.27 × 10⁻²⁴ A m²",
+       ""
+      ],
+      [
+       "Magnetisation",
+       "M = m/V; M = χH",
+       ""
+      ],
+      [
+       "Field in matter",
+       "B = μ₀(H + M) = μ₀(1 + χ)H",
+       "μr = 1 + χ"
       ],
       [
        "Curie law",
-       "χ = C/T",
-       ""
+       "χ = μ₀C/T",
+       "paramagnets"
       ],
       [
-       "Torque on a magnet",
-       "τ = mB sin θ",
-       "N m"
+       "Above Curie point",
+       "χ = C/(T − Tc)",
+       ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 19
   },
   {
    "t": "step",
@@ -199,24 +614,49 @@
      ],
      "rows": [
       [
-       "Name the material",
-       "χ negative / small positive / huge",
+       "Work to turn a magnet",
+       "angles",
+       "mB(cos θ₁ − cos θ₂)"
+      ],
+      [
+       "Oscillation period",
+       "I, m, B",
+       "2π √(I/mB)"
+      ],
+      [
+       "Cut magnets",
+       "length or breadth halved",
+       "change of m and I"
+      ],
+      [
+       "Orbital moment",
+       "r, v or n",
+       "evr/2; nμB"
+      ],
+      [
+       "B, H, M, χ, μr",
+       "two given",
+       "B = μ₀(H + M)"
+      ],
+      [
+       "Curie law",
+       "two temperatures",
+       "χ ∝ 1/T in kelvin"
+      ],
+      [
+       "Classify materials",
+       "sign and size of χ",
        "dia / para / ferro"
       ],
       [
-       "Curie law change",
-       "temperature doubled",
-       "χ halves"
-      ],
-      [
-       "Soft or hard magnet",
-       "transformer core, permanent magnet",
-       "soft iron / steel"
+       "Hysteresis",
+       "retentivity, coercivity, area",
+       "choose material"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -233,21 +673,61 @@
      ],
      "rows": [
       [
-       "χ of a paramagnet is 2 × 10⁻⁴ at 300 K. At 600 K?",
-       "χ ∝ 1/T → 10⁻⁴."
+       "Magnet: I = 500 g cm², T = 6 s, B(H) = 0.36 gauss. m?",
+       "**≈ 1.52 A m²**."
       ],
       [
-       "χ = −10⁻⁵. Kind?",
-       "Negative → diamagnetic."
+       "Work through 90° is n times work through 60°. n?",
+       "**2**."
       ],
       [
-       "Material for a transformer core?",
-       "soft iron (narrow hysteresis loop)."
+       "Torque 0.014 N m at 30° in 0.07 T. m, and work from stable to unstable?",
+       "**0.4 A m²**; **0.056 J**."
+      ],
+      [
+       "Needle m = 0.02 A m², I = 7.2 × 10⁻⁷ kg m², 10 swings in 6 s. B?",
+       "**≈ 3.95 × 10⁻³ T**."
+      ],
+      [
+       "Magnet cut in half along its length. New period?",
+       "**T/2**."
+      ],
+      [
+       "Gyromagnetic ratio of the electron?",
+       "e/2m ≈ **8.8 × 10¹⁰ C/kg**."
+      ],
+      [
+       "r = 5.3 × 10⁻¹¹ m, v = 2 × 10⁶ m/s. Orbital moment?",
+       "**8.48 × 10⁻²⁴ A m²**."
+      ],
+      [
+       "Aluminium χ = 2.3 × 10⁻⁵ in a toroid. Increase of B?",
+       "**0.0023 %**."
+      ],
+      [
+       "Plate of 10⁻⁶ m³, m = 0.5 A m², H = 5000 A/m. B?",
+       "**≈ 0.634 T**."
+      ],
+      [
+       "Flux 25 μWb through 0.25 cm² in H = 4000 A/m. μr, χ, M?",
+       "**199**, **198**, **7.92 × 10⁵ A/m**."
+      ],
+      [
+       "H = 360 A/m gives B = 0.6 T. μ?",
+       "**1/600 T m/A**."
+      ],
+      [
+       "χ at 27 °C becomes χ/3 at?",
+       "**627 °C**."
+      ],
+      [
+       "Iron domain 1 μm cube. Magnetisation if all aligned?",
+       "**≈ 8.0 × 10⁵ A/m**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -275,7 +755,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -285,17 +765,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "μr of a diamagnet is? [slightly less than 1]",
-      "Example of a ferromagnet? [iron, cobalt, nickel]",
-      "Above the Curie temperature a ferromagnet becomes? [paramagnetic]",
-      "Area of the hysteresis loop gives? [energy lost per cycle]",
-      "Superconductors show which kind of magnetism? [perfect diamagnetism]"
+      "Position of minimum energy of a magnet? [along the field]",
+      "Period of a magnet in a field? [2π √(I/mB)]",
+      "Face with clockwise current is? [south pole]",
+      "Direction of orbital moment vs L for an electron? [opposite]",
+      "Value of the Bohr magneton? [9.27 × 10⁻²⁴ A m²]",
+      "Unit of H and M? [A/m]",
+      "Sign of χ for diamagnets? [negative]",
+      "μr of a diamagnet? [less than 1]",
+      "Curie law? [χ ∝ 1/T]",
+      "What happens above the Curie temperature? [ferro → para]",
+      "Area of the hysteresis loop means? [energy lost per cycle]",
+      "Material for a transformer core? [soft iron: low coercivity, low retentivity]"
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -307,13 +794,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Dia χ < 0; para χ > 0 small, χ = C/T; ferro χ huge.",
-      "μr = 1 + χ.",
-      "Soft iron for cores, steel for permanent magnets."
+      "τ = mB sin θ; U = −mB cos θ; stable at 0, unstable at 180°.",
+      "T = 2π√(I/mB); magnetometer finds B(H).",
+      "m(orb) = evr/2 = (e/2m)L; μB = eh/4πm.",
+      "Paired electrons cancel; unpaired give moments.",
+      "B = μ₀(H + M); M = χH; μr = 1 + χ.",
+      "Dia: χ < 0, repelled, all materials, Meissner for superconductors.",
+      "Para: small χ > 0, Curie χ ∝ 1/T.",
+      "Ferro: domains, exchange, large χ, Tc.",
+      "Hysteresis: retentivity, coercivity, area = loss.",
+      "Soft iron → electromagnets, cores, shields; hard → permanent magnets."
      ]
     }
    ],
-   "n": 10
+   "n": 24
   },
   {
    "t": "step",
@@ -325,22 +819,39 @@
      "t": "trick",
      "items": [
       [
-       "Sign of χ",
-       "negative = dia; positive small = para; huge = ferro."
+       "Cut magnet across its length",
+       "pieces of length L/n: m/n each, I falls by n³, period T/n."
+      ],
+      [
+       "Curie law",
+       "χ₁T₁ = χ₂T₂ (use kelvin)."
+      ],
+      [
+       "B from H and χ",
+       "B = μ₀(1 + χ)H."
+      ],
+      [
+       "Energy split",
+       "work from 0 to θ = mB(1 − cos θ)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Giving diamagnets a positive χ.",
-    "Using steel for a transformer core.",
-    "Thinking temperature affects diamagnets."
+    "Using °C instead of K in the Curie law.",
+    "Saying diamagnets have μr greater than 1.",
+    "Forgetting M is moment per unit volume.",
+    "Thinking paramagnetism depends on paired electrons.",
+    "Choosing high-coercivity steel for transformer cores.",
+    "Writing U = mB cos θ without the minus sign.",
+    "Saying a diamagnetic rod sets along the field.",
+    "Thinking a hollow iron box increases the field inside."
    ]
   }
  ]

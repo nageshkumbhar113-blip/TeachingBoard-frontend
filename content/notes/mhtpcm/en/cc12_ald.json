@@ -2,9 +2,9 @@
  "id": "cc12_ald",
  "lesson": "Aldehydes, Ketones and Carboxylic Acids",
  "title": "Aldehydes, Ketones and Carboxylic Acids",
- "sub": "preparation, nucleophilic addition, tests, named reactions, acidity of carboxylic acids",
- "read_min": 20,
- "paper_q": "",
+ "sub": "classification and names, preparation of aldehydes and ketones, Rosenmund, Stephen, Etard and Gattermann–Koch reactions, preparation of carboxylic acids, boiling points, tests, nucleophilic addition, ammonia derivatives, haloform reaction, aldol condensation, Cannizzaro reaction, Clemmensen and Wolff–Kishner reduction, acid strength, derivatives of acids, decarboxylation",
+ "read_min": 80,
+ "paper_q": "about 2 to 3 questions in the paper; named reactions, aldol or Cannizzaro, iodoform test, Tollens and Fehling tests and the order of acid strength are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,25 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Structure of the carbonyl group"
+       "h": "12.2–12.3 Classification and names"
       },
       {
-       "h": "Preparation: Rosenmund, Stephen, Etard, from alcohols"
+       "h": "12.4 Preparation of aldehydes and ketones"
       },
       {
-       "h": "Nucleophilic addition; reactivity"
+       "h": "12.5 Preparation of carboxylic acids"
       },
       {
-       "h": "Tollens and Fehling tests; haloform"
+       "h": "12.6 Physical properties"
       },
       {
-       "h": "Aldol and Cannizzaro reactions"
+       "h": "12.7 Polarity and reactivity"
       },
       {
-       "h": "Reductions: Clemmensen and Wolff–Kishner; acidity of carboxylic acids"
+       "h": "12.8 Tests and reactions of aldehydes and ketones"
+      },
+      {
+       "h": "12.9 Reactions of carboxylic acids; acidity"
       }
      ]
     }
@@ -64,12 +67,17 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "Aldehydes are more reactive than ketones (less crowded, less electron push).",
-      "**Aldol**: needs an α-H; dilute alkali.",
-      "**Cannizzaro**: no α-H; conc. alkali → alcohol + acid salt.",
-      "**Tollens**: silver mirror with aldehydes; **Fehling**: red Cu₂O with aliphatic aldehydes.",
-      "**Clemmensen**: Zn–Hg / HCl; **Wolff–Kishner**: NH₂NH₂, KOH, ethylene glycol: C=O → CH₂.",
-      "Electron-pulling groups make a carboxylic acid stronger (ClCH₂COOH > CH₃COOH)."
+      "**Carbonyl group**: C=O. In an aldehyde the carbonyl carbon carries at least one H; in a ketone it carries two carbon groups.",
+      "**Carboxyl group**: –COOH.",
+      "**α-Hydrogen**: hydrogen on the carbon next to the carbonyl group.",
+      "**Nucleophilic addition**: a nucleophile attacks the positive carbonyl carbon and the C=O bond opens.",
+      "**Acetal**: two –OR groups on one carbon, made from an aldehyde and two molecules of alcohol.",
+      "**Aldol**: β-hydroxy aldehyde.",
+      "**Cannizzaro reaction**: an aldehyde without α-hydrogen turns into an alcohol and an acid salt in conc. alkali.",
+      "**Haloform reaction**: a CH₃CO– group gives CHX₃ with halogen and alkali.",
+      "**Tollens' reagent**: ammoniacal silver nitrate. **Fehling solution**: alkaline Cu²⁺ with sodium potassium tartrate.",
+      "**Formalin**: solution of formaldehyde in water.",
+      "**Decarboxylation**: loss of CO₂ from an acid."
      ]
     }
    ],
@@ -77,34 +85,27 @@
   },
   {
    "t": "step",
-   "title": "Making aldehydes",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "12.2 Classification",
+   "goal": "what is joined to C=O",
+   "min": 4,
    "blocks": [
     {
-     "t": "table",
-     "title": "Named preparations",
-     "head": [
-      "Starting compound",
-      "Reagent",
-      "Product (name)"
-     ],
-     "rows": [
-      [
-       "acyl chloride",
-       "H₂, Pd/BaSO₄",
-       "aldehyde (Rosenmund)"
-      ],
-      [
-       "nitrile",
-       "SnCl₂/HCl, then water",
-       "aldehyde (Stephen)"
-      ],
-      [
-       "toluene",
-       "CrO₂Cl₂",
-       "benzaldehyde (Etard)"
-      ]
+     "t": "show",
+     "title": "Own drawing — aldehyde, ketone, acid",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"67.6\" y1=\"75\" x2=\"67.6\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"62.4\" y1=\"75\" x2=\"62.4\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"65\" y1=\"75\" x2=\"33\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"65\" y1=\"75\" x2=\"97\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"36\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"65\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><circle cx=\"65\" cy=\"75\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"65\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><circle cx=\"27\" cy=\"98\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"27\" y=\"103\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">R</text><circle cx=\"103\" cy=\"98\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"103\" y=\"103\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><text x=\"65\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">aldehyde –CHO</text><text x=\"65\" y=\"144\" text-anchor=\"middle\" fill=\"#1e8449\" font-size=\"11\">more reactive</text><line x1=\"207.6\" y1=\"75\" x2=\"207.6\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"202.4\" y1=\"75\" x2=\"202.4\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"205\" y1=\"75\" x2=\"173\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"205\" y1=\"75\" x2=\"237\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"205\" cy=\"36\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"205\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><circle cx=\"205\" cy=\"75\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"205\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><circle cx=\"167\" cy=\"98\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"167\" y=\"103\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">R</text><circle cx=\"243\" cy=\"98\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"243\" y=\"103\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">R′</text><text x=\"205\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ketone >C=O</text><text x=\"205\" y=\"144\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">crowded, two +I groups</text><line x1=\"352.6\" y1=\"75\" x2=\"352.6\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"347.4\" y1=\"75\" x2=\"347.4\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"350\" y1=\"75\" x2=\"318\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"350\" y1=\"75\" x2=\"382\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"350\" cy=\"36\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"350\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><circle cx=\"350\" cy=\"75\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"350\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><circle cx=\"312\" cy=\"98\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"312\" y=\"103\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">R</text><circle cx=\"388\" cy=\"98\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"388\" y=\"103\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OH</text><text x=\"350\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">acid –COOH</text><text x=\"350\" y=\"144\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">gives H⁺</text><text x=\"92\" y=\"40\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">δ−</text><text x=\"80\" y=\"72\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">δ+</text></svg>",
+       "say": "Carbon of the carbonyl group is slightly positive and oxygen is slightly negative. The groups on carbon decide the class."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "12.2 Classification",
+     "items": [
+      "**Simple ketone**: same groups (acetone). **Mixed ketone**: different groups (butanone).",
+      "Aromatic: –CHO, >C=O or –COOH **directly on the ring**. Phenylacetic acid is a side-chain acid.",
+      "Oxalic acid is dicarboxylic; citric acid is tricarboxylic."
      ]
     }
    ],
@@ -112,21 +113,516 @@
   },
   {
    "t": "step",
-   "title": "Aldol or Cannizzaro?",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "12.3 Names",
+   "goal": "-al, -one, -oic acid",
+   "min": 5,
    "blocks": [
     {
      "t": "points",
-     "title": "Aldol or Cannizzaro?",
+     "title": "12.3 Names",
      "items": [
-      "Look at the carbon next to C=O: has H → aldol (dilute NaOH).",
-      "No H there (HCHO, C₆H₅CHO) → Cannizzaro (conc. NaOH).",
-      "Iodoform (yellow CHI₃) is given by CH₃CO– compounds and by ethanol / CH₃CH(OH)– alcohols."
+      "Dicarboxylic acids in order of C atoms 2 to 6: **oxalic, malonic, succinic, glutaric, adipic**.",
+      "The –CHO or –COOH carbon is always number 1.",
+      "As a side group, C=O of a ketone is **oxo** and –CHO is **formyl**. CH₃COCH₂CHO is 3-oxobutanal."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Learn these",
+     "head": [
+      "Formula",
+      "Common name",
+      "IUPAC name"
+     ],
+     "rows": [
+      [
+       "HCHO",
+       "formaldehyde",
+       "methanal"
+      ],
+      [
+       "CH₂=CHCHO",
+       "acrolein",
+       "prop-2-enal"
+      ],
+      [
+       "CH₃COC₂H₅",
+       "ethyl methyl ketone",
+       "butanone"
+      ],
+      [
+       "C₆H₅COCH₃",
+       "acetophenone",
+       "1-phenylethanone"
+      ],
+      [
+       "(CH₃)₂C=CHCOCH₃",
+       "mesityl oxide",
+       "4-methylpent-3-en-2-one"
+      ],
+      [
+       "HCOOH",
+       "formic acid",
+       "methanoic acid"
+      ],
+      [
+       "(CH₃)₂CHCOOH",
+       "isobutyric acid",
+       "2-methylpropanoic acid"
+      ],
+      [
+       "HOOC–COOH",
+       "oxalic acid",
+       "ethanedioic acid"
+      ]
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "12.4 General preparation",
+   "goal": "alcohol, alkene, alkyne",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.4 General preparation",
+     "items": [
+      "1° alcohol + PCC → aldehyde. 2° alcohol + CrO₃ → ketone. Hot copper does the same.",
+      "**Ozonolysis**: alkene + O₃, then Zn/H₂O. Cut the C=C and put =O on both ends.",
+      "**Hydration of alkynes** (40% H₂SO₄, 1% HgSO₄): ethyne → **ethanal**; all others → ketones."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Aldehydes from other compounds",
+   "goal": "named reactions",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own map — six ways to benzaldehyde",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"155\" y=\"100\" width=\"120\" height=\"28\" fill=\"#fdebd0\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">BENZALDEHYDE</text><rect x=\"8\" y=\"12\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"63\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">toluene</text><line x1=\"118\" y1=\"32\" x2=\"172\" y2=\"98\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"122\" y=\"25\" fill=\"#222\" font-size=\"11\">CrO₂Cl₂, CS₂: Etard</text><rect x=\"8\" y=\"100\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"63\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">benzene</text><line x1=\"118\" y1=\"114\" x2=\"153\" y2=\"114\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"8\" y=\"146\" fill=\"#222\" font-size=\"11\">CO + HCl, AlCl₃:</text><text x=\"8\" y=\"160\" fill=\"#222\" font-size=\"11\">Gattermann–Koch</text><rect x=\"8\" y=\"190\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"63\" y=\"208\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">benzal chloride</text><line x1=\"118\" y1=\"200\" x2=\"172\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"124\" y=\"222\" fill=\"#222\" font-size=\"11\">water, 373 K</text><rect x=\"312\" y=\"12\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"367\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">benzoyl chloride</text><line x1=\"312\" y1=\"32\" x2=\"258\" y2=\"98\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"422\" y=\"56\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">H₂, Pd–BaSO₄:</text><text x=\"422\" y=\"71\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">Rosenmund</text><rect x=\"312\" y=\"100\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"367\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">benzonitrile</text><line x1=\"312\" y1=\"114\" x2=\"277\" y2=\"114\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"422\" y=\"146\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">SnCl₂, HCl: Stephen</text><rect x=\"312\" y=\"190\" width=\"110\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"367\" y=\"208\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">benzoic ester</text><line x1=\"312\" y1=\"200\" x2=\"258\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"306\" y=\"222\" text-anchor=\"end\" fill=\"#222\" font-size=\"11\">DIBAl-H, 195 K</text></svg>",
+       "say": "Benzaldehyde is in the centre. Each box is a starting material and the reagent is written near its arrow."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Aldehydes from other compounds",
+     "items": [
+      "**Rosenmund**: RCOCl + H₂ over Pd poisoned by **BaSO₄** → RCHO. The poison stops reduction to alcohol.",
+      "**Stephen**: RCN + SnCl₂/HCl → imine salt; water → RCHO.",
+      "**DIBAl-H** reduces nitriles and esters to aldehydes and leaves C=C alone.",
+      "**Etard**: toluene + CrO₂Cl₂ in CS₂. CrO₃ in acetic anhydride also works.",
+      "Benzal chloride route is the **commercial** method."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Ketones",
+   "goal": "cadmium, Grignard, Friedel–Crafts",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Ketones",
+     "items": [
+      "2RCOCl + R′₂Cd → 2RCOR′ + CdCl₂. The cadmium compound comes from R′MgX and CdCl₂.",
+      "**Nitrile + Grignard reagent**, then H₃O⁺ → ketone. CH₃CN + CH₃MgCl → acetone.",
+      "**Friedel–Crafts acylation**: benzene + CH₃COCl, AlCl₃ → acetophenone; with C₆H₅COCl → benzophenone."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "12.5 Carboxylic acids",
+   "goal": "six ways",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.5 Carboxylic acids",
+     "items": [
+      "Any alkyl chain on benzene gives **benzoic acid**, except a **tertiary** one, which has no benzylic H."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Preparation",
+     "head": [
+      "From",
+      "Reagent",
+      "Note"
+     ],
+     "rows": [
+      [
+       "RCN or RCONH₂",
+       "dil. HCl, heat",
+       "gives NH₄Cl"
+      ],
+      [
+       "RCOCl, anhydride",
+       "water",
+       ""
+      ],
+      [
+       "ester",
+       "dil. acid, or alkali then acid",
+       "alkali: saponification"
+      ],
+      [
+       "alkylbenzene",
+       "KMnO₄/KOH, then acid",
+       "whole chain → one –COOH"
+      ],
+      [
+       "alkene",
+       "KMnO₄, dil. H₂SO₄",
+       "cyclohexene → adipic acid"
+      ],
+      [
+       "RMgX",
+       "**dry ice**, then dil. HCl",
+       "one carbon more"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "12.6 Physical properties",
+   "goal": "acid boils highest",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — dimer of acetic acid",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"70\" cy=\"65\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"70\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃</text><line x1=\"84\" y1=\"60\" x2=\"118\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"124\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"124\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><line x1=\"131.5\" y1=\"56.1\" x2=\"159.5\" y2=\"36.1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"128.5\" y1=\"51.9\" x2=\"156.5\" y2=\"31.9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"130\" y1=\"66\" x2=\"158\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"164\" cy=\"30\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"164\" y=\"35\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><circle cx=\"170\" cy=\"92\" r=\"16.1\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"170\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O–H</text><line x1=\"178\" y1=\"30\" x2=\"236\" y2=\"30\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"190\" y1=\"88\" x2=\"246\" y2=\"88\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"254\" cy=\"30\" r=\"16.1\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"254\" y=\"35\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H–O</text><circle cx=\"254\" cy=\"90\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"254\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><line x1=\"268\" y1=\"34\" x2=\"296\" y2=\"54\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"263.3\" y1=\"88.2\" x2=\"297.3\" y2=\"68.2\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"260.7\" y1=\"83.8\" x2=\"294.7\" y2=\"63.8\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"302\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"302\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><line x1=\"308\" y1=\"60\" x2=\"340\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"354\" cy=\"62\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"354\" y=\"67\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃</text><text x=\"212\" y=\"120\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">two hydrogen bonds hold two acid molecules: dimer</text></svg>",
+       "say": "Two molecules of acetic acid are held together by two hydrogen bonds."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "12.6 Physical properties",
+     "items": [
+      "For similar mass: **acid > alcohol > ketone > aldehyde > ether > alkane**.",
+      "Values: CH₃COOH 391 K, propan-1-ol 370 K, acetone 329 K, propanal 322 K, ether 281 K, butane 272 K.",
+      "Lower members dissolve in water through hydrogen bonds. Acids up to four carbons mix in all proportions.",
+      "Formaldehyde is a gas. **Formalin** preserves biological specimens. Paraformaldehyde and trioxane are its solid forms."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "12.7 Reactivity",
+   "goal": "aldehyde first",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.7 Reactivity",
+     "items": [
+      "Nucleophiles attack the δ+ carbon.",
+      "**HCHO > other aldehydes > ketones**. Ketones have two +I groups and more crowding.",
+      "Aromatic aldehydes are **less** reactive than aliphatic ones, because the ring gives electrons by resonance."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "12.8.1 Tests",
+   "goal": "aldehyde or ketone",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.8.1 Tests",
+     "items": [
+      "RCHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → RCOO⁻ + 2Ag + 4NH₃ + 2H₂O.",
+      "RCHO + 2Cu²⁺ + 5OH⁻ → RCOO⁻ + Cu₂O + 3H₂O.",
+      "**Benzaldehyde**: Tollens yes, Fehling **no**. α-Hydroxy ketones also reduce Fehling solution."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Tests",
+     "head": [
+      "Test",
+      "Seen",
+      "Given by"
+     ],
+     "rows": [
+      [
+       "Schiff",
+       "pink or magenta",
+       "aldehydes"
+      ],
+      [
+       "Tollens",
+       "silver mirror",
+       "all aldehydes"
+      ],
+      [
+       "Fehling",
+       "red Cu₂O",
+       "**aliphatic** aldehydes only"
+      ],
+      [
+       "Sodium nitroprusside + NaOH",
+       "red colour",
+       "ketones such as acetone"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "12.8.2 Nucleophilic addition",
+   "goal": "four reagents",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.8.2 Nucleophilic addition",
+     "items": [
+      "**HCN** → cyanohydrin. One carbon more; –CN can become –COOH or –CH₂NH₂.",
+      "**NaHSO₃** → crystalline adduct. Dilute acid or base gives the carbonyl compound back, so it is used for **purification**.",
+      "**Alcohol + dry HCl**: aldehyde → hemiacetal → **acetal**. Ketone + ethane-1,2-diol → cyclic ketal, a protecting group.",
+      "**Grignard reagent** → alcohol: HCHO 1°, other aldehydes 2°, ketones 3°."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Ammonia derivatives",
+   "goal": "C=O becomes C=N",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Ammonia derivatives",
+     "items": [
+      "In **strong acid** the reagent becomes H₃N⁺–Z and is no longer a nucleophile.",
+      "The products are crystalline and help to identify the compound."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "H₂N–Z in weak acid",
+     "head": [
+      "Reagent",
+      "Product"
+     ],
+     "rows": [
+      [
+       "NH₂OH hydroxylamine",
+       "oxime"
+      ],
+      [
+       "NH₂NH₂ hydrazine",
+       "hydrazone"
+      ],
+      [
+       "C₆H₅NHNH₂",
+       "phenylhydrazone"
+      ],
+      [
+       "2,4-dinitrophenylhydrazine",
+       "2,4-dinitrophenylhydrazone"
+      ],
+      [
+       "NH₂NHCONH₂ semicarbazide",
+       "semicarbazone"
+      ],
+      [
+       "R–NH₂",
+       "Schiff's base (imine)"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Haloform reaction",
+   "goal": "CH₃CO– or CH₃CH(OH)–",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Haloform reaction",
+     "items": [
+      "I₂ + NaOH → yellow **CHI₃** + sodium salt with **one carbon less**.",
+      "Positive: **ethanal, all methyl ketones, ethanol, 2-alkanols** such as propan-2-ol.",
+      "Negative: methanol, propan-1-ol, pentan-3-one, benzaldehyde.",
+      "A C=C bond in the molecule is not touched."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Aldol and Cannizzaro",
+   "goal": "look for α-hydrogen",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — aldol condensation of ethanal",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"62\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">CH₃CHO</text><text x=\"103\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">+</text><text x=\"145\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">CH₃CHO</text><line x1=\"185\" y1=\"29\" x2=\"250\" y2=\"29\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"217\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">dil. NaOH</text><text x=\"338\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃CH(OH)–CH₂CHO</text><text x=\"338\" y=\"52\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">aldol: 3-hydroxybutanal</text><line x1=\"338\" y1=\"60\" x2=\"338\" y2=\"98\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"348\" y=\"82\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">heat, − H₂O</text><text x=\"338\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">CH₃–CH=CH–CHO</text><text x=\"338\" y=\"136\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">but-2-enal</text><text x=\"105\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">needs α-hydrogen</text><text x=\"105\" y=\"104\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">no α-hydrogen + conc. alkali:</text><text x=\"105\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"12\">Cannizzaro reaction</text><text x=\"105\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">acid salt + alcohol</text></svg>",
+       "say": "Two molecules of ethanal join and give an aldol. On heating, water leaves and but two enal is formed."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Aldol and Cannizzaro",
+     "items": [
+      "**Aldol**: α-H present, **dilute** alkali. Acetone with Ba(OH)₂ → 4-hydroxy-4-methylpentan-2-one → 4-methylpent-3-en-2-one.",
+      "**Cross aldol** of two aldehydes with α-H → **4 products**. Benzaldehyde + acetophenone gives one main product.",
+      "**Cannizzaro**: no α-H, **50% alkali**. 2HCHO + NaOH → CH₃OH + HCOONa.",
+      "2C₆H₅CHO + KOH → C₆H₅CH₂OH + C₆H₅COOK.",
+      "**Crossed Cannizzaro**: HCHO is oxidised to formate; the other aldehyde becomes the alcohol."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "12.8.3 Oxidation and reduction",
+   "goal": "C=O to CH₂",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.8.3 Oxidation and reduction",
+     "items": [
+      "Aldehydes are oxidised easily to acids with the same number of carbon atoms.",
+      "Ketones need strong agents and break: butan-2-one + CrO₃ → mainly ethanoic acid (the book also lists propanoic acid).",
+      "**Clemmensen**: Zn–Hg, conc. HCl → >CH₂.",
+      "**Wolff–Kishner**: NH₂NH₂, then KOH in ethylene glycol → >CH₂ + N₂. The hydrazone is formed on the way.",
+      "–CHO and >C=O on a ring are **meta directing** and deactivating."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "12.9.1 Acid strength",
+   "goal": "pKₐ low, acid strong",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own scale — pKₐ of some acids",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"30\" y1=\"90\" x2=\"405\" y2=\"90\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"63.4\" cy=\"90\" r=\"5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"63.4\" y1=\"90\" x2=\"63.4\" y2=\"58\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"63.4\" y=\"38\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">CCl₃COOH</text><text x=\"63.4\" y=\"52\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">0.6</text><circle cx=\"114.88\" cy=\"90\" r=\"5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"114.88\" y1=\"90\" x2=\"114.88\" y2=\"120\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"114.88\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">CHCl₂COOH</text><text x=\"114.88\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">1.26</text><circle cx=\"239.68\" cy=\"90\" r=\"5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"239.68\" y1=\"90\" x2=\"239.68\" y2=\"58\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"239.68\" y=\"38\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">CH₂ClCOOH</text><text x=\"239.68\" y=\"52\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">2.86</text><circle cx=\"282.58000000000004\" cy=\"90\" r=\"5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"282.58000000000004\" y1=\"90\" x2=\"282.58000000000004\" y2=\"120\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"282.58000000000004\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">p-nitrobenzoic</text><text x=\"282.58000000000004\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">3.41</text><circle cx=\"344.20000000000005\" cy=\"90\" r=\"5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"344.20000000000005\" y1=\"90\" x2=\"344.20000000000005\" y2=\"58\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"344.20000000000005\" y=\"38\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">benzoic</text><text x=\"344.20000000000005\" y=\"52\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">4.2</text><circle cx=\"387.88\" cy=\"90\" r=\"5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"387.88\" y1=\"90\" x2=\"387.88\" y2=\"120\" stroke=\"#aaa\" stroke-width=\"2\"/><text x=\"387.88\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">CH₃COOH</text><text x=\"387.88\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">4.76</text><text x=\"30\" y=\"14\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">pKₐ: smaller value, stronger acid</text><text x=\"30\" y=\"166\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">stronger</text><text x=\"405\" y=\"166\" text-anchor=\"end\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">weaker</text></svg>",
+       "say": "Acids on the left are stronger. More chlorine atoms make the acid stronger."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "12.9.1 Acid strength",
+     "items": [
+      "**RCOOH (about 4.5) > phenol (10) > alcohol (16)**. The carboxylate ion has two **equal** resonance forms.",
+      "Halogen: F–CH₂COOH 2.56 < Cl 2.86 < Br 2.90 < I 3.18 in pKₐ. So **F gives the strongest acid**.",
+      "More halogens, and nearer to –COOH → stronger.",
+      "On benzoic acid: –NO₂, –CN, –Cl raise the strength; –CH₃, –OCH₃, –OH, –NH₂ at para lower it.",
+      "**HCOOH > C₆H₅COOH > CH₃COOH**."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "12.9.2 Tests and derivatives",
+   "goal": "replace –OH",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "12.9.2 Tests and derivatives",
+     "items": [
+      "SOCl₂ is preferred, as SO₂ and HCl escape.",
+      "Best way to an anhydride: RCOONa + RCOCl.",
+      "**NaBH₄ does not reduce –COOH**. Diborane reduces –COOH, not –COOR, –NO₂ or –X."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "From RCOOH",
+     "head": [
+      "Reagent",
+      "Product"
+     ],
+     "rows": [
+      [
+       "NaHCO₃",
+       "CO₂ bubbles (phenol gives none)"
+      ],
+      [
+       "C₂H₅OH, conc. H₂SO₄",
+       "ester, fruity smell"
+      ],
+      [
+       "**SOCl₂**, PCl₃, PCl₅",
+       "RCOCl"
+      ],
+      [
+       "NH₃, heat",
+       "RCONH₂"
+      ],
+      [
+       "P₂O₅, heat",
+       "anhydride"
+      ],
+      [
+       "NaOH + CaO (soda lime) on the salt",
+       "R–H, one carbon less"
+      ],
+      [
+       "LiAlH₄ or B₂H₆",
+       "RCH₂OH"
+      ]
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -144,24 +640,44 @@
      ],
      "rows": [
       [
+       "Tollens",
+       "RCHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → RCOO⁻ + 2Ag + 4NH₃ + 2H₂O",
+       ""
+      ],
+      [
+       "Fehling",
+       "RCHO + 2Cu²⁺ + 5OH⁻ → RCOO⁻ + Cu₂O + 3H₂O",
+       ""
+      ],
+      [
+       "Iodoform",
+       "CH₃COCH₃ + 3NaOI → CHI₃ + CH₃COONa + 2NaOH",
+       ""
+      ],
+      [
        "Cannizzaro",
        "2HCHO + NaOH → CH₃OH + HCOONa",
        ""
       ],
       [
-       "Aldol",
-       "2CH₃CHO → CH₃CH(OH)CH₂CHO (dil. NaOH)",
+       "Decarboxylation",
+       "RCOONa + NaOH → RH + Na₂CO₃",
+       "CaO, heat"
+      ],
+      [
+       "Acyl chloride",
+       "RCOOH + SOCl₂ → RCOCl + SO₂ + HCl",
        ""
       ],
       [
-       "Rosenmund",
-       "RCOCl + H₂ → RCHO + HCl",
+       "Acid strength",
+       "pKₐ = −log Kₐ",
        ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 19
   },
   {
    "t": "step",
@@ -180,28 +696,43 @@
      "rows": [
       [
        "Name the reaction",
-       "reagents given",
-       "match the table"
+       "reagent",
+       "recall the map"
       ],
       [
        "Aldol or Cannizzaro",
-       "α-H present?",
-       "count α-H"
+       "aldehyde",
+       "α-H or none"
       ],
       [
-       "Test to distinguish",
-       "aldehyde vs ketone",
-       "Tollens / Fehling"
+       "Iodoform test",
+       "list of compounds",
+       "CH₃CO– or CH₃CH(OH)–"
+      ],
+      [
+       "Tell apart two compounds",
+       "tests",
+       "Tollens, Fehling, NaHCO₃, I₂/NaOH"
       ],
       [
        "Acid strength",
-       "substituted acids",
-       "electron-pulling groups → stronger"
+       "groups",
+       "withdrawing raises"
+      ],
+      [
+       "Conversion",
+       "carbon count",
+       "KCN or CO₂ adds one; soda lime removes one"
+      ],
+      [
+       "Alkene from ozonolysis",
+       "products",
+       "join the two C=O carbons"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -218,21 +749,81 @@
      ],
      "rows": [
       [
-       "Benzaldehyde + conc. NaOH?",
-       "benzyl alcohol + sodium benzoate (Cannizzaro)."
+       "Which does not answer Fehling test: ethanal, methanal, benzaldehyde, propanal?",
+       "**Benzaldehyde**, an aromatic aldehyde."
       ],
       [
-       "Which gives iodoform: acetone or propanal?",
-       "acetone (CH₃CO–)."
+       "Intermediate in Wolff–Kishner reduction?",
+       "**Hydrazone**."
       ],
       [
-       "Ketone → alkane with Zn–Hg/HCl is?",
-       "Clemmensen reduction."
+       "CH₃CH₂COOCH₃ with DIBAl-H, then H₃O⁺?",
+       "**Propanal** (and methanol)."
+      ],
+      [
+       "Toluene + CO + HCl with anhydrous AlCl₃?",
+       "**4-Methylbenzaldehyde**."
+      ],
+      [
+       "1,2,3,4-Tetrahydronaphthalene with acidified KMnO₄?",
+       "Both side chains become –COOH → **phthalic acid**."
+      ],
+      [
+       "Ozonolysis gives acetone and ethanal. Alkene?",
+       "Join the carbonyl carbons → **2-methylbut-2-ene**."
+      ],
+      [
+       "Increasing boiling point: formaldehyde, ethane, methanol?",
+       "**ethane < formaldehyde < methanol**."
+      ],
+      [
+       "Reagent that is also the cooling agent when CH₃MgBr gives acetic acid?",
+       "**Dry ice**, solid CO₂."
+      ],
+      [
+       "Can (CH₃)₂CHCHO undergo Cannizzaro reaction?",
+       "It has one α-H; the simple rule says **no**."
+      ],
+      [
+       "Increasing acid strength: CH₃COOH, ClCH₂COOH, Cl₂CHCOOH, Cl₃CCOOH?",
+       "**In the same order as written**; pKₐ 4.76, 2.86, 1.26, 0.6."
+      ],
+      [
+       "Lowest acidity: benzoic, p-nitrobenzoic, p-chlorobenzoic, p-methoxybenzoic acid?",
+       "–OCH₃ gives electrons → **p-methoxybenzoic acid**."
+      ],
+      [
+       "Convert ethanenitrile to ethanol.",
+       "dil. HCl, heat → CH₃COOH; **LiAlH₄** → C₂H₅OH."
+      ],
+      [
+       "Convert p-bromoisopropylbenzene to p-isopropylbenzoic acid.",
+       "Mg in dry ether; **dry ice**; dilute HCl."
+      ],
+      [
+       "Propanenitrile with dilute NaOH, and with dilute HCl, on heating?",
+       "**Sodium propanoate + NH₃**; **propanoic acid + NH₄Cl**."
+      ],
+      [
+       "CH₃CHO + HCN → A; A with water and acid → B?",
+       "A = cyanohydrin; B = CH₃CH(OH)COOH, **lactic acid**."
+      ],
+      [
+       "How many products from the cross aldol of ethanal and propanal?",
+       "two self + two cross = **4**."
+      ],
+      [
+       "Silver from 0.1 mol of ethanal with Tollens' reagent (Ag = 108)?",
+       "2 mol Ag per mol → 0.2 × 108 = **21.6 g**."
+      ],
+      [
+       "Sodium propanoate heated with soda lime?",
+       "one carbon less → **ethane**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -302,7 +893,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -312,16 +903,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Does formaldehyde give aldol? [no — no α-H]",
-      "Reagent of Etard reaction? [CrO₂Cl₂]",
-      "Silver mirror is given by? [aldehydes]",
-      "Stronger acid: CH₃COOH or ClCH₂COOH? [ClCH₂COOH]"
+      "IUPAC name of acrolein? [prop-2-enal]",
+      "Catalyst in Rosenmund reduction? [Pd on BaSO₄]",
+      "Reagent of Etard reaction? [CrO₂Cl₂ in CS₂]",
+      "Product of Stephen reaction? [aldehyde]",
+      "Hydration of propyne gives? [propanone]",
+      "Highest boiling: propanal, acetone, acetic acid? [acetic acid]",
+      "Test common to all aldehydes, not ketones? [Tollens]",
+      "Colour of the Fehling precipitate? [red, Cu₂O]",
+      "Product with hydroxylamine? [oxime]",
+      "Does ethanol give the iodoform test? [yes]",
+      "Does pentan-3-one give it? [no]",
+      "Reaction of benzaldehyde with 50% KOH? [Cannizzaro]",
+      "Reagent of Clemmensen reduction? [Zn–Hg, conc. HCl]",
+      "Stronger: formic or acetic acid? [formic]",
+      "Gas from RCOOH and NaHCO₃? [CO₂]",
+      "Methane is made from which salt with soda lime? [sodium acetate]",
+      "Does NaBH₄ reduce –COOH? [no]"
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -333,14 +937,25 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "α-H → aldol; none → Cannizzaro.",
-      "Tollens / Fehling for aldehydes.",
-      "Rosenmund, Stephen, Etard.",
-      "Clemmensen (Zn–Hg/HCl), Wolff–Kishner (hydrazine/KOH)."
+      "Rosenmund: RCOCl. Stephen: RCN. Etard: toluene. Gattermann–Koch: benzene.",
+      "RMgX + CO₂ → RCOOH.",
+      "KMnO₄: any side chain with benzylic H → –COOH.",
+      "Boiling: acid > alcohol > ketone > aldehyde > ether > alkane.",
+      "Aldehyde more reactive than ketone.",
+      "Fehling: aliphatic aldehydes only.",
+      "HCN: cyanohydrin. NaHSO₃: purification.",
+      "NH₂OH oxime; NH₂NH₂ hydrazone.",
+      "Iodoform: CH₃CO– or CH₃CH(OH)–.",
+      "α-H, dilute alkali: aldol.",
+      "No α-H, conc. alkali: Cannizzaro.",
+      "Zn–Hg/HCl or NH₂NH₂/KOH: C=O → CH₂.",
+      "More and nearer halogens: stronger acid.",
+      "SOCl₂ for acyl chloride.",
+      "Soda lime: one carbon less."
      ]
     }
    ],
-   "n": 10
+   "n": 24
   },
   {
    "t": "step",
@@ -352,21 +967,45 @@
      "t": "trick",
      "items": [
       [
-       "Iodoform",
-       "look for CH₃–C=O or CH₃–CH(OH)–."
+       "Aldol product",
+       "number of carbons doubles; write C=C between the old C=O carbon and the α-carbon."
+      ],
+      [
+       "Three compounds, one test",
+       "NaHCO₃ picks the acid, FeCl₃ picks the phenol, Na picks the alcohol."
+      ],
+      [
+       "Ozonolysis",
+       "one HCHO in the products means the alkene had a =CH₂ end."
+      ],
+      [
+       "Carbon count",
+       "up by one: KCN, HCN, CO₂. Down by one: soda lime, iodoform, Br₂/KOH on amide."
+      ],
+      [
+       "No α-H aldehydes",
+       "HCHO, C₆H₅CHO, (CH₃)₃CCHO."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Giving Cannizzaro to acetaldehyde.",
-    "Saying ketones reduce Tollens' reagent."
+    "Saying benzaldehyde gives a red precipitate with Fehling solution.",
+    "Using dilute alkali for Cannizzaro reaction.",
+    "Thinking all 2° alcohols give iodoform; pentan-3-ol does not.",
+    "Counting the alkyl chain length when KMnO₄ attacks it.",
+    "Writing alcohol as the Rosenmund product.",
+    "Taking a higher pKₐ as a stronger acid.",
+    "Expecting CO₂ from phenol and NaHCO₃.",
+    "Confusing hydrazone with oxime.",
+    "Placing NO₂ at para in nitration of benzaldehyde; it goes to meta.",
+    "Forgetting the second acid when a ketone chain breaks."
    ]
   }
  ]

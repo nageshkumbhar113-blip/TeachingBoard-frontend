@@ -2,9 +2,9 @@
  "id": "cp12_thd",
  "lesson": "Thermodynamics",
  "title": "Thermodynamics",
- "sub": "first law, work, processes, heat engines and refrigerators",
- "read_min": 20,
- "paper_q": "",
+ "sub": "thermal equilibrium and zeroth law, internal energy, systems (open, closed, isolated), heat and work, sign convention, first law, work done by a gas, state variables, intensive and extensive, equilibrium, p–V diagram, path dependence, free expansion, reversible and irreversible, isothermal, isobaric, isochoric, adiabatic and cyclic processes, heat engine and efficiency, refrigerator, air conditioner, heat pump, coefficient of performance, second law (Kelvin–Planck, Clausius), Carnot engine and refrigerator, Stirling cycle",
+ "read_min": 50,
+ "paper_q": "about 2–3 questions in the paper; first law with signs, work in processes, adiabatic relations, Carnot efficiency and refrigerator CoP are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -48,22 +48,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Thermal equilibrium and the zeroth law"
+       "h": "4.2–4.3 Thermal equilibrium; zeroth law"
       },
       {
-       "h": "Internal energy, heat and work"
+       "h": "4.4 Internal energy; systems; heat; ways to change internal energy"
       },
       {
-       "h": "First law: ΔU = Q − W (work done BY the gas)"
+       "h": "4.5 First law ΔU = Q − W; work = ∫ p dV"
       },
       {
-       "h": "Isothermal, adiabatic, isobaric, isochoric processes"
+       "h": "4.6 State variables; intensive and extensive; thermodynamic equilibrium; equation of state; p–V diagram"
       },
       {
-       "h": "P–V diagrams: work = area"
+       "h": "4.7 Processes: path dependence, free expansion, reversible and irreversible, isothermal, isobaric, isochoric, adiabatic, cyclic"
       },
       {
-       "h": "Heat engine, refrigerator, second law, Carnot"
+       "h": "4.8 Heat engines and efficiency"
+      },
+      {
+       "h": "4.9 Refrigerators, air conditioners, heat pumps; coefficient of performance"
+      },
+      {
+       "h": "4.10 Second law: Kelvin–Planck and Clausius"
+      },
+      {
+       "h": "4.11 Carnot cycle, Carnot engine and refrigerator"
+      },
+      {
+       "h": "4.12 Stirling cycle"
       }
      ]
     }
@@ -80,12 +92,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Zeroth law**: two bodies each in equilibrium with a third are in equilibrium with each other.",
-      "**First law (physics book)**: Q = ΔU + W, W = work done BY the system.",
-      "**Isothermal**: T constant, ΔU = 0, Q = W.",
-      "**Adiabatic**: Q = 0, P V^γ = constant.",
-      "**Efficiency** of an engine η = W/QH = 1 − QC/QH.",
-      "**Coefficient of performance** of a refrigerator K = QC/W."
+      "**Thermodynamics**: the study of heat, temperature and the conversion of heat into other forms of energy and back.",
+      "**Internal energy U**: total energy of the random motion (and interaction) of the molecules of a system; for an ideal gas it depends only on temperature.",
+      "**Heat Q**: energy transferred because of a temperature difference. Positive when the system gains it.",
+      "**Work W** done **by** the system is positive (expansion); work done **on** it is negative.",
+      "**First law**: ΔU = Q − W (heat given = rise in internal energy + work done by the system).",
+      "**Quasi-static (reversible) process**: so slow that the system stays in equilibrium at every step; its path can be retraced exactly.",
+      "**Efficiency of a heat engine** η = W / QH = 1 − |QC| / QH.",
+      "**Coefficient of performance of a refrigerator** K = QC / |W|."
      ]
     }
    ],
@@ -93,27 +107,19 @@
   },
   {
    "t": "step",
-   "title": "Work on a P–V diagram",
-   "goal": "understand, then use",
+   "title": "4.1–4.3 Heat as energy; zeroth law",
+   "goal": "thermal equilibrium",
    "min": 3,
    "blocks": [
     {
-     "t": "show",
-     "title": "",
-     "frames": [
-      {
-       "svg": "<svg viewBox=\"0 0 260 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"170\" x2=\"250\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"170\" x2=\"30\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"240\" y=\"186\" fill=\"#222\">V</text><text x=\"10\" y=\"20\" fill=\"#222\">P</text><path d=\"M70 50 Q120 120 200 140\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"70\" y1=\"50\" x2=\"70\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"200\" y1=\"140\" x2=\"200\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M70 170 L70 50 Q120 120 200 140 L200 170 Z\" fill=\"#fadbd8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"110\" y=\"160\" fill=\"#222\">W = area</text></svg>",
-       "say": "The work done by a gas is the area under its curve on the P–V graph."
-      }
-     ]
-    },
-    {
      "t": "points",
-     "title": "Work on a P–V diagram",
+     "title": "4.1–4.3 Heat as energy; zeroth law",
      "items": [
-      "Isobaric work W = P ΔV; isochoric W = 0.",
-      "Isothermal work W = 2.303 n R T log₁₀(V₂/V₁).",
-      "Cyclic process: ΔU = 0, net work = area inside the loop."
+      "Benjamin Thomson (1798): boring brass cannons made heat in proportion to the work done, not the sharpness of the drill → heat is **energy**, not a fluid.",
+      "Joule: work and heat are equivalent, W = J H (J ≈ 4.18 J/cal).",
+      "Bodies in contact exchange heat until they reach **thermal equilibrium** (same temperature, no net heat flow).",
+      "**Zeroth law**: if two systems are each in thermal equilibrium with a third, they are in thermal equilibrium with each other.",
+      "It defines temperature and makes thermometers possible (named \"zeroth\" because it came after the first and second laws)."
      ]
     }
    ],
@@ -121,21 +127,327 @@
   },
   {
    "t": "step",
-   "title": "Engines and refrigerators",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "4.4 Internal energy, systems and heat",
+   "goal": "two ways to change U",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Engines and refrigerators",
+     "title": "4.4 Internal energy, systems and heat",
      "items": [
-      "Carnot engine: η = 1 − TC/TH (kelvin) — no engine between the same temperatures does better.",
-      "Refrigerator (Carnot): K = TC/(TH − TC).",
-      "Second law: heat does not flow by itself from cold to hot; no engine turns all heat into work."
+      "Internal energy = energy of disordered molecular motion; a glass of water at rest still has U.",
+      "Ideal monatomic gas (argon): only translational KE, 3/2 kT per atom; diatomic (oxygen): 5/2 kT per molecule; solids and liquids also have molecular PE.",
+      "**Open system**: exchanges energy and matter (boiling kettle). **Closed**: energy only (boiler with valve shut). **Isolated**: neither (thermos flask).",
+      "A **thermodynamic process** changes the state (p, V, T) of a system.",
+      "Sign rule: energy into the system is positive; energy out is negative.",
+      "U can be changed by **heating** (temperature difference) or by **doing work** (pushing a piston in quickly warms the gas; letting it push out cools it)."
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "4.5 First law of thermodynamics",
+   "goal": "ΔU = Q − W",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.5 First law of thermodynamics",
+     "items": [
+      "Work by a gas pushing a piston of area A through dx at pressure p: dW = p A dx = **p dV**; total **W = ∫ p dV** from Vᵢ to Vf.",
+      "Expansion: W positive; compression: W negative; constant volume: W = 0.",
+      "**ΔU = Q − W**, or **Q = ΔU + W** — conservation of energy extended to systems that exchange heat and work.",
+      "ΔU can be positive, negative or zero.",
+      "Book example: 1 kg water boils at 100 °C and 1.01 × 10⁵ Pa. Q = mL = **2256 kJ**.",
+      "Volume changes from 10⁻³ m³ to 1.671 m³: W = p ΔV ≈ **169 kJ**; ΔU = 2256 − 169 = **2087 kJ** (used to pull the molecules apart).",
+      "Example: 104 kJ of work is done **on** a gas and it releases 125 kJ of heat. Q = −125, W = −104 → ΔU = −125 + 104 = **−21 kJ** (U falls by 21 kJ)."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "4.6 State variables and equilibrium",
+   "goal": "intensive vs extensive",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.6 State variables and equilibrium",
+     "items": [
+      "**State variables**: measurable properties at equilibrium — p, V, T, density, mass, U.",
+      "**Intensive** variables do not depend on size: p, T, density. **Extensive** ones do: mass, volume, U.",
+      "**Thermodynamic equilibrium** = mechanical (no unbalanced forces, uniform pressure) + chemical (no reactions or diffusion) + thermal (uniform, steady temperature).",
+      "A bursting balloon or exploding fuel is **not** in equilibrium and cannot be described by state variables until it settles.",
+      "**Equation of state** links the variables; for an ideal gas pV = nRT, so only two are independent.",
+      "Its graph is the **p–V (indicator) diagram**; a constant-temperature curve is an **isotherm**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "p–V diagrams and path dependence",
+   "goal": "work = area under the curve",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — processes on a p–V diagram",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"190\" x2=\"360\" y2=\"190\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"190\" x2=\"40\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"350\" y=\"208\" fill=\"#222\" font-size=\"12\">V</text><text x=\"28\" y=\"14\" fill=\"#222\" font-size=\"12\">p</text>\n<path d=\"M70 40 Q120 140 330 165 L330 190 L70 190 Z\" fill=\"#e3f2ff\" stroke=\"none\" stroke-width=\"2\"/>\n<path d=\"M70 40 Q120 140 330 165\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"250\" y=\"150\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">isotherm pV = constant</text>\n<path d=\"M70 40 Q100 150 330 180\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><text x=\"150\" y=\"172\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">adiabat pV^γ = constant (steeper)</text>\n<line x1=\"70\" y1=\"40\" x2=\"330\" y2=\"40\" stroke=\"#1e7d32\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"200\" y=\"34\" fill=\"#1e7d32\" font-size=\"11\">isobar (W = p ΔV)</text><line x1=\"70\" y1=\"40\" x2=\"70\" y2=\"190\" stroke=\"#8e44ad\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"76\" y=\"120\" fill=\"#8e44ad\" font-size=\"11\">isochoric</text><text x=\"80\" y=\"134\" fill=\"#8e44ad\" font-size=\"11\">(W = 0)</text>\n<text x=\"200\" y=\"110\" fill=\"#555\" font-size=\"11\">area under curve = work</text></svg>",
+       "say": "On a p V diagram the area under the path is the work. From the same point an adiabat falls more steeply than an isotherm. An isobar is flat and an isochoric line is vertical."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "p–V diagrams and path dependence",
+     "items": [
+      "**Area under the p–V curve = work done**. Expansion → positive, compression → negative.",
+      "Constant pressure: W = p (V₂ − V₁). Constant volume: W = 0.",
+      "Going from state A to state B along different paths gives **different work** — work depends on the path.",
+      "Heat also depends on the path: slow isothermal expansion absorbs heat, while **free expansion** into a vacuum (insulated) absorbs none and does no work, yet ends in the same state.",
+      "ΔU depends only on the initial and final states (U is a state function); Q and W are not."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "4.7 Reversible and irreversible processes",
+   "goal": "what makes a process irreversible",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.7 Reversible and irreversible processes",
+     "items": [
+      "**Reversible**: can be retraced exactly; very slow (quasi-static); no dissipative losses; an ideal.",
+      "Examples close to reversible: melting and freezing, slow boiling and condensing.",
+      "**Irreversible**: cannot be retraced; examples — heat flowing from hot to cold, puncturing a tyre, rubbing palms, burning a candle.",
+      "Causes: (1) the system passes through non-equilibrium states (free expansion, explosions); (2) friction, viscosity and other dissipative forces.",
+      "All **spontaneous** natural processes are irreversible — they show the preferred direction of change."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Isothermal process",
+   "goal": "ΔT = 0, ΔU = 0, Q = W",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Isothermal process",
+     "items": [
+      "Temperature constant (good thermal contact, very slow); pV = constant (Boyle).",
+      "Ideal gas: ΔU = 0 → **Q = W**.",
+      "**W = nRT ln (Vf / Vᵢ) = nRT ln (pᵢ / pf)** = 2.303 nRT log (Vf / Vᵢ).",
+      "Expansion absorbs heat and does work; compression gives out heat.",
+      "Any change of phase (melting, boiling) happens at constant temperature.",
+      "Book example: 0.5 mol at 300 K expands from 2 L to 6 L: W = 0.5 × 8.319 × 300 × ln 3 ≈ **1.37 kJ** = Q."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Isobaric and isochoric processes",
+   "goal": "constant p, constant V",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Isobaric and isochoric processes",
+     "items": [
+      "**Isobaric** (Δp = 0): **W = p ΔV = nR ΔT**; **ΔU = n Cv ΔT**; **Q = n Cp ΔT**. None of them is zero.",
+      "Boiling water in an open pan is isobaric; the isobars on weather maps join places of equal pressure.",
+      "Book example: 1 mol at 27 °C and 1.01 MPa doubles its volume at constant pressure: W = p Vᵢ = nRTᵢ = 8.314 × 300 ≈ **2494 J**.",
+      "**Isochoric** (ΔV = 0): **W = 0**, **Q = ΔU = n Cv ΔT** — all heat stays as internal energy.",
+      "Heating a gas in a rigid closed container is isochoric."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Adiabatic process",
+   "goal": "Q = 0, pV^γ = constant",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Adiabatic process",
+     "items": [
+      "No heat exchange: perfect insulation or a very **rapid** change (bursting a tyre).",
+      "**ΔU = −W**: adiabatic expansion cools the gas; adiabatic compression heats it (diesel engines ignite fuel this way; clouds form as rising air expands and cools).",
+      "Equation: **pV^γ = constant**, also **TV^(γ−1) = constant** and **p^(1−γ) T^γ = constant**.",
+      "**W = (pᵢVᵢ − pfVf) / (γ − 1) = nR (Tᵢ − Tf) / (γ − 1)**; ΔU = n Cv ΔT.",
+      "The adiabat is **steeper** than the isotherm through the same point (slope −γp/V vs −p/V).",
+      "Example: 1 L of air (γ = 1.4) at 1.01 × 10⁵ Pa and 300 K is compressed to 1/15 of its volume.",
+      "pf = p × 15^1.4 ≈ **4.5 × 10⁶ Pa**, about 45 atm.",
+      "Tf = 300 × 15^0.4 ≈ **886 K**; work on the gas ≈ 494 J (compared with about 274 J if done isothermally).",
+      "Monatomic gas compressed adiabatically until T doubles: p ∝ T^(γ/(γ−1)) = 2^2.5 → p rises **5.66** times."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Cyclic process and free expansion",
+   "goal": "ΔU = 0 in a cycle",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cyclic process and free expansion",
+     "items": [
+      "A **cyclic process** returns to its starting state: **ΔU = 0, so Q = W**.",
+      "Net work = **area enclosed by the loop**: positive if the loop is traced **clockwise**, negative if anticlockwise.",
+      "Example: a loop with W = −1000 J (anticlockwise) means 1000 J of heat is given out; reversing the direction makes the system do +1000 J of work.",
+      "All heat engines work in cycles.",
+      "**Free expansion**: sudden, uncontrolled, adiabatic; Q = 0, W = 0 → ΔU = 0 (ideal gas temperature unchanged). Only the end states can be plotted."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "4.8 Heat engines",
+   "goal": "η = W / QH",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — energy flow in a heat engine and a refrigerator",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"20\" y=\"10\" width=\"150\" height=\"30\" fill=\"#ffd6d6\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"95\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">hot source TH</text>\n<circle cx=\"95\" cy=\"100\" r=\"26\" fill=\"#fff3d6\" stroke=\"#e67e22\" stroke-width=\"2\"/><text x=\"95\" y=\"104\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">engine</text><rect x=\"20\" y=\"160\" width=\"150\" height=\"30\" fill=\"#d6ecff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"95\" y=\"180\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">sink TC</text>\n<line x1=\"95\" y1=\"40\" x2=\"95\" y2=\"72\" stroke=\"#c0392b\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><text x=\"102\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">QH</text><line x1=\"95\" y1=\"126\" x2=\"95\" y2=\"158\" stroke=\"#1e6bd6\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"102\" y=\"146\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">QC</text><line x1=\"121\" y1=\"100\" x2=\"165\" y2=\"100\" stroke=\"#1e7d32\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"128\" y=\"92\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">W</text>\n<rect x=\"210\" y=\"10\" width=\"150\" height=\"30\" fill=\"#ffd6d6\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"285\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">outside (hot)</text>\n<circle cx=\"285\" cy=\"100\" r=\"26\" fill=\"#e8f6e8\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"285\" y=\"104\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">fridge</text><rect x=\"210\" y=\"160\" width=\"150\" height=\"30\" fill=\"#d6ecff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"285\" y=\"180\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">inside (cold)</text>\n<line x1=\"285\" y1=\"158\" x2=\"285\" y2=\"128\" stroke=\"#1e6bd6\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"292\" y=\"146\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">QC</text><line x1=\"285\" y1=\"74\" x2=\"285\" y2=\"42\" stroke=\"#c0392b\" stroke-width=\"4\" marker-end=\"url(#ar)\"/><text x=\"292\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">QH = QC + W</text><line x1=\"355\" y1=\"100\" x2=\"313\" y2=\"100\" stroke=\"#1e7d32\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"330\" y=\"92\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">W</text></svg>",
+       "say": "An engine takes heat from the hot source, turns part of it into work and throws the rest into the sink. A refrigerator uses work to move heat from the cold inside to the hot outside."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.8 Heat engines",
+     "items": [
+      "A heat engine turns part of the heat it receives into work, in a repeated cycle.",
+      "Parts: **working substance** (gas, fuel–air mixture, steam), **hot reservoir (source)** at TH, **cold reservoir (sink)** at TC, cylinder and piston.",
+      "External combustion (steam engine) or internal combustion (petrol, diesel engines).",
+      "Per cycle: QH absorbed (+), QC rejected (−), net work **W = QH + QC = QH − |QC|**.",
+      "**η = W / QH = 1 − |QC| / QH**; no unit; always less than 1.",
+      "On a p–V diagram the cycle is a closed loop; its area is the work per cycle."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "4.9 Refrigerator, air conditioner, heat pump",
+   "goal": "K = QC / |W|",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.9 Refrigerator, air conditioner, heat pump",
+     "items": [
+      "A refrigerator is a heat engine run backwards: work forces heat from cold to hot.",
+      "Parts: compressor, expansion valve, closed coils with a refrigerant (e.g. isobutane).",
+      "Cycle: (1) adiabatic expansion through a nozzle cools the fluid; (2) it absorbs heat inside at constant pressure; (3) the compressor compresses it adiabatically (hot); (4) it gives heat to the room through the back coils at constant pressure.",
+      "Energy: **|QH| = QC + |W|**. **Coefficient of performance K = QC / |W| = QC / (|QH| − QC)**; household fridge K ≈ 5.",
+      "Air conditioner: same principle; K = (rate of heat removal) / (power used), typically 2.5–3.",
+      "Heat pump: a refrigerator turned inside out — it pumps heat from cold outside air into a building.",
+      "Fridge capacity is in litres; AC capacity is in **tonnes** (ice that would melt in a day)."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "4.10 Second law of thermodynamics",
+   "goal": "Kelvin–Planck and Clausius",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.10 Second law of thermodynamics",
+     "items": [
+      "Limits of the first law: it does not say which way heat flows on its own, and it would allow 100 % conversion of heat into work.",
+      "**Kelvin–Planck (engine) statement**: it is impossible to take heat from a hot reservoir and turn it all into work; some heat must go to a cold reservoir — **no perfect engine**.",
+      "**Clausius (refrigerator) statement**: heat cannot flow from a colder body to a hotter body without work being done — **no perfect refrigerator**.",
+      "So η < 1 always and K is never infinite.",
+      "The net spontaneous flow of energy is always from hot to cold (individual particles or radiation may move either way)."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "4.11 Carnot engine",
+   "goal": "η = 1 − TC / TH",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — Carnot cycle",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"185\" x2=\"340\" y2=\"185\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"185\" x2=\"40\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"330\" y=\"202\" fill=\"#222\" font-size=\"12\">V</text><text x=\"28\" y=\"14\" fill=\"#222\" font-size=\"12\">p</text>\n<path d=\"M80 40 Q150 70 210 80 Q260 120 300 150 Q230 140 170 135 Q110 90 80 40 Z\" fill=\"#fff3d6\" stroke=\"none\" stroke-width=\"2\"/>\n<path d=\"M80 40 Q150 70 210 80\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><path d=\"M210 80 Q260 120 300 150\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"2.5\"/><path d=\"M300 150 Q230 140 170 135\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><path d=\"M170 135 Q110 90 80 40\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"2.5\"/>\n<text x=\"70\" y=\"36\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><text x=\"214\" y=\"76\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">B</text><text x=\"304\" y=\"154\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">C</text><text x=\"160\" y=\"150\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">D</text>\n<text x=\"120\" y=\"52\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"10\">isothermal at TH</text><text x=\"262\" y=\"108\" fill=\"#8e44ad\" font-size=\"10\">adiabatic</text><text x=\"210\" y=\"166\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">isothermal at TC</text><text x=\"66\" y=\"104\" fill=\"#8e44ad\" font-size=\"10\">adiabatic</text>\n<text x=\"150\" y=\"112\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">loop area = W</text></svg>",
+       "say": "The Carnot cycle has two isothermal and two adiabatic steps. The enclosed area is the work done in one cycle."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.11 Carnot engine",
+     "items": [
+      "For maximum efficiency every step must be reversible: heat exchange must be **isothermal** (at TH and TC) and the other steps **adiabatic**.",
+      "Cycle: **AB** isothermal expansion at TH (absorbs QH) → **BC** adiabatic expansion → **CD** isothermal compression at TC (rejects QC) → **DA** adiabatic compression.",
+      "|QC| / QH = TC / TH → **η = 1 − TC / TH**.",
+      "η = 100 % only if TC = 0 K, which is impossible. Raise TH, lower TC to improve η.",
+      "Carnot’s theorem: no engine between the same two temperatures beats a Carnot engine, and all Carnot engines between them have the **same efficiency, whatever the working substance**.",
+      "Book example: 2.0 kJ from 500 K, sink at 350 K: QC = 2000 × 350/500 = 1400 J, W = **600 J**, η = **30 %** (= 1 − 350/500).",
+      "Source at 800 K, sink at 400 K → at most 50 %."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Carnot refrigerator and Stirling cycle",
+   "goal": "K = TC / (TH − TC)",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Carnot refrigerator and Stirling cycle",
+     "items": [
+      "A Carnot engine run backwards is a **Carnot refrigerator**: **K = TC / (TH − TC)** — the best possible between those temperatures.",
+      "Small temperature difference → large K; large difference → small K.",
+      "Example: 250 K and 300 K → K = 250/50 = **5**.",
+      "Relation for a reversible machine: K = (1 − η) / η.",
+      "**Stirling cycle**: two isothermal and two constant-volume (regenerative) steps, all reversible; run forward it is an engine, run backward it is a refrigerator used in cryogenics to liquefy gases."
+     ]
+    }
+   ],
+   "n": 17
   },
   {
    "t": "step",
@@ -154,38 +466,63 @@
      "rows": [
       [
        "First law",
-       "Q = ΔU + W",
-       "J"
+       "ΔU = Q − W",
+       "W by the system positive"
       ],
       [
-       "Isobaric work",
-       "W = P(V₂ − V₁)",
-       "J"
-      ],
-      [
-       "Isothermal work",
-       "W = 2.303 nRT log(V₂/V₁)",
-       "J"
-      ],
-      [
-       "Adiabatic",
-       "PV^γ = constant",
+       "Work",
+       "W = ∫ p dV = area under p–V",
        ""
       ],
       [
+       "Isothermal",
+       "W = Q = nRT ln(Vf/Vᵢ)",
+       "ΔU = 0"
+      ],
+      [
+       "Isobaric",
+       "W = pΔV = nRΔT, Q = nCpΔT, ΔU = nCvΔT",
+       ""
+      ],
+      [
+       "Isochoric",
+       "W = 0, Q = ΔU = nCvΔT",
+       ""
+      ],
+      [
+       "Adiabatic",
+       "pV^γ, TV^(γ−1) constant; W = (pᵢVᵢ − pfVf)/(γ − 1)",
+       "Q = 0"
+      ],
+      [
+       "Cyclic",
+       "ΔU = 0, Q = W = loop area",
+       "clockwise positive"
+      ],
+      [
        "Engine efficiency",
-       "η = 1 − QC/QH = 1 − TC/TH",
+       "η = W/QH = 1 − |QC|/QH",
        ""
       ],
       [
        "Refrigerator",
-       "K = QC/W = TC/(TH − TC)",
+       "K = QC/|W|",
+       "|QH| = QC + |W|"
+      ],
+      [
+       "Carnot engine",
+       "η = 1 − TC/TH",
+       "kelvin"
+      ],
+      [
+       "Carnot refrigerator",
+       "K = TC/(TH − TC)",
        ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 18
   },
   {
    "t": "step",
@@ -203,29 +540,49 @@
      ],
      "rows": [
       [
-       "Change in internal energy",
-       "heat given, work done",
-       "ΔU = Q − W"
+       "First-law signs",
+       "heat released, work done on",
+       "Q and W with signs, then ΔU = Q − W"
       ],
       [
-       "Efficiency of a Carnot engine",
-       "source and sink temperatures",
-       "1 − TC/TH in kelvin"
+       "Work against constant pressure",
+       "litres and atm",
+       "1 L atm ≈ 101.3 J"
       ],
       [
-       "Work from a P–V graph",
-       "area, cycle, loop",
-       "area under / inside"
+       "Isothermal work",
+       "n, T, volume ratio",
+       "nRT ln ratio"
       ],
       [
-       "COP of a refrigerator",
-       "freezer, room temperature",
-       "TC/(TH − TC)"
+       "Adiabatic change",
+       "γ, volume ratio",
+       "pV^γ, TV^(γ−1)"
+      ],
+      [
+       "Process identification",
+       "Q = 0, W = 0, ΔU = 0, ΔT = 0",
+       "match the process"
+      ],
+      [
+       "Cycle work",
+       "loop on a p–V diagram",
+       "area; direction gives sign"
+      ],
+      [
+       "Engine",
+       "QH, QC or W",
+       "η = W/QH"
+      ],
+      [
+       "Carnot",
+       "temperatures",
+       "1 − TC/TH; K = TC/(TH − TC)"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 19
   },
   {
    "t": "step",
@@ -242,21 +599,65 @@
      ],
      "rows": [
       [
-       "A gas gets 500 J of heat and does 200 J of work. ΔU?",
-       "ΔU = Q − W = 300 J."
+       "A gas absorbs 400 J while expanding from 5 L to 10 L against 1 atm. ΔU?",
+       "W = 1.013 × 10⁵ × 5 × 10⁻³ = 506.5 J → ΔU = 400 − 506.5 = **−106.5 J**."
       ],
       [
-       "Carnot engine between 527 °C and 127 °C. η?",
-       "TH = 800 K, TC = 400 K → η = 1 − 400/800 = 50%."
+       "A system gives out 130 kJ of heat while 109 kJ of work is done on it. ΔU?",
+       "Q = −130, W = −109 → ΔU = −130 + 109 = **−21 kJ**."
       ],
       [
-       "Gas expands at 2 × 10⁵ Pa from 1 L to 3 L. Work?",
-       "W = PΔV = 2 × 10⁵ × 2 × 10⁻³ = 400 J."
+       "10 J of heat is given to a gas whose lid is lifted 2 m by a 3 N force. ΔU?",
+       "W = 6 J → ΔU = 10 − 6 = **4 J**."
+      ],
+      [
+       "An ideal gas does 2000 J of work isothermally. Heat added?",
+       "ΔU = 0 → **Q = 2000 J**."
+      ],
+      [
+       "0.5 mol at 300 K expands isothermally from 2 L to 6 L (R = 8.319). Work and heat?",
+       "W = Q = 0.5 × 8.319 × 300 × 1.0986 ≈ **1.37 kJ**."
+      ],
+      [
+       "1 mol of ideal gas at 300 K doubles its volume at constant pressure. Work?",
+       "W = nRΔT; T doubles to 600 K → W = 8.314 × 300 ≈ **2494 J**."
+      ],
+      [
+       "Monatomic gas (Cv = 3/2 R) heated at constant volume by 10 K, 2 mol. Heat needed?",
+       "Q = 2 × 1.5 × 8.314 × 10 ≈ **249 J**, all to ΔU."
+      ],
+      [
+       "Air (γ = 1.4) at 300 K is compressed adiabatically to 1/32 of its volume. Final temperature?",
+       "T = 300 × 32^0.4 = 300 × 4 = **1200 K**."
+      ],
+      [
+       "A monatomic gas is compressed adiabatically until T doubles. Pressure ratio?",
+       "p ∝ T^(γ/(γ−1)) = 2^2.5 ≈ **5.66**."
+      ],
+      [
+       "An engine takes 2000 J and rejects 1400 J per cycle. Efficiency?",
+       "W = 600 J → **η = 30 %**."
+      ],
+      [
+       "A Carnot engine works between 727 °C and 27 °C. Efficiency?",
+       "η = 1 − 300/1000 = **70 %**."
+      ],
+      [
+       "Carnot efficiency 75 % with the source at 727 °C. Sink temperature?",
+       "TC = 0.25 × 1000 = **250 K = −23 °C**."
+      ],
+      [
+       "A Carnot refrigerator between 250 K and 300 K. CoP? Work to remove 1000 J?",
+       "K = **5**; W = 1000/5 = **200 J**."
+      ],
+      [
+       "An engine does 1000 J per cycle at 5000 rpm. Work in 10 minutes?",
+       "5000 × 10 = 50,000 cycles → **5 × 10⁷ J**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 20
   },
   {
    "t": "step",
@@ -285,7 +686,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 21
   },
   {
    "t": "step",
@@ -295,17 +696,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "ΔU in an isothermal process of an ideal gas? [0]",
-      "Q in an adiabatic process? [0]",
-      "Carnot η between 300 K and 600 K? [50%]",
-      "Net work in a cycle equals? [area of the loop]",
-      "COP of a Carnot refrigerator between 250 K and 300 K? [5]"
+      "Which law defines temperature? [zeroth law]",
+      "Thermos flask is which system? [isolated]",
+      "Sign of W when a gas is compressed? [negative]",
+      "ΔU in an isothermal change of an ideal gas? [zero]",
+      "Q in an adiabatic change? [zero]",
+      "W in an isochoric change? [zero]",
+      "Which is steeper, adiabat or isotherm? [adiabat]",
+      "ΔU in a complete cycle? [zero]",
+      "Is free expansion reversible? [no]",
+      "Statement that forbids a perfect engine? [Kelvin–Planck]",
+      "Efficiency of a Carnot engine depends on? [only TH and TC]",
+      "CoP of a Carnot refrigerator? [TC / (TH − TC)]"
      ]
     }
    ],
-   "n": 9
+   "n": 22
   },
   {
    "t": "step",
@@ -317,14 +725,21 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Q = ΔU + W (W by the gas).",
-      "Isothermal ΔU = 0; adiabatic Q = 0; isochoric W = 0.",
-      "Work = area under P–V.",
-      "η = 1 − TC/TH; K = TC/(TH − TC)."
+      "Zeroth law → temperature; thermal equilibrium.",
+      "U = molecular energy; open, closed, isolated systems.",
+      "ΔU = Q − W; W = ∫ p dV = area; Q and W depend on path, ΔU does not.",
+      "Intensive p, T; extensive m, V, U; equilibrium = mechanical + chemical + thermal.",
+      "Isothermal: ΔU = 0, Q = W = nRT ln ratio.",
+      "Isobaric: W = pΔV; isochoric: W = 0, Q = ΔU.",
+      "Adiabatic: Q = 0, pV^γ constant, expansion cools; steeper than isotherm.",
+      "Cycle: ΔU = 0, Q = W = loop area (clockwise +).",
+      "Engine η = W/QH = 1 − |QC|/QH; fridge K = QC/|W|.",
+      "Second law: Kelvin–Planck, Clausius.",
+      "Carnot: 2 isothermal + 2 adiabatic; η = 1 − TC/TH; K = TC/(TH − TC)."
      ]
     }
    ],
-   "n": 10
+   "n": 23
   },
   {
    "t": "step",
@@ -336,26 +751,39 @@
      "t": "trick",
      "items": [
       [
-       "Signs",
-       "heat in +, work BY gas +; the chemistry book writes W = −PΔV (work ON the system) — same physics."
+       "Sign check",
+       "heat out and work in are both negative — put the signs in before using ΔU = Q − W."
       ],
       [
-       "Efficiency",
-       "always change °C to K first."
+       "Carnot pair",
+       "η and K of one reversible machine: K = (1 − η)/η."
+      ],
+      [
+       "Adiabatic temperature",
+       "T₂ = T₁ (V₁/V₂)^(γ−1): for γ = 1.4 and volume ratio 32, T multiplies by 4."
+      ],
+      [
+       "L atm",
+       "1 litre-atmosphere ≈ 101.3 J."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using °C in the Carnot formula.",
-    "Mixing the physics sign (W by gas) with the chemistry sign (W on system).",
-    "Thinking η can be 100%."
+    "Writing ΔU = Q + W with the book’s sign convention.",
+    "Thinking temperature cannot change when Q = 0 — it does in adiabatic changes.",
+    "Saying no heat is involved in an isothermal change — Q = W there.",
+    "Using °C in Carnot formulas.",
+    "Taking loop work as positive for an anticlockwise cycle.",
+    "Thinking a perfect (100 %) engine is possible if friction is removed.",
+    "Treating free expansion as a quasi-static process on a p–V diagram.",
+    "Forgetting that work and heat depend on the path while ΔU does not."
    ]
   }
  ]

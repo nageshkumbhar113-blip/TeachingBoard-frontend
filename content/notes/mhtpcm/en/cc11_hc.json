@@ -2,9 +2,9 @@
  "id": "cc11_hc",
  "lesson": "Hydrocarbons (Std XI)",
  "title": "Hydrocarbons (Std XI)",
- "sub": "alkanes, alkenes, alkynes, aromatic hydrocarbons: preparation, reactions, rules",
- "read_min": 20,
- "paper_q": "",
+ "sub": "classification, isomers and conformations of alkanes, preparation by hydrogenation, Wurtz and Grignard reactions, halogenation, combustion, pyrolysis, reforming, geometrical isomerism, elimination and Saytzeff rule, addition to alkenes, Markovnikov rule and peroxide effect, hydration, ozonolysis, hydroboration, polymerisation, Baeyer test, alkynes and their acidity, structure of benzene, Huckel rule, electrophilic substitution, directive influence, toxicity",
+ "read_min": 70,
+ "paper_q": "about 1–2 questions in the paper; products of addition, ozonolysis, Saytzeff rule, acidity of alkynes, aromaticity and directing groups are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Alkanes: preparation (Wurtz, Kolbe electrolysis), conformations"
+       "h": "15.1.1–15.1.2 Alkanes: isomers and conformations"
       },
       {
-       "h": "Alkenes: addition, Markovnikov and peroxide effect, ozonolysis"
+       "h": "15.1.3 Preparation of alkanes"
       },
       {
-       "h": "Alkynes: acidity of terminal H, addition"
+       "h": "15.1.4–15.1.6 Properties, reactions and uses of alkanes"
       },
       {
-       "h": "Benzene: structure, aromaticity (Huckel)"
+       "h": "15.2.1 Isomerism in alkenes"
       },
       {
-       "h": "Electrophilic substitution of benzene"
+       "h": "15.2.2 Preparation of alkenes; Saytzeff rule"
       },
       {
-       "h": "Directive influence of groups"
+       "h": "15.2.4 Addition, ozonolysis, oxidation of alkenes"
+      },
+      {
+       "h": "15.3 Alkynes: preparation, acidity, addition"
+      },
+      {
+       "h": "15.4.1–15.4.3 Benzene; Huckel rule"
+      },
+      {
+       "h": "15.4.4–15.4.6 Preparation and reactions of benzene"
+      },
+      {
+       "h": "15.4.7 Directive influence"
+      },
+      {
+       "h": "15.4.8 Toxicity of benzene"
       }
      ]
     }
@@ -64,12 +79,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Markovnikov**: in HX addition, H goes to the carbon that already has more H atoms.",
-      "**Peroxide effect** (anti-Markovnikov): only with HBr.",
-      "**Ozonolysis**: O₃ then Zn/H₂O cuts C=C into two C=O.",
-      "**Staggered** ethane is more stable than **eclipsed**.",
-      "**Huckel rule**: planar, cyclic, conjugated with (4n + 2) π electrons → aromatic.",
-      "Benzene prefers electrophilic substitution (nitration, halogenation, Friedel–Crafts)."
+      "**Hydrocarbon**: a compound of carbon and hydrogen only.",
+      "**Conformations**: arrangements in space that change into each other by rotation about a C–C single bond.",
+      "**Geometrical isomers**: cis (same groups on one side of C=C) and trans (on opposite sides).",
+      "**Saytzeff rule**: elimination gives mainly the alkene with more alkyl groups on C=C.",
+      "**Markovnikov rule**: the negative part of HX goes to the carbon with fewer H atoms.",
+      "**Ozonolysis**: ozone, then zinc and water, cuts C=C into two C=O groups.",
+      "**Huckel rule**: a planar ring with continuous overlap and (4n + 2) π electrons is aromatic.",
+      "**Electrophilic substitution**: an electrophile replaces H of the benzene ring."
      ]
     }
    ],
@@ -77,29 +94,739 @@
   },
   {
    "t": "step",
-   "title": "Addition to propene",
-   "goal": "understand, then use",
+   "title": "15.1 Classes and isomers",
+   "goal": "who is saturated",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "15.1 Classes and isomers",
+     "items": [
+      "**Saturated**: alkanes, cycloalkanes. **Unsaturated**: alkenes, alkynes. **Aromatic**: benzene family.",
+      "Alkanes are called **paraffins** because they react with few chemicals.",
+      "Chain isomers: butane 2, pentane 3, hexane 5. Methane, ethane and propane have none.",
+      "C₅H₁₂: pentane, 2-methylbutane (isopentane), 2,2-dimethylpropane (neopentane)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "15.1.2 Conformations of ethane",
+   "goal": "staggered is stable",
+   "min": 4,
+   "blocks": [
+    {
      "t": "show",
-     "title": "",
+     "title": "Own drawing — energy during rotation about the C–C bond",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 300 100\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"10\" y=\"40\" fill=\"#222\">CH₃–CH=CH₂ + HBr</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"150\" y1=\"36\" x2=\"190\" y2=\"36\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"195\" y=\"40\" fill=\"#222\">CH₃–CHBr–CH₃</text><text x=\"10\" y=\"80\" fill=\"#222\">with peroxide</text><line x1=\"150\" y1=\"76\" x2=\"190\" y2=\"76\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"195\" y=\"80\" fill=\"#222\">CH₃–CH₂–CH₂Br</text></svg>",
-       "say": "Without peroxide the bromine goes to the middle carbon; with peroxide it goes to the end carbon."
+       "svg": "<svg viewBox=\"0 0 430 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"50\" y1=\"175\" x2=\"50\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"50\" y1=\"175\" x2=\"415\" y2=\"175\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><path d=\"M60.0 90.0 L65.4 91.7 L70.8 96.7 L76.2 104.4 L81.6 114.2 L87.0 125.0 L92.4 135.8 L97.8 145.6 L103.2 153.3 L108.6 158.3 L114.0 160.0 L119.4 158.3 L124.8 153.3 L130.2 145.6 L135.6 135.8 L141.0 125.0 L146.4 114.2 L151.8 104.4 L157.2 96.7 L162.6 91.7 L168.0 90.0 L173.4 91.7 L178.8 96.7 L184.2 104.4 L189.6 114.2 L195.0 125.0 L200.4 135.8 L205.8 145.6 L211.2 153.3 L216.6 158.3 L222.0 160.0 L227.4 158.3 L232.8 153.3 L238.2 145.6 L243.6 135.8 L249.0 125.0 L254.4 114.2 L259.8 104.4 L265.2 96.7 L270.6 91.7 L276.0 90.0 L281.4 91.7 L286.8 96.7 L292.2 104.4 L297.6 114.2 L303.0 125.0 L308.4 135.8 L313.8 145.6 L319.2 153.3 L324.6 158.3 L330.0 160.0 L335.4 158.3 L340.8 153.3 L346.2 145.6 L351.6 135.8 L357.0 125.0 L362.4 114.2 L367.8 104.4 L373.2 96.7 L378.6 91.7 L384.0 90.0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"20\" y=\"52\" fill=\"#222\" font-size=\"11\">energy</text><text x=\"232\" y=\"210\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">angle of rotation</text><text x=\"60\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">0°</text><text x=\"114\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">60°</text><text x=\"168\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">120°</text><text x=\"222\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">180°</text><text x=\"276\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">240°</text><text x=\"330\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">300°</text><text x=\"384\" y=\"190\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">360°</text><circle cx=\"168\" cy=\"45\" r=\"16\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"168.0\" y1=\"45.0\" x2=\"168.0\" y2=\"17.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"168.0\" y1=\"45.0\" x2=\"143.8\" y2=\"59.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"168.0\" y1=\"45.0\" x2=\"192.2\" y2=\"59.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"164.7\" y1=\"29.3\" x2=\"162.2\" y2=\"17.6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"156.1\" y1=\"55.7\" x2=\"147.2\" y2=\"63.7\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"183.2\" y1=\"49.9\" x2=\"194.6\" y2=\"53.7\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"45\" r=\"16\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"330.0\" y1=\"45.0\" x2=\"330.0\" y2=\"17.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"330.0\" y1=\"45.0\" x2=\"305.8\" y2=\"59.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"330.0\" y1=\"45.0\" x2=\"354.2\" y2=\"59.0\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"316.1\" y1=\"37.0\" x2=\"305.8\" y2=\"31.0\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"330.0\" y1=\"61.0\" x2=\"330.0\" y2=\"73.0\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"343.9\" y1=\"37.0\" x2=\"354.2\" y2=\"31.0\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"168\" y1=\"77\" x2=\"168\" y2=\"87\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"330\" y1=\"77\" x2=\"330\" y2=\"156\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"200\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">eclipsed</text><text x=\"200\" y=\"54\" fill=\"#555\" font-size=\"10\">least stable</text><text x=\"362\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">staggered</text><text x=\"362\" y=\"54\" fill=\"#555\" font-size=\"10\">most stable</text><text x=\"215\" y=\"236\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">barrier about 12.5 kJ per mole</text></svg>",
+       "say": "When one carbon turns, the energy goes up and down. It is highest when the hydrogens are eclipsed and lowest when they are staggered."
       }
      ]
     },
     {
      "t": "points",
-     "title": "Addition to propene",
+     "title": "15.1.2 Conformations of ethane",
      "items": [
-      "–OH, –NH₂, –CH₃ direct to ortho/para; –NO₂, –COOH, –CHO direct to meta."
+      "A σ bond is symmetrical about its axis, so the C–C bond can rotate.",
+      "Two extreme forms: **staggered** (H atoms far apart, most stable) and **eclipsed** (H behind H, least stable).",
+      "The barrier is small, about 12.5 kJ mol⁻¹, so the forms **cannot be separated** at room temperature."
      ]
     }
    ],
-   "n": 3
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "15.1.3 Preparation of alkanes",
+   "goal": "five routes",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.1.3 Preparation of alkanes",
+     "items": [
+      "Natural sources: crude petroleum (by fractional distillation) and natural gas.",
+      "**Wurtz** doubles the carbon chain. Two different halides give a mixture of three alkanes.",
+      "Grignard reagent must be kept **dry**: even moisture turns it into the alkane.",
+      "Also known: sodium acetate + soda lime gives CH₄ (one carbon less); Kolbe electrolysis of sodium acetate gives C₂H₆."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Making alkanes",
+     "head": [
+      "Start",
+      "Reagent",
+      "Product"
+     ],
+     "rows": [
+      [
+       "alkene or alkyne",
+       "H₂ with Pt or Pd (room temperature) or Ni (hot, high pressure)",
+       "alkane"
+      ],
+      [
+       "CH₃I",
+       "Zn and dilute HCl",
+       "CH₄ + HI"
+      ],
+      [
+       "2CH₃Br",
+       "2Na in dry ether (Wurtz)",
+       "C₂H₆ + 2NaBr"
+      ],
+      [
+       "RX",
+       "Mg in dry ether",
+       "RMgX (Grignard reagent)"
+      ],
+      [
+       "RMgX",
+       "water",
+       "RH + Mg(OH)X"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "15.1.4 Physical properties of alkanes",
+   "goal": "surface area",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.1.4 Physical properties of alkanes",
+     "items": [
+      "Non-polar molecules held by weak **van der Waals forces**; insoluble in water, soluble in ether and chloroform.",
+      "**More branching → less surface area → lower boiling point.**",
+      "Neopentane still has the highest melting point of the three: its round molecules pack well.",
+      "At room temperature: C₁ to C₄ gases, C₅ to C₁₇ liquids, from C₁₈ solids."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Isomers of pentane",
+     "head": [
+      "Alkane",
+      "b.p. in K",
+      "m.p. in K"
+     ],
+     "rows": [
+      [
+       "pentane",
+       "309.1",
+       "143.3"
+      ],
+      [
+       "2-methylbutane",
+       "300.9",
+       "113.1"
+      ],
+      [
+       "2,2-dimethylpropane",
+       "282.5",
+       "256.4"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "15.1.5 Halogenation of alkanes",
+   "goal": "free radical substitution",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.1.5 Halogenation of alkanes",
+     "items": [
+      "Condition: UV light, diffused sunlight or 573–773 K. CH₄ gives CH₃Cl, CH₂Cl₂, CHCl₃ and CCl₄ in turn.",
+      "Excess methane → mainly CH₃Cl. Excess chlorine → mainly CCl₄.",
+      "Halogens: **F₂ > Cl₂ > Br₂ > I₂**. Hydrogens: **tertiary > secondary > primary**.",
+      "**Bromination is more selective** than chlorination.",
+      "**Initiation**: light splits Cl₂ into two Cl radicals.",
+      "**Propagation**: a Cl radical takes H from CH₄ and leaves a CH₃ radical and HCl. The CH₃ radical takes Cl from Cl₂ and gives CH₃Cl and a new Cl radical.",
+      "**Termination**: two radicals join; two CH₃ radicals give a little C₂H₆."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Main products",
+     "head": [
+      "Alkane",
+      "Chlorination",
+      "Bromination"
+     ],
+     "rows": [
+      [
+       "propane",
+       "1-chloro 45%, 2-chloro 55%",
+       "1-bromo 3%, 2-bromo 97%"
+      ],
+      [
+       "2-methylpropane",
+       "primary 36%, tertiary 64%",
+       "tertiary over 99%"
+      ],
+      [
+       "butane",
+       "mixture",
+       "1-bromo 2%, 2-bromo 98%"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Combustion, pyrolysis and reforming",
+   "goal": "three hot reactions",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Combustion, pyrolysis and reforming",
+     "items": [
+      "**Combustion**: CH₄ + 2O₂ → CO₂ + 2H₂O, ΔH = −890 kJ mol⁻¹. Too little air gives poisonous CO.",
+      "One mole of C(x)H(y) needs (x + y/4) mol O₂. It gives x mol CO₂ and y/2 mol H₂O.",
+      "**Pyrolysis (cracking)**: heating without air.",
+      "At 773 K hexane C₆H₁₄ gives C₆H₁₂ + H₂, or C₄H₈ + C₂H₆.",
+      "It can also give C₃H₆ + C₂H₄ + CH₄.",
+      "**Reforming (aromatisation)**: hexane → benzene + 4H₂ with V₂O₅ or Cr₂O₃ on alumina, 773 K, 10–20 atm.",
+      "Heptane gives **toluene** in the same way.",
+      "Uses: LPG, CNG, petrol, diesel, solvents, tar for roads (above C₃₅), waxes for candles and lubricants."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "15.2.1 Isomerism in alkenes",
+   "goal": "when cis and trans exist",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — geometrical isomers of but-2-ene",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 145\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"80\" y1=\"57\" x2=\"120\" y2=\"57\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"80\" y1=\"63\" x2=\"120\" y2=\"63\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"76\" y1=\"55\" x2=\"58\" y2=\"34\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"76\" y1=\"65\" x2=\"58\" y2=\"86\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"124\" y1=\"55\" x2=\"142\" y2=\"34\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"124\" y1=\"65\" x2=\"142\" y2=\"86\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"52\" y=\"28\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">CH₃</text><text x=\"52\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">H</text><text x=\"148\" y=\"28\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">CH₃</text><text x=\"148\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">H</text><text x=\"100\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">cis-but-2-ene</text><text x=\"100\" y=\"140\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">b.p. 277 K</text><line x1=\"280\" y1=\"57\" x2=\"320\" y2=\"57\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"280\" y1=\"63\" x2=\"320\" y2=\"63\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"276\" y1=\"55\" x2=\"258\" y2=\"34\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"276\" y1=\"65\" x2=\"258\" y2=\"86\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"324\" y1=\"55\" x2=\"342\" y2=\"34\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"324\" y1=\"65\" x2=\"342\" y2=\"86\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"252\" y=\"28\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">CH₃</text><text x=\"252\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">H</text><text x=\"348\" y=\"28\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">H</text><text x=\"348\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">CH₃</text><text x=\"300\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">trans-but-2-ene</text><text x=\"300\" y=\"140\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">b.p. 274 K</text></svg>",
+       "say": "In cis but two ene both methyl groups are on the same side. In trans but two ene they are on opposite sides."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "15.2.1 Isomerism in alkenes",
+     "items": [
+      "C₄H₈ has three structural alkenes: but-1-ene, but-2-ene and 2-methylpropene.",
+      "The π bond stops rotation, so cis and trans forms are separate compounds.",
+      "**Condition**: each C of C=C must carry **two different groups**.",
+      "So no cis–trans for but-1-ene, 2-methylpropene or 2-methylbut-2-ene.",
+      "The cis form is more polar (higher b.p.); the trans form packs better (higher m.p., 167 K against 134 K) and is more stable."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "15.2.2 Preparation of alkenes",
+   "goal": "remove two groups",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.2.2 Preparation of alkenes",
+     "items": [
+      "Loss of H from the β-carbon and X from the α-carbon: **β-elimination**. Carbon changes from sp³ to sp².",
+      "**Saytzeff**: 2-chlorobutane gives but-2-ene 80% and but-1-ene 20%.",
+      "Ease for halides and for alcohols: **tertiary > secondary > primary**.",
+      "Dehydration: butan-1-ol needs 75% acid at 413 K; butan-2-ol 60% at 373 K; 2-methylpropan-2-ol 20% at 363 K.",
+      "Stability: R₂C=CR₂ > R₂C=CHR > R₂C=CH₂ ≈ RCH=CHR > RCH=CH₂ > CH₂=CH₂."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Making alkenes",
+     "head": [
+      "Start",
+      "Reagent",
+      "Product"
+     ],
+     "rows": [
+      [
+       "alkyl halide",
+       "hot alcoholic KOH",
+       "alkene + KX + H₂O"
+      ],
+      [
+       "alcohol",
+       "conc. H₂SO₄, heat",
+       "alkene + H₂O"
+      ],
+      [
+       "vicinal dihalide",
+       "Zn, heat",
+       "alkene + ZnX₂"
+      ],
+      [
+       "alkyne",
+       "H₂, Pd–C with quinoline (Lindlar)",
+       "**cis**-alkene"
+      ],
+      [
+       "alkyne",
+       "Na in liquid NH₃",
+       "**trans**-alkene"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "15.2.4 Addition to alkenes",
+   "goal": "Markovnikov and peroxide",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — propene with HBr",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"15\" y=\"88\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃–CH=CH₂ + HBr</text><line x1=\"150\" y1=\"74\" x2=\"225\" y2=\"42\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"150\" y1=\"94\" x2=\"225\" y2=\"126\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"140\" y=\"44\" text-anchor=\"middle\" fill=\"#1e7d32\" font-size=\"11\">no peroxide</text><text x=\"140\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">with peroxide</text><text x=\"235\" y=\"42\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃–CHBr–CH₃</text><text x=\"235\" y=\"59\" fill=\"#555\" font-size=\"11\">2-bromopropane (Markovnikov)</text><text x=\"235\" y=\"130\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃–CH₂–CH₂Br</text><text x=\"235\" y=\"147\" fill=\"#555\" font-size=\"11\">1-bromopropane (anti)</text></svg>",
+       "say": "Without peroxide bromine joins the middle carbon. With peroxide it joins the end carbon."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "15.2.4 Addition to alkenes",
+     "items": [
+      "The π electrons attract electrophiles, so alkenes give **electrophilic addition**.",
+      "**Bromine in CCl₄**: the red-brown colour disappears. This is a **test for C=C**. Iodine usually does not add.",
+      "Reactivity: **HI > HBr > HCl**.",
+      "**Markovnikov**: propene + HBr → 2-bromopropane, because the secondary carbocation is more stable than the primary.",
+      "**Peroxide effect (Kharasch–Mayo)**: with benzoyl peroxide the product is 1-bromopropane. **Only HBr** shows it, not HCl or HI.",
+      "**Cold conc. H₂SO₄** gives an alkyl hydrogen sulphate; warm water then gives the alcohol: propene → propan-2-ol.",
+      "Direct hydration with acid: 2-methylpropene → 2-methylpropan-2-ol."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Hydroboration, polymers, diols",
+   "goal": "three useful reactions",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Hydroboration, polymers, diols",
+     "items": [
+      "**Hydroboration–oxidation**: B₂H₆ in THF, then alkaline H₂O₂. It gives the **anti-Markovnikov alcohol**: propene → propan-1-ol.",
+      "**Polymerisation**: ethene → polythene (heat, pressure, a little O₂). Teflon is from CF₂=CF₂ and PVC from CH₂=CHCl.",
+      "**Cold dilute alkaline KMnO₄ (Baeyer test)**: the purple colour goes and a 1,2-diol forms: ethene → ethane-1,2-diol.",
+      "**Hot acidic KMnO₄** cuts the double bond: =CH₂ → CO₂, =CHR → RCOOH, =CR₂ → ketone R₂CO.",
+      "Propene → ethanoic acid + CO₂. 2-Methylbut-2-ene → propanone + ethanoic acid."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Ozonolysis",
+   "goal": "find the double bond",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Ozonolysis",
+     "items": [
+      "Step 1: O₃ in CCl₄ gives the **ozonide**. Step 2: Zn and H₂O give aldehydes or ketones.",
+      "**Zinc** destroys H₂O₂, which would oxidise the aldehydes to acids.",
+      "**Backwards**: write the two products with the O atoms facing, remove both O and join with a double bond."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Alkene to carbonyl compounds",
+     "head": [
+      "Alkene",
+      "Products"
+     ],
+     "rows": [
+      [
+       "ethene",
+       "2 HCHO"
+      ],
+      [
+       "propene",
+       "CH₃CHO + HCHO"
+      ],
+      [
+       "but-2-ene",
+       "2 CH₃CHO"
+      ],
+      [
+       "2-methylbut-2-ene",
+       "CH₃COCH₃ + CH₃CHO"
+      ],
+      [
+       "2-methylbut-1-ene",
+       "CH₃COC₂H₅ + HCHO"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "15.3 Preparation of alkynes",
+   "goal": "ethyne and higher",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.3 Preparation of alkynes",
+     "items": [
+      "NaNH₂ is needed in the second step because the halogen on a C=C carbon is held strongly.",
+      "The lithium alkynide method works well with **primary** halides. Propyne + LiNH₂, then C₂H₅Br → **pent-2-yne**.",
+      "But-1-yne and but-2-yne are position isomers."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Making alkynes",
+     "head": [
+      "Start",
+      "Reagent",
+      "Product"
+     ],
+     "rows": [
+      [
+       "6CH₄ + 2O₂",
+       "1773 K",
+       "2C₂H₂ + 2CO₂ + 10H₂"
+      ],
+      [
+       "CaC₂",
+       "2H₂O",
+       "C₂H₂ + Ca(OH)₂"
+      ],
+      [
+       "vicinal dihalide",
+       "alcoholic KOH, then NaNH₂",
+       "alkyne"
+      ],
+      [
+       "HC≡CH",
+       "LiNH₂, then C₂H₅Br",
+       "but-1-yne"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "15.3.4 Acidity and reactions of alkynes",
+   "goal": "sp carbon",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.3.4 Acidity and reactions of alkynes",
+     "items": [
+      "sp carbon has **50% s character**, so it is more electronegative and can lose H⁺ to a strong base.",
+      "Acidity: **HC≡CH > CH₂=CH₂ > CH₃–CH₃**.",
+      "Only **terminal** alkynes react with LiNH₂, or give a precipitate with AgNO₃. But-2-yne does not.",
+      "Two HX give a **geminal** dihalide (both halogens on one carbon).",
+      "Hydration first gives an enol, which changes to the carbonyl form (tautomerism). **Only ethyne gives an aldehyde.**",
+      "Uses: oxy-acetylene flame for welding, ripening of fruits, making ethanal and polymers."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Reactions",
+     "head": [
+      "Reagent",
+      "From ethyne",
+      "From propyne"
+     ],
+     "rows": [
+      [
+       "2Br₂ in CCl₄",
+       "1,1,2,2-tetrabromoethane",
+       "1,1,2,2-tetrabromopropane"
+      ],
+      [
+       "2HBr",
+       "1,1-dibromoethane",
+       "2,2-dibromopropane"
+      ],
+      [
+       "H₂O, 40% H₂SO₄, 1% HgSO₄",
+       "ethanal",
+       "propanone"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "15.4.2 Structure of benzene",
+   "goal": "why it is special",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.4.2 Structure of benzene",
+     "items": [
+      "C₆H₆ is very unsaturated, yet it does **not** decolourise bromine in CCl₄ or KMnO₄.",
+      "One monobromo product → all six H atoms are equivalent. With 3H₂ it gives cyclohexane → a six-carbon ring with three π bonds.",
+      "**Kekule** (1865): ring with alternate double bonds. It predicts two ortho-dibromobenzenes, but only one exists.",
+      "**Resonance** explains this: the six π electrons are spread over the ring.",
+      "Every carbon is **sp²**; angles are 120°; the molecule is flat. It has **12 σ and 3 π** bonds.",
+      "All C–C bonds are about **139 pm**, between 154 pm and 133 pm."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "15.4.3 Aromatic or not?",
+   "goal": "Huckel rule",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.4.3 Aromatic or not?",
+     "items": [
+      "Three tests: **ring and planar**; **a p orbital on every ring atom**; **(4n + 2) π electrons** = 2, 6, 10, 14.",
+      "In **pyridine** the lone pair of N is not in the π system. In **pyrrole** it is counted: 4 + 2 = 6.",
+      "Aromatic compounds burn with a **sooty flame** because of their high percentage of carbon."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Check with 4n + 2",
+     "head": [
+      "Species",
+      "π electrons",
+      "Result"
+     ],
+     "rows": [
+      [
+       "benzene",
+       "6 (n = 1)",
+       "aromatic"
+      ],
+      [
+       "naphthalene",
+       "10 (n = 2)",
+       "aromatic"
+      ],
+      [
+       "pyridine",
+       "6 (n = 1)",
+       "aromatic"
+      ],
+      [
+       "cyclopentadienyl anion",
+       "6 (n = 1)",
+       "aromatic"
+      ],
+      [
+       "cycloheptatriene",
+       "6, but one sp³ carbon",
+       "not aromatic"
+      ],
+      [
+       "cyclooctatetraene",
+       "8",
+       "not aromatic"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "15.4.4 Preparation of benzene",
+   "goal": "three methods",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.4.4 Preparation of benzene",
+     "items": [
+      "**Ethyne** through a red-hot iron tube at 873 K: 3C₂H₂ → C₆H₆.",
+      "**Sodium benzoate + soda lime**: C₆H₅COONa + NaOH → C₆H₆ + Na₂CO₃.",
+      "**Phenol vapour over hot zinc dust**: C₆H₅OH + Zn → C₆H₆ + ZnO.",
+      "Sources: coal tar and petroleum. B.p. 353 K, m.p. 278.5 K, lighter than water, toxic vapour."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "15.4.6 Reactions of benzene",
+   "goal": "learn the electrophile",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — reactions of benzene",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 260\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M215.0 98.0 L241.0 113.0 L241.0 143.0 L215.0 158.0 L189.0 143.0 L189.0 113.0z\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"128\" r=\"16.5\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"190\" y1=\"104\" x2=\"130\" y2=\"62\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"75\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C₆H₅Cl</text><text x=\"75\" y=\"56\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Cl₂, FeCl₃, dark</text>\n<line x1=\"215\" y1=\"92\" x2=\"215\" y2=\"56\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"215\" y=\"30\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C₆H₅NO₂</text><text x=\"215\" y=\"46\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">HNO₃ + H₂SO₄</text>\n<line x1=\"240\" y1=\"104\" x2=\"300\" y2=\"62\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"355\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C₆H₅SO₃H</text><text x=\"355\" y=\"56\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">fuming H₂SO₄</text>\n<line x1=\"250\" y1=\"128\" x2=\"302\" y2=\"128\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"362\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C₆H₅CH₃</text><text x=\"362\" y=\"142\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">CH₃Cl, AlCl₃</text>\n<line x1=\"180\" y1=\"128\" x2=\"130\" y2=\"128\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"68\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">C₆H₆Cl₆ (BHC)</text><text x=\"68\" y=\"142\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">3Cl₂, UV light</text>\n<line x1=\"240\" y1=\"152\" x2=\"300\" y2=\"196\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"352\" y=\"212\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C₆H₅COCH₃</text><text x=\"352\" y=\"228\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">CH₃COCl, AlCl₃</text>\n<line x1=\"190\" y1=\"152\" x2=\"130\" y2=\"196\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"75\" y=\"212\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">C₆H₁₂</text><text x=\"75\" y=\"228\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">3H₂, Ni, heat</text><text x=\"215\" y=\"252\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">black: substitution   red: addition</text></svg>",
+       "say": "Benzene mostly gives substitution: chlorobenzene, nitrobenzene, benzene sulphonic acid, toluene and acetophenone. In UV light with chlorine, or with hydrogen on hot nickel, it gives addition."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "15.4.6 Reactions of benzene",
+     "items": [
+      "Iodination is reversible, so it is not done directly.",
+      "**Addition**: 3Cl₂ in UV light → C₆H₆Cl₆; its γ-isomer is **lindane (gammexane)**, an insecticide. 3H₂ with Ni at 453–473 K → cyclohexane.",
+      "6Cl₂ with anhydrous AlCl₃ → C₆Cl₆ (hexachlorobenzene). Do not mix it up with BHC.",
+      "Ozone → triozonide → **3 glyoxal** (CHO–CHO)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Electrophilic substitution",
+     "head": [
+      "Reaction",
+      "Reagent",
+      "Electrophile"
+     ],
+     "rows": [
+      [
+       "Chlorination",
+       "Cl₂, FeCl₃, dark",
+       "Cl⁺"
+      ],
+      [
+       "Nitration",
+       "conc. HNO₃ + conc. H₂SO₄, 313–333 K",
+       "NO₂⁺"
+      ],
+      [
+       "Sulphonation",
+       "fuming H₂SO₄, 373 K",
+       "SO₃"
+      ],
+      [
+       "Friedel–Crafts alkylation",
+       "CH₃Cl, anhydrous AlCl₃",
+       "CH₃⁺"
+      ],
+      [
+       "Friedel–Crafts acylation",
+       "CH₃COCl or (CH₃CO)₂O, AlCl₃",
+       "CH₃CO⁺"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "15.4.7 Directive influence",
+   "goal": "where the second group goes",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — directing effect of OH and NO₂",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M100.0 48.0 L127.7 64.0 L127.7 96.0 L100.0 112.0 L72.3 96.0 L72.3 64.0z\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"80\" r=\"17.6\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"100\" y1=\"48\" x2=\"100\" y2=\"34\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"100\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OH</text><text x=\"140\" y=\"62\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">o</text><text x=\"52\" y=\"62\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">o</text><text x=\"100\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"14\">p</text><text x=\"100\" y=\"152\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ortho and para</text>\n<path d=\"M300.0 48.0 L327.7 64.0 L327.7 96.0 L300.0 112.0 L272.3 96.0 L272.3 64.0z\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"80\" r=\"17.6\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"300\" y1=\"48\" x2=\"300\" y2=\"34\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"300\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NO₂</text><text x=\"336\" y=\"108\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">m</text><text x=\"250\" y=\"108\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">m</text><text x=\"300\" y=\"152\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">meta</text></svg>",
+       "say": "The O H group sends the next group to the ortho and para positions. The nitro group sends it to the meta positions."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "15.4.7 Directive influence",
+     "items": [
+      "The group **already present** decides the position, not the incoming one.",
+      "Ortho/para groups have a **lone pair** on the atom joined to the ring. **–CH₃** has none; it acts by hyperconjugation.",
+      "Halogens: strong −I lowers reactivity, but +R keeps ortho and para richer.",
+      "Meta directors have a positive or partly positive atom next to the ring; they pull electrons away from ortho and para."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Directing groups",
+     "head": [
+      "Type",
+      "Groups",
+      "Effect on ring"
+     ],
+     "rows": [
+      [
+       "Ortho, para",
+       "–OH, –NH₂, –NHR, –OCH₃, –CH₃, –C₂H₅",
+       "activate"
+      ],
+      [
+       "Ortho, para",
+       "–Cl, –Br",
+       "deactivate slightly"
+      ],
+      [
+       "Meta",
+       "–NO₂, –CN, –CHO, –COR, –COOH, –SO₃H, –NH₃⁺",
+       "deactivate"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "15.4.8 Toxicity",
+   "goal": "one fact",
+   "min": 1,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.4.8 Toxicity",
+     "items": [
+      "Benzene is **toxic and carcinogenic**. So are many rings with more than two fused benzene rings, such as **benzopyrene** from tobacco, coal and petroleum smoke.",
+      "In the liver they form epoxides that react with DNA and cause mutations."
+     ]
+    }
+   ],
+   "n": 21
   },
   {
    "t": "step",
@@ -118,23 +845,48 @@
      "rows": [
       [
        "Combustion",
-       "hydrocarbon + O₂ → CO₂ + H₂O",
-       ""
+       "C(x)H(y) needs (x + y/4) mol O₂",
+       "gives x CO₂, y/2 H₂O"
       ],
       [
-       "Huckel",
+       "Huckel rule",
        "(4n + 2) π electrons",
+       "n = 0, 1, 2, …"
+      ],
+      [
+       "Wurtz reaction",
+       "2RX + 2Na → R–R + 2NaX",
+       "dry ether"
+      ],
+      [
+       "Reactivity with halogens",
+       "F₂ > Cl₂ > Br₂ > I₂",
        ""
       ],
       [
-       "Ozonolysis",
-       "R–CH=CH–R → 2 R–CHO",
+       "H replaced, halide and alcohol elimination",
+       "tertiary > secondary > primary",
+       ""
+      ],
+      [
+       "Addition of HX",
+       "HI > HBr > HCl",
+       ""
+      ],
+      [
+       "Acidity",
+       "alkyne > alkene > alkane",
+       "50%, 33%, 25% s character"
+      ],
+      [
+       "Partial reduction of alkyne",
+       "Lindlar → cis; Na in liquid NH₃ → trans",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 22
   },
   {
    "t": "step",
@@ -152,29 +904,49 @@
      ],
      "rows": [
       [
-       "Product of HX addition",
-       "propene + HBr ± peroxide",
-       "Markovnikov / anti"
+       "Product of HBr addition",
+       "alkene, with or without peroxide",
+       "Markovnikov or anti"
       ],
       [
-       "Ozonolysis products",
-       "alkene given",
-       "cut and add =O"
+       "Alkene from ozonolysis products",
+       "two carbonyl compounds",
+       "remove O, join by C=C"
+      ],
+      [
+       "Major alkene in elimination",
+       "alkyl halide",
+       "Saytzeff rule"
+      ],
+      [
+       "Cis–trans possible?",
+       "alkene",
+       "two different groups on each C"
       ],
       [
        "Aromatic or not",
-       "ring, π electrons",
-       "Huckel"
+       "ring or ion",
+       "planar, all p orbitals, 4n + 2"
       ],
       [
-       "Directing group",
+       "Position of second group",
        "substituted benzene",
-       "o/p or m"
+       "lone pair → o, p; positive atom → m"
+      ],
+      [
+       "Boiling point order",
+       "isomers",
+       "more branching, lower"
+      ],
+      [
+       "Reaction sequence A, B, C",
+       "reagents over arrows",
+       "do one step at a time"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 23
   },
   {
    "t": "step",
@@ -191,21 +963,69 @@
      ],
      "rows": [
       [
-       "Ozonolysis of propene?",
-       "ethanal + methanal."
+       "Propene + HBr with benzoyl peroxide?",
+       "peroxide effect → **1-bromopropane**."
       ],
       [
-       "Is cyclooctatetraene (8 π) aromatic?",
-       "no (4n)."
+       "Propene + HCl with peroxide?",
+       "no peroxide effect with HCl → **2-chloropropane**."
       ],
       [
-       "Nitration of toluene gives?",
-       "o- and p-nitrotoluene."
+       "An alkene gives 2 mol of ethanal on ozonolysis. Name it.",
+       "CH₃CH= joined to =CHCH₃ → **but-2-ene**."
+      ],
+      [
+       "Ozonolysis gives HCHO and CH₃COCH₂CH₃. The alkene?",
+       "CH₂=C(CH₃)CH₂CH₃ → **2-methylbut-1-ene**."
+      ],
+      [
+       "Major product of 2-chlorobutane with alcoholic KOH?",
+       "Saytzeff → **but-2-ene**."
+      ],
+      [
+       "Monochloro products (structural) of 2-methylbutane?",
+       "four kinds of H → **4**."
+      ],
+      [
+       "HC≡CH with LiNH₂, then CH₃CH₂Cl, then one HBr?",
+       "HC≡CLi → but-1-yne → **2-bromobut-1-ene**."
+      ],
+      [
+       "Propene with Br₂, then Zn, then cold alkaline KMnO₄?",
+       "1,2-dibromopropane → propene → **propane-1,2-diol**."
+      ],
+      [
+       "Convert 1-bromobutane to hex-1-yne.",
+       "treat with **HC≡C–Li** (from ethyne and LiNH₂): 4 + 2 = 6 carbons."
+      ],
+      [
+       "Which has the highest b.p.: pentane, butane, isobutane, neopentane?",
+       "most carbons and no branch → **pentane**."
+      ],
+      [
+       "10 mL of a gaseous hydrocarbon gives 40 mL CO₂ and 50 mL steam. Formula?",
+       "x = 4; y/2 = 5, y = 10 → **C₄H₁₀**."
+      ],
+      [
+       "Volume of O₂ to burn 5 L of propane?",
+       "C₃H₈ needs 3 + 2 = 5 → **25 L**."
+      ],
+      [
+       "σ and π bonds in 2-methylpropene?",
+       "8 C–H + 3 C–C = **11σ, 1π**."
+      ],
+      [
+       "Chlorination of nitrobenzene (FeCl₃)?",
+       "NO₂ is meta directing → **1-chloro-3-nitrobenzene**."
+      ],
+      [
+       "Is the cyclopropenyl cation aromatic?",
+       "planar, 2 π electrons, n = 0 → **yes**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 24
   },
   {
    "t": "step",
@@ -233,7 +1053,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 25
   },
   {
    "t": "step",
@@ -243,16 +1063,30 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "18 questions — answers in brackets",
      "items": [
-      "More stable ethane conformation? [staggered]",
-      "Peroxide effect works with? [HBr only]",
-      "π electrons in benzene? [6]",
-      "Group that directs meta? [–NO₂]"
+      "Most stable conformation of ethane? [staggered]",
+      "Catalyst for hydrogenation at room temperature? [Pt or Pd]",
+      "Wurtz reaction needs which metal? [sodium]",
+      "Water on CH₃MgI gives? [methane]",
+      "Which H of an alkane is replaced most easily? [tertiary]",
+      "Reforming of hexane gives? [benzene]",
+      "Alkyne with Lindlar catalyst gives? [cis-alkene]",
+      "Colour change with bromine and an alkene? [red-brown to colourless]",
+      "Peroxide effect is shown by? [HBr only]",
+      "Role of zinc in ozonolysis? [destroys H₂O₂]",
+      "Propene to propan-1-ol: which method? [hydroboration–oxidation]",
+      "Baeyer reagent? [cold dilute alkaline KMnO₄]",
+      "s character of carbon in ethyne? [50%]",
+      "Hydration of propyne gives? [propanone]",
+      "π electrons in naphthalene? [10]",
+      "Electrophile in nitration? [NO₂⁺]",
+      "Lindane is made from? [benzene + Cl₂ in UV light]",
+      "Directing effect of –COOH? [meta]"
      ]
     }
    ],
-   "n": 8
+   "n": 26
   },
   {
    "t": "step",
@@ -264,14 +1098,23 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Markovnikov; peroxide effect only HBr.",
-      "Ozonolysis cuts C=C.",
-      "Huckel 4n + 2.",
-      "o/p: –OH, –CH₃; m: –NO₂, –COOH."
+      "Staggered is stable; branching lowers b.p.",
+      "Alkanes: free radical substitution; tertiary H first.",
+      "Bromine is selective.",
+      "Elimination: Saytzeff; tertiary fastest.",
+      "Lindlar cis; Na–NH₃ trans.",
+      "Markovnikov: X to the carbon with fewer H; peroxide reverses it for HBr only.",
+      "Ozonolysis cuts C=C; Zn saves the aldehyde.",
+      "Hydroboration gives the anti-Markovnikov alcohol.",
+      "Terminal alkyne H is acidic.",
+      "Ethyne + water → ethanal; others → ketone.",
+      "Huckel: 2, 6, 10, 14.",
+      "Benzene: E⁺ = Cl⁺, NO₂⁺, SO₃, R⁺, RCO⁺.",
+      "Lone pair on the group → ortho, para; NO₂ and COOH → meta."
      ]
     }
    ],
-   "n": 9
+   "n": 27
   },
   {
    "t": "step",
@@ -284,20 +1127,43 @@
      "items": [
       [
        "Ozonolysis",
-       "draw the alkene, break the double bond, put O on both ends."
+       "cut the double bond and put O on both ends."
+      ],
+      [
+       "Acidic KMnO₄",
+       "like ozonolysis, but aldehydes become acids and HCHO becomes CO₂."
+      ],
+      [
+       "Major product by H count",
+       "X goes where there are fewer H atoms: the poor stay poor."
+      ],
+      [
+       "Test for a terminal alkyne",
+       "precipitate with AgNO₃ solution."
+      ],
+      [
+       "Meta directors",
+       "look for a double or triple bond to O or N on the first atom."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 28
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using the peroxide effect with HCl.",
-    "Calling 4n π systems aromatic."
+    "Using the peroxide effect with HCl or HI.",
+    "Saying neopentane has the lowest melting point.",
+    "Writing cis–trans isomers for but-1-ene.",
+    "Taking aqueous KOH for elimination; it must be alcoholic.",
+    "Calling a ring with 8 π electrons aromatic.",
+    "Calling cycloheptatriene aromatic because it has 6 π electrons.",
+    "Mixing BHC (C₆H₆Cl₆) and hexachlorobenzene (C₆Cl₆).",
+    "Thinking halogens activate the ring because they are ortho/para directing.",
+    "Expecting ethanol from ethyne and water; the product is ethanal."
    ]
   }
  ]

@@ -2,9 +2,9 @@
  "id": "cp12_ktg",
  "lesson": "Kinetic Theory of Gases and Radiation",
  "title": "Kinetic Theory of Gases and Radiation",
- "sub": "pressure of a gas, rms speed, degrees of freedom, black body radiation, Stefan and Wien",
- "read_min": 20,
- "paper_q": "",
+ "sub": "gas laws and ideal gas equation, ideal and real gases, mean free path, pressure of an ideal gas, rms speed, kinetic interpretation of temperature, equipartition of energy, degrees of freedom, Mayer’s relation, specific heats of mono-, di- and polyatomic gases, absorption, reflection and transmission of radiation, perfect blackbody, Prevost’s theory, emissive power and emissivity, Kirchhoff’s law, blackbody spectrum, Wien’s displacement law, Stefan–Boltzmann law",
+ "read_min": 45,
+ "paper_q": "about 2–3 questions in the paper; rms speed, degrees of freedom and γ, Wien and Stefan are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -48,22 +48,46 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Ideal gas and its assumptions"
+       "h": "3.1 Gas laws, PV = nRT = N kB T, equation of state"
       },
       {
-       "h": "Pressure from molecular collisions: P = ⅓ ρ c²"
+       "h": "3.2–3.3 Kinetic approach; ideal vs real gas"
       },
       {
-       "h": "rms speed and temperature"
+       "h": "3.4 Mean free path"
       },
       {
-       "h": "Degrees of freedom, equipartition, Cp, Cv, γ"
+       "h": "3.5 Pressure of an ideal gas"
       },
       {
-       "h": "Heat radiation: absorptivity, emissivity, black body"
+       "h": "3.6 Root mean square speed"
       },
       {
-       "h": "Kirchhoff, Stefan–Boltzmann and Wien laws"
+       "h": "3.7 Temperature in kinetic theory"
+      },
+      {
+       "h": "3.8 Equipartition of energy; degrees of freedom"
+      },
+      {
+       "h": "3.9 Mayer’s relation; specific heats of gases"
+      },
+      {
+       "h": "3.10 Absorption, reflection, transmission"
+      },
+      {
+       "h": "3.11 Perfect blackbody; Ferry’s blackbody"
+      },
+      {
+       "h": "3.12 Prevost’s theory; emissive power; emissivity"
+      },
+      {
+       "h": "3.13 Kirchhoff’s law"
+      },
+      {
+       "h": "3.14 Blackbody spectrum; Wien’s law"
+      },
+      {
+       "h": "3.15 Stefan–Boltzmann law"
       }
      ]
     }
@@ -80,12 +104,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**rms speed** = √(3RT/M) = √(3kT/m): grows with √T, falls with √M.",
-      "**Mean KE per molecule** = 3/2 k T — depends only on temperature.",
-      "**Degrees of freedom**: independent ways a molecule can hold energy; each gets ½ k T.",
-      "**Perfect black body**: absorbs all radiation falling on it (a = 1).",
-      "**Emissive power**: energy radiated per unit area per second.",
-      "**Coefficients**: a + r + t = 1 (absorption, reflection, transmission)."
+      "**Ideal gas**: obeys PV = nRT at all pressures and temperatures; its molecules are points with no forces between them except during elastic collisions.",
+      "**Mean free path λ**: average distance a molecule travels between two successive collisions.",
+      "**rms speed** v(rms) = √(mean of v²) = √(3RT / M₀) = √(3 kB T / m).",
+      "**Degrees of freedom**: the number of independent coordinates needed to describe the position and configuration of a molecule.",
+      "**Equipartition of energy**: in thermal equilibrium each quadratic energy term (each degree of freedom) gets ½ kB T per molecule.",
+      "**Perfect blackbody**: absorbs all radiation falling on it (a = 1); also the best emitter.",
+      "**Emissive power R**: energy radiated per unit area per unit time (W/m²). **Emissivity e** = R / R(blackbody).",
+      "**Kirchhoff’s law**: at a given temperature a body’s emissivity equals its absorptivity, e = a."
      ]
     }
    ],
@@ -93,17 +119,20 @@
   },
   {
    "t": "step",
-   "title": "Molecular speeds",
-   "goal": "understand, then use",
+   "title": "3.1 Gas laws and the ideal gas equation",
+   "goal": "PV = nRT = N kB T",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Molecular speeds",
+     "title": "3.1 Gas laws and the ideal gas equation",
      "items": [
-      "P = ⅓ (N m / V) c² = ⅓ ρ c².",
-      "vrms ∝ √(T/M): double the kelvin temperature → speed × √2.",
-      "At the same T all gases have the same mean KE per molecule; the lighter gas moves faster."
+      "Boyle: V ∝ 1/P (T constant); Charles: V ∝ T (P constant); Gay-Lussac: P ∝ T (V constant).",
+      "Combined for n moles: **PV = nRT**, R = 8.314 J mol⁻¹ K⁻¹ (same for all gases). n = mass / molar mass = N / NA.",
+      "In molecules: **PV = N kB T**, with **R = NA kB** (kB = 1.38 × 10⁻²³ J/K).",
+      "Equation of state: a relation between the state variables P, V, T, internal energy.",
+      "The laws hold for real gases only at not-too-high pressure and temperature well above liquefaction.",
+      "Isothermal: pressure down 10 % → volume up by 1/0.9 → **11.1 %** increase."
      ]
     }
    ],
@@ -111,50 +140,18 @@
   },
   {
    "t": "step",
-   "title": "Heat capacities",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "3.2–3.3 Kinetic approach; ideal and real gases",
+   "goal": "why averages",
+   "min": 2,
    "blocks": [
     {
      "t": "points",
-     "title": "Heat capacities",
+     "title": "3.2–3.3 Kinetic approach; ideal and real gases",
      "items": [
-      "Cp − Cv = R (Mayer).",
-      "γ = 1 + 2/f."
-     ]
-    },
-    {
-     "t": "table",
-     "title": "Degrees of freedom (room temperature)",
-     "head": [
-      "Gas",
-      "f",
-      "Cv",
-      "Cp",
-      "γ = Cp/Cv"
-     ],
-     "rows": [
-      [
-       "Monatomic (He)",
-       "3",
-       "3/2 R",
-       "5/2 R",
-       "5/3 ≈ 1.67"
-      ],
-      [
-       "Diatomic (O₂, N₂)",
-       "5",
-       "5/2 R",
-       "7/2 R",
-       "7/5 = 1.4"
-      ],
-      [
-       "Triatomic, non-linear",
-       "6",
-       "3 R",
-       "4 R",
-       "4/3 ≈ 1.33"
-      ]
+      "About 10²³ molecules make it impossible to follow each one; kinetic theory uses averages to explain P, V, T, E.",
+      "Real gases have interacting molecules of finite size, so no real gas is truly ideal.",
+      "Real gases behave nearly ideally at **low pressure and high temperature** (molecules far apart, weak interactions).",
+      "Deviation is large at high pressure and low temperature."
      ]
     }
    ],
@@ -162,21 +159,340 @@
   },
   {
    "t": "step",
-   "title": "Radiation laws",
-   "goal": "understand, then use",
+   "title": "3.4 Mean free path",
+   "goal": "λ = 1 / (√2 π d² n)",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Radiation laws",
+     "title": "3.4 Mean free path",
      "items": [
-      "Kirchhoff: good absorbers are good emitters (a = e at a temperature).",
-      "Stefan–Boltzmann: E = σ T⁴ for a black body, E = e σ T⁴ for others; σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴.",
-      "Wien: λmax T = b, b = 2.898 × 10⁻³ m K — a hotter body glows at a shorter wavelength."
+      "Molecules move in straight lines between elastic collisions (random, zig-zag path like Brownian motion).",
+      "λ is smaller for a denser gas and for bigger molecules: **λ = 1 / (√2 π d² (N/V))**.",
+      "λ ∝ 1 / d² because the collision cross-section is π d².",
+      "Book example: N₂ at 0 °C and 1 atm with d = 324 pm. N/V = P / (kB T) ≈ 2.7 × 10²⁵ m⁻³.",
+      "So λ ≈ **8 × 10⁻⁸ m**, about 250 molecular diameters.",
+      "Lowering pressure raises λ — metal coating is done in an evacuated chamber so vapour atoms reach the target without hitting air molecules."
      ]
     }
    ],
    "n": 5
+  },
+  {
+   "t": "step",
+   "title": "3.5 Pressure of an ideal gas",
+   "goal": "P = (1/3) ρ v²",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — molecule hitting a wall of a cubical box",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 206\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M60 60 L220 60 L260 30 L260 150 L220 180 L60 180 Z\" fill=\"#f6fbff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"220\" y1=\"60\" x2=\"220\" y2=\"180\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M220 60 L260 30 L260 150 L220 180 Z\" fill=\"#ffe9d6\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<text x=\"232\" y=\"112\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"10\">wall</text><circle cx=\"150\" cy=\"120\" r=\"6\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"156\" y1=\"120\" x2=\"214\" y2=\"120\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"170\" y=\"112\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">m vx</text>\n<line x1=\"214\" y1=\"134\" x2=\"160\" y2=\"134\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"166\" y=\"150\" fill=\"#8e44ad\" font-size=\"11\">− m vx after</text><text x=\"140\" y=\"196\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">side L;  P = (1/3)(N/V) m (mean v²)</text>\n<text x=\"270\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Δp = 2 m vx</text><text x=\"270\" y=\"78\" fill=\"#222\" font-size=\"11\">time 2L / vx</text></svg>",
+       "say": "A molecule hitting a wall reverses its x velocity, giving the wall a momentum of two m v x. It returns after travelling twice the side length."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "3.5 Pressure of an ideal gas",
+     "items": [
+      "Cube of side L; a molecule with velocity component vx hits the wall elastically: Δp = −2m vx; the wall receives +2m vx.",
+      "It hits the same wall again after time 2L / vx → average force = 2m vx / (2L / vx) = m vx² / L.",
+      "All N molecules: F = (m / L) Σ vx²; pressure P = F / L² = (m N / V) × mean(vx²).",
+      "No preferred direction: mean(vx²) = mean(vy²) = mean(vz²) = (1/3) mean(v²).",
+      "**P = (1/3) (N / V) m (mean v²)** = **(1/3) ρ (mean v²)** ((mean v²) = mean square speed, ρ = density).",
+      "Holds for any container shape; collisions between molecules do not change it.",
+      "Halving the masses to one-third and doubling speeds: P × (1/3) × 4 = **4/3 P**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "3.6 Root mean square speed",
+   "goal": "v(rms) = √(3RT/M₀)",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.6 Root mean square speed",
+     "items": [
+      "From P = (1/3) ρ (mean v²): **v(rms) = √(3P / ρ)**.",
+      "Using PV = nRT: **v(rms) = √(3RT / M₀) = √(3 kB T / m)** (M₀ = molar mass in kg/mol).",
+      "v(rms) ∝ √T and ∝ 1 / √M₀.",
+      "At 300 K: N₂ about 517 m/s, O₂ about 483 m/s. He at 300 K: √(3 × 1.38 × 10⁻²³ × 300 / 6.64 × 10⁻²⁷) ≈ **1368 m/s**.",
+      "Speed of sound √(γRT/M₀) is a little less than v(rms) (γ < 3) but of the same order — molecules carry the sound.",
+      "Maxwell distribution: molecules have all speeds from zero upwards; the curve gives how many have each speed.",
+      "O₂ has the rms speed of He at STP when T(O₂) = 273 × 32/4 = **2184 K**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "3.7 Kinetic meaning of temperature",
+   "goal": "E = 3/2 kB T",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.7 Kinetic meaning of temperature",
+     "items": [
+      "PV = (1/3) N m (mean v²) = ⅔ N (½ m (mean v²)).",
+      "An ideal gas has no potential energy, so its internal energy is all kinetic: E = N (½ m (mean v²)) = 3/2 PV.",
+      "With PV = N kB T: **average KE per molecule = 3/2 kB T**; per mole = 3/2 RT.",
+      "So **absolute temperature measures the average translational KE** of the molecules; at 0 K it would be zero.",
+      "Mean square speed is doubled when T is doubled; ratio of (mean v²) at 30 K and 120 K = **1 : 4**.",
+      "Total KE of 5000 cm³ of gas at STP: 3/2 PV = 1.5 × 1.013 × 10⁵ × 5 × 10⁻³ ≈ **760 J**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "3.8 Equipartition and degrees of freedom",
+   "goal": "½ kB T per quadratic term",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.8 Equipartition and degrees of freedom",
+     "items": [
+      "Translational KE = ½ m vx² + ½ m vy² + ½ m vz², each term = ½ kB T, total 3/2 kB T.",
+      "Monatomic (He, Ne, Ar): **3** translational degrees of freedom.",
+      "Diatomic (O₂, N₂, CO) as a rigid rotator: 3 translational + **2 rotational** (about two axes perpendicular to the bond) = **5**.",
+      "Rotation about the bond axis does not count (atoms do not move).",
+      "A vibrating (non-rigid) diatomic molecule adds one vibration mode with a KE term and a PE term → 2 × ½ kB T = kB T more.",
+      "**Law of equipartition**: in thermal equilibrium at temperature T, each quadratic term in the energy of a molecule has an average of ½ kB T.",
+      "It holds at high temperatures; at very low temperatures quantum effects spoil it."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "3.9 Mayer’s relation",
+   "goal": "Cp − Cv = R",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.9 Mayer’s relation",
+     "items": [
+      "Constant volume: heat only raises internal energy: dQ = Cv dT.",
+      "Constant pressure: heat raises internal energy and does work P dV: Cp dT = Cv dT + P dV.",
+      "For one mole P dV = R dT → **Cp − Cv = R**.",
+      "If heat is in calories: Cp − Cv = R / J (J = mechanical equivalent of heat ≈ 4.18 J/cal).",
+      "With principal (per-kg) specific heats: Sp − Sv = R / (M₀ J).",
+      "Book example: hydrogen with Sp = 3400 and Sv = 2400 cal per kg per K, R = 8300 J per kmol per K, M₀ = 2.",
+      "Then J = 8300 / (2 × 1000) ≈ **4.15 J/cal**."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Specific heats from equipartition",
+   "goal": "Cv, Cp and γ for each kind of gas",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Specific heats from equipartition",
+     "items": [
+      "General rigid molecule with n degrees of freedom: **Cv = (n/2) R**, **γ = 1 + 2/n**.",
+      "γ is always more than 1 and at most 5/3; more degrees of freedom → γ closer to 1.",
+      "Example: Cp − Cv = 8000 and γ = 1.65 → Cv = 8000 / 0.65 ≈ 1.23 × 10⁴ and Cp ≈ 2.03 × 10⁴ (same units)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Molar specific heats",
+     "head": [
+      "Gas",
+      "Degrees of freedom",
+      "Cv",
+      "Cp",
+      "γ = Cp/Cv"
+     ],
+     "rows": [
+      [
+       "Monatomic",
+       "3",
+       "3/2 R",
+       "5/2 R",
+       "5/3 ≈ 1.67"
+      ],
+      [
+       "Diatomic, rigid",
+       "5",
+       "5/2 R",
+       "7/2 R",
+       "7/5 = 1.4"
+      ],
+      [
+       "Diatomic, vibrating",
+       "5 + vibration (counts as 2)",
+       "7/2 R",
+       "9/2 R",
+       "9/7 ≈ 1.29"
+      ],
+      [
+       "Polyatomic (non-linear, f vibration modes)",
+       "3 + 3 + 2f",
+       "(3 + f) R",
+       "(4 + f) R",
+       "(4 + f)/(3 + f)"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "3.10 Absorption, reflection and transmission",
+   "goal": "a + r + t = 1",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.10 Absorption, reflection and transmission",
+     "items": [
+      "Radiation (EM waves) needs no medium and is the fastest mode of heat transfer.",
+      "Of incident heat Q: absorbed Qa, reflected Qr, transmitted Qt → **a + r + t = 1** (absorptivity, reflectance, transmittance; no units).",
+      "t = 1: perfectly transparent. **Diathermanous** substances let heat through: glass, quartz, rock salt, dry air, H₂, O₂.",
+      "t = 0: opaque. **Athermanous** substances: water, wood, iron, copper, moist air, benzene.",
+      "r = 1: perfect reflector (poor absorber); a = 1: perfect blackbody.",
+      "a, r, t depend on wavelength as well as material.",
+      "Book question: a = 0.72, r = 0.24 → t = **0.04**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "3.11 Perfect blackbody",
+   "goal": "Ferry’s design and cavity radiation",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.11 Perfect blackbody",
+     "items": [
+      "A perfect blackbody absorbs all incident radiation (a = 1, r = t = 0); lamp black and platinum black absorb about 97 %.",
+      "Good absorbers are good emitters; good reflectors are poor emitters — hence silvered walls in a thermos flask.",
+      "**Ferry’s blackbody**: double-walled hollow sphere, vacuum between walls, outside silvered, inside lamp-black, a tiny hole and a cone opposite it.",
+      "Radiation entering the hole is reflected many times inside and absorbed — the hole acts as a blackbody (Wien used a cylinder with a slit).",
+      "**Cavity radiation** from a heated hollow block depends only on the wall temperature, not on shape, size or material."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "3.12 Prevost’s theory, emissive power and emissivity",
+   "goal": "every body radiates",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.12 Prevost’s theory, emissive power and emissivity",
+     "items": [
+      "**Prevost’s theory of exchange**: every body above 0 K radiates and absorbs all the time; temperature stays steady when the two rates are equal.",
+      "Below about 800 °C the radiation is infrared (invisible); near 800 °C a body glows red; near 3000 °C white hot (lamp filament).",
+      "Heat radiated depends on temperature, nature of the surface, area and time.",
+      "**Emissive power R = Q / (A t)**; unit W/m²; dimensions [M T⁻³].",
+      "**Emissivity e = R / R(black)**: 1 for a blackbody, 0 for a perfect reflector; copper about 0.3; rough surfaces have higher e.",
+      "Cooking pots: blackened bottoms (absorb well), polished tops (lose less heat). A closed car in sunlight warms up (glass lets visible light in but blocks the infrared given out)."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "3.13 Kirchhoff’s law",
+   "goal": "e = a",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.13 Kirchhoff’s law",
+     "items": [
+      "Statement: at a given temperature, the ratio of emissive power to absorptivity is the same for all bodies and equals the emissive power of a perfect blackbody (for each wavelength).",
+      "Equivalent form: **emissivity = absorptivity**, e(λ) = a(λ).",
+      "Proof: body A and blackbody B in one enclosure at equilibrium. A absorbs aQ and emits R; B absorbs Q and emits R(black).",
+      "So aQ = R and Q = R(black) → R / R(black) = a → e = a.",
+      "Use: a body that absorbs a colour strongly also emits it strongly (Fraunhofer lines in sunlight)."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "3.14 Blackbody spectrum and Wien’s law",
+   "goal": "λmax T = b",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — blackbody radiation at three temperatures",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"180\" x2=\"360\" y2=\"180\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"180\" x2=\"40\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"330\" y=\"198\" fill=\"#222\" font-size=\"12\">λ</text><text x=\"6\" y=\"14\" fill=\"#222\" font-size=\"11\">power</text>\n<path d=\"M50 178 C80 175 100 30 130 40 C170 55 230 150 350 172\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><text x=\"126\" y=\"32\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">T₁ (hottest)</text>\n<path d=\"M55 178 C95 176 125 95 160 98 C200 104 260 160 350 175\" fill=\"none\" stroke=\"#e67e22\" stroke-width=\"2.5\"/><text x=\"162\" y=\"92\" font-weight=\"bold\" fill=\"#e67e22\" font-size=\"11\">T₂</text>\n<path d=\"M60 179 C110 178 150 140 195 140 C240 142 290 170 350 177\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"198\" y=\"134\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">T₃</text>\n<line x1=\"130\" y1=\"40\" x2=\"130\" y2=\"180\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"195\" y1=\"140\" x2=\"195\" y2=\"180\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"210\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">λmax T = b (Wien)</text><text x=\"210\" y=\"78\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">area ∝ T⁴ (Stefan)</text></svg>",
+       "say": "As the temperature rises, the whole curve grows and its peak moves to shorter wavelengths."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "3.14 Blackbody spectrum and Wien’s law",
+     "items": [
+      "Lummer and Pringsheim: energy is not spread evenly — power rises with λ, peaks at λmax, then falls.",
+      "Area under a curve = total power per unit area; it grows rapidly with T. The peak shifts to shorter λ as T rises.",
+      "At 300 K the peak is near 10 μm (infrared). The curves depend only on T, not on the material.",
+      "Wien’s formula fitted short λ; Rayleigh–Jeans fitted long λ but blew up at short λ; **Planck** explained the whole curve with quantised energies E = nhν.",
+      "**Wien’s displacement law: λmax T = b**, b = 2.897 × 10⁻³ m K.",
+      "Sun (5800 K): λmax ≈ 5.0 × 10⁻⁷ m (visible). Earth (280 K): about 1.03 × 10⁻⁵ m (infrared).",
+      "Hot white dwarfs (about 10,000 K) look white-blue; cooler red giants (about 3000 K) look red."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "3.15 Stefan–Boltzmann law",
+   "goal": "R = σT⁴",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.15 Stefan–Boltzmann law",
+     "items": [
+      "**R = σ T⁴** for a perfect blackbody, σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴; energy Q = σ A T⁴ t.",
+      "Ordinary body: **R = e σ T⁴**.",
+      "In surroundings at T₀: **net loss per unit area = e σ (T⁴ − T₀⁴)** (a gain if T < T₀).",
+      "Doubling T multiplies radiated power by 16. A body at 300 K radiates twice as fast at about 357 K.",
+      "Book example: blackbody of 200 cm² at 127 °C for 1 min: Q = 5.67 × 10⁻⁸ × 0.02 × 60 × 400⁴ ≈ **1742 J**.",
+      "A 60 W lamp filament with e = 0.5 and area 5 × 10⁻⁵ m² loses all its energy by radiation.",
+      "T⁴ = 60 / (0.5 × 5.67 × 10⁻⁸ × 5 × 10⁻⁵) ≈ 4.23 × 10¹³ → T ≈ **2550 K**.",
+      "Star twice as cool as the Sun radiating 25 times more: P ∝ r²T⁴ → r = **20** times the Sun’s radius."
+     ]
+    }
+   ],
+   "n": 17
   },
   {
    "t": "step",
@@ -194,44 +510,69 @@
      ],
      "rows": [
       [
+       "Ideal gas",
+       "PV = nRT = N kB T",
+       "R = NA kB"
+      ],
+      [
+       "Mean free path",
+       "λ = 1 / (√2 π d² n)",
+       "n = N/V"
+      ],
+      [
        "Pressure",
-       "P = ⅓ ρ c²",
-       "Pa"
+       "P = (1/3) (N/V) m (mean v²) = (1/3) ρ (mean v²)",
+       ""
       ],
       [
        "rms speed",
-       "vrms = √(3RT/M)",
-       "m/s"
+       "v(rms) = √(3RT/M₀) = √(3kBT/m) = √(3P/ρ)",
+       ""
       ],
       [
-       "Mean KE",
-       "3/2 k T per molecule",
-       "J"
+       "Average KE",
+       "3/2 kB T per molecule; 3/2 RT per mole",
+       ""
+      ],
+      [
+       "Equipartition",
+       "½ kB T per degree of freedom",
+       ""
       ],
       [
        "Mayer",
-       "Cp − Cv = R",
-       "J/mol K"
+       "Cp − Cv = R (or R/J)",
+       ""
       ],
       [
-       "γ",
-       "γ = 1 + 2/f",
+       "Specific heats",
+       "Cv = (n/2)R, γ = 1 + 2/n",
+       "mono 5/3, di 7/5"
+      ],
+      [
+       "Radiation",
+       "a + r + t = 1",
+       ""
+      ],
+      [
+       "Emissivity",
+       "e = R / R(black); Kirchhoff e = a",
+       ""
+      ],
+      [
+       "Wien",
+       "λmax T = b = 2.897 × 10⁻³ m K",
        ""
       ],
       [
        "Stefan",
-       "E = e σ T⁴",
-       "W/m²"
-      ],
-      [
-       "Wien",
-       "λmax T = b",
-       "m K"
+       "R = eσT⁴; net = eσ(T⁴ − T₀⁴)",
+       "σ = 5.67 × 10⁻⁸"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 18
   },
   {
    "t": "step",
@@ -249,29 +590,54 @@
      ],
      "rows": [
       [
-       "rms speed ratio of two gases / temperatures",
-       "O₂ and H₂, T doubled",
-       "vrms ∝ √(T/M)"
+       "Gas-law change",
+       "P, V, T or molecules compared",
+       "PV = N kB T"
       ],
       [
-       "Power radiated when T changes",
-       "temperature doubled",
-       "E ∝ T⁴"
+       "Mean free path",
+       "P, T, d given",
+       "1 / (√2 π d² n)"
       ],
       [
-       "Wavelength of peak emission",
-       "star, sun, λmax",
+       "rms speed",
+       "different gases or temperatures",
+       "∝ √(T/M₀)"
+      ],
+      [
+       "KE of gas",
+       "per molecule, per mole, per kg, per volume",
+       "3/2 kBT, 3/2 RT, 3/2 PV"
+      ],
+      [
+       "γ and degrees of freedom",
+       "gas type or mixture",
+       "γ = 1 + 2/n"
+      ],
+      [
+       "Mayer / J",
+       "Sp, Sv given",
+       "Sp − Sv = R/(M₀J)"
+      ],
+      [
+       "a, r, t",
+       "two given",
+       "sum = 1"
+      ],
+      [
+       "Wien",
+       "colour, star temperature",
        "λmax T = b"
       ],
       [
-       "γ of a gas",
-       "monatomic, diatomic",
-       "γ = 1 + 2/f"
+       "Stefan",
+       "power, energy, ratio of losses",
+       "σAT⁴; T⁴ − T₀⁴"
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 19
   },
   {
    "t": "step",
@@ -288,21 +654,65 @@
      ],
      "rows": [
       [
-       "Temperature of a gas rises from 300 K to 1200 K. rms speed?",
-       "vrms ∝ √T → × √4 = × 2."
+       "Vessel A has twice the V, T and P of vessel B (same gas). Ratio of molecules?",
+       "N = PV / (kB T) → (2 × 2)/2 = **2 : 1**."
       ],
       [
-       "A black body at 500 K radiates E. At 1000 K?",
-       "E ∝ T⁴ → 16 E."
+       "Ratio of rms speeds of H₂ at 127 °C and O₂ at 27 °C?",
+       "√(400/2) : √(300/32) = 14.14 : 3.06 ≈ **4.6 : 1** (= 8 : √3)."
       ],
       [
-       "λmax = 0.5 μm for a star (b = 2.9 × 10⁻³ m K). T?",
-       "T = b/λ = 2.9 × 10⁻³ / 5 × 10⁻⁷ = 5800 K."
+       "Show v(rms) of O₂ is √2 times that of SO₂ at the same temperature.",
+       "v ∝ 1/√M₀: √(64/32) = **√2**."
+      ],
+      [
+       "Find v(rms) of nitrogen (M₀ = 0.028 kg/mol) at 300 K.",
+       "v = √(3 × 8.31 × 300 / 0.028) ≈ **517 m/s**."
+      ],
+      [
+       "Average KE of an O₂ molecule at 127 °C (kB = 1.38 × 10⁻²³)?",
+       "3/2 × 1.38 × 10⁻²³ × 400 ≈ **8.28 × 10⁻²¹ J**; per kmol 3/2 × 8310 × 400 ≈ 4.99 × 10⁶ J."
+      ],
+      [
+       "γ for a gas whose molecules have 6 degrees of freedom?",
+       "γ = 1 + 2/6 = **4/3**."
+      ],
+      [
+       "Cp − Cv = 8000 and γ = 1.65. Find Cv and Cp.",
+       "Cv = 8000 / 0.65 ≈ **1.23 × 10⁴**; Cp ≈ **2.03 × 10⁴** (same units)."
+      ],
+      [
+       "λmax for the Sun at 5800 K?",
+       "2.897 × 10⁻³ / 5800 ≈ **5.0 × 10⁻⁷ m** (visible)."
+      ],
+      [
+       "Temperature of a blackbody peaking at 700 nm?",
+       "T = 2.897 × 10⁻³ / 7 × 10⁻⁷ ≈ **4140 K**."
+      ],
+      [
+       "Energy radiated in 1 min by 100 cm² of blackbody at 227 °C?",
+       "5.67 × 10⁻⁸ × 0.01 × 60 × 500⁴ ≈ **2126 J**."
+      ],
+      [
+       "A furnace hole radiates 20 W at 727 °C (σ = 5.7 × 10⁻⁸). Area of the hole?",
+       "A = 20 / (5.7 × 10⁻⁸ × 10¹²) ≈ **3.5 × 10⁻⁴ m²**."
+      ],
+      [
+       "Ratio of emissive powers of a blackbody at 1327 °C and 527 °C?",
+       "(1600/800)⁴ = **16 : 1**."
+      ],
+      [
+       "Rates of heat loss of a blackbody at 727 °C and 227 °C in surroundings at 27 °C?",
+       "(1000⁴ − 300⁴) / (500⁴ − 300⁴) ≈ **18.2 : 1**."
+      ],
+      [
+       "A blackened copper sphere (r = 2.5 cm) is kept at 110 °C in a chamber at 100 °C. Power needed?",
+       "P = σ 4πr² (383⁴ − 373⁴). Area = 7.85 × 10⁻³ m², bracket = 2.16 × 10⁹. P ≈ **0.96 W**."
       ]
      ]
     }
    ],
-   "n": 8
+   "n": 20
   },
   {
    "t": "step",
@@ -376,7 +786,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 21
   },
   {
    "t": "step",
@@ -386,17 +796,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Ratio of vrms of H₂ to O₂ at the same T? [4 : 1]",
-      "γ of a diatomic gas? [1.4]",
-      "If T doubles, λmax becomes? [half]",
-      "Mean KE of a molecule at T? [3/2 kT]",
-      "For a perfect black body, a = ? [1]"
+      "Does an ideal gas have potential energy? [no, only kinetic]",
+      "When do real gases behave ideally? [low pressure, high temperature]",
+      "Mean free path depends on d as? [1/d²]",
+      "v(rms) depends on T as? [√T]",
+      "Average KE per molecule? [3/2 kB T]",
+      "Degrees of freedom of a rigid diatomic molecule? [5]",
+      "γ for a monatomic gas? [5/3]",
+      "Mayer’s relation? [Cp − Cv = R]",
+      "Two examples of diathermanous substances? [glass, dry air]",
+      "Kirchhoff’s law in one line? [emissivity = absorptivity]",
+      "If T doubles, emissive power becomes? [16 times]",
+      "Wien’s constant? [2.897 × 10⁻³ m K]"
      ]
     }
    ],
-   "n": 10
+   "n": 22
   },
   {
    "t": "step",
@@ -408,14 +825,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "vrms = √(3RT/M) ∝ √(T/M).",
-      "KE per molecule 3/2 kT (only T).",
-      "γ: 1.67, 1.4, 1.33 for mono-, di-, tri-atomic.",
-      "E = eσT⁴; λmax T = b."
+      "PV = nRT = N kB T; R = NA kB.",
+      "λ = 1/(√2 π d² n).",
+      "P = (1/3) ρ (mean v²); v(rms) = √(3RT/M₀); KE = 3/2 kB T.",
+      "Equipartition ½ kB T each; mono 3, rigid di 5 degrees of freedom.",
+      "Cp − Cv = R; γ = 1 + 2/n: 5/3, 7/5, 9/7.",
+      "a + r + t = 1; diathermanous vs athermanous.",
+      "Blackbody a = 1; Ferry’s sphere; good absorber = good emitter.",
+      "e = R/R(black); Kirchhoff e = a.",
+      "Wien λmax T = b; peak shifts left as T rises.",
+      "Stefan R = eσT⁴; net eσ(T⁴ − T₀⁴)."
      ]
     }
    ],
-   "n": 11
+   "n": 23
   },
   {
    "t": "step",
@@ -427,26 +850,39 @@
      "t": "trick",
      "items": [
       [
-       "Speed ratio",
-       "vrms(1)/vrms(2) = √(M₂/M₁) at the same T."
+       "rms ratios",
+       "v₁/v₂ = √(T₁M₂ / T₂M₁)."
       ],
       [
-       "Radiation",
-       "T doubled → power × 16, λmax halved."
+       "γ from n",
+       "γ = 1 + 2/n: n = 3 → 1.67, 5 → 1.4, 6 → 1.33, 7 → 1.29."
+      ],
+      [
+       "Stefan ratio",
+       "always use kelvin; for losses subtract T₀⁴ before taking the ratio."
+      ],
+      [
+       "Wien colour",
+       "hotter → bluer; cooler → redder."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 12
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using °C in place of kelvin in √T or T⁴.",
-    "Taking molar mass in g/mol inside √(3RT/M) — use kg/mol.",
-    "Thinking heavier gases have more KE at the same T."
+    "Using °C in v(rms), Stefan or Wien formulas.",
+    "Counting rotation about the bond axis for a diatomic molecule.",
+    "Thinking λmax is the longest wavelength emitted.",
+    "Forgetting to subtract the surroundings’ T₀⁴ for net loss.",
+    "Saying good reflectors are good emitters.",
+    "Taking molar mass in g/mol in √(3RT/M₀) — use kg/mol.",
+    "Assuming equipartition holds at very low temperatures.",
+    "Mixing up diathermanous (lets heat through) and athermanous."
    ]
   }
  ]

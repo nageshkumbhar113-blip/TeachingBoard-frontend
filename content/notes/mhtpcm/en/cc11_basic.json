@@ -2,9 +2,9 @@
  "id": "cc11_basic",
  "lesson": "Some Basic Concepts of Chemistry (Std XI)",
  "title": "Some Basic Concepts of Chemistry (Std XI)",
- "sub": "mole concept, molar mass, concentration, empirical and molecular formula, limiting reagent",
- "read_min": 20,
- "paper_q": "",
+ "sub": "branches of chemistry, classification of matter, physical and chemical properties, SI units, mass, length, volume, density and temperature, laws of chemical combination, Avogadro law, Dalton atomic theory, atomic, average atomic, molecular and formula mass, mole and Avogadro constant, molar mass, molar volume, analytical chemistry, scientific notation, accuracy, precision and errors, significant figures and rounding, percentage composition, empirical and molecular formula, stoichiometry, limiting reagent, mass percent, mole fraction, molarity and molality",
+ "read_min": 50,
+ "paper_q": "about 1–2 questions in the paper; mole calculations, empirical formula, limiting reagent, molarity/molality and significant figures are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Matter: elements, compounds, mixtures"
+       "h": "1.1–1.2 Chemistry, its branches, classification of matter"
       },
       {
-       "h": "Laws of chemical combination"
+       "h": "1.3 Properties and their measurement; SI units"
       },
       {
-       "h": "Atomic and molecular mass; the mole"
+       "h": "1.4 Laws of chemical combination"
       },
       {
-       "h": "Percentage composition; empirical and molecular formula"
+       "h": "1.5 Avogadro law; 1.6 Dalton atomic theory"
       },
       {
-       "h": "Stoichiometry and limiting reagent"
+       "h": "1.7 Atomic, average atomic, molecular and formula mass"
       },
       {
-       "h": "Concentration: molarity, molality, mole fraction"
+       "h": "1.8–1.9 Mole, molar mass, molar volume"
+      },
+      {
+       "h": "2.1–2.2 Analytical chemistry: qualitative and quantitative"
+      },
+      {
+       "h": "2.3 Scientific notation, accuracy, precision, errors, significant figures"
+      },
+      {
+       "h": "2.4 Percent composition, empirical and molecular formula"
+      },
+      {
+       "h": "2.5 Stoichiometry; 2.6 limiting reagent"
+      },
+      {
+       "h": "2.7 Concentration: mass percent, mole fraction, molarity, molality"
       }
      ]
     }
@@ -64,12 +79,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Mole**: 6.022 × 10²³ particles (Avogadro number Nₐ).",
-      "**Molar mass**: mass of one mole in grams (H₂O 18 g mol⁻¹).",
-      "One mole of a gas at STP occupies 22.4 L.",
-      "**Empirical formula**: simplest whole-number ratio of atoms; molecular formula = n × empirical.",
-      "**Limiting reagent**: the reactant that is used up first and decides the amount of product.",
-      "**Molarity** = moles of solute per litre of solution; **molality** = per kg of solvent."
+      "**Pure substance**: definite composition and properties (element or compound). **Mixture**: no fixed composition; separable by physical methods.",
+      "**Atomic mass unit (u)**: exactly 1/12 of the mass of one carbon-12 atom = 1.66056 × 10⁻²⁴ g.",
+      "**Mole**: the amount of substance containing as many entities as there are atoms in exactly 12 g of carbon-12, i.e. 6.022 × 10²³ (Avogadro constant N(A)).",
+      "**Molar mass**: mass of one mole in grams; numerically equal to the atomic, molecular or formula mass in u.",
+      "**Empirical formula**: simplest whole-number ratio of atoms; **molecular formula**: actual number of atoms in a molecule.",
+      "**Limiting reagent**: the reactant used up first; it decides how much product forms.",
+      "**Molarity (M)**: moles of solute per litre of solution. **Molality (m)**: moles of solute per kg of solvent.",
+      "**Significant figures**: the certain digits of a measurement plus one uncertain digit."
      ]
     }
    ],
@@ -77,22 +94,337 @@
   },
   {
    "t": "step",
-   "title": "Empirical formula in four steps",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "1.1–1.2 Chemistry and matter",
+   "goal": "branches and classification",
+   "min": 4,
    "blocks": [
     {
+     "t": "show",
+     "title": "Own drawing — classification of matter",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 445 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"170\" y=\"8\" width=\"80\" height=\"26\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"178\" y=\"25\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Matter</text><line x1=\"210\" y1=\"34\" x2=\"210\" y2=\"46\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"46\" x2=\"320\" y2=\"46\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"46\" x2=\"100\" y2=\"58\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"320\" y1=\"46\" x2=\"320\" y2=\"58\" stroke=\"#555\" stroke-width=\"1.5\"/>\n<rect x=\"40\" y=\"58\" width=\"125\" height=\"26\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"48\" y=\"75\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">Pure substance</text><rect x=\"265\" y=\"58\" width=\"110\" height=\"26\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"273\" y=\"75\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Mixture</text>\n<line x1=\"100\" y1=\"84\" x2=\"100\" y2=\"96\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"50\" y1=\"96\" x2=\"150\" y2=\"96\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"50\" y1=\"96\" x2=\"50\" y2=\"108\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"150\" y1=\"96\" x2=\"150\" y2=\"108\" stroke=\"#555\" stroke-width=\"2\"/>\n<rect x=\"10\" y=\"108\" width=\"80\" height=\"26\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"18\" y=\"125\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">Element</text><rect x=\"110\" y=\"108\" width=\"95\" height=\"26\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"118\" y=\"125\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">Compound</text>\n<line x1=\"320\" y1=\"84\" x2=\"320\" y2=\"96\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"265\" y1=\"96\" x2=\"385\" y2=\"96\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"265\" y1=\"96\" x2=\"265\" y2=\"108\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"385\" y1=\"96\" x2=\"385\" y2=\"108\" stroke=\"#555\" stroke-width=\"2\"/>\n<rect x=\"215\" y=\"108\" width=\"110\" height=\"26\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"223\" y=\"125\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Homogeneous</text><rect x=\"332\" y=\"108\" width=\"108\" height=\"26\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"340\" y=\"125\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Heterogeneous</text>\n<text x=\"10\" y=\"160\" fill=\"#222\" font-size=\"10\">metals, non-metals, metalloids</text><text x=\"110\" y=\"176\" fill=\"#222\" font-size=\"10\">fixed proportion</text><text x=\"215\" y=\"160\" fill=\"#222\" font-size=\"10\">solutions (uniform)</text><text x=\"335\" y=\"160\" fill=\"#222\" font-size=\"10\">suspensions</text>\n<text x=\"10\" y=\"200\" fill=\"#555\" font-size=\"10\">Pure substance: fixed composition. Mixture: no fixed composition, physical separation.</text></svg>",
+       "say": "Matter is either a pure substance or a mixture. Pure substances are elements or compounds. Mixtures are homogeneous, like solutions, or heterogeneous, like suspensions."
+      }
+     ]
+    },
+    {
      "t": "points",
-     "title": "Empirical formula in four steps",
+     "title": "1.1–1.2 Chemistry and matter",
      "items": [
-      "Write the % of each element.",
-      "Divide by its atomic mass → relative moles.",
-      "Divide all by the smallest → simplest ratio.",
-      "Make whole numbers; molecular formula = empirical × (molar mass ÷ empirical mass)."
+      "Chemistry studies matter, its properties and its changes; it is a **central science** linking physics, biology, medicine, agriculture and engineering.",
+      "Branches: **organic** (carbon compounds), **inorganic** (the rest), **physical** (principles, energy, dynamics), **bio** and **analytical** chemistry.",
+      "Pure substances: distilled water, pure metals. Mixtures: paint, concrete, sea water, petrol.",
+      "**Elements** cannot be broken down by ordinary chemical change; **compounds** can, and contain elements in a fixed ratio.",
+      "Metals: lustrous, conduct, ductile, malleable (mercury is liquid). Non-metals: dull, poor conductors, brittle (exceptions: diamond and iodine shine, graphite conducts). Metalloids: As, Si, Ge.",
+      "Solids have definite shape and volume; liquids flow; gases fill their container. The three states interconvert with temperature and pressure."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "1.3 Properties and SI units",
+   "goal": "measuring matter",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.3 Properties and SI units",
+     "items": [
+      "**Physical properties** are observed without changing composition (colour, melting point, density). **Chemical properties** show up in chemical change (burning of magnesium).",
+      "A measurement = number + unit. Units are arbitrarily chosen but universally accepted standards.",
+      "**Seven SI base units**: metre, kilogram, second, ampere, kelvin, mole, candela.",
+      "**Mass** (kg) is the amount of matter and does not change with place; **weight** depends on gravity.",
+      "Lengths in chemistry: 1 nm = 10⁻⁹ m, 1 pm = 10⁻¹² m. Volume: **1 L = 1 dm³ = 1000 mL = 1000 cm³**; SI unit m³.",
+      "**Density** = mass/volume (kg m⁻³ or g cm⁻³).",
+      "Temperature: **°F = (9/5)°C + 32**, **K = °C + 273.15**. 40 °C = 104 °F, 30 °C = 86 °F. The scales agree at **−40°**."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "1.4 Laws of chemical combination",
+   "goal": "five laws",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.4 Laws of chemical combination",
+     "items": [
+      "**Conservation of mass** (Lavoisier): total mass of reactants = total mass of products. 24 g carbon making 88 g CO₂ needs **64 g O₂**.",
+      "**Definite proportions** (Proust): a compound always has the same elements in the same mass ratio, whatever its source. Pure water is always 88.9 % O and 11.1 % H by mass.",
+      "Test: 2.0 g metal → 3.2 g oxide and 1.42 g → 2.27 g oxide give the same metal : oxygen ratio (about 1.67) — **definite proportions**.",
+      "**Multiple proportions** (Dalton): when A and B form more than one compound, the masses of B combining with a fixed mass of A are in a simple ratio.",
+      "Examples: H₂O and H₂O₂ (16 : 32 = 1 : 2), NO and NO₂ (1 : 2), CO and CO₂ (1 : 2), SO₂ and SO₃ (2 : 3). Na₂S and NaF cannot show it (different element pairs).",
+      "**Gay-Lussac law of gaseous volumes**: gases react and form in simple volume ratios at the same T and P — H₂ : O₂ : H₂O = 2 : 1 : 2; N₂ : H₂ : NH₃ = 1 : 3 : 2."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "1.5–1.6 Avogadro law; Dalton’s theory",
+   "goal": "molecules and atoms",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.5–1.6 Avogadro law; Dalton’s theory",
+     "items": [
+      "**Avogadro law**: equal volumes of all gases at the same T and P contain equal numbers of molecules.",
+      "It explains 2 vol H₂ + 1 vol O₂ → 2 vol steam if hydrogen and oxygen are **diatomic** molecules.",
+      "**Dalton’s atomic theory (1808)**: matter is made of indivisible atoms; atoms of an element are identical in mass and properties; compounds form by atoms combining in fixed ratios; reactions only rearrange atoms.",
+      "It explained all the laws of chemical combination (later we learnt atoms are divisible and isotopes exist)."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "1.7 Atomic, molecular and formula mass",
+   "goal": "relative to carbon-12",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.7 Atomic, molecular and formula mass",
+     "items": [
+      "Atomic masses are tiny (H atom 1.6736 × 10⁻²⁴ g), so they are given relative to carbon-12 = exactly 12 u.",
+      "**1 u = (1/12) × 1.992648 × 10⁻²³ g = 1.66056 × 10⁻²⁴ g**; the unit is also called dalton (Da). An O atom of 26.569 × 10⁻²⁴ g = **16.0 u**.",
+      "**Average atomic mass** = Σ(isotope mass × % abundance)/100. Carbon: 12.011 u; Cl 35.5 u.",
+      "Neon (19.9924 u, 90.92 %; 20.9940 u, 0.26 %; 21.9914 u, 8.82 %) → **20.17 u**.",
+      "Boron (¹⁰B 10.013 u, 19.60 %; ¹¹B 11.009 u, 80.40 %) → **10.81 u**.",
+      "**Molecular mass** = sum of atomic masses: CO₂ = 44 u, H₂SO₄ = 98 u, C₆H₅Cl = 112.5 u. One O₂ molecule = 32 u = 5.31 × 10⁻²³ g.",
+      "**Formula mass** for ionic solids (no molecules): NaCl = 58.5 u; Cu(NO₃)₂ = 187.5 u."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "1.8 The mole and molar mass",
+   "goal": "6.022 × 10²³ entities",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — the mole map",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 420 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><circle cx=\"210\" cy=\"110\" r=\"42\" fill=\"#fdecea\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"184\" y=\"115\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">MOLES</text>\n<rect x=\"10\" y=\"20\" width=\"120\" height=\"26\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"18\" y=\"37\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">Mass (g)</text><rect x=\"290\" y=\"20\" width=\"120\" height=\"26\" fill=\"#fff\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"298\" y=\"37\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">Particles</text><rect x=\"10\" y=\"172\" width=\"150\" height=\"26\" fill=\"#fff\" stroke=\"#8e44ad\" stroke-width=\"2\"/><text x=\"18\" y=\"189\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"11\">Gas volume (STP)</text><rect x=\"290\" y=\"172\" width=\"120\" height=\"26\" fill=\"#fff\" stroke=\"#b9770e\" stroke-width=\"2\"/><text x=\"298\" y=\"189\" font-weight=\"bold\" fill=\"#b9770e\" font-size=\"11\">Solution</text>\n<line x1=\"130\" y1=\"40\" x2=\"176\" y2=\"84\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"96\" y=\"74\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"10\">÷ molar mass</text>\n<line x1=\"246\" y1=\"84\" x2=\"290\" y2=\"42\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"262\" y=\"82\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"10\">× 6.022 × 10²³</text>\n<line x1=\"150\" y1=\"172\" x2=\"180\" y2=\"140\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"40\" y=\"156\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"10\">÷ 22.4 L</text>\n<line x1=\"290\" y1=\"180\" x2=\"242\" y2=\"140\" stroke=\"#b9770e\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"300\" y=\"160\" font-weight=\"bold\" fill=\"#b9770e\" font-size=\"10\">M × V(L)</text></svg>",
+       "say": "Moles are at the centre. Divide mass by molar mass to get moles. Multiply moles by Avogadro’s number to get particles. Divide a gas volume at STP by 22.4 litres. Multiply molarity by volume in litres for a solution."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "1.8 The mole and molar mass",
+     "items": [
+      "12 g of carbon-12 ÷ 1.992648 × 10⁻²³ g per atom = **6.022 × 10²³** atoms — the **Avogadro constant N(A)** (mol⁻¹). The mole is the SI base unit for amount of substance.",
+      "1 mol of O atoms, H₂O molecules or NaCl formula units each contains 6.022 × 10²³ entities.",
+      "**Molar mass** (g mol⁻¹) has the same number as the atomic/molecular/formula mass in u: H₂O 18, NaCl 58.5 g mol⁻¹.",
+      "**n = mass/molar mass**; **number of particles = n × N(A)**.",
+      "5.6 g urea (60 g mol⁻¹): n = **0.0933 mol**, 5.62 × 10²² molecules; H atoms = 4 × that ≈ 2.25 × 10²³.",
+      "52 u of He = **13 atoms**; 52 g of He = 13 mol ≈ **7.83 × 10²⁴ atoms**. 254 u of iodine = 2 atoms; 254 g = 2 mol ≈ 1.20 × 10²⁴ atoms.",
+      "0.25 mol water = **4.5 g**. Of 1 g Au, Na, Li or Cl₂, **lithium** has the most atoms (smallest molar mass)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "1.9 Moles of gases",
+   "goal": "molar volume 22.4 L",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.9 Moles of gases",
+     "items": [
+      "One mole of any gas occupies **22.4 dm³ at STP** (0 °C, 1 atm): the **molar volume**. (With the newer standard of 1 bar it is 22.71 L.)",
+      "**n = V(STP)/22.4 L**. 67.2 dm³ NH₃ = **3.0 mol** = 1.81 × 10²⁴ molecules. 0.448 L H₂ = **0.02 mol**.",
+      "22.4 cm³ of N₂ at STP = 10⁻³ mol = **6.022 × 10²⁰** molecules.",
+      "5 mol CO₂ occupies **112 dm³**; 0.5 mol, 11.2 dm³. 60 g ethane (2 mol) occupies 44.8 dm³."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "2.1–2.2 Analytical chemistry",
+   "goal": "what and how much",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.1–2.2 Analytical chemistry",
+     "items": [
+      "**Analytical chemistry** separates, identifies and measures the composition of substances.",
+      "**Qualitative** analysis finds which elements or ions are present; **quantitative** analysis finds how much.",
+      "Uses: quality control of raw materials and products, air monitoring, soil and fertiliser testing, medicines, forensics.",
+      "Semi-micro analysis uses a few grams; dry tests come first, then wet tests on a solution. Quantitative methods include gravimetric (by mass) and volumetric/titrimetric (by volume) analysis."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "2.3 Scientific notation; accuracy and precision",
+   "goal": "errors",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.3 Scientific notation; accuracy and precision",
+     "items": [
+      "**Scientific notation**: N × 10ⁿ with 1 ≤ N < 10. 123.546 = 1.23546 × 10²; 0.00015 = 1.5 × 10⁻⁴.",
+      "Add/subtract after making exponents equal: 5.55 × 10⁴ + 6.95 × 10³ = **6.245 × 10⁴**. Multiply coefficients and add exponents: (5.6 × 10⁵)(6.9 × 10⁸) = **3.864 × 10¹⁴**.",
+      "**Accuracy**: closeness to the true value. **Precision**: closeness of repeated readings to each other. High precision is needed for high accuracy but does not guarantee it.",
+      "A burette (least count 0.1 mL) reading 10.2 mL means 10.2 ± 0.1 mL.",
+      "**Absolute error** = observed − true; **relative error** = absolute error/true value × 100 %. 3.8 g found vs 3.92 g true: −0.12 g, **−3.06 %**.",
+      "**Absolute deviation** = |observed − mean|; relative deviation = mean absolute deviation/mean × 100 %. Readings 3.87, 3.95, 3.89 g: mean 3.90 g, deviation ±0.03 g, **0.8 %**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "2.3.3–2.3.5 Significant figures",
+   "goal": "rules and rounding",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.3.3–2.3.5 Significant figures",
+     "items": [
+      "All non-zero digits count: 127.34 → 5. Zeros between non-zero digits count: 120.007 → 6.",
+      "Leading zeros never count: 0.025 → 2, 0.005 → 1.",
+      "Trailing zeros count only with a decimal point: 0.400 → 3; 400 → 1; 4.0 × 10² → 2; 4.00 × 10² → 3.",
+      "In scientific notation all digits shown count: 2.035 × 10² → 4; 1.50 × 10⁴ → 3; 6.022 × 10²³ → 4.",
+      "Examples: 4.065 m → 4; 0.02 s → 1; 604.0820 kg → 7; 307.100 × 10⁻⁵ cm → 6.",
+      "A result is no more accurate than the least accurate measurement used.",
+      "**Rounding**: next digit below 5 → drop it; 5 or more → raise the last kept digit. 1.223 → 1.2; 12.56 → 12.6; 122.17 → 122.2; 231.5 → 232."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "2.4 Empirical and molecular formula",
+   "goal": "from percent composition",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.4 Empirical and molecular formula",
+     "items": [
+      "If the percentages do not add to 100, the rest is taken as **oxygen**.",
+      "Steps: take 100 g → divide each mass by atomic mass → divide by the smallest → make whole numbers → empirical formula.",
+      "Then **r = molar mass / empirical formula mass** and molecular formula = r × empirical formula.",
+      "H 4.07 %, C 24.27 %, Cl 71.65 %, M = 98.96: moles 4.04 : 2.02 : 2.02 → CH₂Cl (49.48) → r = 2 → **C₂H₄Cl₂**.",
+      "Cu 39.62 %, S 20.13 %, rest O (40.25 %), M = 159: ratio 1 : 1 : 4 → **CuSO₄**.",
+      "Na 43.4, C 11.3, O 45.3 % → **Na₂CO₃**. Metal (56) oxide with 70 % metal → 1.25 : 1.875 = 2 : 3 → **M₂O₃**.",
+      "A (75) and B (16) with 75.8 % A → 1.01 : 1.51 → **A₂B₃**. Hydrocarbon with 79.87 % C → C : H = 1 : 3 → **CH₃**.",
+      "Haemoglobin with 0.335 % Fe and 4 Fe atoms: M = 4 × 55.84/0.00335 ≈ **66,700 g mol⁻¹**."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "2.5 Stoichiometry",
+   "goal": "calculations from equations",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.5 Stoichiometry",
+     "items": [
+      "A balanced equation gives mole ratios, mass ratios and (for gases at STP) volume ratios.",
+      "Steps: balance → write moles and masses/volumes under formulas → use the unitary method.",
+      "24 g CH₄ (CH₄ + 2O₂ → CO₂ + 2H₂O): **66 g CO₂** and **54 g H₂O**. 12 g CH₄ gives 27 g water.",
+      "CaCO₃ → CaO + CO₂: 5 g gives **2.8 g CaO**; 25 g gives 14 g.",
+      "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O: 2.2 g propane needs 112 × 2.2/44 = **5.6 L O₂** at STP.",
+      "0.635 g impure Zn gives 200 cm³ H₂ at STP: pure Zn = 65 × 0.2/22.4 = 0.58 g → **91.3 % pure**.",
+      "2KClO₃ → 2KCl + 3O₂: 6.72 dm³ O₂ (0.3 mol) needs 0.2 mol = **24.5 g KClO₃**. 27 g Al needs **24 g O₂** (4Al + 3O₂)."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "2.6 Limiting reagent",
+   "goal": "the one that runs out",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.6 Limiting reagent",
+     "items": [
+      "Reactants are seldom in exact ratio; an excess of the cheaper one is often used.",
+      "Method: find how much product each reactant alone could give; the one giving **less** is the limiting reagent.",
+      "2NO + O₂ → 2NO₂ with 8 mol NO and 7 mol O₂: NO gives 8 mol NO₂, O₂ could give 14 → **NO limits**.",
+      "Urea: 637.2 g NH₃ (37.4 mol → 18.71 mol urea) and 1142 g CO₂ (→ 25.95 mol) → **NH₃ limits**.",
+      "Urea formed ≈ **1124 g**; CO₂ used 823.4 g, so about **319 g CO₂** is left over."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "2.7 Concentration of solutions",
+   "goal": "four ways",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.7 Concentration of solutions",
+     "items": [
+      "**Mass percent** = mass of solute/mass of solution × 100. 2 g A in 18 g water → **10 %**.",
+      "**Mole fraction** x(A) = n(A)/(n(A) + n(B)); all mole fractions add to 1.",
+      "**Molarity M** = moles of solute/litres of solution. 4 g NaOH in 250 mL → 0.1 mol/0.25 L = **0.4 M**. Molarity changes with temperature (volume changes).",
+      "**Molality m** = moles of solute/kg of solvent; it does not change with temperature.",
+      "3 M NaCl with density 1.25 g mL⁻¹: 1 L has 1250 g, of which 175.5 g NaCl → water 1074.5 g → m = 3/1.0745 ≈ **2.79 m**.",
+      "Dilution of a stock solution: M₁V₁ = M₂V₂.",
+      "Graphs: draw a smooth average line through scattered points so that positive and negative deviations balance (V ∝ T gives a straight line)."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Hydrates and percent composition",
+   "goal": "useful molar masses",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Hydrates and percent composition",
+     "items": [
+      "CuSO₄·5H₂O = **249.5 g mol⁻¹**, water = 90/249.5 ≈ **36 %**. Na₂CO₃·10H₂O = 286; Mohr’s salt FeSO₄(NH₄)₂SO₄·6H₂O = 392 g mol⁻¹.",
+      "Green vitriol FeSO₄·7H₂O (278): in 4.54 kg, Fe ≈ **0.915 kg**, water of crystallisation ≈ **2.06 kg**.",
+      "Glucose: 250 g for Rs 40 is 1.389 mol → **Rs 28.8 per mole**.",
+      "2 mol CH₃CHO contain 4 mol C, 8 mol H, 2 mol O, 1.204 × 10²⁴ molecules."
+     ]
+    }
+   ],
+   "n": 17
   },
   {
    "t": "step",
@@ -110,29 +442,54 @@
      ],
      "rows": [
       [
+       "Temperature",
+       "°F = (9/5)°C + 32; K = °C + 273.15",
+       ""
+      ],
+      [
+       "Atomic mass unit",
+       "1 u = 1.66056 × 10⁻²⁴ g",
+       ""
+      ],
+      [
+       "Average atomic mass",
+       "Σ (mass × % abundance)/100",
+       ""
+      ],
+      [
        "Moles",
-       "n = mass/M = N/Nₐ = V(STP)/22.4",
-       "mol"
+       "n = m/M = N/N(A) = V(STP)/22.4 L",
+       "N(A) = 6.022 × 10²³"
       ],
       [
-       "Molarity",
-       "M = n/V(L)",
-       "mol L⁻¹"
+       "Errors",
+       "absolute = observed − true; relative = abs/true × 100 %",
+       ""
       ],
       [
-       "Molality",
-       "m = n/kg solvent",
-       "mol kg⁻¹"
+       "Molecular formula",
+       "(molar mass/empirical mass) × empirical formula",
+       ""
+      ],
+      [
+       "Mass percent",
+       "solute/solution × 100",
+       ""
       ],
       [
        "Mole fraction",
-       "xA = nA/(nA + nB)",
+       "x(A) = n(A)/(n(A) + n(B))",
        ""
+      ],
+      [
+       "Molarity / molality",
+       "M = n/V(L); m = n/kg solvent",
+       "M₁V₁ = M₂V₂"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 18
   },
   {
    "t": "step",
@@ -150,29 +507,49 @@
      ],
      "rows": [
       [
-       "Moles or particles",
-       "mass given",
-       "n = m/M, N = nNₐ"
+       "Moles and particles",
+       "mass, volume or count",
+       "mole map"
       ],
       [
-       "Molarity",
-       "grams in mL",
-       "n ÷ litres"
+       "Average atomic mass",
+       "isotopes and abundance",
+       "weighted mean"
+      ],
+      [
+       "Laws of combination",
+       "mass data of compounds",
+       "fixed ratio or simple ratio"
+      ],
+      [
+       "Significant figures",
+       "number given",
+       "apply the zero rules"
       ],
       [
        "Empirical formula",
-       "% composition",
-       "four steps"
+       "percentages",
+       "moles ratio"
+      ],
+      [
+       "Stoichiometry",
+       "equation and one amount",
+       "mole ratio"
       ],
       [
        "Limiting reagent",
-       "amounts of two reactants",
-       "compare with the equation ratio"
+       "two reactant amounts",
+       "smaller product wins"
+      ],
+      [
+       "Concentration",
+       "mass, volume, density",
+       "M, m, x, %"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 19
   },
   {
    "t": "step",
@@ -189,21 +566,65 @@
      ],
      "rows": [
       [
-       "Molecules in 9 g of water?",
-       "0.5 mol → 3.011 × 10²³."
+       "Average atomic mass of neon (90.92 % 19.9924, 0.26 % 20.9940, 8.82 % 21.9914)?",
+       "**≈ 20.17 u**."
       ],
       [
-       "4 g NaOH in 500 mL. Molarity?",
-       "0.1 mol / 0.5 L = 0.2 M."
+       "Moles and molecules in 5.6 g urea?",
+       "**0.0933 mol**, **5.62 × 10²²**."
       ],
       [
-       "C 40%, H 6.67%, O 53.33%. Empirical formula?",
-       "3.33 : 6.67 : 3.33 → CH₂O."
+       "Atoms in 52 g He?",
+       "13 mol → **7.83 × 10²⁴**."
+      ],
+      [
+       "Moles and molecules in 67.2 dm³ NH₃ at STP?",
+       "**3 mol**, **1.81 × 10²⁴**."
+      ],
+      [
+       "Relative error: 3.8 g found, 3.92 g true?",
+       "**−3.06 %**."
+      ],
+      [
+       "Significant figures in 307.100 × 10⁻⁵ cm?",
+       "**6**."
+      ],
+      [
+       "Empirical and molecular formula: H 4.07, C 24.27, Cl 71.65 %, M = 98.96?",
+       "CH₂Cl; **C₂H₄Cl₂**."
+      ],
+      [
+       "Metal (56) oxide with 70 % metal?",
+       "**M₂O₃**."
+      ],
+      [
+       "CO₂ and H₂O from 24 g CH₄?",
+       "**66 g** and **54 g**."
+      ],
+      [
+       "O₂ at STP to burn 2.2 g propane?",
+       "**5.6 L**."
+      ],
+      [
+       "Purity of 0.635 g Zn giving 200 cm³ H₂?",
+       "**≈ 91.3 %**."
+      ],
+      [
+       "Limiting reagent: 637.2 g NH₃ + 1142 g CO₂ → urea?",
+       "NH₃; **1124 g urea**, **319 g CO₂** left."
+      ],
+      [
+       "Molarity of 4 g NaOH in 250 mL?",
+       "**0.4 M**."
+      ],
+      [
+       "Molality of 3 M NaCl, density 1.25 g mL⁻¹?",
+       "**≈ 2.79 m**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -246,7 +667,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -256,16 +677,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Moles in 44 g of CO₂? [1]",
-      "Volume of 2 mol gas at STP? [44.8 L]",
-      "Molecular formula if empirical is CH₂O and M = 180? [C₆H₁₂O₆]",
-      "Molarity uses volume of? [solution]"
+      "Which law: N₂ : H₂ : NH₃ = 1 : 3 : 2 by volume? [gaseous volumes]",
+      "Can Na₂S and NaF show multiple proportions? [no]",
+      "Temperature equal on °C and °F? [−40]",
+      "Value of 1 u? [1.66 × 10⁻²⁴ g]",
+      "Molar volume at STP? [22.4 L]",
+      "Which has most molecules: 7 g N₂, 2 g H₂, 8 g O₂, 20 g NO₂? [2 g H₂]",
+      "Significant figures in 1.50 × 10⁴? [3]",
+      "Difference of accuracy and precision? [true value vs agreement]",
+      "Which concentration changes with temperature? [molarity]",
+      "Percentage of water in CuSO₄·5H₂O? [36 %]",
+      "What decides product amount? [limiting reagent]",
+      "Empirical formula of 79.87 % C hydrocarbon? [CH₃]"
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -277,13 +706,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "n = m/M = N/Nₐ.",
-      "M = n/V(L); m = n/kg solvent.",
-      "Empirical: % ÷ atomic mass → ratio."
+      "Matter: pure (element, compound) or mixture (homo, hetero).",
+      "SI: m, kg, s, A, K, mol, cd; 1 L = 1 dm³.",
+      "Laws: mass conservation, definite, multiple, gaseous volumes, Avogadro.",
+      "Dalton: atoms indivisible, combine in fixed ratios.",
+      "1 u = 1/12 of C-12; average atomic mass weighted.",
+      "Mole: 6.022 × 10²³; n = m/M = V/22.4.",
+      "Accuracy vs precision; absolute and relative error.",
+      "Sig figs: leading zeros no; trailing with point yes.",
+      "Empirical → r = M/EFM → molecular formula.",
+      "Limiting reagent; M = n/V; m = n/kg; x = n/Σn."
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -295,21 +731,39 @@
      "t": "trick",
      "items": [
       [
-       "Molar volume",
-       "22.4 L at STP for any gas."
+       "Mole shortcut",
+       "g ÷ molar mass; L(STP) ÷ 22.4; particles ÷ 6.022 × 10²³."
+      ],
+      [
+       "Oxygen by difference",
+       "if % do not sum to 100, the rest is O."
+      ],
+      [
+       "Whole numbers",
+       "ratios like 1.5, 1.33, 1.25 → multiply by 2, 3, 4."
+      ],
+      [
+       "Molarity to molality",
+       "m = 1000M/(1000d − M × molar mass), d in g mL⁻¹."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using mL for molarity.",
-    "Mixing molarity and molality."
+    "Confusing 12 u (one atom) with 12 g (one mole) of carbon.",
+    "Counting leading zeros as significant.",
+    "Forgetting the oxygen by difference in percent problems.",
+    "Using total mass of solution instead of solvent for molality.",
+    "Assuming the reactant in larger mass is in excess.",
+    "Writing 4.00 × 10² as one significant figure.",
+    "Using 22.4 L for gases not at STP.",
+    "Taking weight as the SI measure of quantity of matter."
    ]
   }
  ]

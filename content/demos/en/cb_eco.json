@@ -1,0 +1,92 @@
+{
+ "kind": "cb_eco",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Ecosystems: 10% law, food chains, pyramids, productivity, nutrient cycles, succession",
+   "goal": "Energy at level n = producers × (0.1)ⁿ⁻¹. Energy pyramid always upright; pond biomass inverted; tree numbers spindle.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Producers in an ecosystem trap 50000 J of energy. By the 10% law, the energy available to the secondary consumers is",
+    "opts": {
+     "A": "50 J",
+     "B": "500 J",
+     "C": "49500 J",
+     "D": "5000 J"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Energy flows one way and falls 90% at each step; matter cycles; communities change step by step to a climax."
+      ],
+      "again": "Energy at level n = producers × (0.1)ⁿ⁻¹. Energy pyramid always upright; pond biomass inverted; tree numbers spindle."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Only about 10% passes to the next trophic level (Lindemann)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "50000 → ×0.1 for each step ⇒ 500 J."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 500 J.",
+    "trap": "Multiplying by 0.1 once too many (counting producers as a step).",
+    "tip": "Count the steps from the producers: primary consumers = 1 step = 10%."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Energy at level n = producers × (0.1)ⁿ⁻¹. Energy pyramid always upright; pond biomass inverted; tree numbers spindle.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "The pyramid of energy is",
+    "opts": {
+     "A": "always upright",
+     "B": "inverted in a pond",
+     "C": "spindle-shaped in a tree",
+     "D": "always inverted"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Energy falls at every trophic level."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, always upright.",
+    "trap": "Multiplying by 0.1 once too many (counting producers as a step)."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Energy at level n = producers × (0.1)ⁿ⁻¹. Energy pyramid always upright; pond biomass inverted; tree numbers spindle.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "The final stable community of a succession is the",
+    "opts": {
+     "A": "ecotone",
+     "B": "pioneer community",
+     "C": "climax community",
+     "D": "seral stage"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "It stays in balance with the climate."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, climax community.",
+    "trap": "Multiplying by 0.1 once too many (counting producers as a step)."
+   }
+  }
+ ]
+}

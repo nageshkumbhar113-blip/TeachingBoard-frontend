@@ -2,9 +2,9 @@
  "id": "cp12_acc",
  "lesson": "AC Circuits",
  "title": "AC Circuits",
- "sub": "rms values, reactance, impedance, LCR circuit, resonance, power factor",
- "read_min": 20,
- "paper_q": "",
+ "sub": "AC generator output, peak, average and rms values, phasors, AC through a resistor, an inductor and a capacitor, inductive and capacitive reactance, series LCR circuit, impedance and phase angle, impedance triangle, power in AC circuits, power factor and wattless current, LC oscillations, series and parallel resonance, sharpness of resonance and Q factor, choke coil",
+ "read_min": 45,
+ "paper_q": "about 2–3 questions in the paper; rms values, reactance, impedance and phase, resonance frequency, power factor and LC oscillations are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,40 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "AC: e = e₀ sin ωt; rms and mean values"
+       "h": "13.2 AC from a generator"
       },
       {
-       "h": "Pure R, L and C circuits; phase"
+       "h": "13.3 Peak, average and rms values"
       },
       {
-       "h": "Reactances XL = ωL, XC = 1/ωC"
+       "h": "13.4 Phasors"
       },
       {
-       "h": "Series LCR: impedance and phase angle"
+       "h": "13.5(a) Resistor"
       },
       {
-       "h": "Resonance and sharpness (Q factor)"
+       "h": "13.5(b) Inductor; inductive reactance"
       },
       {
-       "h": "Power, power factor, wattless current"
+       "h": "13.5(c) Capacitor; capacitive reactance"
+      },
+      {
+       "h": "13.5(d) Series LCR; impedance; phase"
+      },
+      {
+       "h": "13.6 Power; power factor; wattless current"
+      },
+      {
+       "h": "13.7 LC oscillations"
+      },
+      {
+       "h": "13.8 Series and parallel resonance"
+      },
+      {
+       "h": "13.9 Sharpness of resonance; Q factor"
+      },
+      {
+       "h": "13.10 Choke coil"
       }
      ]
     }
@@ -64,12 +82,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**rms value** Irms = I₀/√2 ≈ 0.707 I₀ (what meters show).",
-      "**Inductive reactance** XL = ωL = 2πfL.",
-      "**Capacitive reactance** XC = 1/(ωC).",
-      "**Impedance** Z = √(R² + (XL − XC)²).",
-      "**Resonance**: XL = XC, Z = R (smallest), current largest; f₀ = 1/(2π√(LC)).",
-      "**Power factor** cos φ = R/Z."
+      "**Peak value**: the largest value of an alternating current or emf in either direction.",
+      "**Average value** (over half a cycle): 2/π ≈ 0.637 of the peak.",
+      "**RMS (effective) value**: the steady current that gives the same heat in the same resistor in the same time; i(rms) = i₀/√2.",
+      "**Phasor**: a rotating arrow whose length is the peak value and whose projection gives the instantaneous value.",
+      "**Reactance**: opposition of an inductor (XL = ωL) or a capacitor (XC = 1/ωC) to AC; no energy is used up.",
+      "**Impedance Z**: total opposition of an AC circuit, Z = e₀/i₀; its reciprocal is admittance (siemens).",
+      "**Power factor**: cos φ = R/Z = true power / apparent power.",
+      "**Q factor**: ωr/(bandwidth) — how sharp the resonance is."
      ]
     }
    ],
@@ -77,34 +97,18 @@
   },
   {
    "t": "step",
-   "title": "Phase in pure circuits",
-   "goal": "understand, then use",
+   "title": "13.2 Alternating emf",
+   "goal": "e = e₀ sin ωt",
    "min": 3,
    "blocks": [
     {
-     "t": "table",
-     "title": "Current and voltage",
-     "head": [
-      "Circuit",
-      "Phase",
-      "Average power"
-     ],
-     "rows": [
-      [
-       "Pure R",
-       "in phase",
-       "Vrms Irms"
-      ],
-      [
-       "Pure L",
-       "current lags voltage by 90°",
-       "zero"
-      ],
-      [
-       "Pure C",
-       "current leads voltage by 90°",
-       "zero"
-      ]
+     "t": "points",
+     "title": "13.2 Alternating emf",
+     "items": [
+      "A generator gives **e = e₀ sin ωt**; the current is i = i₀ sin (ωt + α), α being the phase difference.",
+      "The emf reverses every half turn of the coil; a reversing current is alternating current.",
+      "Most supply is AC because it is cheap to produce and easy to transmit. TVs and computers convert it to DC with rectifiers; fans, fridges and heaters use AC directly.",
+      "AC shock pulls (muscles clench) while DC shock throws; 220 V AC has peak ±311 V, so it is more dangerous than 220 V DC."
      ]
     }
    ],
@@ -112,22 +116,373 @@
   },
   {
    "t": "step",
-   "title": "Series LCR",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "13.3 Average and rms values",
+   "goal": "0.637 and 0.707",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Series LCR",
+     "title": "13.3 Average and rms values",
      "items": [
-      "tan φ = (XL − XC)/R.",
-      "At resonance the circuit behaves like a pure resistor.",
-      "Q factor = ω₀L/R: a large Q gives a sharp resonance.",
-      "Average power P = Vrms Irms cos φ."
+      "Average of sin over a full cycle is zero, so the average of AC is taken over **half a cycle**: **i(av) = 2i₀/π ≈ 0.637 i₀**.",
+      "Moving coil meters read the average, so they cannot measure AC; AC meters use the heating effect (∝ i², direction does not matter).",
+      "Mean of sin² over a cycle is ½, so **i(rms) = i₀/√2 ≈ 0.707 i₀**, **e(rms) = e₀/√2**.",
+      "Heat in one cycle H = i(rms)² R T — same as steady current i(rms).",
+      "Mains 220 V is the rms value; peak ≈ 311 V.",
+      "e = 6 sin 100πt: e₀ = 6 V, f = 50 Hz, T = 0.02 s; at t = 2 ms, e = 6 sin 36° ≈ **3.53 V**.",
+      "Time from zero to the rms value for 50 Hz: sin ωt = 1/√2 → t = T/8 = **2.5 ms**."
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "13.4 Phasors",
+   "goal": "AC as rotating arrows",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.4 Phasors",
+     "items": [
+      "A sinusoidal quantity is drawn as an arrow of length equal to its peak value, turning anticlockwise at ω.",
+      "For sine form take the projection on the vertical axis; for cosine form, on the horizontal axis.",
+      "The angle between the voltage and current phasors is their phase difference.",
+      "Phasors add like vectors, which makes series circuits easy to solve."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "13.5(a) Resistor alone",
+   "goal": "in phase",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.5(a) Resistor alone",
+     "items": [
+      "e = e₀ sin ωt across R gives **i = (e₀/R) sin ωt** — current and voltage are **in phase**.",
+      "Ohm’s law holds for AC as for DC; R opposes AC and DC equally.",
+      "e = 140 sin 3142t across 50 Ω: f = 3142/2π = **500 Hz**; e(rms) ≈ 99 V, i(rms) ≈ **1.98 A**.",
+      "Bulb rated 100 W, 220 V: R = V²/P = **484 Ω**, i(rms) ≈ **0.455 A**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "13.5(b) Inductor alone",
+   "goal": "current lags by 90°",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.5(b) Inductor alone",
+     "items": [
+      "Pure L: applied e must balance the back emf L di/dt, so di/dt = (e₀/L) sin ωt.",
+      "Integrating: **i = (e₀/ωL) sin (ωt − π/2)** — current **lags** the voltage by 90° (voltage leads).",
+      "**Inductive reactance XL = ωL = 2πfL** (ohm). It grows with frequency.",
+      "For DC (f = 0) XL = 0: an inductor passes DC and blocks very high frequency AC.",
+      "200 mH on 210 V peak, 50 Hz: XL ≈ 62.8 Ω, i₀ ≈ **3.34 A**. When i is at its peak the voltage is **zero** (90° apart).",
+      "2 H at 60 Hz with i₀ = 0.25 A: XL ≈ 754 Ω, V(rms) = 0.177 × 754 ≈ **133 V**.",
+      "e = 220 sin 100πt across (1/π) H: XL = 100 Ω → i = 2.2 sin (100πt − π/2); meter reads **1.56 A**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "13.5(c) Capacitor alone",
+   "goal": "current leads by 90°",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.5(c) Capacitor alone",
+     "items": [
+      "q = Ce, so i = dq/dt = ωCe₀ cos ωt → **i = ωCe₀ sin (ωt + π/2)** — current **leads** the voltage by 90°.",
+      "**Capacitive reactance XC = 1/(ωC) = 1/(2πfC)**. It falls as frequency rises.",
+      "For DC, XC is infinite: a capacitor **blocks DC** and passes high-frequency AC easily (almost a conductor at very high f).",
+      "2 μF on e = 250 sin 100πt: i₀ = ωCe₀ ≈ 0.157 A, i = 0.157 sin (100πt + π/2); ammeter reads **0.111 A**.",
+      "15 μF on 220 V, 50 Hz: XC ≈ **212 Ω**, i(rms) ≈ 1.04 A, peak ≈ 1.47 A. Doubling f halves XC and doubles the current.",
+      "A lamp in series with a capacitor glows brighter when C is increased (XC falls)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Resistance vs reactance",
+   "goal": "side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — reactance against frequency",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"50\" y1=\"190\" x2=\"380\" y2=\"190\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"50\" y1=\"200\" x2=\"50\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"364\" y=\"206\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">f</text><text x=\"14\" y=\"24\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">X</text>\n<line x1=\"50\" y1=\"190\" x2=\"350\" y2=\"30\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><text x=\"300\" y=\"40\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">XL = 2πfL</text><path d=\"M68.8 20.0 L72.5 20.0 L76.3 20.0 L80.0 20.0 L83.8 20.0 L87.5 20.0 L91.3 20.0 L95.0 20.0 L98.8 20.0 L102.5 20.0 L106.3 30.0 L110.0 40.0 L113.8 48.8 L117.5 56.7 L121.3 63.7 L125.0 70.0 L128.8 75.7 L132.5 80.9 L136.3 85.7 L140.0 90.0 L143.8 94.0 L147.5 97.7 L151.3 101.1 L155.0 104.3 L158.8 107.2 L162.5 110.0 L166.3 112.6 L170.0 115.0 L173.8 117.3 L177.5 119.4 L181.3 121.4 L185.0 123.3 L188.8 125.1 L192.5 126.8 L196.3 128.5 L200.0 130.0 L203.8 131.5 L207.5 132.9 L211.3 134.2 L215.0 135.5 L218.8 136.7 L222.5 137.8 L226.2 138.9 L230.0 140.0 L233.7 141.0 L237.5 142.0 L241.2 142.9 L245.0 143.8 L248.7 144.7 L252.5 145.6 L256.2 146.4 L260.0 147.1 L263.7 147.9 L267.5 148.6 L271.2 149.3 L275.0 150.0 L278.7 150.7 L282.5 151.3 L286.2 151.9 L290.0 152.5 L293.7 153.1 L297.5 153.6 L301.2 154.2 L305.0 154.7 L308.7 155.2 L312.5 155.7 L316.2 156.2 L320.0 156.7 L323.7 157.1 L327.5 157.6 L331.2 158.0 L335.0 158.4 L338.7 158.8 L342.5 159.2 L346.2 159.6 L350.0 160.0\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><text x=\"240\" y=\"176\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">XC = 1/2πfC</text>\n<line x1=\"180\" y1=\"121\" x2=\"180\" y2=\"190\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"172\" y=\"206\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">fr</text><text x=\"192\" y=\"136\" fill=\"#222\" font-size=\"11\">XL = XC at resonance</text></svg>",
+       "say": "Inductive reactance rises in a straight line with frequency. Capacitive reactance falls as frequency rises. They are equal at the resonant frequency."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Resistance vs reactance",
+     "items": [
+      "Memory aid: in an inductor voltage comes first (leads); in a capacitor current comes first (leads)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Resistance and reactance",
+     "head": [
+      "Point",
+      "Resistance R",
+      "Reactance X"
+     ],
+     "rows": [
+      [
+       "Acts on",
+       "AC and DC alike",
+       "AC only"
+      ],
+      [
+       "Energy",
+       "turned into heat",
+       "stored and returned, none used"
+      ],
+      [
+       "Frequency",
+       "independent",
+       "XL ∝ f; XC ∝ 1/f"
+      ],
+      [
+       "Phase of current",
+       "in phase",
+       "lags 90° (L), leads 90° (C)"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "13.5(d) Series LCR: impedance and phase",
+   "goal": "Z = √(R² + (XL − XC)²)",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — phasor diagram of a series LCR circuit",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"60\" y1=\"130\" x2=\"330\" y2=\"130\" stroke=\"#bbb\" stroke-width=\"2\"/><line x1=\"60\" y1=\"220\" x2=\"60\" y2=\"15\" stroke=\"#bbb\" stroke-width=\"2\"/>\n<line x1=\"60\" y1=\"130\" x2=\"220\" y2=\"130\" stroke=\"#1e7d32\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"150\" y=\"148\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">eR = iR (with i)</text>\n<line x1=\"60\" y1=\"130\" x2=\"60\" y2=\"30\" stroke=\"#c0392b\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"66\" y=\"30\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">eL = iXL (leads 90°)</text>\n<line x1=\"60\" y1=\"130\" x2=\"60\" y2=\"200\" stroke=\"#1e6bd6\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"66\" y=\"214\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">eC = iXC (lags 90°)</text>\n<line x1=\"60\" y1=\"130\" x2=\"60\" y2=\"60\" stroke=\"#8e44ad\" stroke-width=\"5\"/><text x=\"14\" y=\"92\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"11\">eL − eC</text>\n<line x1=\"220\" y1=\"130\" x2=\"220\" y2=\"60\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"60\" y1=\"60\" x2=\"220\" y2=\"60\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"60\" y1=\"130\" x2=\"220\" y2=\"60\" stroke=\"#222\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"226\" y=\"58\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">e (applied)</text>\n<path d=\"M110 130 A50 50 0 0 0 106 110\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"114\" y=\"118\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">φ</text>\n<text x=\"250\" y=\"170\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Z = √(R² + (XL − XC)²)</text><text x=\"250\" y=\"190\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">tan φ = (XL − XC)/R</text></svg>",
+       "say": "The resistor voltage is in line with the current. The inductor voltage points up, ninety degrees ahead. The capacitor voltage points down. Their difference adds to the resistor voltage like vectors to give the applied voltage, ahead of the current by phi."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "13.5(d) Series LCR: impedance and phase",
+     "items": [
+      "Same current i = i₀ sin ωt flows through R, L and C.",
+      "eR (in phase with i), eL (90° ahead), eC (90° behind). eL and eC are opposite, so the net reactive voltage is eL − eC.",
+      "e₀² = eR² + (eL − eC)² → **Z = √(R² + (XL − XC)²)** and **i₀ = e₀/Z**.",
+      "Phase: **tan φ = (XL − XC)/R**; e = e₀ sin (ωt + φ) relative to the current.",
+      "XL > XC: voltage leads (inductive). XL < XC: voltage lags (capacitive). XL = XC: in phase (resistive).",
+      "**Impedance triangle**: base R, height XL − XC, hypotenuse Z, angle φ.",
+      "Adding a capacitor in series with L and R can **lower** Z because XC cancels part of XL."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "LCR worked examples",
+   "goal": "putting numbers in",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "LCR worked examples",
+     "items": [
+      "Coil L = 0.01 H, R = 1 Ω on 50 Hz: XL ≈ 3.14 Ω, Z ≈ 3.30 Ω, φ = tan⁻¹ 3.14 ≈ 72.3°.",
+      "Time lag = φ/ω ≈ **4.0 ms**.",
+      "R = 3 Ω, XL = 8 Ω, XC = 4 Ω on 283 V peak, 50 Hz: Z = **5 Ω**.",
+      "φ = tan⁻¹(4/3) ≈ **53.1°** (current lags) and cos φ = **0.6**.",
+      "Power: e(rms) ≈ 200 V, i(rms) ≈ 40 A → P = 200 × 40 × 0.6 ≈ **4.8 kW** (= i²R).",
+      "25 μF, 0.10 H, 25 Ω on e = 310 sin 314t: XL = 31.4, XC ≈ 127.4 → net 96 Ω (capacitive).",
+      "Z ≈ 99.2 Ω, i(rms) ≈ **2.21 A**, φ ≈ 1.32 rad with current leading.",
+      "100 μF, coil 50 Ω and 0.5 H on 110 V, 50 Hz: XL ≈ 157, XC ≈ 31.8 → Z ≈ 135 Ω → i(rms) ≈ **0.815 A**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "13.6 Power in AC circuits",
+   "goal": "P = e(rms) i(rms) cos φ",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.6 Power in AC circuits",
+     "items": [
+      "Instantaneous power P = ei; we average over a cycle.",
+      "Resistor: P(av) = e₀i₀/2 = **e(rms) i(rms)**. 100 Ω on 220 V: i = 2.2 A, P = **484 W**.",
+      "Pure L or pure C: average of sin ωt cos ωt is zero → **P(av) = 0**. Energy goes in and comes back each cycle.",
+      "Series LCR: **P(av) = e(rms) i(rms) cos φ** (true power); e(rms)i(rms) is the apparent power.",
+      "**Power factor cos φ = R/Z**: 1 for a resistive circuit (or at resonance), 0 for pure L or C.",
+      "Current in pure L or C uses no power: **wattless (idle) current**. Only resistance dissipates power.",
+      "e = 150 sin 150t, i = 150 sin (150t + π/3): P = ½ × 150 × 150 × cos 60° = **5625 W**.",
+      "Low power factor means more current for the same power and more loss in transmission lines."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Power-factor problems",
+   "goal": "cos φ = R/Z",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Power-factor problems",
+     "items": [
+      "R = 500 Ω, L = 0.5 H at ω = 1000: XL = 500 Ω → cos φ = 1/√2 ≈ **0.707**.",
+      "Phase difference 45° → power factor **0.707**.",
+      "LR circuit with XL = R has P₁ = 1/√2. Adding C with XC = XL makes P₂ = 1 → **P₁/P₂ = 1/√2**.",
+      "Capacitor in series with 10 Ω for power factor 0.5 at 100 Hz: Z = 20 Ω, XC = √300 ≈ 17.3 Ω.",
+      "So C = 1/(2π × 100 × 17.3) ≈ **9.2 × 10⁻⁵ F**.",
+      "Current leading voltage by 45°: XC − XL = R → C = 1/[2πf(2πfL + R)]."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "13.7 LC oscillations",
+   "goal": "energy swings between C and L",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.7 LC oscillations",
+     "items": [
+      "A charged capacitor (energy q₀²/2C) is joined to an ideal inductor.",
+      "It discharges; the growing current stores energy ½LI² in the inductor.",
+      "When C is empty the current is maximum I₀ and all energy is magnetic: ½LI₀² = q₀²/2C.",
+      "The current continues (Lenz law) and charges C the other way; then the process reverses.",
+      "Energy surges back and forth: **LC oscillations** with **f = 1/(2π√(LC))**.",
+      "Real circuits are **damped**: coil resistance gives heat, and energy is radiated as electromagnetic waves (the basis of transmitters).",
+      "10 μF at 25 V with 100 mH: I(max) = V√(C/L) = 25 × 0.01 = **0.25 A**.",
+      "100 μF at 50 V giving 5 A: L = CV²/I² = **0.01 H**. 101.4 μH at 1 MHz needs C = 1/(4π²f²L) ≈ **250 pF**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "13.8 Series resonance",
+   "goal": "acceptor circuit",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — series resonance curves",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"190\" x2=\"385\" y2=\"190\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"200\" x2=\"40\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"370\" y=\"206\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ω</text><text x=\"6\" y=\"24\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">i(rms)</text>\n<path d=\"M40 189.0 L42 188.8 L44 188.6 L46 188.4 L48 188.1 L50 187.9 L52 187.7 L54 187.4 L56 187.2 L58 186.9 L60 186.7 L62 186.4 L64 186.2 L66 185.9 L68 185.7 L70 185.4 L72 185.2 L74 184.9 L76 184.6 L78 184.3 L80 184.0 L82 183.7 L84 183.5 L86 183.1 L88 182.8 L90 182.5 L92 182.2 L94 181.8 L96 181.5 L98 181.1 L100 180.8 L102 180.4 L104 180.0 L106 179.6 L108 179.2 L110 178.8 L112 178.3 L114 177.8 L116 177.4 L118 176.9 L120 176.3 L122 175.8 L124 175.2 L126 174.6 L128 174.0 L130 173.3 L132 172.7 L134 171.9 L136 171.2 L138 170.4 L140 169.5 L142 168.6 L144 167.6 L146 166.6 L148 165.5 L150 164.3 L152 163.0 L154 161.7 L156 160.2 L158 158.6 L160 156.9 L162 155.0 L164 152.9 L166 150.6 L168 148.1 L170 145.3 L172 142.2 L174 138.7 L176 134.8 L178 130.3 L180 125.3 L182 119.5 L184 112.8 L186 105.0 L188 96.1 L190 86.0 L192 74.5 L194 62.1 L196 49.7 L198 38.8 L200 31.7 L202 30.2 L204 34.5 L206 43.3 L208 54.4 L210 65.9 L212 76.8 L214 86.7 L216 95.5 L218 103.1 L220 109.7 L222 115.5 L224 120.6 L226 125.0 L228 129.0 L230 132.4 L232 135.5 L234 138.3 L236 140.8 L238 143.1 L240 145.2 L242 147.1 L244 148.8 L246 150.4 L248 151.8 L250 153.2 L252 154.4 L254 155.6 L256 156.7 L258 157.7 L260 158.6 L262 159.5 L264 160.4 L266 161.1 L268 161.9 L270 162.6 L272 163.3 L274 163.9 L276 164.5 L278 165.1 L280 165.6 L282 166.1 L284 166.6 L286 167.1 L288 167.5 L290 168.0 L292 168.4 L294 168.8 L296 169.2 L298 169.5 L300 169.9 L302 170.2 L304 170.5 L306 170.8 L308 171.2 L310 171.4 L312 171.7 L314 172.0 L316 172.3 L318 172.5 L320 172.8 L322 173.0 L324 173.2 L326 173.5 L328 173.7 L330 173.9 L332 174.1 L334 174.3 L336 174.5 L338 174.7 L340 174.9 L342 175.1 L344 175.2 L346 175.4 L348 175.6 L350 175.7 L352 175.9 L354 176.0 L356 176.2 L358 176.3 L360 176.5 L362 176.6 L364 176.8 L366 176.9 L368 177.0 L370 177.1 L372 177.3 L374 177.4 L376 177.5 L378 177.6 L380 177.7\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><path d=\"M40 188.2 L42 187.8 L44 187.4 L46 187.0 L48 186.6 L50 186.1 L52 185.7 L54 185.3 L56 184.8 L58 184.4 L60 183.9 L62 183.5 L64 183.0 L66 182.6 L68 182.1 L70 181.6 L72 181.2 L74 180.7 L76 180.2 L78 179.7 L80 179.2 L82 178.6 L84 178.1 L86 177.5 L88 177.0 L90 176.4 L92 175.8 L94 175.2 L96 174.6 L98 174.0 L100 173.4 L102 172.7 L104 172.0 L106 171.3 L108 170.6 L110 169.9 L112 169.1 L114 168.3 L116 167.5 L118 166.7 L120 165.8 L122 164.9 L124 164.0 L126 163.0 L128 162.0 L130 161.0 L132 159.9 L134 158.8 L136 157.7 L138 156.4 L140 155.2 L142 153.9 L144 152.5 L146 151.1 L148 149.6 L150 148.0 L152 146.4 L154 144.7 L156 143.0 L158 141.2 L160 139.3 L162 137.3 L164 135.3 L166 133.2 L168 131.0 L170 128.8 L172 126.5 L174 124.2 L176 121.8 L178 119.5 L180 117.2 L182 114.9 L184 112.7 L186 110.6 L188 108.7 L190 107.0 L192 105.4 L194 104.2 L196 103.2 L198 102.5 L200 102.1 L202 102.0 L204 102.2 L206 102.7 L208 103.5 L210 104.5 L212 105.7 L214 107.1 L216 108.6 L218 110.2 L220 111.8 L222 113.6 L224 115.3 L226 117.1 L228 118.8 L230 120.5 L232 122.2 L234 123.9 L236 125.5 L238 127.1 L240 128.6 L242 130.1 L244 131.5 L246 132.9 L248 134.2 L250 135.5 L252 136.7 L254 137.9 L256 139.1 L258 140.1 L260 141.2 L262 142.2 L264 143.2 L266 144.1 L268 145.0 L270 145.9 L272 146.7 L274 147.5 L276 148.3 L278 149.0 L280 149.7 L282 150.4 L284 151.1 L286 151.8 L288 152.4 L290 153.0 L292 153.6 L294 154.1 L296 154.7 L298 155.2 L300 155.7 L302 156.2 L304 156.7 L306 157.2 L308 157.6 L310 158.1 L312 158.5 L314 158.9 L316 159.3 L318 159.7 L320 160.1 L322 160.5 L324 160.9 L326 161.2 L328 161.5 L330 161.9 L332 162.2 L334 162.5 L336 162.8 L338 163.1 L340 163.4 L342 163.7 L344 164.0 L346 164.3 L348 164.6 L350 164.8 L352 165.1 L354 165.3 L356 165.6 L358 165.8 L360 166.1 L362 166.3 L364 166.5 L366 166.7 L368 167.0 L370 167.2 L372 167.4 L374 167.6 L376 167.8 L378 168.0 L380 168.2\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"202\" y1=\"190\" x2=\"202\" y2=\"25\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"194\" y=\"206\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ωr</text>\n<text x=\"226\" y=\"40\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">small R: tall, sharp (high Q)</text><text x=\"250\" y=\"120\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">large R: low, broad</text></svg>",
+       "say": "Current in a series LCR circuit peaks at the resonant frequency. With small resistance the peak is tall and narrow. With large resistance it is low and broad."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "13.8 Series resonance",
+     "items": [
+      "At low f, XC is large; at high f, XL is large. At one frequency they are equal: **XL = XC**.",
+      "**ωr = 1/√(LC)**, **fr = 1/(2π√(LC))**.",
+      "At resonance **Z = R** (minimum), current is **maximum** (e/R), voltage and current are in phase, power factor 1.",
+      "It picks one frequency and rejects others: an **acceptor circuit**, used in radio and TV tuning.",
+      "100 mH, 25 μF, 15 Ω on 120 V: at resonance Z = 15 Ω, i = **8 A**, fr ≈ **100.7 Hz**.",
+      "Resonance needs both L and C; an LR or CR circuit cannot resonate."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "13.8 Parallel resonance",
+   "goal": "rejector circuit",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.8 Parallel resonance",
+     "items": [
+      "L and C in parallel across the source: currents in L and C are 180° apart.",
+      "Total current i = e₀ cos ωt (ωC − 1/ωL): **minimum** when ωC = 1/ωL, i.e. at the same **fr = 1/(2π√(LC))**.",
+      "At resonance the impedance is **maximum** and the line current minimum.",
+      "It rejects the resonant frequency and passes others: a **rejector circuit**, used in filters and transmitters."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "13.9 Sharpness of resonance: Q factor",
+   "goal": "Q = ωr/2Δω",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.9 Sharpness of resonance: Q factor",
+     "items": [
+      "At two frequencies ω₁ and ω₂ on either side, the current falls to 1/√2 of its peak (half power).",
+      "**Bandwidth** = ω₁ − ω₂ = 2Δω. **Q = ωr/(2Δω)** — a pure number.",
+      "Large Q (small R) → narrow, sharp peak → more selective tuning; small Q → broad peak.",
+      "Below ωr the capacitor dominates; above it the inductor dominates."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "13.10 Choke coil",
+   "goal": "cutting current without heat",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "13.10 Choke coil",
+     "items": [
+      "A resistor reduces AC but wastes energy as i²R heat.",
+      "A **choke** — many turns of thick copper on a laminated soft iron core — has large XL and tiny R.",
+      "Power factor R/√(R² + ω²L²) is almost zero, so it reduces the current with very little power loss.",
+      "Laminations cut eddy currents; soft iron keeps hysteresis loss small. Used in fluorescent tube fittings."
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -145,39 +500,54 @@
      ],
      "rows": [
       [
-       "rms",
-       "Irms = I₀/√2",
-       "A"
+       "Values",
+       "i(av) = 0.637 i₀ (half cycle); i(rms) = i₀/√2",
+       ""
       ],
       [
-       "Reactances",
-       "XL = ωL, XC = 1/ωC",
-       "Ω"
+       "Reactance",
+       "XL = ωL = 2πfL; XC = 1/ωC = 1/2πfC",
+       ""
+      ],
+      [
+       "Phase",
+       "L: i lags 90°; C: i leads 90°; R: in phase",
+       ""
       ],
       [
        "Impedance",
        "Z = √(R² + (XL − XC)²)",
-       "Ω"
+       "i₀ = e₀/Z"
       ],
       [
-       "Resonance",
-       "f₀ = 1/2π√(LC)",
-       "Hz"
+       "Phase angle",
+       "tan φ = (XL − XC)/R",
+       ""
       ],
       [
        "Power",
-       "P = VrmsIrms cos φ",
-       "W"
+       "P = e(rms) i(rms) cos φ = i(rms)² R",
+       "cos φ = R/Z"
+      ],
+      [
+       "Resonance",
+       "fr = 1/2π√(LC)",
+       "series Z = R minimum; parallel Z maximum"
+      ],
+      [
+       "LC oscillation",
+       "f = 1/2π√(LC); ½LI₀² = q₀²/2C",
+       "I₀ = V√(C/L)"
       ],
       [
        "Q factor",
-       "Q = ω₀L/R",
+       "Q = ωr/(ω₁ − ω₂)",
        ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 19
   },
   {
    "t": "step",
@@ -195,29 +565,49 @@
      ],
      "rows": [
       [
-       "rms or peak value",
-       "220 V mains, peak?",
-       "peak = rms × √2"
+       "Read an AC equation",
+       "e₀, ω, f, T, instant value",
+       "compare with e₀ sin ωt"
       ],
       [
-       "Resonant frequency",
-       "L and C given",
+       "rms and peak",
+       "meter readings",
+       "divide or multiply by √2"
+      ],
+      [
+       "Reactance",
+       "L or C and f",
+       "ωL, 1/ωC"
+      ],
+      [
+       "Series LCR",
+       "R, XL, XC",
+       "Z, φ, current"
+      ],
+      [
+       "Power and power factor",
+       "R, Z or φ",
+       "e(rms) i(rms) cos φ"
+      ],
+      [
+       "Resonance",
+       "L, C",
        "1/2π√(LC)"
       ],
       [
-       "Impedance and current",
-       "R, XL, XC",
-       "Z, then I = V/Z"
+       "LC oscillations",
+       "C, V, L",
+       "energy balance"
       ],
       [
-       "Power factor",
-       "R and Z",
-       "cos φ = R/Z"
+       "Time instants",
+       "value reached after zero",
+       "i₀ sin ωt"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -234,21 +624,65 @@
      ],
      "rows": [
       [
-       "Mains 220 V rms. Peak?",
-       "220 × 1.414 ≈ 311 V."
+       "e = 6 sin 100πt. Peak, f, T and e at 2 ms?",
+       "**6 V**, **50 Hz**, **0.02 s**, **≈ 3.53 V**."
       ],
       [
-       "R = 3 Ω, XL = 8 Ω, XC = 4 Ω. Z?",
-       "Z = √(9 + 16) = 5 Ω."
+       "rms 5 A at 50 Hz. Peak, and value 1/600 s after zero?",
+       "**7.07 A**; 7.07 sin 30° = **3.54 A**."
       ],
       [
-       "L = 1 H, C = 1 μF. f₀?",
-       "f₀ = 1/(2π × 10⁻³) ≈ 159 Hz."
+       "200 mH on 210 V peak, 50 Hz. Peak current?",
+       "**≈ 3.34 A**."
+      ],
+      [
+       "15 μF on 220 V, 50 Hz. XC and rms current?",
+       "**≈ 212 Ω**, **≈ 1.04 A**."
+      ],
+      [
+       "2 μF on 250 sin 100πt. Ammeter reading?",
+       "**≈ 0.111 A**."
+      ],
+      [
+       "R = 3, XL = 8, XC = 4 Ω. Z, φ, power factor?",
+       "**5 Ω**, **53.1°**, **0.6**."
+      ],
+      [
+       "Coil 0.01 H, 1 Ω at 50 Hz. Z and time lag?",
+       "**≈ 3.30 Ω**, **≈ 4.0 ms**."
+      ],
+      [
+       "25 μF, 0.1 H, 25 Ω on 310 sin 314t. Z and rms current?",
+       "**≈ 99.2 Ω**, **≈ 2.21 A**."
+      ],
+      [
+       "100 mH, 25 μF, 15 Ω on 120 V. fr and current at resonance?",
+       "**≈ 100.7 Hz**, **8 A**."
+      ],
+      [
+       "10 Ω with C at 100 Hz for power factor 0.5. C?",
+       "**≈ 9.2 × 10⁻⁵ F**."
+      ],
+      [
+       "Time for 50 Hz AC to go from 0 to rms value?",
+       "**2.5 ms**."
+      ],
+      [
+       "C for 101.4 μH to oscillate at 1 MHz?",
+       "**≈ 250 pF**."
+      ],
+      [
+       "10 μF at 25 V discharged through 100 mH. Maximum current?",
+       "**0.25 A**."
+      ],
+      [
+       "e and i: 150 sin 150t and 150 sin (150t + π/3). Power?",
+       "**5625 W**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -277,7 +711,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -287,17 +721,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Power factor of a pure inductor? [zero]",
-      "XC when frequency doubles? [halves]",
-      "Impedance at resonance? [R]",
-      "Phase of current in a capacitor? [leads by 90°]",
-      "Irms when I₀ = 10√2 A? [10 A]"
+      "Average of AC over a full cycle? [zero]",
+      "i(rms) in terms of i₀? [i₀/√2]",
+      "Phase of current in a pure inductor? [lags 90°]",
+      "Phase of current in a pure capacitor? [leads 90°]",
+      "XL for DC? [zero]",
+      "XC for DC? [infinite]",
+      "Impedance at series resonance? [R]",
+      "Power factor at resonance? [1]",
+      "Average power in a pure inductor? [zero]",
+      "What is wattless current? [current in pure L or C]",
+      "Series resonance circuit is also called? [acceptor]",
+      "Why use a choke instead of a resistor? [little power loss]"
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -309,14 +750,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "rms = peak/√2.",
-      "XL = ωL, XC = 1/ωC.",
-      "Z = √(R² + (XL − XC)²); resonance XL = XC.",
-      "P = VI cos φ."
+      "e = e₀ sin ωt; i(av) = 0.637 i₀; i(rms) = 0.707 i₀.",
+      "R: in phase; L: i lags 90°, XL = ωL; C: i leads 90°, XC = 1/ωC.",
+      "Z = √(R² + (XL − XC)²); tan φ = (XL − XC)/R.",
+      "P = e(rms) i(rms) cos φ; cos φ = R/Z.",
+      "Pure L, C: P = 0, wattless current.",
+      "LC: f = 1/2π√(LC); energy swaps between C and L.",
+      "Series resonance: Z = R, i max, acceptor.",
+      "Parallel resonance: Z max, i min, rejector.",
+      "Q = ωr/bandwidth; small R → sharp.",
+      "Choke: big L, tiny R, power factor near 0."
      ]
     }
    ],
-   "n": 10
+   "n": 24
   },
   {
    "t": "step",
@@ -328,26 +775,39 @@
      "t": "trick",
      "items": [
       [
-       "Frequency effect",
-       "XL grows with f, XC falls with f."
+       "ELI the ICE man",
+       "E before I in L; I before E in C."
       ],
       [
-       "Wattless current",
-       "pure L or C: power factor 0."
+       "Resonance shortcut",
+       "ω²LC = 1; doubling L or C lowers fr by √2."
+      ],
+      [
+       "Peak-from-meter",
+       "every meter reading is rms: multiply by √2 for peak."
+      ],
+      [
+       "Power check",
+       "P = i(rms)² R always works in series circuits."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
+    "Averaging AC over a full cycle and getting zero for the average value asked.",
+    "Using peak values in P = VI cos φ without dividing by 2.",
+    "Saying a capacitor passes DC.",
     "Adding R, XL and XC directly.",
-    "Using the peak value where rms is asked.",
-    "Giving the capacitor current a lag."
+    "Forgetting XL and XC have opposite signs.",
+    "Thinking a pure inductor consumes power.",
+    "Saying parallel resonance gives maximum current.",
+    "Using degrees with ω in time-lag calculations — convert to radians."
    ]
   }
  ]

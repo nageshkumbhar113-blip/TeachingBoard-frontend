@@ -1,0 +1,104 @@
+{
+ "kind": "cb_gen_cross",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Mendel's crosses: monohybrid, dihybrid, test cross — ratios and fractions",
+   "goal": "Monohybrid F₂ 3 : 1 (1 : 2 : 1); dihybrid 9 : 3 : 3 : 1; test cross 1 : 1 means heterozygous; X-linked: sons get the X of the mother.",
+   "demo": {
+    "title": "Solved example",
+    "q": "RrYy × RrYy (round, yellow dominant). Out of 640 F₂ seeds, the expected number with both recessive traits is",
+    "opts": {
+     "A": "360",
+     "B": "160",
+     "C": "120",
+     "D": "40"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Each parent passes one allele of each gene; combine the gametes in a checker board and count."
+      ],
+      "again": "Monohybrid F₂ 3 : 1 (1 : 2 : 1); dihybrid 9 : 3 : 3 : 1; test cross 1 : 1 means heterozygous; X-linked: sons get the X of the mother."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "Dihybrid F₂ ratio 9 : 3 : 3 : 1 (16 parts)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "1/16 × 640 = 40."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 40.",
+    "trap": "Giving the genotypic ratio (1 : 2 : 1) when the phenotypic ratio (3 : 1) is asked.",
+    "tip": "Write the gametes first (T, t); a 4-box or 16-box checker board is faster than guessing."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Monohybrid F₂ 3 : 1 (1 : 2 : 1); dihybrid 9 : 3 : 3 : 1; test cross 1 : 1 means heterozygous; X-linked: sons get the X of the mother.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "A heterozygous violet flower pea plant is selfed and gives 1200 offspring. How many of them are expected to be homozygous violet flower?",
+    "opts": {
+     "A": "900",
+     "B": "150",
+     "C": "600",
+     "D": "300"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "Only VV is homozygous violet flower: ¼ of the offspring."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "1200 × ¼ = 300."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 300.",
+    "trap": "Giving the genotypic ratio (1 : 2 : 1) when the phenotypic ratio (3 : 1) is asked."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Monohybrid F₂ 3 : 1 (1 : 2 : 1); dihybrid 9 : 3 : 3 : 1; test cross 1 : 1 means heterozygous; X-linked: sons get the X of the mother.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "RrYy × RrYy (round, yellow dominant). Out of 160 F₂ seeds, the expected number with one dominant + one recessive (round green) traits is",
+    "opts": {
+     "A": "40",
+     "B": "10",
+     "C": "30",
+     "D": "90"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "Dihybrid F₂ ratio 9 : 3 : 3 : 1 (16 parts)."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "3/16 × 160 = 30."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 30.",
+    "trap": "Giving the genotypic ratio (1 : 2 : 1) when the phenotypic ratio (3 : 1) is asked."
+   }
+  }
+ ]
+}

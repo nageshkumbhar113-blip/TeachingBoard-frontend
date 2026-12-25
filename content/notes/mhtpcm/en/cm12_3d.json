@@ -2,9 +2,9 @@
  "id": "cm12_3d",
  "lesson": "Line and Plane",
  "title": "Line and Plane",
- "sub": "equations of lines and planes, angles, distances, coplanarity",
- "read_min": 20,
- "paper_q": "",
+ "sub": "vector and Cartesian equations of a line, angle, distance of a point from a line, skew lines and shortest distance, equations of a plane in all forms, angles, coplanar lines, distances, foot and image",
+ "read_min": 75,
+ "paper_q": "about 2 to 3 questions in the paper; shortest distance, foot of the perpendicular, equation of a plane, line and plane angle, and coplanar lines are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Vector and Cartesian equations of a line"
+       "h": "6.1 Equations of a line"
       },
       {
-       "h": "Angle between two lines; skew lines and shortest distance"
+       "h": "Any point on a line"
       },
       {
-       "h": "Equations of a plane: normal form, intercept form, through three points"
+       "h": "Angle between lines"
       },
       {
-       "h": "Angle between planes; between a line and a plane"
+       "h": "6.2 Distance of a point from a line"
       },
       {
-       "h": "Distance of a point from a plane"
+       "h": "6.3 Skew lines, shortest distance"
       },
       {
-       "h": "Coplanarity of two lines"
+       "h": "Parallel lines"
+      },
+      {
+       "h": "6.4 Equations of a plane"
+      },
+      {
+       "h": "6.5 Angles with planes"
+      },
+      {
+       "h": "6.6 Coplanar lines"
+      },
+      {
+       "h": "6.7 Distance of a point from a plane"
+      },
+      {
+       "h": "Foot and image"
       }
      ]
     }
@@ -64,12 +79,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "Line through (x₁, y₁, z₁) with direction ratios a, b, c: (x − x₁)/a = (y − y₁)/b = (z − z₁)/c.",
-      "Plane: ax + by + cz + d = 0; (a, b, c) is its normal.",
-      "Intercept form: x/a + y/b + z/c = 1.",
-      "Distance of (x₁, y₁, z₁) from the plane: |ax₁ + by₁ + cz₁ + d|/√(a² + b² + c²).",
-      "Angle between planes = angle between their normals.",
-      "Line ∥ plane ⇔ its direction is ⊥ the normal."
+      "**Direction ratios of a line**: any numbers proportional to its direction cosines.",
+      "**Parameter λ**: the number that picks one point of the line.",
+      "**Skew lines**: lines that are neither parallel nor meeting. They are not in one plane.",
+      "**Shortest distance**: the length of the common perpendicular of two lines.",
+      "**Normal** of a plane: a vector perpendicular to every line in the plane.",
+      "**Normal form**: r · (n/|n|) = p, where p is the distance of the plane from the origin.",
+      "**Intercepts**: the points where the plane cuts the axes.",
+      "**Coplanar lines**: lines that lie in one plane. They are parallel or they meet."
      ]
     }
    ],
@@ -77,21 +94,444 @@
   },
   {
    "t": "step",
-   "title": "Shortest distance",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "Equation of a line",
+   "goal": "One point and one direction",
+   "min": 4,
    "blocks": [
     {
+     "t": "show",
+     "title": "r = a + λb",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><circle cx=\"40\" cy=\"150\" r=\"4\" fill=\"#333\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"24\" y=\"162\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><line x1=\"20\" y1=\"80\" x2=\"250\" y2=\"30\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><circle cx=\"75\" cy=\"68\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"41\" r=\"4\" fill=\"#1e7e34\" stroke=\"#1e7e34\" stroke-width=\"2\"/><line x1=\"40\" y1=\"150\" x2=\"73\" y2=\"73\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"40\" y1=\"150\" x2=\"196\" y2=\"45\" stroke=\"#1e7e34\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"100\" y1=\"145\" x2=\"165\" y2=\"131\" stroke=\"#8e44ad\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"66\" y=\"56\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">A(a)</text><text x=\"192\" y=\"30\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"13\">P(r)</text><text x=\"130\" y=\"160\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"14\">b</text><text x=\"265\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">r = a + λb</text><text x=\"265\" y=\"78\" fill=\"#222\" font-size=\"12\">start at A,</text><text x=\"265\" y=\"95\" fill=\"#222\" font-size=\"12\">walk λ steps along b</text><text x=\"265\" y=\"128\" fill=\"#555\" font-size=\"12\">one value of λ</text><text x=\"265\" y=\"145\" fill=\"#555\" font-size=\"12\">gives one point</text></svg>",
+       "say": "Go from the origin to A. Then walk any number of steps along b. You always stand on the line."
+      }
+     ]
+    },
+    {
      "t": "points",
-     "title": "Shortest distance",
+     "title": "Equation of a line",
      "items": [
-      "Skew lines r = a₁ + λb₁ and r = a₂ + μb₂: d = |(a₂ − a₁) · (b₁ × b₂)|/|b₁ × b₂|.",
-      "Lines are coplanar ⇔ (a₂ − a₁) · (b₁ × b₂) = 0.",
-      "Parallel planes: distance = |d₁ − d₂|/√(a² + b² + c²)."
+      "Vector form: **r = a + λb**. Another form is (r − a) × b = 0.",
+      "Cartesian form: **(x − x₁)/a = (y − y₁)/b = (z − z₁)/c**. Below are the direction ratios.",
+      "Through two points A and B: r = a + λ(b − a).",
+      "Through (−1, 2, 1) with ratios 2, 3, 1: (x + 1)/2 = (y − 2)/3 = (z − 1)/1.",
+      "If one ratio is 0, write that part apart. Through (2, 2, 1) and (2, 3, 0) we get x = 2 and y − 2 = −(z − 1)."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Put a line into standard form",
+   "goal": "Coefficient of x, y, z must be 1",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Put a line into standard form",
+     "items": [
+      "(3 − x)/2 = (2y − 1)/4 = z/5 is not standard.",
+      "Write (x − 3)/(−2) = (y − ½)/2 = z/5.",
+      "Now the ratios are −2, 2, 5 and a point is (3, ½, 0).",
+      "6x − 2 = 3y + 1 = 2z − 2: divide by 6. (x − ⅓)/1 = (y + ⅓)/2 = (z − 1)/3.",
+      "Most wrong answers of this lesson come from skipping this step."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Any point on the line",
+   "goal": "Everything in λ",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Any point on the line",
+     "items": [
+      "On (x + 1)/2 = (y − 2)/3 = (z + 3)/6 every point is (2λ − 1, 3λ + 2, 6λ − 3).",
+      "The length of (2, 3, 6) is 7. So a point at distance 3 has λ = ±3/7.",
+      "To see if a point lies on the line, all three parts must give the same λ.",
+      "To see if two lines meet, write both points with λ and μ and compare.",
+      "Lines (−1, −3, 4) + λ(−10, −1, 1) and (−10, −1, 1) + μ(−1, −3, 4): λ = 1, μ = 1.",
+      "They meet at (−11, −4, 5)."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Line perpendicular to two lines",
+   "goal": "Use a cross product",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Line perpendicular to two lines",
+     "items": [
+      "Its direction is b₁ × b₂.",
+      "Through (3, −1, 2), perpendicular to directions (2, −2, 1) and (1, −2, 2): cross product (−2, −3, −2).",
+      "So the line is (x − 3)/2 = (y + 1)/3 = (z − 2)/2.",
+      "The line common to two planes has direction n₁ × n₂. For normals (2, 3, −1) and (1, 1, 1) it is (4, −3, −1)."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Angle between two lines",
+   "goal": "Dot product of the directions",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Angle between two lines",
+     "items": [
+      "**cos θ = |b₁ · b₂|/(|b₁||b₂|)** for the acute angle.",
+      "Perpendicular: a₁a₂ + b₁b₂ + c₁c₂ = 0. Parallel: the ratios are proportional.",
+      "Lines with ratios (2, 3, 6) and (1, 2, 2): cos θ = (2 + 6 + 12)/(7 × 3) = 20/21.",
+      "The angle does not depend on the points of the lines."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Distance of a point from a line",
+   "goal": "Find the foot",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Distance of a point from a line",
+     "items": [
+      "Let F be the point with parameter λ. PF must be perpendicular to b. This gives λ.",
+      "**λ = (p − a) · b/|b|²**.",
+      "P(1, 2, 3), line r = (6, 7, 7) + λ(3, 2, −2): λ = (−15 − 10 + 8)/17 = −1.",
+      "Foot (3, 5, 9). Distance √(4 + 9 + 36) = 7.",
+      "Formula without the foot: |(p − a) × b|/|b|.",
+      "Image of P in the line: 2F − P. Here it is (5, 8, 15)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Skew lines",
+   "goal": "Shortest distance",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "The common perpendicular",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"45\" x2=\"240\" y2=\"30\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"165\" x2=\"235\" y2=\"120\" stroke=\"#1e7e34\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"125\" y1=\"38\" x2=\"125\" y2=\"144\" stroke=\"#c0392b\" stroke-width=\"3\"/><rect x=\"125\" y=\"39\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><rect x=\"125\" y=\"133\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"43\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"158\" r=\"4\" fill=\"#1e7e34\" stroke=\"#1e7e34\" stroke-width=\"2\"/><line x1=\"45\" y1=\"43\" x2=\"60\" y2=\"158\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"34\" y=\"32\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">a₁</text><text x=\"52\" y=\"176\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"13\">a₂</text><text x=\"222\" y=\"22\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">b₁</text><text x=\"228\" y=\"112\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"13\">b₂</text><text x=\"133\" y=\"95\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">d</text><text x=\"265\" y=\"50\" fill=\"#222\" font-size=\"12\">the red line stands at</text><text x=\"265\" y=\"67\" fill=\"#222\" font-size=\"12\">90° to both lines,</text><text x=\"265\" y=\"84\" fill=\"#222\" font-size=\"12\">so it is along b₁ × b₂</text><text x=\"265\" y=\"118\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">d = shadow of a₂ − a₁</text><text x=\"265\" y=\"135\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">on b₁ × b₂</text></svg>",
+       "say": "The shortest path between two skew lines is at right angles to both of them."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Skew lines",
+     "items": [
+      "**d = |(a₂ − a₁) · (b₁ × b₂)|/|b₁ × b₂|**.",
+      "Lines (4, −1, 0) + λ(1, 2, −3) and (1, −1, 2) + μ(2, 4, −5).",
+      "b₁ × b₂ = (2, −1, 0), a₂ − a₁ = (−3, 0, 2). d = 6/√5.",
+      "Lines (1, 2, 3) + λ(2, 3, 4) and (2, 4, 5) + μ(3, 4, 5).",
+      "b₁ × b₂ = (−1, 2, −1), so d = 1/√6.",
+      "If d = 0 and the lines are not parallel, they meet."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Parallel lines",
+   "goal": "Another formula",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Parallel lines",
+     "items": [
+      "For r = a₁ + λb and r = a₂ + μb: **d = |(a₂ − a₁) × b|/|b|**.",
+      "The skew formula fails here, because b₁ × b₂ = 0.",
+      "Lines (1, 2, −4) + λ(2, 3, 6) and (3, 3, −5) + μ(2, 3, 6): a₂ − a₁ = (2, 1, −1).",
+      "Cross product (9, −14, 4). d = √293/7."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Equation of a plane",
+   "goal": "One point and a normal",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Point and normal",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M25 130 L195 150 L250 85 L85 68 Z\" fill=\"#eaf4fb\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"115\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"185\" cy=\"112\" r=\"4\" fill=\"#1e7e34\" stroke=\"#1e7e34\" stroke-width=\"2\"/><line x1=\"110\" y1=\"115\" x2=\"181\" y2=\"112\" stroke=\"#1e7e34\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"110\" y1=\"115\" x2=\"119\" y2=\"22\" stroke=\"#c0392b\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"94\" y=\"130\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">A(a)</text><text x=\"176\" y=\"130\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"12\">P(r)</text><text x=\"126\" y=\"32\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">n</text><text x=\"275\" y=\"45\" fill=\"#222\" font-size=\"12\">AP lies in the plane</text><text x=\"275\" y=\"62\" fill=\"#222\" font-size=\"12\">and n is at 90° to it</text><text x=\"275\" y=\"92\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">(r − a) · n = 0</text><text x=\"275\" y=\"118\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">r · n = a · n</text><text x=\"275\" y=\"150\" fill=\"#555\" font-size=\"12\">ax + by + cz = d has</text><text x=\"275\" y=\"167\" fill=\"#555\" font-size=\"12\">normal ratios a, b, c</text></svg>",
+       "say": "The normal is perpendicular to every line of the plane that starts at A."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Equation of a plane",
+     "items": [
+      "Through (−1, 2, 3) with normal ratios 0, 2, 5: 2y + 5z = 19.",
+      "Parallel to the XY plane through (7, 8, 6): z = 6."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Forms",
+     "head": [
+      "Given",
+      "Equation"
+     ],
+     "rows": [
+      [
+       "point a, normal n",
+       "r · n = a · n"
+      ],
+      [
+       "point and ratios a, b, c",
+       "a(x − x₁) + b(y − y₁) + c(z − z₁) = 0"
+      ],
+      [
+       "distance p, unit normal l, m, n",
+       "lx + my + nz = p"
+      ],
+      [
+       "intercepts a, b, c",
+       "x/a + y/b + z/c = 1"
+      ],
+      [
+       "point a, parallel to b and c",
+       "(r − a) · (b × c) = 0"
+      ],
+      [
+       "three points a, b, c",
+       "(r − a) · [(b − a) × (c − a)] = 0"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Planes through points",
+   "goal": "Get the normal by a cross product",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Planes through points",
+     "items": [
+      "A(1, 1, 0), B(1, 2, 1), C(−2, 2, −1): AB = (0, 1, 1), AC = (−3, 1, −1).",
+      "Normal (−2, −3, 3). Plane 2x + 3y − 3z = 5.",
+      "Check: put B and C in. Both give 5.",
+      "Through (−2, 7, 5), parallel to (4, −1, 3) and (1, 1, 1): normal (−4, −1, 5). Plane −4x − y + 5z = 26.",
+      "If the normal comes out as 0, the three points are collinear and there are infinitely many planes."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Normal form and intercepts",
+   "goal": "Divide by |n|",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Normal form and intercepts",
+     "items": [
+      "2x + 6y − 3z = 63: |n| = 7. Normal form (2x + 6y − 3z)/7 = 9.",
+      "Distance from the origin 9. Direction cosines of the normal 2/7, 6/7, −3/7.",
+      "Foot from the origin: 9 × (2/7, 6/7, −3/7) = (18/7, 54/7, −27/7).",
+      "p must be positive. If not, change all signs.",
+      "If M is the foot from the origin, then OM itself is the normal. For M(1, 2, 2) the plane is x + 2y + 2z = 9.",
+      "With intercepts a, b, c: 1/p² = 1/a² + 1/b² + 1/c²."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Plane through the line of two planes",
+   "goal": "P₁ + λP₂ = 0",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Plane through the line of two planes",
+     "items": [
+      "Every plane through the common line of P₁ = 0 and P₂ = 0 is **P₁ + λP₂ = 0**.",
+      "Take x + y + z − 6 = 0 and 2x + 3y + 4z + 5 = 0, passing through (1, 1, 1).",
+      "−3 + 14λ = 0, so λ = 3/14.",
+      "The plane is 20x + 23y + 26z − 69 = 0.",
+      "The extra condition may be a point, a distance, or a perpendicular plane."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Angles with planes",
+   "goal": "cos for two planes, sin for a line and a plane",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Line and plane",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M20 125 L190 145 L245 95 L75 78 Z\" fill=\"#eaf4fb\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"120\" y1=\"112\" x2=\"215\" y2=\"30\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"120\" y1=\"112\" x2=\"120\" y2=\"18\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"120\" y1=\"112\" x2=\"210\" y2=\"118\" stroke=\"#1e7e34\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"218\" y=\"40\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">line b</text><text x=\"103\" y=\"28\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">n</text><text x=\"152\" y=\"104\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"14\">θ</text><text x=\"127\" y=\"72\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">90° − θ</text><text x=\"275\" y=\"50\" fill=\"#222\" font-size=\"12\">dot product gives the</text><text x=\"275\" y=\"67\" fill=\"#222\" font-size=\"12\">angle with the normal,</text><text x=\"275\" y=\"84\" fill=\"#222\" font-size=\"12\">so the plane gets sin</text><text x=\"275\" y=\"118\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">sin θ = |b · n|/(|b||n|)</text></svg>",
+       "say": "The dot product measures the angle from the normal. The angle from the plane is ninety degrees minus that."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Angles with planes",
+     "items": [
+      "Two planes: **cos θ = |n₁ · n₂|/(|n₁||n₂|)**.",
+      "Normals (2, 1, 1) and (1, −1, 2): 3/6, so 60°.",
+      "Line and plane: **sin θ = |b · n|/(|b||n|)**.",
+      "Direction (2, 3, −6) and normal (2, −1, 1): sin θ = 5/(7√6).",
+      "Line parallel to a plane: b · n = 0. Line perpendicular to a plane: b is proportional to n."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Line inside a plane",
+   "goal": "Two tests",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Line inside a plane",
+     "items": [
+      "b · n = 0, and one point of the line satisfies the plane.",
+      "x − 4 = y − 2 = (z − k)/2 lies in 2x − 4y + z = 7. Test: 2 − 4 + 2 = 0.",
+      "Point (4, 2, k): 8 − 8 + k = 7. So k = 7.",
+      "If only the first test holds, the line is parallel to the plane and never meets it."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Coplanar lines",
+   "goal": "The triple product is zero",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Coplanar lines",
+     "items": [
+      "Lines r = a₁ + λb₁ and r = a₂ + μb₂ are coplanar if **(a₂ − a₁) · (b₁ × b₂) = 0**.",
+      "As a determinant: first row x₂ − x₁, y₂ − y₁, z₂ − z₁, then the two rows of ratios.",
+      "Their plane: **(r − a₁) · (b₁ × b₂) = 0**.",
+      "Lines (0, 2, −3) + λ(1, 2, 3) and (2, 6, 3) + μ(2, 3, 4).",
+      "b₁ × b₂ = (−1, 2, −1), a₂ − a₁ = (2, 4, 6). Dot product 0.",
+      "The plane is −x + 2y − z = 7, that is x − 2y + z + 7 = 0.",
+      "Lines (x − 1)/2 = (y + 1)/3 = (z − 1)/4 and x − 3 = (y − k)/2 = z meet if k = 9/2."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Distance of a point from a plane",
+   "goal": "Put the point in",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Distance of a point from a plane",
+     "items": [
+      "**d = |ax₁ + by₁ + cz₁ + d′|/√(a² + b² + c²)** for the plane ax + by + cz + d′ = 0.",
+      "(1, 1, −1) and 3x + 4y − 12z + 20 = 0: (3 + 4 + 12 + 20)/13 = 3.",
+      "Parallel planes: make the left sides equal, then d = |d₁ − d₂|/|n|.",
+      "2x − y + 2z = 3 and 4x − 2y + 4z + 5 = 0: second is 2x − y + 2z = −5/2. d = (11/2)/3 = 11/6.",
+      "Opposite signs after putting two points in mean that they lie on opposite sides."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Foot and image in a plane",
+   "goal": "Walk along the normal",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Foot of the perpendicular and image",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M25 100 L190 118 L245 75 L85 60 Z\" fill=\"#eaf4fb\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"135\" cy=\"20\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"135\" cy=\"90\" r=\"4\" fill=\"#333\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"135\" cy=\"160\" r=\"4\" fill=\"#8e44ad\" stroke=\"#8e44ad\" stroke-width=\"2\"/><line x1=\"135\" y1=\"20\" x2=\"135\" y2=\"90\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"135\" y1=\"90\" x2=\"135\" y2=\"160\" stroke=\"#8e44ad\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"145\" y=\"25\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">P</text><text x=\"145\" y=\"88\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">foot F</text><text x=\"145\" y=\"166\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"12\">image P′</text><text x=\"265\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">k = −(ax₁ + by₁ + cz₁ + d)</text><text x=\"280\" y=\"57\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">÷ (a² + b² + c²)</text><text x=\"265\" y=\"90\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F = P + k(a, b, c)</text><text x=\"265\" y=\"116\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"13\">P′ = P + 2k(a, b, c)</text><text x=\"265\" y=\"150\" fill=\"#555\" font-size=\"12\">F is the mid-point of PP′</text></svg>",
+       "say": "From P go along the normal to the foot. Go the same distance again to reach the image."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Foot and image in a plane",
+     "items": [
+      "P(1, 3, 4), plane 2x − y + z + 3 = 0: value 2 − 3 + 4 + 3 = 6. k = −6/6 = −1.",
+      "Foot (−1, 4, 3). Image (−3, 5, 2).",
+      "The plane that is the perpendicular bisector of A(2, 3, 4) and B(4, 5, 8): normal (1, 1, 2), mid-point (3, 4, 6).",
+      "So x + y + 2z = 19."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Where a line cuts a plane",
+   "goal": "Put the λ point in the plane",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Where a line cuts a plane",
+     "items": [
+      "Line (x − 2)/3 = (y + 1)/4 = (z − 2)/12, plane x − y + z = 5.",
+      "Point (3λ + 2, 4λ − 1, 12λ + 2): 11λ + 5 = 5, so λ = 0.",
+      "They meet at (2, −1, 2). Its distance from (−1, −5, −10) is √(9 + 16 + 144) = 13.",
+      "For a distance measured parallel to a line, first write the line through the given point, then cut the plane."
+     ]
+    }
+   ],
+   "n": 20
   },
   {
    "t": "step",
@@ -110,33 +550,68 @@
      "rows": [
       [
        "Line",
+       "r = a + λb",
+       ""
+      ],
+      [
+       "Line, Cartesian",
        "(x − x₁)/a = (y − y₁)/b = (z − z₁)/c",
        ""
       ],
       [
+       "Foot on a line",
+       "λ = (p − a) · b/|b|²",
+       ""
+      ],
+      [
+       "Skew lines",
+       "d = |(a₂ − a₁) · (b₁ × b₂)|/|b₁ × b₂|",
+       ""
+      ],
+      [
+       "Parallel lines",
+       "d = |(a₂ − a₁) × b|/|b|",
+       ""
+      ],
+      [
        "Plane",
-       "ax + by + cz + d = 0",
+       "r · n = a · n",
        ""
       ],
       [
-       "Point–plane distance",
-       "|ax₁ + by₁ + cz₁ + d|/√(a² + b² + c²)",
+       "Intercept form",
+       "x/a + y/b + z/c = 1",
        ""
       ],
       [
-       "Angle between lines",
-       "cos θ = |a₁a₂ + b₁b₂ + c₁c₂|/(√… √…)",
+       "Two planes",
+       "cos θ = |n₁ · n₂|/(|n₁||n₂|)",
        ""
       ],
       [
-       "Skew distance",
-       "|(a₂ − a₁) · (b₁ × b₂)|/|b₁ × b₂|",
+       "Line and plane",
+       "sin θ = |b · n|/(|b||n|)",
+       ""
+      ],
+      [
+       "Coplanar lines",
+       "(a₂ − a₁) · (b₁ × b₂) = 0",
+       ""
+      ],
+      [
+       "Point to plane",
+       "|ax₁ + by₁ + cz₁ + d′|/√(a² + b² + c²)",
+       ""
+      ],
+      [
+       "Family of planes",
+       "P₁ + λP₂ = 0",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 21
   },
   {
    "t": "step",
@@ -154,29 +629,54 @@
      ],
      "rows": [
       [
-       "Distance of a point from a plane",
-       "point and plane",
-       "formula"
+       "Equation of a line",
+       "point and direction",
+       "or b₁ × b₂ for the direction"
       ],
       [
-       "Angle between lines / planes",
-       "direction ratios or normals",
-       "cos formula"
+       "Standard form",
+       "(3 − x)/2 and so on",
+       "make the coefficients 1"
+      ],
+      [
+       "Foot, distance, image",
+       "point and line",
+       "λ point, dot product 0"
+      ],
+      [
+       "Shortest distance",
+       "two lines",
+       "skew or parallel formula"
+      ],
+      [
+       "Lines meet, find k",
+       "two lines with k",
+       "determinant = 0"
       ],
       [
        "Equation of a plane",
-       "intercepts or normal",
-       "intercept form"
+       "points, normal, intercepts",
+       "find the normal first"
       ],
       [
-       "Coplanar lines",
-       "two lines",
-       "triple product = 0"
+       "Line and plane",
+       "angle, inside, parallel",
+       "sin formula, b · n"
+      ],
+      [
+       "Family of planes",
+       "line of two planes",
+       "P₁ + λP₂ = 0"
+      ],
+      [
+       "Distance from a plane",
+       "point or parallel planes",
+       "put in and divide"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 22
   },
   {
    "t": "step",
@@ -193,21 +693,93 @@
      ],
      "rows": [
       [
-       "Distance of (1, 1, 1) from x + y + z − 6 = 0?",
-       "|3 − 6|/√3 = √3."
+       "Find the direction ratios of (4 − x)/2 = (y + 3)/3 = (2z − 1)/5.",
+       "(x − 4)/(−2) = (y + 3)/3 = (z − ½)/(5/2).\nRatios −4, 6, 5."
       ],
       [
-       "Plane with intercepts 2, 3, 4?",
-       "x/2 + y/3 + z/4 = 1."
+       "Are A(−2, 3, 4), B(1, 1, 2), C(4, −1, 0) collinear? Find line AB.",
+       "AB = (3, −2, −2), BC = (3, −2, −2). Yes.\n(x + 2)/3 = (y − 3)/(−2) = (z − 4)/(−2)."
       ],
       [
-       "Planes x + y = 1 and x − y = 3: angle?",
-       "normals (1,1,0),(1,−1,0) → 90°."
+       "Lines (1 − x)/3 = (y − 2)/2k = (z − 3)/2 and (x − 1)/3k = y − 5 = (6 − z)/5 are perpendicular. Find k.",
+       "Ratios (−3, 2k, 2) and (3k, 1, −5).\n−9k + 2k − 10 = 0, k = −10/7."
+      ],
+      [
+       "Find the foot of the perpendicular from (2, −1, 5) to r = (11, −2, −8) + λ(10, −4, −11) and its length.",
+       "λ = (−90 − 4 − 143)/237 = −1.\nFoot (1, 2, 3). Length √14."
+      ],
+      [
+       "Find the length of the perpendicular from (2, −3, 1) to (x + 1)/2 = (y − 3)/3 = (z + 1)/(−1).",
+       "λ = (6 − 18 − 2)/14 = −1. Foot (−3, 0, 0).\nLength √(25 + 9 + 1) = √35."
+      ],
+      [
+       "Find the foot of the perpendicular from (1, 0, 0) to (x − 1)/2 = (y + 1)/(−3) = (z + 10)/8.",
+       "λ = (−3 + 80)/77 = 1.\nFoot (3, −4, −2). Distance √24 = 2√6."
+      ],
+      [
+       "Find the shortest distance between (x + 1)/7 = (y + 1)/(−6) = z + 1 and x − 3 = (y − 5)/(−2) = z − 7.",
+       "b₁ × b₂ = (−4, −6, −8), length 2√29.\na₂ − a₁ = (4, 6, 8), dot product −116.\nd = 2√29."
+      ],
+      [
+       "Find the equation of the plane with intercepts 1, 1, 1 and its distance from the origin.",
+       "x + y + z = 1. Distance 1/√3."
+      ],
+      [
+       "A plane meets the axes in A, B, C and the centroid of the triangle ABC is (1, 2, 3). Find the plane.",
+       "Intercepts 3, 6, 9.\nx/3 + y/6 + z/9 = 1, that is 6x + 3y + 2z = 18."
+      ],
+      [
+       "Find the plane at distance 42 from the origin with normal 2î + ĵ − 2k̂.",
+       "|n| = 3.\nr · (2î + ĵ − 2k̂) = 126."
+      ],
+      [
+       "Find the plane through (1, 2, 3) perpendicular to the planes x + y + z = 1 and 2x + 3y − z = 4.",
+       "Normal (1, 1, 1) × (2, 3, −1) = (−4, 3, 1).\n−4(x − 1) + 3(y − 2) + (z − 3) = 0.\n4x − 3y − z + 5 = 0."
+      ],
+      [
+       "Find the plane through the line of x + 2y + 3z = 4 and 2x + y − z = −5, perpendicular to 5x + 3y + 6z = −8.",
+       "(1 + 2λ)5 + (2 + λ)3 + (3 − λ)6 = 0: 29 + 7λ = 0.\nλ = −29/7: 51x + 15y − 50z + 173 = 0."
+      ],
+      [
+       "Find the angle between 2x − y + z = 6 and x + y + 2z = 7.",
+       "(2 − 1 + 2)/6 = ½. 60°."
+      ],
+      [
+       "The line (x − 1)/2 = y/1 = (z + 3)/m is parallel to 3x − 2y + z = 5. Find m.",
+       "6 − 2 + m = 0, m = −4."
+      ],
+      [
+       "Find the point where the line through (3, −4, −5) and (2, −3, 1) crosses 2x + y + z = 7.",
+       "Point (3 − λ, −4 + λ, −5 + 6λ).\n−3 + 5λ = 7, λ = 2. Point (1, −2, 7)."
+      ],
+      [
+       "Find the image of the origin in x + 2y + 2z = 9.",
+       "k = 9/9 = 1. Image 2(1, 2, 2) = (2, 4, 4)."
+      ],
+      [
+       "Find the distance of (4, −3, 1) from r · (2î + 3ĵ − 6k̂) = 21.",
+       "|8 − 9 − 6 − 21|/7 = 4."
+      ],
+      [
+       "Find the planes parallel to x + 2y − 2z = 5 at distance 2 from it.",
+       "|d − 5|/3 = 2, d = 11 or −1.\nx + 2y − 2z = 11 and x + 2y − 2z = −1."
+      ],
+      [
+       "A variable plane stays at distance 3p from the origin and meets the axes in A, B, C. Find the locus of the centroid.",
+       "Centroid (x, y, z), intercepts 3x, 3y, 3z.\n1/9p² = (1/9)(1/x² + 1/y² + 1/z²).\n1/x² + 1/y² + 1/z² = 1/p²."
+      ],
+      [
+       "Do r = (1, −1, 0) + λ(2, 0, 1) and r = (2, −1, 0) + μ(1, 1, −1) meet?",
+       "b₁ × b₂ = (−1, 3, 2). a₂ − a₁ = (1, 0, 0). Dot product −1.\nNo. d = 1/√14, skew lines."
+      ],
+      [
+       "Find the distance of (1, −2, 3) from x − y + z = 5 measured parallel to x/2 = y/3 = z/(−6).",
+       "Point (1 + 2λ, −2 + 3λ, 3 − 6λ): 6 − 7λ = 5, λ = 1/7.\nDistance = 7 × 1/7 = 1."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 23
   },
   {
    "t": "step",
@@ -251,7 +823,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 24
   },
   {
    "t": "step",
@@ -261,16 +833,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Normal of 2x − y + 3z = 5? [(2, −1, 3)]",
-      "Distance of origin from 3x + 4y + 12 = 0? [12/5]",
-      "Perpendicular lines: a₁a₂ + b₁b₂ + c₁c₂ = ? [0]",
-      "Line ∥ plane condition? [direction ⊥ normal]"
+      "Direction of the line r = (1, 2, 3) + λ(4, 5, 6)? [(4, 5, 6)]",
+      "Equations of the X-axis? [y = 0, z = 0]",
+      "Line through (1, 2, 3) parallel to the Z-axis? [x = 1, y = 2]",
+      "Direction ratios of (1 − x)/2 = y/3 = z? [−2, 3, 1]",
+      "Value of λ at (5, 7) on x = 1 + 2λ, y = 3 + 2λ? [2]",
+      "Condition for two lines to be perpendicular? [b₁ · b₂ = 0]",
+      "Formula to use when b₁ × b₂ = 0? [parallel lines]",
+      "Normal of 2x − 3y + z = 4? [(2, −3, 1)]",
+      "Plane parallel to YZ through (3, 4, 5)? [x = 3]",
+      "Distance of 6x − 2y + 3z = 7 from the origin? [1]",
+      "Intercepts of 2x + 3y + 4z = 12? [6, 4, 3]",
+      "Angle between x + y = 1 and x − y = 3? [90°]",
+      "Angle between direction (0, 0, 1) and the plane z = 5? [90°]",
+      "Distance between x + y + z = 1 and x + y + z = 4? [√3]",
+      "Is the line with direction (1, 1, −2) parallel to x + y + z = 7? [yes]",
+      "Image of (1, 2, 3) in the XY plane? [(1, 2, −3)]",
+      "Plane with foot (2, 0, 0) from the origin? [x = 2]"
      ]
     }
    ],
-   "n": 8
+   "n": 25
   },
   {
    "t": "step",
@@ -282,13 +867,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Plane normal = (a, b, c).",
-      "Point–plane distance |ax₁ + by₁ + cz₁ + d|/√(a² + b² + c²).",
-      "Skew distance with b₁ × b₂."
+      "Make the coefficients of x, y, z equal to 1 before reading the ratios.",
+      "Any point: put λ. Foot: dot product 0.",
+      "Skew: triple product over |b₁ × b₂|. Parallel: |(a₂ − a₁) × b|/|b|.",
+      "Plane: find the normal, then r · n = a · n.",
+      "Two planes cos, line and plane sin.",
+      "Line in a plane: b · n = 0 and a point fits.",
+      "Coplanar: (a₂ − a₁) · (b₁ × b₂) = 0.",
+      "P₁ + λP₂ = 0 for planes through a common line."
      ]
     }
    ],
-   "n": 9
+   "n": 26
   },
   {
    "t": "step",
@@ -300,21 +890,42 @@
      "t": "trick",
      "items": [
       [
-       "Distance from origin",
-       "|d|/√(a² + b² + c²)."
+       "Plane options",
+       "Put the given points into the four options. Usually one survives."
+      ],
+      [
+       "Foot options",
+       "The foot must lie on the line. Test this first."
+      ],
+      [
+       "Image",
+       "The mid-point must satisfy the plane."
+      ],
+      [
+       "Perpendicular plane or line",
+       "Only dot products with the ratios are needed."
+      ],
+      [
+       "Lengths to know",
+       "(1, 2, 2): 3. (2, 3, 6): 7. (3, 4, 12): 13. (1, 4, 8): 9."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 27
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Forgetting the absolute value.",
-    "Using the direction of a line as the normal of a plane."
+    "Reading ratios from (3 − x)/2 as 2.",
+    "Using the skew formula for parallel lines.",
+    "Using cos for a line and a plane.",
+    "Forgetting to make the left sides equal before the distance of parallel planes.",
+    "Leaving p negative in the normal form.",
+    "Saying \"the line lies in the plane\" from b · n = 0 alone.",
+    "Taking the same letter λ for both lines while testing if they meet."
    ]
   }
  ]

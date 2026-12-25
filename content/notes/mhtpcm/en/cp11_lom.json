@@ -2,9 +2,9 @@
  "id": "cp11_lom",
  "lesson": "Laws of Motion (Std XI)",
  "title": "Laws of Motion (Std XI)",
- "sub": "Newton's laws, momentum, impulse, friction, apparent weight, connected bodies",
- "read_min": 20,
- "paper_q": "",
+ "sub": "kinds of motion, Aristotle’s fallacy, Newton’s three laws and their importance, inertial and non-inertial frames, pseudo force, lift, fundamental, contact and conservative forces, work by a variable force, work–energy theorem, conservation of momentum, free body diagrams, Atwood machine, collisions and coefficient of restitution, explosion, impulse, torque, couple, equilibrium, centre of mass and centre of gravity",
+ "read_min": 45,
+ "paper_q": "about 1–2 questions in the paper (Std XI part); collisions, impulse, pulleys, lift and centre of mass are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Lift, pulleys, recoil, friction",
+     "topic": "Newton’s laws, lift and pseudo force, Atwood machine, collisions and e, impulse, centre of mass",
      "form": "",
      "keys": [
       "cp_l11_newton"
@@ -32,22 +32,40 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Newton's three laws"
+       "h": "4.1 Statics, kinematics and dynamics; kinds of motion from u and a"
       },
       {
-       "h": "Momentum and impulse"
+       "h": "4.2 Aristotle’s fallacy and Galileo"
       },
       {
-       "h": "Conservation of momentum (recoil)"
+       "h": "4.3 Newton’s three laws and why each matters"
       },
       {
-       "h": "Apparent weight in a lift"
+       "h": "4.4 Inertial and non-inertial frames; limits of Newton’s laws"
       },
       {
-       "h": "Connected bodies and pulleys"
+       "h": "4.5 Kinds of forces: fundamental, contact, real and pseudo, conservative and non-conservative"
       },
       {
-       "h": "Friction: static, kinetic, angle of repose"
+       "h": "4.5.5 Work by a variable force; 4.6 work–energy theorem"
+      },
+      {
+       "h": "4.7 Conservation of momentum; free body diagrams; Atwood machine"
+      },
+      {
+       "h": "4.8 Collisions: elastic, inelastic, perfectly inelastic, coefficient of restitution, final velocities, loss of KE, oblique collisions, explosion"
+      },
+      {
+       "h": "4.9 Impulse"
+      },
+      {
+       "h": "4.10–4.11 Torque and couple"
+      },
+      {
+       "h": "4.12 Mechanical equilibrium: stable, unstable, neutral"
+      },
+      {
+       "h": "4.13–4.14 Centre of mass and centre of gravity"
       }
      ]
     }
@@ -64,12 +82,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Second law** F = dp/dt = ma.",
-      "**Impulse** = F × t = change in momentum.",
-      "**Third law**: action and reaction are equal, opposite and act on different bodies.",
-      "**Limiting friction** f = μs N.",
-      "**Angle of repose**: tan θ = μs.",
-      "Momentum is conserved when no outside force acts."
+      "**Kinematics** describes motion without its cause; **dynamics** studies motion with its cause (force, torque).",
+      "**Inertia**: the property by which a body resists any change in its state of rest or uniform motion; measured by its **mass** (inertial mass = F / a).",
+      "**Linear momentum** p = m v (vector). **Force** = rate of change of momentum, F = dp/dt.",
+      "**Inertial frame**: a frame in which Newton’s first law holds (no net force → no acceleration). An accelerated frame is **non-inertial**.",
+      "**Pseudo force**: −m a₀ felt in a frame of acceleration a₀; measurable but not one of the four fundamental forces.",
+      "**Impulse** J = change in momentum = F Δt = area under the F–t graph.",
+      "**Coefficient of restitution** e = (velocity of separation) ÷ (velocity of approach); 0 ≤ e ≤ 1.",
+      "**Centre of mass**: the point where the whole mass may be taken to be concentrated; the sum of moments of masses about it is zero."
      ]
     }
    ],
@@ -77,30 +97,641 @@
   },
   {
    "t": "step",
-   "title": "Two masses on a pulley",
-   "goal": "understand, then use",
+   "title": "4.1 Branches of mechanics and kinds of motion",
+   "goal": "the path depends on u and a",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "4.1 Branches of mechanics and kinds of motion",
+     "items": [
+      "Mechanics = **statics** (bodies at rest or in equilibrium) + **kinetics** (actual motion). Kinetics = **kinematics** + **dynamics**.",
+      "Motion is relative: in a moving bus you are at rest relative to the bus but moving relative to the ground.",
+      "The path is decided by the acceleration a and the initial velocity u:",
+      "**Linear**: u = 0 (any a), or a in line with u.",
+      "**Circular**: a always perpendicular to the velocity.",
+      "**Parabolic**: a constant and not in line with u (projectile)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "4.2 Aristotle’s fallacy",
+   "goal": "why bodies stop",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.2 Aristotle’s fallacy",
+     "items": [
+      "Aristotle said an external force is needed to **keep** a body in uniform motion (a rolling ball stops).",
+      "Galileo showed bodies stop because of **opposing forces** — friction, viscous drag of air or water.",
+      "A force is needed only to **overcome** these opposing forces; with no net force, uniform motion goes on forever."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "4.3 Newton’s three laws",
+   "goal": "state them exactly",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.3 Newton’s three laws",
+     "items": [
+      "**First law**: every body stays at rest or in uniform motion in a straight line unless an external **unbalanced** force acts on it.",
+      "**Second law**: the rate of change of linear momentum is proportional to the applied force and takes place in its direction: **F = dp/dt**.",
+      "F = d(mv)/dt = m dv/dt + v dm/dt. For constant mass, **F = m a**; a rocket needs both terms because its mass changes.",
+      "**Third law**: to every action there is an equal and opposite reaction.",
+      "Unit of force: newton (kg m s⁻²); dimensions [M¹ L¹ T⁻²]. 1 N = 10⁵ dyne.",
+      "First law follows from the second (F = 0 → v constant), yet it is stated separately because it **defines** force and inertia."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Why each law matters",
+   "goal": "the \"importance\" points",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Why each law matters",
+     "items": [
+      "Action–reaction pairs need not be contact forces: two magnets, the Earth and the Moon.",
+      "Example: a book on a table — weight (Earth on book) and normal force (table on book) are **not** an action–reaction pair; both act on the book.",
+      "Hose example: water leaves at speed v through area A; recoil force = (dm/dt) v = ρ A v².",
+      "With A = 10 cm² and v = 0.5 m/s: F = 1000 × 10⁻³ × 0.25 = **0.25 N** (= 25000 dyne)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Importance of the laws",
+     "head": [
+      "Law",
+      "What it tells us"
+     ],
+     "rows": [
+      [
+       "First",
+       "rest and uniform motion are equivalent \"states of motion\" (the difference is only the frame); defines **force** as what changes the state; defines **inertia**, measured by mass"
+      ],
+      [
+       "Second",
+       "gives the **measure** of force; makes **momentum**, not velocity, the basic quantity changed by a force; removes Aristotle’s fallacy using the resultant force"
+      ],
+      [
+       "Third",
+       "forces come in **pairs**, equal, opposite, along one line; the pair acts on **different bodies**, so they never cancel each other"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "4.4 Inertial and non-inertial frames",
+   "goal": "where Newton’s laws work",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.4 Inertial and non-inertial frames",
+     "items": [
+      "A frame of reference = a set of coordinates with an origin.",
+      "In an **inertial frame** a body with no net force moves with constant velocity (maybe zero).",
+      "In a **non-inertial** (accelerated) frame a body seems to accelerate with no real force: a car starting suddenly throws you back; a pendulum in it hangs tilted.",
+      "A car moving with constant velocity is an inertial frame — the pendulum hangs vertical.",
+      "A rocket with engines off in deep space is the best inertial frame; the Earth is nearly inertial for daily work.",
+      "Inertial frames are linked by simply adding the relative velocity between them."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Limits of Newton’s laws",
+   "goal": "where they fail",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Limits of Newton’s laws",
+     "items": [
+      "Valid only in **inertial frames** — in a frame of acceleration a₀ add a pseudo force −m a₀.",
+      "Strictly for **point objects** and **rigid bodies** (distances between particles do not change).",
+      "Fail for speeds near the speed of light → special theory of relativity.",
+      "Fail for atomic and molecular sizes → quantum mechanics."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "4.5.1 Fundamental forces",
+   "goal": "four interactions",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.5.1 Fundamental forces",
+     "items": [
+      "g = GM / R² ≈ 9.8 m/s² at the Earth’s surface.",
+      "Two 300 kg wrestlers 0.5 m apart attract each other with only about 2.4 × 10⁻⁵ N — negligible beside their weight (about 3000 N each).",
+      "Masses placed symmetrically on a ring (or a hollow sphere) give **zero** net gravitational force on a mass at the centre.",
+      "Unification: electricity + magnetism (Faraday, Maxwell); EM + weak = electro-weak force."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Fundamental forces",
+     "head": [
+      "Force",
+      "Acts between",
+      "Strength and range",
+      "Notes"
+     ],
+     "rows": [
+      [
+       "Gravitational",
+       "all masses",
+       "weakest; infinite range",
+       "always attractive; shapes the universe; our weight"
+      ],
+      [
+       "Electromagnetic",
+       "charges",
+       "strong; infinite range",
+       "attractive or repulsive; friction, normal force, tension, elastic and viscous forces are EM"
+      ],
+      [
+       "Strong nuclear",
+       "nucleons",
+       "strongest; < 10⁻¹⁴ m",
+       "attractive, charge independent"
+      ],
+      [
+       "Weak nuclear",
+       "subatomic particles",
+       "weaker than strong and EM; about 10⁻¹⁶ m",
+       "β decay, neutrino emission, fusion in the Sun"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "4.5.2–4.5.3 Contact forces and pseudo forces",
+   "goal": "the lift problem",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.5.2–4.5.3 Contact forces and pseudo forces",
+     "items": [
+      "**Contact** forces (all EM): normal reaction (perpendicular to the surfaces) and friction (parallel component, opposes relative motion or its tendency). **Non-contact**: gravitational, electric, magnetic.",
+      "Pseudo force = **−m a₀**: measurable, opposite to the frame’s acceleration, not a fundamental force; \"pseudo\" means non-real, not imaginary.",
+      "Lift accelerating **up** with a: apparent weight **W = m(g + a)** — you feel heavier.",
+      "Lift accelerating **down** with a: **W = m(g − a)** — you feel lighter.",
+      "Uniform velocity (up or down): W = mg. Free fall (a = g): W = 0 (weightlessness).",
+      "A bus starting, braking or turning gives the same kind of pseudo force."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Friction — the contact force along the surface",
+   "goal": "static, limiting and kinetic friction",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Friction — the contact force along the surface",
+     "items": [
+      "Friction opposes relative motion (or its tendency) between surfaces in contact; it is the tangential part of the contact force.",
+      "Static friction adjusts itself up to a maximum, the **limiting friction f = μs N**, where N is the normal force.",
+      "Once sliding, **kinetic friction f = μk N**, and μk < μs.",
+      "On a rough incline the block just begins to slide when tan θ = μs; this θ is the **angle of repose**.",
+      "Pulling at θ above the horizontal: N = mg − F sin θ (less friction). Pushing at θ below it: N = mg + F sin θ (more friction).",
+      "So pulling a roller or a block is easier than pushing it at the same angle."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "4.5.4 Conservative and non-conservative forces",
+   "goal": "path does or does not matter",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.5.4 Conservative and non-conservative forces",
+     "items": [
+      "**Conservative force**: work done by or against it is **independent of the path**; depends only on start and end points. Work around a closed path = 0. Example: gravity, spring force, electrostatic force.",
+      "Mechanical energy (KE + PE) is conserved under conservative forces; potential energy is defined only for them.",
+      "Relation: **F = −dU/dx**.",
+      "**Non-conservative force**: work depends on the path and is not recoverable, even if the path is reversed. Example: friction, air drag; the work appears as heat, sound or light."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "4.5.5 Work by a variable force; 4.6 work–energy theorem",
+   "goal": "integrate or take the area",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.5.5 Work by a variable force; 4.6 work–energy theorem",
+     "items": [
+      "Constant force: W = F · s = F s cos θ.",
+      "Variable force: **W = ∫ F ds** from s₁ to s₂ = **area under the F–s graph** (force axis from zero). A straight-line F–s graph gives a trapezium.",
+      "Book example: F = 3x² − 2x + 1 N from x = 0.2 m to 0.4 m. W = [x³ − x² + x] = 0.304 − 0.168 = **0.136 J**.",
+      "**Work–energy theorem**: work done by the net force = change in kinetic energy, W = ½ m v² − ½ m u².",
+      "From v² − u² = −2as: ½ m u² − ½ m v² = m a s — loss of KE = work done against the opposing force.",
+      "Falling through air: loss of PE = gain of KE + work against air resistance."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "4.7 Conservation of linear momentum",
+   "goal": "no external force → p constant",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.7 Conservation of linear momentum",
+     "items": [
+      "From F = dp/dt: if the net external force is zero, **p is constant**.",
+      "**Principle**: the total momentum of an isolated system is conserved during any interaction (collision, explosion).",
+      "Forces during a collision or explosion are **internal** to the system, so they cannot change its total momentum.",
+      "Recoil of a gun: m_b v_b + M v_g = 0 → v_g = −m_b v_b / M.",
+      "Always write momentum conservation **first** in any collision or explosion problem."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Free body diagrams and the Atwood machine",
+   "goal": "solve pulley problems",
+   "min": 5,
+   "blocks": [
+    {
      "t": "show",
-     "title": "",
+     "title": "Own drawing — Atwood machine",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 200 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"100\" cy=\"30\" r=\"18\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"82\" y1=\"30\" x2=\"82\" y2=\"110\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"118\" y1=\"30\" x2=\"118\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"66\" y=\"110\" width=\"32\" height=\"30\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"102\" y=\"80\" width=\"32\" height=\"30\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"74\" y=\"130\" fill=\"#222\">m₁</text><text x=\"110\" y=\"100\" fill=\"#222\">m₂</text><line x1=\"100\" y1=\"12\" x2=\"100\" y2=\"0\" stroke=\"#222\" stroke-width=\"3\"/></svg>",
-       "say": "The heavier mass goes down; both move with the same acceleration."
+       "svg": "<svg viewBox=\"0 0 340 240\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"120\" y1=\"15\" x2=\"220\" y2=\"15\" stroke=\"#555\" stroke-width=\"3\"/><line x1=\"170\" y1=\"15\" x2=\"170\" y2=\"40\" stroke=\"#555\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"55\" r=\"22\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/>\n<line x1=\"148\" y1=\"55\" x2=\"148\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"192\" y1=\"55\" x2=\"192\" y2=\"120\" stroke=\"#222\" stroke-width=\"2\"/>\n<rect x=\"130\" y=\"150\" width=\"36\" height=\"30\" fill=\"#d6ecff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"148\" y=\"170\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">m₁</text>\n<rect x=\"172\" y=\"120\" width=\"40\" height=\"40\" fill=\"#ffe0cc\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"192\" y=\"145\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">m₂</text>\n<line x1=\"140\" y1=\"150\" x2=\"140\" y2=\"110\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"112\" y=\"120\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">T</text><line x1=\"140\" y1=\"180\" x2=\"140\" y2=\"225\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"100\" y=\"222\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">m₁g</text>\n<line x1=\"205\" y1=\"120\" x2=\"205\" y2=\"80\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"210\" y=\"90\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"12\">T</text><line x1=\"205\" y1=\"160\" x2=\"205\" y2=\"215\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"210\" y=\"212\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">m₂g</text>\n<line x1=\"110\" y1=\"175\" x2=\"110\" y2=\"150\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"60\" y=\"168\" fill=\"#8e44ad\" font-size=\"11\">a up</text><line x1=\"240\" y1=\"125\" x2=\"240\" y2=\"150\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"246\" y=\"142\" fill=\"#8e44ad\" font-size=\"11\">a down</text>\n<text x=\"250\" y=\"40\" fill=\"#222\" font-size=\"11\">a = (m₂ − m₁) g</text><text x=\"268\" y=\"56\" fill=\"#222\" font-size=\"11\">/ (m₁ + m₂)</text></svg>",
+       "say": "Two masses hang over a smooth pulley. Tension pulls each one up. Weight pulls each one down. The heavier one goes down with acceleration a."
       }
      ]
     },
     {
      "t": "points",
-     "title": "Two masses on a pulley",
+     "title": "Free body diagrams and the Atwood machine",
      "items": [
-      "a = (m₁ − m₂) g /(m₁ + m₂); T = 2 m₁ m₂ g /(m₁ + m₂).",
-      "Lift going up with a: apparent weight m(g + a); down: m(g − a); free fall: 0."
+      "A **free body diagram** shows the forces on **one** body only, and its acceleration; then write F_net = m a for it.",
+      "Tip: put a cross mark on a string; its two halves show the direction of the tension on the bodies at each end.",
+      "Bodies joined by a taut string move with the same magnitude of acceleration; with a movable pulley, the hanging mass moves half the distance.",
+      "Atwood machine (m₂ > m₁, light string, smooth pulley): for m₁, T − m₁g = m₁a; for m₂, m₂g − T = m₂a.",
+      "**a = (m₂ − m₁) g / (m₁ + m₂)**, **T = 2 m₁ m₂ g / (m₁ + m₂)**.",
+      "Force on the pulley support = 2T.",
+      "Block m₁ on a smooth table pulled by hanging m₂: a = m₂ g / (m₁ + m₂), T = m₁ m₂ g / (m₁ + m₂)."
      ]
     }
    ],
-   "n": 3
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "4.8 Collisions — kinds",
+   "goal": "what is conserved",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.8 Collisions — kinds",
+     "items": [
+      "Elastic collisions happen only between atoms and molecules; in daily life collisions are inelastic.",
+      "There is no \"partially elastic\" collision — elastic is always perfectly elastic; inelastic may be partly or perfectly inelastic.",
+      "Ball dropped on a hard floor: rises to the same height → elastic; lower → inelastic; mud sticks → perfectly inelastic."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds of collision",
+     "head": [
+      "Kind",
+      "Momentum",
+      "Kinetic energy",
+      "e"
+     ],
+     "rows": [
+      [
+       "Elastic",
+       "conserved",
+       "conserved",
+       "1"
+      ],
+      [
+       "Inelastic",
+       "conserved",
+       "some lost (heat, sound, vibration)",
+       "between 0 and 1"
+      ],
+      [
+       "Perfectly inelastic",
+       "conserved",
+       "maximum loss; bodies stick together",
+       "0"
+      ],
+      [
+       "Explosion",
+       "conserved",
+       "increases (energy supplied inside)",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "4.8.3–4.8.4 Head-on elastic collision",
+   "goal": "final velocities and special cases",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.8.3–4.8.4 Head-on elastic collision",
+     "items": [
+      "Momentum: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂. KE: ½m₁u₁² + ½m₂u₂² = ½m₁v₁² + ½m₂v₂².",
+      "Dividing the two gives u₁ + v₁ = u₂ + v₂, that is **u₁ − u₂ = v₂ − v₁** → e = 1.",
+      "**v₁ = ((m₁ − m₂) u₁ + 2m₂u₂) / (m₁ + m₂)**; **v₂ = ((m₂ − m₁) u₂ + 2m₁u₁) / (m₁ + m₂)**.",
+      "Equal masses: they **exchange velocities**.",
+      "Heavy body hits a light one at rest: the heavy body hardly changes; the light one moves off at **2u₁**.",
+      "Light body hits a heavy one at rest: the light body **rebounds with the same speed**; the heavy one stays at rest (ball on the floor).",
+      "Always put velocities with their signs (choose one direction as positive)."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Coefficient of restitution and inelastic collisions",
+   "goal": "e, common velocity, loss of KE",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Coefficient of restitution and inelastic collisions",
+     "items": [
+      "**e = (v₂ − v₁) / (u₁ − u₂)** = velocity of separation ÷ velocity of approach.",
+      "Perfectly inelastic: common velocity **v = (m₁u₁ + m₂u₂) / (m₁ + m₂)**.",
+      "Loss of KE = **m₁m₂ (u₁ − u₂)² / (2(m₁ + m₂))** — always positive.",
+      "For any e: loss of KE = m₁m₂ (1 − e²)(u₁ − u₂)² / (2(m₁ + m₂)); it is largest when e = 0.",
+      "m₁m₂ / (m₁ + m₂) is called the **reduced mass**.",
+      "Impulse on each body = m₁m₂ (1 + e)(u₁ − u₂) / (m₁ + m₂).",
+      "Identical balls, one at rest: v₁ / v₂ = (1 − e) / (1 + e).",
+      "Ball dropped from height h rebounds to e²h; after n bounces, eⁿ times the speed and e²ⁿ h."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Oblique collisions and explosions",
+   "goal": "resolve along the line of impact",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Oblique collisions and explosions",
+     "items": [
+      "In a non-head-on collision, use two directions: the **line of impact** (through the point of contact, perpendicular to the common tangent) and the **common tangent**.",
+      "Along the common tangent there is **no force**, so each body keeps its velocity component.",
+      "Along the line of impact: momentum is conserved and e = separation ÷ approach of those components.",
+      "Explosion of a body at rest: fragments fly off with total momentum zero — equal and opposite momenta for two pieces.",
+      "Book example: a 3 kg shell falls 2 s (v = 20 m/s, g = 10) and splits into 2 kg and 1 kg with 300 J extra KE.",
+      "2v₁ + v₂ = 60 and v₁² + ½v₂² = 900. Two answers: v₁ = 30, v₂ = 0, or v₁ = 10, v₂ = 40 m/s (all downwards)."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "4.9 Impulse",
+   "goal": "large force, short time",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — impulse as the area under the F–t graph",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"160\" x2=\"340\" y2=\"160\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"160\" x2=\"40\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"344\" y=\"164\" fill=\"#222\" font-size=\"12\">t</text><text x=\"30\" y=\"14\" fill=\"#222\" font-size=\"12\">F</text>\n<path d=\"M80 160 Q110 -20 140 160\" fill=\"#ffe0cc\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"112\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">hard ball</text>\n<path d=\"M170 160 Q250 50 330 160\" fill=\"#e3f2ff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"250\" y=\"92\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">soft ball / catch eased</text>\n<text x=\"190\" y=\"182\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">same area = same impulse; longer time → smaller peak force</text></svg>",
+       "say": "The area under each curve is the impulse. A soft ball or an eased catch spreads the same impulse over a longer time, so the peak force is smaller."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.9 Impulse",
+     "items": [
+      "**Impulse J = Δp = m(v − u)**; for a constant force **J = F t**; for a varying force J = ∫ F dt.",
+      "Unit N s (= kg m s⁻¹), same as momentum; a vector along Δp.",
+      "Impulse is used when a big force acts for a very short time — bat on ball, kick, hammer on nail, a bounce.",
+      "Area under the F–t graph = impulse (force axis from zero).",
+      "Same impulse over a longer time → smaller force: a wicket keeper pulls his hands back; sand pits, air bags, shock absorbers.",
+      "Book example: 40 g bullets at 400 m/s, e = 0.75, 5 per second hit a wall. Rebound 300 m/s; Δp each = 0.04 × 700 = 28 N s.",
+      "Average force = 28 × 5 = **140 N**; on 10 cm² the pressure is 1.4 × 10⁵ Pa ≈ 1.4 atm."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "4.10–4.11 Torque and couple",
+   "goal": "turning effect of forces",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.10–4.11 Torque and couple",
+     "items": [
+      "**Torque τ = r × F**, magnitude **τ = r F sin θ**; direction perpendicular to r and F (right-hand rule). Unit N m.",
+      "Larger r or F → larger torque; best when F is perpendicular to r (θ = 90°); zero when F is along r. Push a door far from the hinges.",
+      "In figures, a circle with a dot means a vector coming out of the page (arrow tip seen); a circle with a cross means going into the page (feathers seen).",
+      "**Couple**: two equal, opposite forces along different lines — tap, steering wheel, bottle lid.",
+      "Torque of a couple = **F × (perpendicular distance between the lines)**, the same about **any** axis.",
+      "A couple gives only rotation, no translation; it can be balanced only by an equal and opposite couple.",
+      "A single force about a fixed axis can also cause translation if the axis is free; its torque depends on the axis chosen."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "4.12 Mechanical equilibrium",
+   "goal": "stable, unstable, neutral",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — three kinds of equilibrium",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M20 40 Q70 130 120 40\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"74\" r=\"10\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"70\" y=\"115\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">stable</text><text x=\"70\" y=\"128\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">U minimum</text>\n<path d=\"M140 110 Q190 10 240 110\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"190\" cy=\"50\" r=\"10\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"190\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">unstable — U maximum</text>\n<line x1=\"265\" y1=\"90\" x2=\"370\" y2=\"90\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"318\" cy=\"80\" r=\"10\" fill=\"#1e7d32\" stroke=\"#1e7d32\" stroke-width=\"2\"/><text x=\"318\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">neutral</text><text x=\"318\" y=\"125\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">U constant</text></svg>",
+       "say": "A ball in a bowl comes back when pushed: stable. A ball on a hill rolls away: unstable. A ball on a flat floor stays wherever it is put: neutral."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.12 Mechanical equilibrium",
+     "items": [
+      "Equilibrium: **net force = 0** on every part (and net torque = 0 for a rigid body); momentum constant.",
+      "At equilibrium **dU/dx = 0**.",
+      "**Stable**: U is minimum, d²U/dx² > 0; disturbed body comes back.",
+      "**Unstable**: U is maximum, d²U/dx² < 0; disturbed body moves farther away.",
+      "**Neutral**: U constant, d²U/dx² = 0; body stays in its new position.",
+      "Book example: a 30 kg plank on two vertical cables 2 m apart (each holds 500 N). A 50 kg boy walks from the centre.",
+      "Torques about one cable: 500 × 2 = 300 × 1 + 500 (1 + x) → **x = 0.4 m** each side of the centre."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "4.13 Centre of mass — formulas",
+   "goal": "find it for particles and bodies",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.13 Centre of mass — formulas",
+     "items": [
+      "Particles: **r_cm = Σ mᵢ rᵢ / M**; x_cm = Σ mᵢ xᵢ / M, and the same for y and z.",
+      "Continuous body: r_cm = ∫ r dm / M.",
+      "Two particles: the centre of mass divides the line in the **inverse ratio** of the masses — nearer the heavier one. r₁ / r₂ = m₂ / m₁.",
+      "Velocity of the centre of mass: v_cm = Σ mᵢ vᵢ / M. Acceleration: a_cm = Σ mᵢ aᵢ / M = F_external / M.",
+      "A hole cut from a body: treat the hole as a **negative mass**.",
+      "Book example: a hole of radius r is cut from a disc of radius 2r, with its centre r from the disc centre.",
+      "Masses are as areas: hole m, remaining 3m. Then 3m x + m r = 0 → **x = −r / 3** (on the far side)."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "Centre of mass of standard bodies",
+   "goal": "table to remember",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Centre of mass of standard bodies",
+     "items": [
+      "Thin hollow spheres of the same material have masses proportional to r² (surface area); solid ones to r³."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Centre of mass of uniform bodies",
+     "head": [
+      "Body",
+      "Centre of mass"
+     ],
+     "rows": [
+      [
+       "Any symmetric uniform body (rod, ring, disc, sphere, cube)",
+       "geometrical centre"
+      ],
+      [
+       "Triangular plate",
+       "centroid: h / 3 from the base (right-angled: (b / 3, h / 3) from the right angle)"
+      ],
+      [
+       "Thin semicircular ring, radius R",
+       "2R / π from the centre"
+      ],
+      [
+       "Semicircular disc",
+       "4R / 3π from the centre"
+      ],
+      [
+       "Hemispherical shell",
+       "R / 2 from the centre"
+      ],
+      [
+       "Solid hemisphere",
+       "3R / 8 from the centre"
+      ],
+      [
+       "Hollow cone, height h",
+       "h / 3 from the base"
+      ],
+      [
+       "Solid cone, height h",
+       "h / 4 from the base"
+      ]
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "Properties of centre of mass; centre of gravity",
+   "goal": "the statements the paper tests",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Properties of centre of mass; centre of gravity",
+     "items": [
+      "It is a location, not a physical quantity; it need not lie inside the body (ring, horse shoe, high jumper doing a Fosbury flop).",
+      "A force through it gives only linear acceleration, no rotation.",
+      "Only an **external** force can shift it; internal forces (collision, explosion) **never** change its motion.",
+      "An exploding shell: the centre of mass of the pieces continues on the original parabola.",
+      "It lies on an axis of symmetry; with several axes, at their meeting point.",
+      "**Centre of gravity**: the point about which the torque of gravity is zero. In a uniform g it coincides with the centre of mass.",
+      "Find it for a flat plate by hanging it from two points with a plumb line; the lines cross at the centre of gravity."
+     ]
+    }
+   ],
+   "n": 25
   },
   {
    "t": "step",
@@ -119,38 +750,83 @@
      "rows": [
       [
        "Second law",
-       "F = ma",
-       "N"
+       "F = dp/dt = m dv/dt + v dm/dt; F = ma",
+       "newton"
+      ],
+      [
+       "Lift",
+       "W = m(g + a) up, m(g − a) down",
+       "W = 0 in free fall"
+      ],
+      [
+       "Pseudo force",
+       "−m a₀",
+       "opposite to the frame’s acceleration"
+      ],
+      [
+       "Conservative force",
+       "F = −dU/dx",
+       ""
+      ],
+      [
+       "Variable force",
+       "W = ∫ F ds = area under F–s",
+       ""
+      ],
+      [
+       "Work–energy",
+       "W_net = ½mv² − ½mu²",
+       ""
+      ],
+      [
+       "Atwood",
+       "a = (m₂ − m₁)g / (m₁ + m₂), T = 2m₁m₂g / (m₁ + m₂)",
+       ""
+      ],
+      [
+       "Elastic, final velocity",
+       "v₁ = ((m₁ − m₂)u₁ + 2m₂u₂) / (m₁ + m₂)",
+       "swap 1 and 2 for v₂"
+      ],
+      [
+       "Restitution",
+       "e = (v₂ − v₁) / (u₁ − u₂)",
+       "0 ≤ e ≤ 1"
+      ],
+      [
+       "Perfectly inelastic",
+       "v = (m₁u₁ + m₂u₂) / (m₁ + m₂)",
+       ""
+      ],
+      [
+       "Loss of KE",
+       "m₁m₂(1 − e²)(u₁ − u₂)² / 2(m₁ + m₂)",
+       "max at e = 0"
       ],
       [
        "Impulse",
-       "J = FΔt = Δp",
+       "J = F t = Δp = ∫ F dt",
        "N s"
       ],
       [
-       "Recoil",
-       "MV = mv",
+       "Torque, couple",
+       "τ = rF sin θ; couple = F × d",
+       "N m"
+      ],
+      [
+       "Centre of mass",
+       "r_cm = Σ mᵢ rᵢ / M",
+       "two masses: inverse ratio"
+      ],
+      [
+       "Equilibrium",
+       "dU/dx = 0; d²U/dx² > 0 stable, < 0 unstable",
        ""
-      ],
-      [
-       "Friction",
-       "f = μN",
-       "N"
-      ],
-      [
-       "Angle of repose",
-       "tan θ = μ",
-       ""
-      ],
-      [
-       "Pulley",
-       "a = (m₁ − m₂)g/(m₁ + m₂)",
-       "m/s²"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 26
   },
   {
    "t": "step",
@@ -168,29 +844,64 @@
      ],
      "rows": [
       [
-       "Apparent weight",
-       "lift up / down",
+       "Apparent weight in a lift",
+       "lift accelerating up or down",
        "m(g ± a)"
       ],
       [
-       "Recoil of a gun",
-       "bullet mass and speed",
-       "MV = mv"
+       "Pulley / Atwood",
+       "two masses, string, pulley",
+       "FBD for each, add equations"
       ],
       [
-       "Least force to move a block",
-       "μ and mass",
-       "μmg"
+       "Force from momentum change",
+       "jet, hose, bullets per second",
+       "F = (dm/dt) v or n Δp"
       ],
       [
-       "Pulley masses",
-       "two masses on a string",
-       "a = (m₁ − m₂)g/(m₁ + m₂)"
+       "Variable-force work",
+       "F(x) given",
+       "integrate or area"
+      ],
+      [
+       "Elastic collision",
+       "masses and velocities",
+       "formula; equal masses exchange"
+      ],
+      [
+       "Common velocity, KE loss",
+       "\"stick together\"",
+       "momentum, then KE difference"
+      ],
+      [
+       "Coefficient of restitution",
+       "rebound height or speed",
+       "e = √(h₂ / h₁)"
+      ],
+      [
+       "Impulse",
+       "ball hits a bat or wall",
+       "J = m(v − u) with signs"
+      ],
+      [
+       "Explosion / recoil",
+       "body splits or gun fires",
+       "total momentum zero (or unchanged)"
+      ],
+      [
+       "Centre of mass",
+       "particles, cut-out discs, L or E shapes",
+       "Σ m x / M; negative mass"
+      ],
+      [
+       "Torque, couple, equilibrium",
+       "plank, ladder, door",
+       "Σ torque = 0 about a smart point"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 27
   },
   {
    "t": "step",
@@ -207,21 +918,69 @@
      ],
      "rows": [
       [
-       "60 kg man in a lift going up at 2 m/s² (g = 10). Reading?",
-       "60 × 12 = 720 N."
+       "A 60 kg man stands on a scale in a lift going up with 2 m/s² (g = 10). Reading?",
+       "W = m(g + a) = 60 × 12 = **720 N** (72 kg-wt). Going down with 2 m/s²: 60 × 8 = 480 N."
       ],
       [
-       "5 kg gun fires a 20 g bullet at 500 m/s. Recoil?",
-       "0.02 × 500 /5 = 2 m/s."
+       "A 1.5 t car at 72 km/h stops in 20 s with the engine off (friction only). With brakes it stops in 50 m. Braking force?",
+       "Friction: a = 20 / 20 = 1 m/s². Total with brakes: a = 400 / (2 × 50) = 4 m/s². Brakes: 3 m/s² → F = 1500 × 3 = **4500 N**."
       ],
       [
-       "μ = 0.5, block of 4 kg. Least force?",
-       "0.5 × 40 = 20 N."
+       "Atwood machine: 3 kg and 5 kg (g = 10). Acceleration and tension?",
+       "a = (5 − 3) × 10 / 8 = **2.5 m/s²**; T = 2 × 3 × 5 × 10 / 8 = **37.5 N**."
+      ],
+      [
+       "A 4 kg block on a smooth table is pulled by a 1 kg hanging mass (g = 10). Acceleration and tension?",
+       "a = 1 × 10 / 5 = **2 m/s²**; T = 4 × 2 = **8 N**."
+      ],
+      [
+       "F = 3x² − 2x + 1 N moves a body from x = 0.2 m to 0.4 m. Work?",
+       "W = [x³ − x² + x] from 0.2 to 0.4 = 0.304 − 0.168 = **0.136 J**."
+      ],
+      [
+       "A 10 g bullet at 500 m/s is fired from a 5 kg gun. Recoil speed?",
+       "V = 0.01 × 500 / 5 = **1 m/s**, backwards."
+      ],
+      [
+       "A 2 kg ball at 4 m/s hits a 2 kg ball at rest, elastically and head-on. Velocities after?",
+       "Equal masses exchange: **0 and 4 m/s**."
+      ],
+      [
+       "A 3 kg body at 4 m/s hits a 1 kg body at rest and they stick. Common velocity and KE lost?",
+       "v = 12 / 4 = **3 m/s**. KE before 24 J, after ½ × 4 × 9 = 18 J → loss **6 J**. Check: 3 × 1 × 16 / (2 × 4) = 6 J."
+      ],
+      [
+       "A ball dropped from 9 m rebounds to 4 m. Find e.",
+       "e = √(4 / 9) = **2/3**."
+      ],
+      [
+       "Identical marbles, one at rest, e = 0.5. Ratio of final velocities v₁ : v₂?",
+       "v₁ / v₂ = (1 − e) / (1 + e) = 0.5 / 1.5 = **1 : 3**."
+      ],
+      [
+       "A 0.15 kg ball at 20 m/s is hit straight back at 30 m/s. Impulse? If contact lasts 0.01 s, average force?",
+       "J = 0.15 × (30 − (−20)) = **7.5 N s**; F = 7.5 / 0.01 = **750 N**."
+      ],
+      [
+       "Water leaves a hose of area 10 cm² at 0.5 m/s. Force to hold the hose?",
+       "F = ρ A v² = 1000 × 10⁻³ × 0.25 = **0.25 N**."
+      ],
+      [
+       "Masses 1 kg at x = 0 and 3 kg at x = 4 m. Centre of mass?",
+       "x = (0 + 12) / 4 = **3 m** (nearer the heavier mass; divides 4 m as 3 : 1)."
+      ],
+      [
+       "Hollow spheres of radii 1, 2, 3 cm (masses m, 4m, 9m) sit at the corners of an equilateral triangle of side 10 cm. Centre of mass from C (9m), with B (4m) on the x-axis?",
+       "A = (5, 5√3). x = (4m × 10 + m × 5) / 14m = 45 / 14 ≈ **3.2 cm**; y = 5√3 m / 14m ≈ **0.62 cm**."
+      ],
+      [
+       "A force of 20 N acts at 0.5 m from a hinge at 30° to the door. Torque?",
+       "τ = 0.5 × 20 × sin 30° = **5 N m**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 28
   },
   {
    "t": "step",
@@ -250,7 +1009,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 29
   },
   {
    "t": "step",
@@ -260,16 +1019,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
+      "Who first removed Aristotle’s fallacy? [Galileo]",
+      "Is the Earth an inertial frame? [nearly — used as one for daily work]",
       "Apparent weight in free fall? [zero]",
-      "Impulse unit? [N s]",
-      "Masses 3 kg and 1 kg on a pulley; a? [5 m/s²]",
-      "Angle of repose for μ = 1? [45°]"
+      "Friction is which fundamental force? [electromagnetic]",
+      "Range of the strong nuclear force? [less than 10⁻¹⁴ m]",
+      "Is friction conservative? [no]",
+      "Impulse has the unit of? [momentum, N s]",
+      "e for a perfectly inelastic collision? [0]",
+      "What is conserved in every collision? [linear momentum]",
+      "Can internal forces move the centre of mass? [no]",
+      "Centre of mass of a solid hemisphere? [3R / 8 from the centre]",
+      "Torque of a couple depends on the axis? [no]"
      ]
     }
    ],
-   "n": 8
+   "n": 30
   },
   {
    "t": "step",
@@ -281,13 +1048,22 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "F = ma; impulse = Δp.",
-      "Lift: m(g ± a).",
-      "f = μN; tan θ = μ."
+      "Mechanics = statics + kinematics + dynamics; path decided by u and a.",
+      "First law: inertia and force; second: F = dp/dt; third: pairs on different bodies.",
+      "Newton’s laws hold in inertial frames; add −m a₀ in accelerated frames.",
+      "Lift: m(g + a) up, m(g − a) down, 0 in free fall.",
+      "Four forces: gravity (weakest), EM, strong (strongest), weak (β decay).",
+      "Conservative: path independent, F = −dU/dx; friction is not.",
+      "W = ∫ F ds; work–energy theorem.",
+      "Momentum always conserved in collisions; KE only in elastic; e = separation ÷ approach.",
+      "Equal masses elastic → exchange; stick together → max KE loss.",
+      "Impulse = F t = Δp = area of F–t.",
+      "τ = rF sin θ; couple = F d, any axis.",
+      "CM: Σ m r / M; inverse ratio for two; holes as negative mass."
      ]
     }
    ],
-   "n": 9
+   "n": 31
   },
   {
    "t": "step",
@@ -299,21 +1075,43 @@
      "t": "trick",
      "items": [
       [
-       "Action–reaction",
-       "never cancel — they act on different bodies."
+       "Equal masses, elastic",
+       "velocities simply swap — no formula needed."
+      ],
+      [
+       "Bounce height",
+       "e = √(h₂ / h₁); each bounce multiplies height by e²."
+      ],
+      [
+       "Atwood tension",
+       "T = 2m₁m₂g / (m₁ + m₂) = harmonic mean × g; always between m₁g and m₂g."
+      ],
+      [
+       "Torque point",
+       "take torques about the point where the unknown force acts — it drops out."
+      ],
+      [
+       "Cut-out",
+       "remaining mass × x + removed mass × its x = 0 when the full body’s centre is the origin."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 32
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using grams in momentum without changing to kg.",
-    "Cancelling action and reaction on one body."
+    "Cancelling action and reaction — they act on different bodies.",
+    "Calling weight and normal force on a book an action–reaction pair.",
+    "Using m(g + a) when the lift accelerates downwards.",
+    "Saying kinetic energy is conserved in every collision.",
+    "Forgetting the sign of a velocity that reverses (impulse 0.15 × (30 + 20), not × 10).",
+    "Writing T = m₂g in an accelerating Atwood machine.",
+    "Thinking the centre of mass must be inside the body.",
+    "Taking torque of a couple about a special axis — it is the same about every axis."
    ]
   }
  ]

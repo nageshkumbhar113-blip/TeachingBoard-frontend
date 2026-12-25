@@ -1,0 +1,86 @@
+{
+ "kind": "cb_dna_facts",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Molecular basis: DNA as genetic material, replication, transcription, lac operon, HGP, fingerprinting",
+   "goal": "Griffith → transformation; Hershey-Chase → ³²P in DNA; Meselson-Stahl → semi-conservative. Lac operon: z y a; inducer lactose.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The nucleosome core is an octamer of",
+    "opts": {
+     "A": "non-histone proteins",
+     "B": "histones H2A, H2B, H3 and H4 (two each)",
+     "C": "H1 and H3 only",
+     "D": "histone H1 only"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Experiments proved DNA is the genetic material; it copies itself semi-conservatively and is read DNA → mRNA → protein."
+      ],
+      "again": "Griffith → transformation; Hershey-Chase → ³²P in DNA; Meselson-Stahl → semi-conservative. Lac operon: z y a; inducer lactose."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "About 146 bp of DNA wind round it; H1 sits on the linker."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, histones H2A, H2B, H3 and H4 (two each).",
+    "trap": "Thinking the repressor binds lactose to switch genes OFF — lactose frees the operator (switch ON).",
+    "tip": "Match scientist ↔ experiment ↔ result; most questions are one such match."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Griffith → transformation; Hershey-Chase → ³²P in DNA; Meselson-Stahl → semi-conservative. Lac operon: z y a; inducer lactose.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "In the lac operon, the inducer is",
+    "opts": {
+     "A": "glucose",
+     "B": "the repressor",
+     "C": "galactosidase",
+     "D": "lactose (allolactose)"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "The inducer binds the repressor, so the operator is freed."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, lactose (allolactose).",
+    "trap": "Thinking the repressor binds lactose to switch genes OFF — lactose frees the operator (switch ON)."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Griffith → transformation; Hershey-Chase → ³²P in DNA; Meselson-Stahl → semi-conservative. Lac operon: z y a; inducer lactose.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "Hershey and Chase proved that DNA is the genetic material using",
+    "opts": {
+     "A": "pea plants",
+     "B": "bacteriophages labelled with ³²P and ³⁵S",
+     "C": "Neurospora",
+     "D": "E. coli with ¹⁵N"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Only radioactive phosphorus (DNA) went into the bacteria."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, bacteriophages labelled with ³²P and ³⁵S.",
+    "trap": "Thinking the repressor binds lactose to switch genes OFF — lactose frees the operator (switch ON)."
+   }
+  }
+ ]
+}

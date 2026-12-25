@@ -831,6 +831,95 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "How many times faster than before man is the present loss of species?",
+       "o": [
+        "10 to 100",
+        "50 to 100",
+        "100 to 1000",
+        "1000 to 10000"
+       ],
+       "k": 2,
+       "steps": [
+        "The present rate is taken as 100 to 1000 times faster.",
+        "Human activity is the reason."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which device in a vehicle lowers the carbon monoxide and hydrocarbons of the exhaust?",
+       "o": [
+        "a scrubber",
+        "an electrostatic precipitator",
+        "a catalytic converter",
+        "a chimney filter"
+       ],
+       "k": 2,
+       "steps": [
+        "The converter changes CO to CO₂ and hydrocarbons to CO₂ and water.",
+        "Scrubbers and precipitators are used in factories."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "DDT increases along a food chain. Match small fishes, fish-eating birds, large fishes and zooplankton with (a) 0.04 ppm, (b) 0.5 ppm, (c) 25 ppm, (d) 2 ppm.",
+       "o": [
+        "b, d, c, a",
+        "b, c, d, a",
+        "c, b, a, d",
+        "d, b, c, a"
+       ],
+       "k": 1,
+       "steps": [
+        "Order of the chain: zooplankton, small fishes, large fishes, birds.",
+        "0.04 → 0.5 → 2 → 25 ppm."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Why must a vehicle with a catalytic converter use unleaded petrol?",
+       "o": [
+        "lead activates the catalyst",
+        "lead makes the catalyst inactive",
+        "unleaded petrol is cheaper",
+        "unleaded petrol burns better"
+       ],
+       "k": 1,
+       "steps": [
+        "Lead covers the platinum, palladium and rhodium of the converter.",
+        "The catalyst then stops working."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Which Japanese method of dense tree planting is used by the Government of Maharashtra?",
+       "o": [
+        "Kawasaki",
+        "Kurosawa",
+        "Miyawaki",
+        "Gibberella"
+       ],
+       "k": 2,
+       "steps": [
+        "In the Miyawaki method many native trees are planted close together.",
+        "A small dense forest grows quickly."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 28
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -856,7 +945,7 @@
      ]
     }
    ],
-   "n": 28
+   "n": 29
   },
   {
    "t": "step",
@@ -880,7 +969,7 @@
      ]
     }
    ],
-   "n": 29
+   "n": 30
   },
   {
    "t": "step",
@@ -911,7 +1000,7 @@
     }
    ],
    "quick": 1,
-   "n": 30
+   "n": 31
   },
   {
    "t": "trap",

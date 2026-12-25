@@ -2,9 +2,9 @@
  "id": "cm11_cont",
  "lesson": "Continuity (Std XI)",
  "title": "Continuity (Std XI)",
- "sub": "continuity at a point and on an interval, kinds of discontinuity, finding unknown constants",
- "read_min": 20,
- "paper_q": "",
+ "sub": "continuity at a point, left and right continuity, continuity on an interval, removable and jump discontinuity, algebra of continuous functions, finding constants, intermediate value theorem",
+ "read_min": 50,
+ "paper_q": "about 1 question in the paper; find k for continuity, find a and b in a piecewise function, and points of discontinuity are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,19 +32,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Meaning of continuity"
+       "h": "8.1 Meaning of continuity"
       },
       {
-       "h": "Continuity at a point: three conditions"
+       "h": "Three conditions at a point"
+      },
+      {
+       "h": "Left and right continuity"
       },
       {
        "h": "Continuity on an interval"
       },
       {
-       "h": "Removable and jump discontinuities"
+       "h": "Removable and jump discontinuity"
       },
       {
-       "h": "Continuity of sums, products and composite functions"
+       "h": "Algebra of continuous functions"
+      },
+      {
+       "h": "Finding k, a and b"
+      },
+      {
+       "h": "Points of discontinuity"
+      },
+      {
+       "h": "Intermediate value theorem"
       }
      ]
     }
@@ -61,12 +73,13 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "f is continuous at x = a if lim x→a f(x) = f(a).",
-      "That needs: f(a) defined, the limit exists, and they are equal.",
-      "Removable discontinuity: the limit exists but ≠ f(a) (or f(a) is missing).",
-      "Jump discontinuity: left and right limits differ.",
-      "Polynomials, sin x, cos x, eˣ are continuous everywhere.",
-      "Sum, product and composite of continuous functions are continuous."
+      "**Continuous at a**: lim x→a f(x) = f(a).",
+      "**Left-continuous at a**: the left limit equals f(a). **Right-continuous**: the right limit equals f(a).",
+      "**Continuous on (a, b)**: continuous at every point of the open interval.",
+      "**Continuous on [a, b]**: also right-continuous at a and left-continuous at b.",
+      "**Removable discontinuity**: the limit exists, but f(a) is different or missing.",
+      "**Jump discontinuity**: left and right limits exist but are different.",
+      "**Infinite discontinuity**: the function grows without bound near a, like 1/x at 0."
      ]
     }
    ],
@@ -74,21 +87,335 @@
   },
   {
    "t": "step",
-   "title": "Finding k",
-   "goal": "understand, then use",
+   "title": "Meaning of continuity",
+   "goal": "No break in the graph",
    "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Continuous, removable, jump",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"16\" y1=\"120\" x2=\"120\" y2=\"120\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"28\" y1=\"132\" x2=\"28\" y2=\"20\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"72\" y1=\"120\" x2=\"72\" y2=\"80.6\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"72\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">a</text><path d=\"M28 100 L29.1 100 L30.1 100 L31.2 99.9 L32.2 99.8 L33.3 99.7 L34.3 99.6 L35.4 99.5 L36.4 99.3 L37.5 99.1 L38.5 98.9 L39.6 98.7 L40.6 98.4 L41.7 98.1 L42.7 97.8 L43.8 97.5 L44.8 97.2 L45.9 96.8 L46.9 96.4 L48 96 L49 95.6 L50.1 95.1 L51.1 94.7 L52.2 94.2 L53.2 93.6 L54.3 93.1 L55.3 92.5 L56.4 92 L57.4 91.4 L58.5 90.7 L59.5 90.1 L60.6 89.4 L61.6 88.7 L62.7 88 L63.7 87.3 L64.8 86.5 L65.8 85.7 L66.9 84.9 L67.9 84.1 L69 83.2 L70 82.4 L71.1 81.5 L72.1 80.6 L73.2 79.6 L74.2 78.7 L75.3 77.7 L76.3 76.7 L77.4 75.6 L78.4 74.6 L79.5 73.5 L80.5 72.4 L81.6 71.3 L82.6 70.2 L83.7 69 L84.7 67.9 L85.8 66.6 L86.8 65.4 L87.9 64.2 L88.9 62.9 L90 61.6 L91 60.3 L92.1 59 L93.1 57.6 L94.2 56.2 L95.2 54.8 L96.3 53.4 L97.3 52 L98.4 50.5 L99.4 49 L100.5 47.5 L101.5 46 L102.6 44.4 L103.6 42.8 L104.7 41.2 L105.7 39.6 L106.8 38 L107.8 36.3 L108.9 34.6 L109.9 32.9 L111 31.2 L112 29.4\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"72\" cy=\"80.6\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"68\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">continuous</text><text x=\"68\" y=\"171\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">limit = f(a)</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"160\" y1=\"120\" x2=\"264\" y2=\"120\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"172\" y1=\"132\" x2=\"172\" y2=\"20\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"216\" y1=\"120\" x2=\"216\" y2=\"80.6\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"216\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">a</text><path d=\"M172 100 L173.1 100 L174.1 100 L175.2 99.9 L176.2 99.8 L177.3 99.7 L178.3 99.6 L179.4 99.5 L180.4 99.3 L181.5 99.1 L182.5 98.9 L183.6 98.7 L184.6 98.4 L185.7 98.1 L186.7 97.8 L187.8 97.5 L188.8 97.2 L189.9 96.8 L190.9 96.4 L192 96 L193 95.6 L194.1 95.1 L195.1 94.7 L196.2 94.2 L197.2 93.6 L198.3 93.1 L199.3 92.5 L200.4 92 L201.4 91.4 L202.5 90.7 L203.5 90.1 L204.6 89.4 L205.6 88.7 L206.7 88 L207.7 87.3 L208.8 86.5 L209.8 85.7 L210.9 84.9 L211.9 84.1 L213 83.2 L214 82.4 L215.1 81.5 L216.1 80.6 L217.2 79.6 L218.2 78.7 L219.3 77.7 L220.3 76.7 L221.4 75.6 L222.4 74.6 L223.5 73.5 L224.5 72.4 L225.6 71.3 L226.6 70.2 L227.7 69 L228.7 67.9 L229.8 66.6 L230.8 65.4 L231.9 64.2 L232.9 62.9 L234 61.6 L235 60.3 L236.1 59 L237.1 57.6 L238.2 56.2 L239.2 54.8 L240.3 53.4 L241.3 52 L242.4 50.5 L243.4 49 L244.5 47.5 L245.5 46 L246.6 44.4 L247.6 42.8 L248.7 41.2 L249.7 39.6 L250.8 38 L251.8 36.3 L252.9 34.6 L253.9 32.9 L255 31.2 L256 29.4\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"216\" cy=\"80.6\" r=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"216\" cy=\"48\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"212\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">removable</text><text x=\"212\" y=\"171\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">limit ≠ f(a)</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"304\" y1=\"120\" x2=\"408\" y2=\"120\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"316\" y1=\"132\" x2=\"316\" y2=\"20\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"360\" y1=\"120\" x2=\"360\" y2=\"80.6\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"360\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">a</text><path d=\"M316 108 L316.6 108 L317.1 108 L317.7 108 L318.2 108 L318.8 107.9 L319.3 107.9 L319.9 107.9 L320.4 107.8 L321 107.8 L321.5 107.7 L322.1 107.6 L322.6 107.6 L323.2 107.5 L323.7 107.4 L324.3 107.3 L324.8 107.2 L325.4 107.1 L325.9 107 L326.5 106.9 L327 106.8 L327.6 106.7 L328.1 106.5 L328.7 106.4 L329.2 106.3 L329.8 106.1 L330.3 106 L330.9 105.8 L331.4 105.6 L332 105.5 L332.5 105.3 L333.1 105.1 L333.6 104.9 L334.2 104.7 L334.7 104.5 L335.3 104.3 L335.8 104.1 L336.4 103.9 L336.9 103.6 L337.5 103.4 L338 103.2 L338.6 102.9 L339.1 102.7 L339.7 102.4 L340.2 102.1 L340.8 101.9 L341.3 101.6 L341.9 101.3 L342.4 101 L343 100.7 L343.5 100.4 L344.1 100.1 L344.6 99.8 L345.2 99.5 L345.7 99.2 L346.3 98.8 L346.8 98.5 L347.4 98.2 L347.9 97.8 L348.5 97.5 L349 97.1 L349.6 96.7 L350.1 96.4 L350.7 96 L351.2 95.6 L351.8 95.2 L352.3 94.8 L352.9 94.4 L353.4 94 L354 93.6 L354.5 93.2 L355.1 92.8 L355.6 92.3 L356.2 91.9 L356.7 91.4 L357.3 91 L357.8 90.5 L358.4 90.1 L358.9 89.6 L359.5 89.1 L360 88.6\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M360 60.6 L360.4 60.3 L360.9 59.9 L361.3 59.5 L361.7 59.1 L362.1 58.7 L362.6 58.3 L363 57.9 L363.4 57.5 L363.8 57.1 L364.3 56.7 L364.7 56.3 L365.1 55.9 L365.5 55.5 L366 55 L366.4 54.6 L366.8 54.2 L367.2 53.8 L367.7 53.3 L368.1 52.9 L368.5 52.4 L368.9 52 L369.4 51.5 L369.8 51.1 L370.2 50.6 L370.6 50.2 L371.1 49.7 L371.5 49.2 L371.9 48.8 L372.3 48.3 L372.8 47.8 L373.2 47.3 L373.6 46.8 L374 46.3 L374.5 45.8 L374.9 45.3 L375.3 44.8 L375.7 44.3 L376.2 43.8 L376.6 43.3 L377 42.8 L377.4 42.3 L377.9 41.7 L378.3 41.2 L378.7 40.7 L379.1 40.2 L379.6 39.6 L380 39.1 L380.4 38.5 L380.8 38 L381.3 37.4 L381.7 36.9 L382.1 36.3 L382.5 35.7 L383 35.2 L383.4 34.6 L383.8 34 L384.2 33.5 L384.7 32.9 L385.1 32.3 L385.5 31.7 L385.9 31.1 L386.4 30.5 L386.8 29.9 L387.2 29.3 L387.6 28.7 L388.1 28.1 L388.5 27.5 L388.9 26.9 L389.3 26.2 L389.8 25.6 L390.2 25 L390.6 24.3 L391 23.7 L391.5 23.1 L391.9 22.4 L392.3 21.8 L392.7 21.1 L393.2 20.5 L393.6 19.8 L394 19.2\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"88.6\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"360\" cy=\"60.6\" r=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"356\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">jump</text><text x=\"356\" y=\"171\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">left ≠ right</text></svg>",
+       "say": "In the first graph the pen never leaves the paper. In the second, one point is out of place. In the third, the graph jumps."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Meaning of continuity",
+     "items": [
+      "Three conditions at x = a: **f(a) is defined, the limit exists, and the limit equals f(a)**.",
+      "If any one fails, f is discontinuous at a.",
+      "In short: left limit = right limit = f(a)."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Functions that are always continuous",
+   "goal": "Know them, save time",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Functions that are always continuous",
+     "items": [
+      "A function given by one such formula can be discontinuous only where the formula has no meaning.",
+      "So in a piecewise function check only the joining points, and the zeros of denominators."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Continuity of common functions",
+     "head": [
+      "Function",
+      "Continuous on"
+     ],
+     "rows": [
+      [
+       "polynomials",
+       "R"
+      ],
+      [
+       "sin x, cos x, aˣ, |x|",
+       "R"
+      ],
+      [
+       "log x",
+       "(0, ∞)"
+      ],
+      [
+       "√x",
+       "[0, ∞)"
+      ],
+      [
+       "P(x)/Q(x)",
+       "all x with Q(x) ≠ 0"
+      ],
+      [
+       "tan x, sec x",
+       "all x except odd multiples of π/2"
+      ],
+      [
+       "cot x, cosec x",
+       "all x except multiples of π"
+      ],
+      [
+       "[x]",
+       "all x except the integers"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Algebra of continuous functions",
+   "goal": "Build new from old",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Algebra of continuous functions",
+     "items": [
+      "If f and g are continuous at a, then f + g, f − g, fg and kf are continuous at a. f/g is continuous if g(a) ≠ 0.",
+      "If g is continuous at a and f is continuous at g(a), then f(g(x)) is continuous at a.",
+      "So sin(x²), |x³ − x| and e^(cos x) are continuous everywhere.",
+      "The sum of a continuous and a discontinuous function is discontinuous. The sum of two discontinuous functions may be continuous, such as [x] + (x − [x]) = x."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Testing at a joining point",
+   "goal": "Left, right, value",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Testing at a joining point",
+     "items": [
+      "Example: f(x) = 3x + 1 for x < 2, 7 for 2 ≤ x < 4, x² − 8 for x ≥ 4.",
+      "At 2: left limit 7, right limit 7, f(2) = 7. Continuous.",
+      "At 4: left limit 7, right limit 16 − 8 = 8. Not equal, so there is a jump at 4.",
+      "Example: |x − 3| at 3: left 0, right 0, value 0. It is continuous, although the graph has a corner.",
+      "A corner does not break continuity. It breaks differentiability, which comes in Std XII."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Kinds of discontinuity",
+   "goal": "Can it be repaired?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Kinds of discontinuity",
+     "items": [
+      "**Removable**: define f(a) again as the limit, and the break is gone.",
+      "Example: f(x) = (x² − 3x − 18)/(x − 6) = x + 3 for x ≠ 6. The limit is 9. Put f(6) = 9 to repair it.",
+      "**Jump**: 3x + 1 for x < 3 and 2 − 3x for x ≥ 3. Left 10, right −7. No value of f(3) can repair it.",
+      "Size of the jump = |right limit − left limit|. Here it is 17.",
+      "1/(x − 2) at 2 and tan x at π/2 have infinite discontinuities.",
+      "sin(1/x) at 0 has neither a left nor a right limit. It is an oscillating discontinuity."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "The greatest integer function",
+   "goal": "A jump at every integer",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Steps of [x]",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"24.4\" y1=\"100\" x2=\"245.2\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"130\" y1=\"176.8\" x2=\"130\" y2=\"10.4\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"241.2\" y=\"115\" fill=\"#222\" font-size=\"12\">x</text><text x=\"137\" y=\"20.4\" fill=\"#222\" font-size=\"12\">y</text><line x1=\"66\" y1=\"164\" x2=\"98\" y2=\"164\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"66\" cy=\"164\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"98\" cy=\"164\" r=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"98\" y1=\"132\" x2=\"130\" y2=\"132\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"98\" cy=\"132\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"132\" r=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"130\" y1=\"100\" x2=\"162\" y2=\"100\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"130\" cy=\"100\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"100\" r=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"162\" y1=\"68\" x2=\"194\" y2=\"68\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"162\" cy=\"68\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"194\" cy=\"68\" r=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"194\" y1=\"36\" x2=\"226\" y2=\"36\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"194\" cy=\"36\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"226\" cy=\"36\" r=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"275\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">y = [x]</text><text x=\"275\" y=\"78\" fill=\"#222\" font-size=\"12\">jumps at every integer;</text><text x=\"275\" y=\"95\" fill=\"#222\" font-size=\"12\">right-continuous there</text><text x=\"275\" y=\"122\" fill=\"#222\" font-size=\"12\">continuous at 0.5, 2.7, …</text></svg>",
+       "say": "At an integer the filled point belongs to the step on the right. So the function is continuous from the right only."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The greatest integer function",
+     "items": [
+      "At an integer n: left limit n − 1, right limit n, value n.",
+      "On (0, 3) the function [x] is discontinuous at 1 and 2.",
+      "[2x] is discontinuous where 2x is an integer, that is at 0, ½, 1, ….",
+      "x − [x] is also discontinuous at every integer. The left limit is 1 and the value is 0."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Finding k",
+   "goal": "k is just the limit",
+   "min": 5,
    "blocks": [
     {
      "t": "points",
      "title": "Finding k",
      "items": [
-      "Find the limit of the formula part as x → a.",
-      "Set it equal to the given value f(a) = k.",
-      "For two formulas meeting at a, equate the left and right values."
+      "f(x) is given by a formula for x ≠ a, and f(a) = k. For continuity **k = lim x→a f(x)**.",
+      "Example: (sin 5x)/(3x) for x ≠ 0: k = 5/3.",
+      "Example: (√3 − tan x)/(π − 3x) at π/3. Put x = π/3 + t: the limit is sec²(π/3)/3 = 4/3.",
+      "Example: (4ˣ − 1)³/(sin(x/4) log(1 + x²/3)) at 0. The top behaves like (x log 4)³ and the bottom like (x/4)(x²/3). So k = 12(log 4)³.",
+      "Example: (log(1 + ax) − log(1 − bx))/x at 0: k = a + b.",
+      "Example: (1 + 2x)^(3/x) at 0: k = e⁶."
      ]
     }
    ],
-   "n": 3
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Finding a and b in a piecewise function",
+   "goal": "One equation at each joint",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Two joints, two equations",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"32\" y1=\"155\" x2=\"233.5\" y2=\"155\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"45\" y1=\"167\" x2=\"45\" y2=\"8\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"229.5\" y=\"170\" fill=\"#222\" font-size=\"12\">x</text><text x=\"52\" y=\"18\" fill=\"#222\" font-size=\"12\">y</text><line x1=\"34.6\" y1=\"125\" x2=\"71\" y2=\"125\" stroke=\"#1e8449\" stroke-width=\"3\"/><line x1=\"71\" y1=\"125\" x2=\"175\" y2=\"29\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"175\" y1=\"29\" x2=\"227\" y2=\"29\" stroke=\"#7d3c98\" stroke-width=\"3\"/><circle cx=\"71\" cy=\"125\" r=\"4\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"175\" cy=\"29\" r=\"4\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"71\" y1=\"155\" x2=\"71\" y2=\"125\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"175\" y1=\"155\" x2=\"175\" y2=\"29\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"71\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2</text><text x=\"175\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">10</text><text x=\"123.8\" y=\"89\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">ax + b</text><text x=\"258\" y=\"50\" fill=\"#1e8449\" font-size=\"12\">f = 5 for x ≤ 2</text><text x=\"258\" y=\"70\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">f = ax + b for 2 < x < 10</text><text x=\"258\" y=\"90\" fill=\"#7d3c98\" font-size=\"12\">f = 21 for x ≥ 10</text><text x=\"258\" y=\"120\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2a + b = 5, 10a + b = 21</text><text x=\"258\" y=\"140\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">a = 2, b = 1</text></svg>",
+       "say": "The middle line must start where the left part ends, and end where the right part begins. This gives two equations."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Finding a and b in a piecewise function",
+     "items": [
+      "At each joining point put left value = right value.",
+      "Example in the figure: 2a + b = 5 and 10a + b = 21, so a = 2, b = 1.",
+      "If one side is a 0/0 form, find its limit first.",
+      "Example: f(x) = (1 − cos 4x)/x² for x < 0, a at 0, and √x/(√(16 + √x) − 4) for x > 0. Left limit 8. Right limit √16 + 4 = 8. So a = 8."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "A longer example",
+   "goal": "Three formulas on [0, π]",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "A longer example",
+     "items": [
+      "On [0, π/4) f(x) = x + a√2 sin x. On [π/4, π/2] f(x) = 2x cot x + b.",
+      "On (π/2, π] f(x) = a cos 2x − b sin x. Find a and b for continuity.",
+      "At π/4: π/4 + a = π/2 + b, so a − b = π/4.",
+      "At π/2: 0 + b = −a − b, so a = −2b.",
+      "Then −3b = π/4: **b = −π/12, a = π/6**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Continuity on an interval",
+   "goal": "Ends need one side only",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Continuity on an interval",
+     "items": [
+      "Example: √(9 − x²) on [−3, 3]. Inside it is continuous. At 3 the left limit is 0 = f(3). At −3 the right limit is 0 = f(−3). So it is continuous on [−3, 3].",
+      "A function continuous on a closed interval [a, b] takes a greatest and a least value there.",
+      "On an open interval this can fail: 1/x on (0, 1) has no greatest value."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Points of discontinuity",
+   "goal": "Look for zeros of denominators",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Points of discontinuity",
+     "items": [
+      "(x + 2)/(x² − 5x + 6): discontinuous at 2 and 3.",
+      "(x² − 9)/(x² + 4): continuous everywhere, since x² + 4 is never 0.",
+      "1/log|x|: discontinuous at 0, 1 and −1.",
+      "If f(x) = 1/(1 − x), then f(f(x)) = (x − 1)/x and f(f(f(x))) = x. The last one as a composite is discontinuous at 1 and 0, because the inner steps fail there.",
+      "For x rational or irrational definitions, equate the two formulas. Example: f(x) = x if x is rational and 1 − x if x is irrational: continuous only at x = ½."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Exponentials with 1/x",
+   "goal": "The two sides behave differently",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Exponentials with 1/x",
+     "items": [
+      "As x → 0⁻, e^(1/x) → 0. As x → 0⁺, e^(1/x) → ∞.",
+      "Example: (e^(1/x) − 1)/(e^(1/x) + 1). Left limit −1. For the right limit divide by e^(1/x): 1. So there is a jump at 0.",
+      "Example: x sin(1/x) with f(0) = 0 is continuous at 0, by the squeeze theorem.",
+      "Example: x² sin(1/x) with f(0) = 0 is also continuous. But sin(1/x) alone cannot be made continuous."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Intermediate value theorem",
+   "goal": "A continuous curve skips nothing",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "A root between 1 and 2",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"36\" y1=\"110\" x2=\"216\" y2=\"110\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"60\" y1=\"166\" x2=\"60\" y2=\"20.4\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"212\" y=\"125\" fill=\"#222\" font-size=\"12\">x</text><text x=\"67\" y=\"30.4\" fill=\"#222\" font-size=\"12\">y</text><path d=\"M72 126.7 L73.4 127 L74.7 127.2 L76.1 127.5 L77.5 127.7 L78.9 128 L80.2 128.2 L81.6 128.4 L83 128.6 L84.4 128.7 L85.7 128.9 L87.1 129 L88.5 129.1 L89.8 129.2 L91.2 129.3 L92.6 129.4 L94 129.4 L95.3 129.4 L96.7 129.4 L98.1 129.3 L99.4 129.2 L100.8 129.1 L102.2 129 L103.6 128.8 L104.9 128.6 L106.3 128.4 L107.7 128.1 L109.1 127.8 L110.4 127.5 L111.8 127.1 L113.2 126.7 L114.5 126.2 L115.9 125.7 L117.3 125.2 L118.7 124.6 L120 124 L121.4 123.3 L122.8 122.6 L124.2 121.9 L125.5 121.1 L126.9 120.2 L128.3 119.3 L129.6 118.4 L131 117.4 L132.4 116.3 L133.8 115.2 L135.1 114 L136.5 112.8 L137.9 111.6 L139.3 110.2 L140.6 108.8 L142 107.4 L143.4 105.9 L144.7 104.3 L146.1 102.7 L147.5 101 L148.9 99.3 L150.2 97.4 L151.6 95.6 L153 93.6 L154.4 91.6 L155.7 89.5 L157.1 87.3 L158.5 85.1 L159.8 82.8 L161.2 80.4 L162.6 78 L164 75.4 L165.3 72.8 L166.7 70.2 L168.1 67.4 L169.4 64.6 L170.8 61.6 L172.2 58.6 L173.6 55.6 L174.9 52.4 L176.3 49.2 L177.7 45.8 L179.1 42.4 L180.4 38.9 L181.8 35.3\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"124\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"40\" r=\"4\" fill=\"#1e8449\" stroke=\"#1e8449\" stroke-width=\"2\"/><circle cx=\"139.5\" cy=\"110\" r=\"4\" fill=\"#7d3c98\" stroke=\"#7d3c98\" stroke-width=\"2\"/><text x=\"90\" y=\"144\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">f(1) = −1</text><text x=\"188\" y=\"44\" fill=\"#1e8449\" font-size=\"11\">f(2) = 5</text><text x=\"136.5\" y=\"101\" font-weight=\"bold\" fill=\"#7d3c98\" font-size=\"13\">c</text><text x=\"255\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">y = x³ − x − 1</text><text x=\"255\" y=\"86\" fill=\"#222\" font-size=\"12\">The sign changes between</text><text x=\"255\" y=\"103\" fill=\"#222\" font-size=\"12\">1 and 2, and the curve has</text><text x=\"255\" y=\"120\" fill=\"#222\" font-size=\"12\">no break. So it must cut</text><text x=\"255\" y=\"137\" fill=\"#222\" font-size=\"12\">the X-axis somewhere.</text></svg>",
+       "say": "The curve goes from below the axis to above it without a break. So it must cross the axis between one and two."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Intermediate value theorem",
+     "items": [
+      "If f is continuous on [a, b] and y₀ lies between f(a) and f(b), then f(c) = y₀ for some c in [a, b].",
+      "If f(a) and f(b) have opposite signs, then f(x) = 0 has at least one root in (a, b).",
+      "Continuity is necessary. 1/x has values −1 and 1 at −1 and 1, but it is never 0.",
+      "Every polynomial of odd degree has at least one real root."
+     ]
+    }
+   ],
+   "n": 15
   },
   {
    "t": "step",
@@ -106,19 +433,59 @@
      ],
      "rows": [
       [
-       "Condition",
+       "Continuity at a",
        "lim x→a f(x) = f(a)",
        ""
       ],
       [
-       "Piecewise",
+       "In a joint",
        "left limit = right limit = f(a)",
        ""
+      ],
+      [
+       "Missing value",
+       "k = lim x→a f(x)",
+       "removable"
+      ],
+      [
+       "Jump",
+       "|right limit − left limit|",
+       ""
+      ],
+      [
+       "Sine",
+       "(sin mx)/(nx) → m/n",
+       "x → 0"
+      ],
+      [
+       "Cosine",
+       "(1 − cos mx)/(nx²) → m²/(2n)",
+       "x → 0"
+      ],
+      [
+       "Exponential",
+       "(aˣ − 1)/x → log a",
+       "x → 0"
+      ],
+      [
+       "Logarithm",
+       "log(1 + mx)/x → m",
+       "x → 0"
+      ],
+      [
+       "Power",
+       "(1 + mx)^(n/x) → e^(mn)",
+       "x → 0"
+      ],
+      [
+       "Root by sign change",
+       "f(a) f(b) < 0 ⇒ a root in (a, b)",
+       "f continuous"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 16
   },
   {
    "t": "step",
@@ -136,24 +503,44 @@
      ],
      "rows": [
       [
-       "Find the constant",
-       "f(x) = … for x ≠ a, k at x = a",
+       "Find k",
+       "one formula and a value",
        "k = limit"
       ],
       [
-       "Point of discontinuity",
-       "piecewise function",
-       "compare left and right"
+       "Find a and b",
+       "two or three formulas",
+       "equate at each joint"
+      ],
+      [
+       "Continuous or not",
+       "value and formula given",
+       "compare the limit with the value"
       ],
       [
        "Kind of discontinuity",
        "limit exists or not",
-       "removable / jump"
+       "removable, jump, infinite"
+      ],
+      [
+       "Define f(a)",
+       "make it continuous",
+       "f(a) = limit"
+      ],
+      [
+       "Points of discontinuity",
+       "fraction, [x], log",
+       "zeros of denominators, integers"
+      ],
+      [
+       "Root exists",
+       "interval given",
+       "sign change"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 17
   },
   {
    "t": "step",
@@ -170,21 +557,89 @@
      ],
      "rows": [
       [
-       "f(x) = (x² − 9)/(x − 3), x ≠ 3; f(3) = k. k?",
-       "6."
+       "f(x) = (x² + 16x + 48)/(x + 4) for x ≠ −4 and f(−4) = 8. Continuous?",
+       "= x + 12, limit 8 = f(−4).\nYes."
       ],
       [
-       "f(x) = sin 2x / x, x ≠ 0; f(0) = k. k?",
-       "2."
+       "f(x) = (x² + 18x − 19)/(x − 1) for x ≠ 1 and f(1) = 20. Continuous?",
+       "= x + 19, limit 20. Yes."
       ],
       [
-       "Is |x| continuous at 0?",
-       "yes."
+       "f(x) = (x e^x + tan x)/(sin 3x) for x ≠ 0, f(0) = k. Find k.",
+       "Divide by x: (eˣ + (tan x)/x)/((sin 3x)/x) → (1 + 1)/3 = 2/3."
+      ],
+      [
+       "f(x) = (1 − cos kx)/(x sin x) for x ≠ 0, f(0) = ½. Find k.",
+       "k²/2 = ½, k = ±1."
+      ],
+      [
+       "f(x) = (8ˣ − 2ˣ)/(kˣ − 1) for x ≠ 0, f(0) = 2. Find k.",
+       "log(8/2)/log k = 2, so log 4 = 2 log k.\nk = 2."
+      ],
+      [
+       "f(x) = (1 − tan x)/(4x − π) for x ≠ π/4. Find f(π/4) for continuity.",
+       "x = π/4 + t: the top behaves like −2t, the bottom is 4t.\n−½."
+      ],
+      [
+       "f(x) = (√(1 + px) − √(1 − px))/x on [−1, 0) and (2x + 1)/(x − 2) on [0, 1]. Find p.",
+       "Left limit p. Right value −½.\np = −½."
+      ],
+      [
+       "f(x) = (sin πx)/(x − 1) + a for x < 1, 2π at 1, (1 + cos πx)/(π(1 − x)²) + b for x > 1. Find a and b.",
+       "Left: −π + a = 2π, a = 3π.\nRight: π/2 + b = 2π, b = 3π/2."
+      ],
+      [
+       "f(x) = ((3x + 2)/(2 − 5x))^(1/x) for x ≠ 0. Find f(0) for continuity.",
+       "k = lim (f − 1)/x = 8/2 = 4.\ne⁴."
+      ],
+      [
+       "f(x) = (log x − log 5)/(x − 5) for x ≠ 5, f(5) = 1/5. Continuous?",
+       "The limit is 1/5 = f(5). Yes."
+      ],
+      [
+       "f(x) = (5^(cos x) − e^(π/2 − x))/(cot x) for x ≠ π/2 and f(π/2) = log 5 − e. What kind of discontinuity?",
+       "With x = π/2 − t: (5^(sin t) − eᵗ)/(tan t) → log 5 − 1.\nThe limit exists but is not f(π/2): removable. Put f(π/2) = log 5 − 1."
+      ],
+      [
+       "f(x) = x² + a for x ≥ 0, 2√(x² + 1) + b for x < 0, and f(½) = 2. Find a and b.",
+       "¼ + a = 2, a = 7/4.\nAt 0: a = 2 + b, b = −¼."
+      ],
+      [
+       "f(x) = (cos²x − sin²x − 1)/(√(3x² + 1) − 1) for x ≠ 0, f(0) = k. Find k.",
+       "Top = −2 sin²x, like −2x². Bottom like 3x²/2.\nk = −4/3."
+      ],
+      [
+       "f(x) = (32ˣ − 8ˣ − 4ˣ + 1)/(2ˣ − 1)² for x ≠ 0. Find f(0) for continuity.",
+       "Top = (8ˣ − 1)(4ˣ − 1). Divide above and below by x².\n(3 log 2)(2 log 2)/(log 2)² = 6."
+      ],
+      [
+       "f(x) = kx² for x ≤ 2 and 3 for x > 2. Find k.",
+       "4k = 3, k = 3/4."
+      ],
+      [
+       "Find the points of discontinuity of f(x) = (x² + 1)/(x³ − 4x).",
+       "x(x − 2)(x + 2) = 0.\n0, 2 and −2."
+      ],
+      [
+       "f(x) = [x] + [−x]. Is it continuous at x = 1?",
+       "Near 1 (x ≠ 1) the value is −1, but f(1) = 0.\nThe limit is −1. A removable discontinuity."
+      ],
+      [
+       "Find the jump of f(x) = 5 − x² for x < 1 and 2x + 7 for x ≥ 1 at x = 1.",
+       "Left 4, right 9. Jump 5."
+      ],
+      [
+       "Show that x³ − 4x + 1 = 0 has a root between 0 and 1.",
+       "f(0) = 1 > 0 and f(1) = −2 < 0, and f is continuous.\nSo a root lies in (0, 1)."
+      ],
+      [
+       "f(x) = (sin(a + 1)x + sin x)/x for x < 0. f(0) = c. For x > 0, f(x) = (√(1 + bx) − 1)/(bx), b ≠ 0. Find a and c.",
+       "Left: a + 2. Right: ½.\nc = ½, a = −3/2."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 18
   },
   {
    "t": "step",
@@ -213,7 +668,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 19
   },
   {
    "t": "step",
@@ -223,16 +678,28 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "16 questions — answers in brackets",
      "items": [
-      "Continuity condition? [limit = value]",
-      "f(x) = (x² − 1)/(x − 1), f(1) = 2: continuous? [yes]",
-      "Kind when left ≠ right limit? [jump]",
-      "Is eˣ continuous everywhere? [yes]"
+      "Three conditions for continuity? [f(a) defined, limit exists, both equal]",
+      "f(x) = (x² − 4)/(x − 2), f(2) = k; k? [4]",
+      "Is |x| continuous at 0? [yes]",
+      "Kind of break of (x² − 1)/(x − 1) at 1? [removable]",
+      "Kind of break of |x|/x at 0? [jump]",
+      "Where is tan x discontinuous? [odd multiples of π/2]",
+      "f(x) = (sin 3x)/x, f(0) = k; k? [3]",
+      "f(x) = (eˣ − 1)/(2x), f(0) = k; k? [½]",
+      "f(x) = (1 − cos 2x)/x², f(0) = k; k? [2]",
+      "f(x) = kx + 1 for x ≤ 5, 3x − 5 for x > 5; k? [9/5]",
+      "Is [x] continuous at 2.5? [yes]",
+      "Points of discontinuity of 1/(x² − 1)? [1 and −1]",
+      "f(x) = (1 + x)^(1/x), f(0) for continuity? [e]",
+      "Size of the jump of [x] at 4? [1]",
+      "Is x sin(1/x), f(0) = 0, continuous at 0? [yes]",
+      "Does a corner break continuity? [no]"
      ]
     }
    ],
-   "n": 8
+   "n": 20
   },
   {
    "t": "step",
@@ -244,13 +711,17 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Limit = value.",
-      "Find k by equating to the limit.",
-      "Removable vs jump."
+      "Left limit = right limit = value.",
+      "k is the limit at the missing point.",
+      "Piecewise: check only the joints and the zeros of denominators.",
+      "Removable: the limit exists. Jump: the two sides differ.",
+      "[x] jumps at every integer; right-continuous.",
+      "Closed interval: one-sided at the ends.",
+      "Sign change + continuity gives a root."
      ]
     }
    ],
-   "n": 9
+   "n": 21
   },
   {
    "t": "step",
@@ -262,21 +733,37 @@
      "t": "trick",
      "items": [
       [
-       "Missing k",
-       "it is just the limit at that point."
+       "Small x",
+       "Replace sin mx by mx, 1 − cos mx by m²x²/2, aˣ − 1 by x log a in products and quotients."
+      ],
+      [
+       "Factor exponentials",
+       "32ˣ − 8ˣ − 4ˣ + 1 = (8ˣ − 1)(4ˣ − 1)."
+      ],
+      [
+       "Two unknowns",
+       "You need two joints or one joint and one value."
+      ],
+      [
+       "Value with rational and irrational",
+       "Continuous only where the two formulas are equal."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 22
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
     "Taking k = 0 because the formula gives 0/0.",
-    "Checking only one side of a piecewise function."
+    "Checking only one side.",
+    "Calling a function discontinuous because its graph has a corner.",
+    "Using the wrong formula for the value at the joint. See where the sign \"=\" stands.",
+    "Saying 1/x is discontinuous on (0, ∞). It is continuous there.",
+    "Forgetting that log x needs x > 0."
    ]
   }
  ]

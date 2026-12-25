@@ -1,0 +1,86 @@
+{
+ "kind": "cb_x_biomol",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Biomolecules (Std XI): carbohydrates, proteins, lipids, nucleic acids, enzymes",
+   "goal": "Bonds: glycosidic (sugars), peptide (amino acids), ester (lipids), phosphodiester (nucleic acids). Km = substrate at ½ Vmax.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Amino acids are joined in a protein by",
+    "opts": {
+     "A": "phosphodiester bonds",
+     "B": "peptide bonds",
+     "C": "glycosidic bonds",
+     "D": "ester bonds"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The cell is built of carbohydrates, lipids, proteins and nucleic acids; enzymes (proteins) speed up its reactions."
+      ],
+      "again": "Bonds: glycosidic (sugars), peptide (amino acids), ester (lipids), phosphodiester (nucleic acids). Km = substrate at ½ Vmax."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "Glycosidic bonds join sugars; phosphodiester bonds join nucleotides."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, peptide bonds.",
+    "trap": "Competitive inhibitor (active site, like the substrate) vs non-competitive (another site).",
+    "tip": "The enzyme graph question: rate rises, then flattens — the y-axis is the velocity of the reaction."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Bonds: glycosidic (sugars), peptide (amino acids), ester (lipids), phosphodiester (nucleic acids). Km = substrate at ½ Vmax.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "The bond between a sugar and a nitrogen base in a nucleoside is the",
+    "opts": {
+     "A": "N-glycosidic bond",
+     "B": "peptide bond",
+     "C": "hydrogen bond",
+     "D": "ester bond"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Nucleoside + phosphate = nucleotide."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, N-glycosidic bond.",
+    "trap": "Competitive inhibitor (active site, like the substrate) vs non-competitive (another site)."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Bonds: glycosidic (sugars), peptide (amino acids), ester (lipids), phosphodiester (nucleic acids). Km = substrate at ½ Vmax.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "An enzyme that is a protein together with a non-protein part is a",
+    "opts": {
+     "A": "isozyme",
+     "B": "holoenzyme (apoenzyme + cofactor)",
+     "C": "ribozyme",
+     "D": "coenzyme only"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "The protein part alone is the apoenzyme."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, holoenzyme (apoenzyme + cofactor).",
+    "trap": "Competitive inhibitor (active site, like the substrate) vs non-competitive (another site)."
+   }
+  }
+ ]
+}

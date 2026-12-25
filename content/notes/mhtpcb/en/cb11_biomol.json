@@ -884,6 +884,95 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "A graph shows the effect of substrate concentration on an enzyme. What is on the Y-axis?",
+       "o": [
+        "temperature",
+        "velocity of the reaction",
+        "time",
+        "pH"
+       ],
+       "k": 1,
+       "steps": [
+        "The substrate is on the X-axis.",
+        "The velocity rises and then becomes steady at Vmax."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "What makes up one triglyceride molecule?",
+       "o": [
+        "one glycerol and three fatty acids",
+        "one glycerol and one fatty acid",
+        "one glycerol and two fatty acids",
+        "three glycerols and one fatty acid"
+       ],
+       "k": 0,
+       "steps": [
+        "Glycerol has three –OH groups.",
+        "Each joins one fatty acid by an ester bond."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Which bond joins two monosaccharides?",
+       "o": [
+        "disulphide",
+        "hydrogen",
+        "phosphodiester",
+        "glycosidic"
+       ],
+       "k": 3,
+       "steps": [
+        "One water molecule is lost when it forms.",
+        "Phosphodiester bonds are in nucleic acids."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "At which temperature do the enzymes of warm-blooded animals work best?",
+       "o": [
+        "25 °C",
+        "35 °C",
+        "27 °C",
+        "37 °C"
+       ],
+       "k": 3,
+       "steps": [
+        "It is the body temperature.",
+        "Much higher temperature destroys the shape of the enzyme."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Which statement about nuclein is wrong?",
+       "o": [
+        "it has much phosphorus",
+        "it is acidic",
+        "it is a mixture of lipids and nucleic acids",
+        "it was obtained from white blood cells in pus"
+       ],
+       "k": 2,
+       "steps": [
+        "Miescher separated nuclein from the nuclei of pus cells.",
+        "It is nucleic acid with protein, not with lipid."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -908,7 +997,7 @@
      ]
     }
    ],
-   "n": 24
+   "n": 25
   },
   {
    "t": "step",
@@ -929,7 +1018,7 @@
      ]
     }
    ],
-   "n": 25
+   "n": 26
   },
   {
    "t": "step",
@@ -960,7 +1049,7 @@
     }
    ],
    "quick": 1,
-   "n": 26
+   "n": 27
   },
   {
    "t": "trap",

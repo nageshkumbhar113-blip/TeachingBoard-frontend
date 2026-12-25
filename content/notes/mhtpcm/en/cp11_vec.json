@@ -2,9 +2,9 @@
  "id": "cp11_vec",
  "lesson": "Vectors (Std XI)",
  "title": "Vectors (Std XI)",
- "sub": "resultant, resolution, dot and cross product",
- "read_min": 20,
- "paper_q": "",
+ "sub": "scalars and vectors, kinds of vectors, multiplying by a scalar, adding and subtracting, triangle and parallelogram laws, resultant and its direction, resolution and rectangular components, unit vectors, dot product, cross product, torque, area of a parallelogram and triangle",
+ "read_min": 35,
+ "paper_q": "about 1 question in the paper (Std XI part), and vector ideas are used in many Std XII questions",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Resultant, dot and cross product",
+     "topic": "Resultant of two vectors, components, dot and cross product, angle between vectors, torque r × F",
      "form": "",
      "keys": [
       "cp_v11_res"
@@ -32,22 +32,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Scalars and vectors"
+       "h": "2.2 Scalars and vectors"
       },
       {
-       "h": "Adding vectors: triangle and parallelogram laws"
+       "h": "Kinds of vectors: zero, resultant, negative, equal, position, unit"
       },
       {
-       "h": "Resolution into components"
+       "h": "2.3.1 Multiplying a vector by a scalar"
       },
       {
-       "h": "Unit vectors î, ĵ, k̂"
+       "h": "2.3.2 Adding and subtracting vectors"
       },
       {
-       "h": "Dot (scalar) product"
+       "h": "2.3.3 Triangle law; commutative and associative laws"
       },
       {
-       "h": "Cross (vector) product"
+       "h": "2.3.4 Parallelogram law; magnitude and direction of the resultant"
+      },
+      {
+       "h": "2.4 Resolution of a vector; rectangular components in 2-D and 3-D"
+      },
+      {
+       "h": "2.5.1 Scalar (dot) product and its uses: work, power, angle between vectors"
+      },
+      {
+       "h": "2.5.2 Vector (cross) product and its uses: torque, magnetic force, v = ω × r, area"
       }
      ]
     }
@@ -64,12 +73,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Vector**: has size and direction (displacement, force); a scalar has size only (mass, work).",
-      "**Resultant** of A and B at angle θ: R = √(A² + B² + 2AB cos θ).",
-      "**Components**: Ax = A cos θ, Ay = A sin θ.",
-      "**Dot product** A · B = AB cos θ (a scalar).",
-      "**Cross product** |A × B| = AB sin θ, perpendicular to both (right-hand rule).",
-      "**Unit vector** = vector ÷ its magnitude."
+      "**Scalar**: a quantity described fully by its **magnitude** (a number with a unit) — length, mass, time, temperature, density, distance, speed, work, energy. Scalars add by ordinary algebra.",
+      "**Vector**: a quantity that needs **magnitude and direction** — displacement, velocity, acceleration, force, momentum, torque. Drawn as an arrow: tail = starting point, head = arrow point; the length to scale = magnitude.",
+      "**Magnitude** of a vector A is written |A| or simply A; it is never negative.",
+      "**Resultant**: the single vector that produces the same effect as all the given vectors together.",
+      "**Unit vector**: a vector of magnitude 1 in a given direction; unit vector = A / |A|. î, ĵ, k̂ are unit vectors along x, y, z.",
+      "**Resolution**: splitting a vector into components along chosen directions; components along perpendicular directions are **rectangular components**.",
+      "**Dot (scalar) product**: P · Q = PQ cos θ — the answer is a **scalar**.",
+      "**Cross (vector) product**: P × Q = PQ sin θ n, where n is a unit vector — the answer is a **vector** perpendicular to the plane of P and Q (right-hand screw rule)."
      ]
     }
    ],
@@ -77,31 +88,479 @@
   },
   {
    "t": "step",
-   "title": "Parallelogram law",
-   "goal": "understand, then use",
+   "title": "2.2 Scalars and vectors",
+   "goal": "tell them apart at a glance",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "2.2 Scalars and vectors",
+     "items": [
+      "Why vectors are needed: if a man walks 3 km we know how far he went, but not **where** he reached. His position change (displacement) needs a direction.",
+      "Only vectors of the **same kind** can be added or subtracted: force + force is fine, force + velocity has no meaning.",
+      "Electric current has a direction along the wire but does not follow the law of vector addition, so it is a **scalar**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Scalar or vector?",
+     "head": [
+      "Scalars (magnitude only)",
+      "Vectors (magnitude + direction)"
+     ],
+     "rows": [
+      [
+       "distance travelled",
+       "displacement"
+      ],
+      [
+       "speed",
+       "velocity"
+      ],
+      [
+       "mass, time, temperature, density",
+       "acceleration, force, momentum"
+      ],
+      [
+       "work, energy, power",
+       "torque, angular velocity"
+      ],
+      [
+       "charge, current (has a sense but adds like a scalar)",
+       "electric field, magnetic induction B"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Kinds of vectors",
+   "goal": "the names the paper uses",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Kinds of vectors",
+     "items": [
+      "A + (−A) = 0 (the zero vector, not the number zero).",
+      "Two vectors with the same magnitude but different directions are **not** equal — for example 2î + ĵ and î + 2ĵ both have magnitude √5."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Kinds of vectors",
+     "head": [
+      "Kind",
+      "Meaning",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Zero (null) vector 0",
+       "magnitude zero, direction arbitrary",
+       "velocity of a body at rest; acceleration of a body in uniform velocity"
+      ],
+      [
+       "Resultant vector",
+       "one vector with the same effect as all the vectors together",
+       "net force on a body"
+      ],
+      [
+       "Negative (opposite) vector",
+       "same magnitude, opposite direction",
+       "−A is the negative of A"
+      ],
+      [
+       "Equal vectors",
+       "same magnitude **and** same direction (and same kind)",
+       "two parallel arrows of equal length"
+      ],
+      [
+       "Position vector",
+       "from the origin to the point where the particle is",
+       "r = OP = xî + yĵ + zk̂"
+      ],
+      [
+       "Unit vector",
+       "magnitude 1, shows only a direction",
+       "î, ĵ, k̂; unit vector = A / A"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "2.3.1–2.3.2 Multiplying by a scalar; adding along one line",
+   "goal": "the easy cases first",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.3.1–2.3.2 Multiplying by a scalar; adding along one line",
+     "items": [
+      "Q = sP: magnitude becomes s times; direction **same** as P if s is positive, **opposite** if s is negative.",
+      "Example: 3 × (2î − ĵ) = 6î − 3ĵ; −2 × (î + k̂) = −2î − 2k̂.",
+      "**Parallel** vectors (same direction): R = A + B, in the same direction. This is the **largest** possible resultant.",
+      "**Anti-parallel** vectors (opposite): R = |A − B|, in the direction of the bigger one. This is the **smallest** possible resultant.",
+      "So for any angle: |A − B| ≤ R ≤ A + B.",
+      "Subtraction is addition of the negative: A − B = A + (−B)."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "2.3.3 Triangle law of vector addition",
+   "goal": "add two vectors head to tail",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.3.3 Triangle law of vector addition",
+     "items": [
+      "Law: two vectors of the same kind are drawn as two sides of a triangle **taken in order**, the head of the first touching the tail of the second.",
+      "Then the **third side**, drawn from the tail of the first to the head of the second, gives the resultant in magnitude and direction.",
+      "Commutative: P + Q = Q + P (both triangles end at the same point).",
+      "Associative: (A + B) + C = A + (B + C).",
+      "Polygon idea: for many vectors placed head to tail, the resultant runs from the first tail to the last head. If the polygon **closes**, the resultant is zero.",
+      "Three forces in equilibrium can be drawn as a closed triangle taken in order.",
+      "Example from the book idea: in a triangle ABC, AC + CB = AB, so AC = AB − CB."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "2.3.4 Parallelogram law — magnitude of the resultant",
+   "goal": "derive and use R² = P² + Q² + 2PQ cos θ",
+   "min": 5,
+   "blocks": [
+    {
      "t": "show",
-     "title": "",
+     "title": "Own drawing — parallelogram law",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 250 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"130\" x2=\"170\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"130\" x2=\"90\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"90\" y1=\"40\" x2=\"230\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"170\" y1=\"130\" x2=\"230\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"30\" y1=\"130\" x2=\"228\" y2=\"42\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"100\" y=\"146\" fill=\"#222\">A</text><text x=\"45\" y=\"80\" fill=\"#222\">B</text><text x=\"130\" y=\"80\" fill=\"#222\">R</text><text x=\"48\" y=\"122\" fill=\"#222\">θ</text></svg>",
-       "say": "Draw both vectors from one point; the diagonal of the parallelogram is the resultant."
+       "svg": "<svg viewBox=\"0 0 380 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs>\n<line x1=\"40\" y1=\"170\" x2=\"230\" y2=\"170\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"130\" y=\"192\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">P (OA)</text>\n<line x1=\"40\" y1=\"170\" x2=\"120\" y2=\"60\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"62\" y=\"108\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Q</text>\n<line x1=\"120\" y1=\"60\" x2=\"310\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"230\" y1=\"170\" x2=\"310\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"282\" y=\"120\" fill=\"#1e7d32\" font-size=\"12\">Q</text>\n<line x1=\"40\" y1=\"170\" x2=\"308\" y2=\"62\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"170\" y=\"104\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">R (OC)</text>\n<line x1=\"230\" y1=\"170\" x2=\"310\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"310\" y1=\"60\" x2=\"310\" y2=\"170\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"300\" y=\"160\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/>\n<text x=\"28\" y=\"186\" fill=\"#222\" font-size=\"12\">O</text><text x=\"232\" y=\"186\" fill=\"#222\" font-size=\"12\">A</text><text x=\"312\" y=\"54\" fill=\"#222\" font-size=\"12\">C</text><text x=\"316\" y=\"186\" fill=\"#222\" font-size=\"12\">D</text>\n<path d=\"M70 170 A30 30 0 0 0 60 147\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"62\" y=\"150\" fill=\"#222\" font-size=\"12\">θ</text>\n<path d=\"M95 170 A55 55 0 0 0 92 150\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"100\" y=\"165\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">α</text>\n<text x=\"240\" y=\"205\" fill=\"#555\" font-size=\"11\">AD = Q cos θ,  CD = Q sin θ</text></svg>",
+       "say": "P and Q start from O. Complete the parallelogram. The diagonal from O is the resultant R. Drop a perpendicular from C to the extended line OA at D."
       }
      ]
     },
     {
      "t": "points",
-     "title": "Parallelogram law",
+     "title": "2.3.4 Parallelogram law — magnitude of the resultant",
      "items": [
-      "Same direction: R = A + B (largest). Opposite: R = |A − B| (smallest).",
-      "At 90°: R = √(A² + B²).",
-      "A · B = AxBx + AyBy + AzBz; î · î = 1, î · ĵ = 0; î × ĵ = k̂."
+      "Law: if two vectors of the same kind start from one point and form two **adjacent sides** of a parallelogram, the **diagonal from that point** gives the resultant.",
+      "Derivation: in right triangle ODC, OC² = (OA + AD)² + DC².",
+      "In triangle ADC: AD = Q cos θ and DC = Q sin θ (because AC is equal and parallel to OB, so AC = Q).",
+      "So R² = (P + Q cos θ)² + (Q sin θ)² = P² + 2PQ cos θ + Q² (cos²θ + sin²θ).",
+      "**R = √(P² + Q² + 2PQ cos θ)**.",
+      "Check the special cases: θ = 0° gives R = P + Q; θ = 180° gives R = |P − Q|; θ = 90° gives R = √(P² + Q²)."
      ]
     }
    ],
-   "n": 3
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "2.3.4 Direction of the resultant",
+   "goal": "find the angle α made with P",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.3.4 Direction of the resultant",
+     "items": [
+      "From the same triangle ODC: tan α = DC / (OA + AD).",
+      "**tan α = Q sin θ / (P + Q cos θ)**, where α is the angle between R and P.",
+      "Angle β between R and Q: **tan β = P sin θ / (Q + P cos θ)**; and α + β = θ.",
+      "If P = Q, the resultant bisects the angle: α = θ / 2, and **R = 2P cos(θ / 2)**.",
+      "Resultant of two equal vectors equals each of them (R = P) when θ = 120°.",
+      "The resultant leans towards the **bigger** vector."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Resultant of two equal vectors P at angle θ (R = 2P cos θ/2)",
+     "head": [
+      "θ",
+      "R"
+     ],
+     "rows": [
+      [
+       "0°",
+       "2P"
+      ],
+      [
+       "60°",
+       "√3 P"
+      ],
+      [
+       "90°",
+       "√2 P"
+      ],
+      [
+       "120°",
+       "P"
+      ],
+      [
+       "180°",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "2.4 Resolution and rectangular components (2-D)",
+   "goal": "split a vector into x and y parts",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — rectangular components",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 330 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs>\n<line x1=\"40\" y1=\"180\" x2=\"300\" y2=\"180\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"40\" y1=\"180\" x2=\"40\" y2=\"15\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"304\" y=\"184\" fill=\"#222\" font-size=\"12\">x</text><text x=\"36\" y=\"12\" fill=\"#222\" font-size=\"12\">y</text>\n<line x1=\"40\" y1=\"180\" x2=\"230\" y2=\"55\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"120\" y=\"105\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">R</text>\n<line x1=\"40\" y1=\"180\" x2=\"228\" y2=\"180\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"120\" y=\"200\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">Rx = R cos θ</text>\n<line x1=\"40\" y1=\"180\" x2=\"40\" y2=\"57\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"46\" y=\"50\" fill=\"#1e7d32\" font-size=\"12\">Ry = R sin θ</text>\n<line x1=\"230\" y1=\"55\" x2=\"230\" y2=\"180\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"40\" y1=\"55\" x2=\"230\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<path d=\"M80 180 A40 40 0 0 0 74 158\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"84\" y=\"170\" fill=\"#222\" font-size=\"12\">θ</text>\n<text x=\"236\" y=\"120\" fill=\"#222\" font-size=\"11\">R = √(Rx² + Ry²)</text><text x=\"236\" y=\"138\" fill=\"#222\" font-size=\"11\">tan θ = Ry / Rx</text></svg>",
+       "say": "R makes angle theta with the x axis. Its x part is R cos theta, its y part is R sin theta."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "2.4 Resolution and rectangular components (2-D)",
+     "items": [
+      "Any vector can be written as a sum of vectors along fixed directions; finding them is **resolution**.",
+      "If R makes angle θ with the x-axis: **Rx = R cos θ**, **Ry = R sin θ**, so R = Rx î + Ry ĵ.",
+      "Back again: **R = √(Rx² + Ry²)** and **tan θ = Ry / Rx**.",
+      "Many vectors: add all x parts, add all y parts, then combine. This is the quickest way for three or more forces.",
+      "A vector at 90° to a direction has **zero** component along it.",
+      "The component of a vector is never larger than the vector itself."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "2.4 Components in 3-D and unit vectors",
+   "goal": "work in î, ĵ, k̂ form",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.4 Components in 3-D and unit vectors",
+     "items": [
+      "R = Rx î + Ry ĵ + Rz k̂, and **|R| = √(Rx² + Ry² + Rz²)**.",
+      "Unit vector along R: **u = R / |R|**. Example: for 3î + 4ĵ, |R| = 5, so u = (3î + 4ĵ) / 5 = 0.6î + 0.8ĵ.",
+      "Two vectors are equal only when **every** component is equal: Ax = Bx, Ay = By, Az = Bz.",
+      "Direction cosines: if R makes angles α, β, γ with the x, y, z axes, then cos α = Rx / R, cos β = Ry / R, cos γ = Rz / R.",
+      "And always cos²α + cos²β + cos²γ = 1.",
+      "A vector parallel to v has the form kv; a vector of magnitude m along v is m × (v / |v|).",
+      "Position vector of P(x, y, z): r = xî + yĵ + zk̂. Displacement from A to B = rB − rA."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "2.5.1 Scalar (dot) product",
+   "goal": "definition and properties",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.5.1 Scalar (dot) product",
+     "items": [
+      "**P · Q = PQ cos θ**, θ = angle between them when drawn tail to tail. The answer is a scalar.",
+      "Meaning: magnitude of one vector × the component of the other along it: P · Q = P (Q cos θ) = Q (P cos θ). Q cos θ is the **projection** of Q on P.",
+      "Commutative: P · Q = Q · P. Distributive: P · (Q + R) = P · Q + P · R.",
+      "θ = 0°: P · Q = PQ (largest). θ = 180°: P · Q = −PQ. **θ = 90°: P · Q = 0**.",
+      "P · P = P², so |P| = √(P · P).",
+      "î · î = ĵ · ĵ = k̂ · k̂ = 1 and î · ĵ = ĵ · k̂ = k̂ · î = 0.",
+      "In components: **P · Q = PxQx + PyQy + PzQz**.",
+      "If a · b = 0 with a not zero, then b is zero **or** b is perpendicular to a."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Uses of the dot product",
+   "goal": "work, power, angle, projection",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Uses of the dot product",
+     "items": [
+      "Example: F = 2î + 3ĵ N moves a body by s = 4î + ĵ m. W = 8 + 3 = 11 J."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Dot product in physics",
+     "head": [
+      "Quantity",
+      "As a dot product",
+      "Note"
+     ],
+     "rows": [
+      [
+       "Work",
+       "W = F · s = Fs cos θ",
+       "zero when the force is perpendicular to the displacement"
+      ],
+      [
+       "Power",
+       "P = F · v",
+       "rate of doing work"
+      ],
+      [
+       "Angle between A and B",
+       "cos θ = A · B / (AB)",
+       "find A · B and the two magnitudes"
+      ],
+      [
+       "Projection of A on B",
+       "A · B / B",
+       "the vector projection is (A · B / B²) B"
+      ],
+      [
+       "Perpendicular test",
+       "A · B = 0",
+       "used to find an unknown such as a or k"
+      ],
+      [
+       "Magnetic flux (Std XII)",
+       "φ = B · A",
+       "same idea of cos θ"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "2.5.2 Vector (cross) product",
+   "goal": "definition, direction and properties",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — direction of P × Q (right-hand screw rule)",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs>\n<path d=\"M40 150 L240 150 L320 100 L120 100 Z\" fill=\"#eef5ff\" stroke=\"#9ab\" stroke-width=\"2\"/><text x=\"250\" y=\"170\" fill=\"#557\" font-size=\"11\">plane of P and Q</text>\n<line x1=\"150\" y1=\"130\" x2=\"260\" y2=\"130\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"262\" y=\"126\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">P</text>\n<line x1=\"150\" y1=\"130\" x2=\"225\" y2=\"92\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"228\" y=\"90\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">Q</text>\n<path d=\"M185 130 A35 20 0 0 0 178 117\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"188\" y=\"124\" fill=\"#222\" font-size=\"11\">θ</text>\n<line x1=\"150\" y1=\"130\" x2=\"150\" y2=\"25\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"156\" y=\"30\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">P × Q (screw moves up)</text>\n<line x1=\"150\" y1=\"130\" x2=\"150\" y2=\"205\" stroke=\"#8e44ad\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"150\" y1=\"196\" x2=\"150\" y2=\"210\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"156\" y=\"205\" fill=\"#8e44ad\" font-size=\"12\">Q × P (down)</text>\n<text x=\"10\" y=\"20\" fill=\"#222\" font-size=\"11\">turn P towards Q</text><text x=\"10\" y=\"36\" fill=\"#222\" font-size=\"11\">through the smaller angle</text></svg>",
+       "say": "P and Q lie in a plane. Turn P towards Q through the smaller angle. A right-handed screw then moves up. That is the direction of P cross Q. Q cross P points down."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "2.5.2 Vector (cross) product",
+     "items": [
+      "**P × Q = PQ sin θ n**, θ = smaller angle between them; n is a unit vector perpendicular to the plane of P and Q.",
+      "Direction: **right-hand screw rule** — rotate the screw from P towards Q through the smaller angle; the way the tip moves is the direction of P × Q.",
+      "**Not commutative**: Q × P = −(P × Q). Same magnitude, opposite direction.",
+      "Distributive: A × (B + C) = A × B + A × C.",
+      "θ = 0° or 180° (parallel or anti-parallel): P × Q = 0. θ = 90°: |P × Q| = PQ (largest).",
+      "P × P = 0, so î × î = ĵ × ĵ = k̂ × k̂ = 0.",
+      "Cyclic order: **î × ĵ = k̂, ĵ × k̂ = î, k̂ × î = ĵ**; the reverse order gives a minus sign (ĵ × î = −k̂).",
+      "P × Q is perpendicular to **both** P and Q, so (P × Q) · P = 0 and (P × Q) · Q = 0."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Cross product in components — the determinant",
+   "goal": "compute it without mistakes",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Cross product in components — the determinant",
+     "items": [
+      "P × Q = (PyQz − PzQy) î + (PzQx − PxQz) ĵ + (PxQy − PyQx) k̂.",
+      "Write it as a 3 by 3 determinant: first row î, ĵ, k̂; second row Px, Py, Pz; third row Qx, Qy, Qz.",
+      "Expand: î (PyQz − PzQy) − ĵ (PxQz − PzQx) + k̂ (PxQy − PyQx). Do not forget the **minus** before ĵ.",
+      "In a plane (z parts zero): P × Q = (PxQy − PyQx) k̂ — only a k̂ part.",
+      "Example: (2î + 3ĵ) × (î + 4ĵ) = (2 × 4 − 3 × 1) k̂ = 5k̂."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Uses of the cross product",
+   "goal": "torque, magnetic force, rotation, area",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Uses of the cross product",
+     "items": [
+      "Area proof: base OA = A, height BD = B sin θ, so area = AB sin θ = |A × B|.",
+      "A unit vector perpendicular to both A and B: n = (A × B) / |A × B|.",
+      "Angle from both products: tan θ = |A × B| / (A · B)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Cross product in physics",
+     "head": [
+      "Quantity",
+      "As a cross product",
+      "Magnitude"
+     ],
+     "rows": [
+      [
+       "Torque",
+       "τ = r × F",
+       "rF sin θ"
+      ],
+      [
+       "Force on a moving charge",
+       "F = q (v × B)",
+       "qvB sin θ; zero when v is along B"
+      ],
+      [
+       "Linear velocity in rotation",
+       "v = ω × r",
+       "ωr sin θ"
+      ],
+      [
+       "Angular momentum (Std XII)",
+       "L = r × p",
+       "rp sin θ"
+      ],
+      [
+       "Area of a parallelogram",
+       "|A × B|",
+       "AB sin θ (A, B = adjacent sides)"
+      ],
+      [
+       "Area of a triangle",
+       "½ |A × B|",
+       "half the parallelogram"
+      ]
+     ]
+    }
+   ],
+   "n": 15
   },
   {
    "t": "step",
@@ -119,34 +578,84 @@
      ],
      "rows": [
       [
-       "Resultant",
-       "R = √(A² + B² + 2AB cos θ)",
+       "Resultant (parallelogram law)",
+       "R = √(P² + Q² + 2PQ cos θ)",
+       "θ = angle between P and Q"
+      ],
+      [
+       "Direction of R from P",
+       "tan α = Q sin θ / (P + Q cos θ)",
+       "α + β = θ"
+      ],
+      [
+       "Range of the resultant",
+       "|P − Q| ≤ R ≤ P + Q",
+       "max at 0°, min at 180°"
+      ],
+      [
+       "Two equal vectors",
+       "R = 2P cos(θ / 2)",
+       "R = P when θ = 120°"
+      ],
+      [
+       "Components",
+       "Rx = R cos θ, Ry = R sin θ",
+       "tan θ = Ry / Rx"
+      ],
+      [
+       "Magnitude",
+       "|R| = √(Rx² + Ry² + Rz²)",
        ""
       ],
       [
-       "Direction",
-       "tan α = B sin θ /(A + B cos θ)",
-       ""
+       "Unit vector",
+       "u = R / |R|",
+       "magnitude 1"
       ],
       [
        "Dot product",
-       "A · B = AB cos θ",
+       "P · Q = PQ cos θ = PxQx + PyQy + PzQz",
+       "scalar"
+      ],
+      [
+       "Angle between",
+       "cos θ = P · Q / (PQ)",
+       "P · Q = 0 ⇒ perpendicular"
+      ],
+      [
+       "Projection of A on B",
+       "A · B / B",
        ""
       ],
       [
        "Cross product",
-       "|A × B| = AB sin θ",
+       "|P × Q| = PQ sin θ",
+       "vector, right-hand screw rule"
+      ],
+      [
+       "Cross in a plane",
+       "P × Q = (PxQy − PyQx) k̂",
        ""
       ],
       [
-       "Angle between",
-       "cos θ = A · B /(AB)",
+       "Work and power",
+       "W = F · s, P = F · v",
+       "joule, watt"
+      ],
+      [
+       "Torque",
+       "τ = r × F",
+       "N m"
+      ],
+      [
+       "Areas",
+       "parallelogram |A × B|, triangle ½|A × B|",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 16
   },
   {
    "t": "step",
@@ -165,23 +674,58 @@
      "rows": [
       [
        "Resultant of two forces",
-       "two forces and the angle",
-       "law of cosines form"
+       "two magnitudes and an angle",
+       "R² = P² + Q² + 2PQ cos θ"
       ],
       [
-       "Dot product from components",
+       "Angle when the resultant is given",
+       "R known, find θ",
+       "put R in the formula, solve for cos θ"
+      ],
+      [
+       "Resultant perpendicular to one vector",
+       "\"R ⟂ A\"",
+       "(A + B) · A = 0 ⇒ A² + A · B = 0"
+      ],
+      [
+       "Max and min resultant",
+       "two numbers, \"maximum / minimum\"",
+       "sum and difference"
+      ],
+      [
+       "Components",
+       "force at an angle, find x or y part",
+       "R cos θ, R sin θ"
+      ],
+      [
+       "Unit vector, magnitude",
        "î, ĵ, k̂ form",
-       "multiply like components, add"
+       "divide by √(sum of squares)"
       ],
       [
-       "Perpendicular vectors",
-       "A · B = 0",
-       "set the dot product to zero"
+       "Dot product, work, angle",
+       "two vectors in components",
+       "multiply like parts and add"
+      ],
+      [
+       "Perpendicular — find the unknown",
+       "\"perpendicular\", \"a = ?\"",
+       "set the dot product to 0"
+      ],
+      [
+       "Cross product, torque, area",
+       "r × F, area of a triangle",
+       "determinant; area = ½|A × B|"
+      ],
+      [
+       "|A + B| = |A − B| type",
+       "equal magnitudes of sum and difference",
+       "A · B = 0 ⇒ θ = 90°"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 17
   },
   {
    "t": "step",
@@ -198,21 +742,65 @@
      ],
      "rows": [
       [
-       "Forces 3 N and 4 N at 90°. Resultant?",
-       "√(9 + 16) = 5 N."
+       "Two forces 5 N and 3 N act at 60°. Find the resultant.",
+       "R² = 25 + 9 + 2 × 5 × 3 × ½ = 34 + 15 = 49. **R = 7 N**."
       ],
       [
-       "A = 2î + 3ĵ, B = 4î − ĵ. A · B?",
-       "8 − 3 = 5."
+       "Find the angle α the resultant of the 5 N and 3 N forces (60° apart) makes with the 5 N force.",
+       "tan α = 3 sin 60° / (5 + 3 cos 60°) = (3 × 0.866) / 6.5 = 2.598 / 6.5 ≈ 0.4. **α ≈ 21.8°**."
       ],
       [
-       "|A × B| for 4 and 5 at 30°?",
-       "4 × 5 × ½ = 10."
+       "A boat heads north at 20 km/h in a stream flowing east at 5 km/h. Find its actual velocity.",
+       "The two are perpendicular: R = √(400 + 25) = √425 ≈ **20.6 km/h**. tan α = 5 / 20 = 0.25 → α ≈ **14° east of north**."
+      ],
+      [
+       "The resultant of two equal forces is equal to either force. Find the angle between them.",
+       "R = 2P cos(θ / 2) = P → cos(θ / 2) = ½ → θ / 2 = 60° → **θ = 120°**."
+      ],
+      [
+       "Maximum resultant of two forces is 17 N, minimum is 7 N. Find the forces.",
+       "P + Q = 17, P − Q = 7 → **P = 12 N, Q = 5 N**. At 90° they give R = 13 N."
+      ],
+      [
+       "A force of 20 N acts at 30° above the x-axis. Find its components.",
+       "Fx = 20 cos 30° = **17.3 N**; Fy = 20 sin 30° = **10 N**."
+      ],
+      [
+       "Find the unit vector along A = 2î − 3ĵ + 6k̂.",
+       "|A| = √(4 + 9 + 36) = 7. **unit vector = (2î − 3ĵ + 6k̂) / 7**."
+      ],
+      [
+       "Find the angle between A = î + ĵ and B = î − ĵ.",
+       "A · B = 1 − 1 = 0 → **θ = 90°**."
+      ],
+      [
+       "Find the angle between C = î + ĵ + k̂ and D = î + ĵ.",
+       "C · D = 2, |C| = √3, |D| = √2 → cos θ = 2 / √6 ≈ 0.816 → **θ ≈ 35.3°**."
+      ],
+      [
+       "For what a are A = 2î + aĵ + k̂ and B = 4î − 2ĵ − 2k̂ perpendicular?",
+       "A · B = 8 − 2a − 2 = 0 → **a = 3**."
+      ],
+      [
+       "Find (2î + ĵ − k̂) × (î − ĵ + 2k̂).",
+       "î part: (1 × 2 − (−1)(−1)) = 1. ĵ part: −(2 × 2 − (−1) × 1) = −5. k̂ part: (2 × (−1) − 1 × 1) = −3. **Answer: î − 5ĵ − 3k̂**."
+      ],
+      [
+       "Find the area of the triangle with sides A = 3î + 4ĵ and B = −3î + 7ĵ drawn from one point.",
+       "A × B = (3 × 7 − 4 × (−3)) k̂ = 33k̂. Area = ½ × 33 = **16.5 square units**."
+      ],
+      [
+       "A force F = 3î + 2ĵ N acts at the point r = î − ĵ m. Find the torque about the origin.",
+       "τ = r × F = (x Fy − y Fx) k̂ = (1 × 2 − (−1) × 3) k̂ = **5k̂ N m**."
+      ],
+      [
+       "|A + B| = |A − B|. Find the angle between A and B.",
+       "Square both: A² + B² + 2A · B = A² + B² − 2A · B → A · B = 0 → **θ = 90°**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 18
   },
   {
    "t": "step",
@@ -256,7 +844,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 19
   },
   {
    "t": "step",
@@ -266,17 +854,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Least resultant of 5 N and 8 N? [3 N]",
-      "î × ĵ = ? [k̂]",
-      "A · B when θ = 90°? [0]",
-      "Resultant of 6 and 8 at 0°? [14]",
-      "Component of 10 N at 60° along x? [5 N]"
+      "Is electric current a vector? [no — it does not add by the vector law]",
+      "Resultant of 6 N and 8 N at 90°? [10 N]",
+      "Least resultant of 4 N and 9 N? [5 N]",
+      "Can 3 N, 4 N and 8 N give zero resultant? [no — 8 > 3 + 4]",
+      "Magnitude of 2î + 2ĵ + k̂? [3]",
+      "Value of ĵ × î? [−k̂]",
+      "k̂ · (î × ĵ)? [1]",
+      "Angle between two vectors whose dot product is zero? [90°]",
+      "Component of 50 N at 60° to the x-axis along x? [25 N]",
+      "P · Q = |P × Q|. Angle between them? [45°]",
+      "Work done by F = 5î N over s = 3ĵ m? [0]",
+      "Two equal vectors of 10 at 60°: resultant? [10√3 ≈ 17.3]"
      ]
     }
    ],
-   "n": 8
+   "n": 20
   },
   {
    "t": "step",
@@ -288,13 +883,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "R = √(A² + B² + 2AB cos θ).",
-      "Dot: cos, scalar; cross: sin, vector.",
-      "Perpendicular ⇒ dot = 0."
+      "Scalar = magnitude only; vector = magnitude + direction; only like vectors add.",
+      "Triangle law (head to tail), parallelogram law (tail to tail, diagonal).",
+      "R = √(P² + Q² + 2PQ cos θ); tan α = Q sin θ / (P + Q cos θ).",
+      "|P − Q| ≤ R ≤ P + Q; equal vectors: R = 2P cos θ/2, R = P at 120°.",
+      "Components R cos θ, R sin θ; |R| = √(sum of squares); u = R / R.",
+      "Dot: PQ cos θ, scalar, commutative, zero at 90°, = sum of products of like parts.",
+      "Cross: PQ sin θ, vector, Q × P = −P × Q, zero for parallel, î × ĵ = k̂.",
+      "W = F · s, P = F · v, τ = r × F, F = q v × B, v = ω × r, area = |A × B|."
      ]
     }
    ],
-   "n": 9
+   "n": 21
   },
   {
    "t": "step",
@@ -306,21 +906,43 @@
      "t": "trick",
      "items": [
       [
-       "Range of R",
-       "|A − B| ≤ R ≤ A + B."
+       "Pythagorean triples",
+       "3-4-5, 5-12-13, 8-15-17, 7-24-25: perpendicular forces give whole-number resultants."
+      ],
+      [
+       "Cyclic order",
+       "write î ĵ k̂ î ĵ in a circle: going forward gives +, going backward gives −."
+      ],
+      [
+       "Three forces in equilibrium",
+       "each force must be ≤ the sum of the other two (triangle rule), like the sides of a triangle."
+      ],
+      [
+       "tan θ from both products",
+       "tan θ = |A × B| / (A · B) — no need to find magnitudes."
+      ],
+      [
+       "Plane cross product",
+       "only the k̂ part: (PxQy − PyQx); like a 2 by 2 determinant."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 22
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using sin in the dot product.",
-    "Adding magnitudes directly when the angle is not 0°."
+    "Using sin in the dot product or cos in the cross product.",
+    "Adding magnitudes directly when the angle is not 0°.",
+    "Writing Q × P = P × Q — the cross product changes sign.",
+    "Forgetting the minus sign before the ĵ term in the determinant.",
+    "Taking θ as the angle between head and tail when the vectors are drawn head to tail — always place them tail to tail.",
+    "Calling two vectors equal because their magnitudes are equal.",
+    "Thinking a component can be bigger than the vector.",
+    "Writing A · B = 0 means A or B is zero — they may simply be perpendicular."
    ]
   }
  ]

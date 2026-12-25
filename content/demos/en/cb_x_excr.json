@@ -1,0 +1,86 @@
+{
+ "kind": "cb_x_excr",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Excretion and osmoregulation (Std XI): nitrogen wastes, nephron, urine formation, disorders",
+   "goal": "Ammonia → water animals; urea → mammals; uric acid → birds, reptiles. GFR 125 ml/min ≈ 180 L/day. ADH → water reabsorption.",
+   "demo": {
+    "title": "Solved example",
+    "q": "ADH increases the reabsorption of water in the",
+    "opts": {
+     "A": "distal tubule and collecting duct",
+     "B": "urethra",
+     "C": "loop of Henle only",
+     "D": "glomerulus"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The kidney filters blood (glomerulus), takes back the useful part (tubules) and concentrates the rest (loop of Henle, ADH)."
+      ],
+      "again": "Ammonia → water animals; urea → mammals; uric acid → birds, reptiles. GFR 125 ml/min ≈ 180 L/day. ADH → water reabsorption."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "Less ADH → much dilute urine."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, distal tubule and collecting duct.",
+    "trap": "Thinking glucose in the filtrate means disease — it is filtered and then fully reabsorbed.",
+    "tip": "Follow the filtrate down the nephron: each part has one job; the paper asks which part does it."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Ammonia → water animals; urea → mammals; uric acid → birds, reptiles. GFR 125 ml/min ≈ 180 L/day. ADH → water reabsorption.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "Birds and reptiles are mostly",
+    "opts": {
+     "A": "aminotelic",
+     "B": "uricotelic",
+     "C": "ureotelic",
+     "D": "ammonotelic"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Uric acid saves water."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, uricotelic.",
+    "trap": "Thinking glucose in the filtrate means disease — it is filtered and then fully reabsorbed."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Ammonia → water animals; urea → mammals; uric acid → birds, reptiles. GFR 125 ml/min ≈ 180 L/day. ADH → water reabsorption.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "The glomerular filtration rate (GFR) in a healthy adult is about",
+    "opts": {
+     "A": "12.5 L per minute",
+     "B": "500 ml per minute",
+     "C": "1.25 ml per minute",
+     "D": "125 ml per minute"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "About 180 L of filtrate a day."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 125 ml per minute.",
+    "trap": "Thinking glucose in the filtrate means disease — it is filtered and then fully reabsorbed."
+   }
+  }
+ ]
+}

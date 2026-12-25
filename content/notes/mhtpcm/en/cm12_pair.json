@@ -2,9 +2,9 @@
  "id": "cm12_pair",
  "lesson": "Pair of Straight Lines",
  "title": "Pair of Straight Lines",
- "sub": "combined equation of two lines, homogeneous equation, angle between lines, general second-degree equation",
- "read_min": 20,
- "paper_q": "",
+ "sub": "combined and separate equations, homogeneous equation, sum and product of slopes, perpendicular pair, angle between the lines, bisectors, general second degree equation, parallel pair, triangles made by a pair",
+ "read_min": 55,
+ "paper_q": "about 1 to 2 questions in the paper; value of k from the slopes, angle between the lines, perpendicular pair, and the condition for a pair of lines are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,19 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Combined equation of two lines through the origin"
+       "h": "4.1 Combined equation"
       },
       {
-       "h": "Homogeneous equation ax² + 2hxy + by² = 0"
+       "h": "Separate equations"
       },
       {
-       "h": "Sum and product of slopes; angle between the lines"
+       "h": "4.2 Homogeneous equation"
       },
       {
-       "h": "Condition for perpendicular and coincident lines"
+       "h": "Sum and product of slopes"
       },
       {
-       "h": "General equation and the condition for a pair of lines"
+       "h": "Finding k from the slopes"
+      },
+      {
+       "h": "Perpendicular pair"
+      },
+      {
+       "h": "4.3 Angle between the lines"
+      },
+      {
+       "h": "Bisectors"
+      },
+      {
+       "h": "4.4 General equation"
+      },
+      {
+       "h": "Parallel pair, triangles"
       }
      ]
     }
@@ -61,12 +76,12 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "For ax² + 2hxy + by² = 0: m₁ + m₂ = −2h/b, m₁m₂ = a/b.",
-      "Angle: tan θ = |2√(h² − ab)/(a + b)|.",
-      "Perpendicular lines: a + b = 0.",
-      "Coincident lines: h² = ab.",
-      "Real and distinct lines: h² > ab.",
-      "ax² + 2hxy + by² + 2gx + 2fy + c = 0 is a pair of lines if abc + 2fgh − af² − bg² − ch² = 0."
+      "**Combined (joint) equation**: if u = 0 and v = 0 are two lines, then uv = 0 is their combined equation.",
+      "**Homogeneous equation of degree 2**: ax² + 2hxy + by² = 0. Every term has total degree 2.",
+      "**Auxiliary equation**: bm² + 2hm + a = 0. Its roots are the two slopes.",
+      "**General equation of degree 2**: ax² + 2hxy + by² + 2gx + 2fy + c = 0.",
+      "**Coincident lines**: both factors give the same line.",
+      "**2h, 2g, 2f**: the full coefficients of xy, x and y. So h, g, f are half of them."
      ]
     }
    ],
@@ -74,21 +89,387 @@
   },
   {
    "t": "step",
-   "title": "From two lines to one equation",
-   "goal": "understand, then use",
+   "title": "Combined equation",
+   "goal": "Multiply the two left sides",
    "min": 3,
    "blocks": [
     {
+     "t": "show",
+     "title": "Two lines in one equation",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"8.8\" y1=\"100\" x2=\"215.6\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"110\" y1=\"192.4\" x2=\"110\" y2=\"7.6\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"211.6\" y=\"115\" fill=\"#222\" font-size=\"12\">X</text><text x=\"117\" y=\"17.6\" fill=\"#222\" font-size=\"12\">Y</text><line x1=\"13.2\" y1=\"148.4\" x2=\"206.8\" y2=\"51.6\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"13.2\" y1=\"132.3\" x2=\"206.8\" y2=\"67.7\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><text x=\"138.6\" y=\"49.4\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">x − 2y = 0</text><text x=\"140.8\" y=\"120.9\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">x − 3y = 0</text><text x=\"235\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">(x − 2y)(x − 3y) = 0</text><text x=\"235\" y=\"66\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">x² − 5xy + 6y² = 0</text><text x=\"235\" y=\"98\" fill=\"#222\" font-size=\"12\">A point on either line makes</text><text x=\"235\" y=\"115\" fill=\"#222\" font-size=\"12\">one factor zero, so it satisfies</text><text x=\"235\" y=\"132\" fill=\"#222\" font-size=\"12\">the product.</text><text x=\"235\" y=\"162\" fill=\"#555\" font-size=\"12\">slopes ½ and ⅓</text></svg>",
+       "say": "The product is zero when either factor is zero. So one equation carries both lines."
+      }
+     ]
+    },
+    {
      "t": "points",
-     "title": "From two lines to one equation",
+     "title": "Combined equation",
      "items": [
-      "Multiply the two line equations: (y − m₁x)(y − m₂x) = 0.",
-      "Join of two lines through the origin is always a homogeneous equation of degree 2.",
-      "Lines perpendicular to the given pair: bx² − 2hxy + ay² = 0."
+      "First bring each line to the form u = 0. Then write uv = 0.",
+      "2x + y = 0 and 3x − y = 0 give 6x² + xy − y² = 0.",
+      "Coordinate axes: **xy = 0**.",
+      "Through (2, 3), parallel to the axes: (x − 2)(y − 3) = 0.",
+      "Lines at distance 9 from the Y-axis: x² − 81 = 0."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Separate equations",
+   "goal": "Factorise",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Separate equations",
+     "items": [
+      "3x² − 10xy − 8y² = 0: 3x² − 12xy + 2xy − 8y² = (x − 4y)(3x + 2y) = 0.",
+      "No y² term: x² − 4xy = 0 gives x = 0 and x = 4y.",
+      "If it does not factorise easily, divide by x² and put m = y/x.",
+      "2x² + 2xy − y² = 0: m² − 2m − 2 = 0, so m = 1 ± √3.",
+      "The lines are y = (1 + √3)x and y = (1 − √3)x."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "When is it a pair of lines?",
+   "goal": "Look at h² − ab",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "When is it a pair of lines?",
+     "items": [
+      "4x² + 4xy + y² = 0: h² = 4 = ab. Both lines are 2x + y = 0.",
+      "4x² + hxy + y² = 0 is coincident if (h/2)² = 4, so h = ±4. Here h is the full coefficient. Read the question carefully.",
+      "x² + y² = 0 has h² − ab = −1. It is only a point."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "ax² + 2hxy + by² = 0",
+     "head": [
+      "Condition",
+      "Lines through the origin"
+     ],
+     "rows": [
+      [
+       "h² − ab > 0",
+       "two different real lines"
+      ],
+      [
+       "h² − ab = 0",
+       "coincident lines"
+      ],
+      [
+       "h² − ab < 0",
+       "no real lines, only the point (0, 0)"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Sum and product of slopes",
+   "goal": "The two most used results",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sum and product of slopes",
+     "items": [
+      "Put y = mx: **bm² + 2hm + a = 0**.",
+      "**m₁ + m₂ = −2h/b** and **m₁m₂ = a/b**.",
+      "**|m₁ − m₂| = 2√(h² − ab)/|b|**.",
+      "Example: 3x² − 4xy + y² = 0. Sum 4, product 3, slopes 1 and 3, difference 2.",
+      "If the lines make angles α and β with the X-axis, then tan(α + β) = 2h/(a − b)."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Find k from a condition on slopes",
+   "goal": "Turn words into sum and product",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Find k from a condition on slopes",
+     "items": [
+      "x² + kxy − 3y² = 0, sum is twice the product: k/3 = 2(−1/3), so k = −2.",
+      "3x² + kxy − y² = 0, slopes differ by 4: k² + 12 = 16, so k = ±2.",
+      "kx² + 4xy − y² = 0, one slope exceeds the other by 8: 16 + 4k = 64, so k = 12.",
+      "6x² + kxy + y² = 0, one line is 2x + y = 0: put m = −2. 4 − 2k + 6 = 0, so k = 5.",
+      "3x² − kxy + 5y² = 0, one line is perpendicular to 5x + 3y = 0: put m = 3/5. 9/5 − 3k/5 + 3 = 0, so k = 8."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "One slope is k times the other",
+   "goal": "A single formula",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "One slope is k times the other",
+     "items": [
+      "Slopes m and km: the sum is (1 + k)m and the product is km².",
+      "Remove m: **4k h² = (1 + k)² ab**.",
+      "Twice: 8h² = 9ab, so ab : h² = 8 : 9.",
+      "Three times: 3h² = 4ab.",
+      "Four times: 16h² = 25ab.",
+      "Five times: 5h² = 9ab."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "A given line is one of the pair",
+   "goal": "Put its slope in the auxiliary equation",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "A given line is one of the pair",
+     "items": [
+      "4x + 5y = 0 has slope −4/5. Put it in bm² + 2hm + a = 0: 25a − 40h + 16b = 0.",
+      "Quick way: put x = 5, y = −4 in ax² + 2hxy + by² = 0. It is the same result.",
+      "A line perpendicular to px + qy = 0 passes through (p, q). So **ap² + 2hpq + bq² = 0**.",
+      "A line that bisects the angle between the axes has slope ±1. So (a + b)² = 4h²."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Perpendicular pair",
+   "goal": "Exchange a and b, change the middle sign",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "The pair perpendicular to a given pair",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"9.2\" y1=\"105\" x2=\"215.6\" y2=\"105\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"110\" y1=\"201\" x2=\"110\" y2=\"9\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"211.6\" y=\"120\" fill=\"#222\" font-size=\"12\">X</text><text x=\"117\" y=\"19\" fill=\"#222\" font-size=\"12\">Y</text><line x1=\"14\" y1=\"153\" x2=\"206\" y2=\"57\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"62\" y1=\"9\" x2=\"158\" y2=\"201\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"18.8\" y1=\"74.6\" x2=\"201.2\" y2=\"135.4\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><line x1=\"79.5\" y1=\"196.2\" x2=\"140.5\" y2=\"13.8\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"235\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">full lines: ax² + 2hxy + by² = 0</text><text x=\"235\" y=\"66\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">broken lines: bx² − 2hxy + ay² = 0</text><text x=\"235\" y=\"100\" fill=\"#222\" font-size=\"12\">exchange a and b,</text><text x=\"235\" y=\"117\" fill=\"#222\" font-size=\"12\">change the sign of the middle term</text><text x=\"235\" y=\"150\" fill=\"#555\" font-size=\"12\">each line has turned by 90°</text></svg>",
+       "say": "Each full line has turned through ninety degrees into a broken line of the same colour."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Perpendicular pair",
+     "items": [
+      "**bx² − 2hxy + ay² = 0** is perpendicular to ax² + 2hxy + by² = 0.",
+      "5x² − 8xy + 3y² = 0 gives 3x² + 8xy + 5y² = 0.",
+      "3x² + 4xy − 5y² = 0 gives −5x² − 4xy + 3y² = 0, that is 5x² + 4xy − 3y² = 0.",
+      "xy + y² = 0 gives x² − xy = 0."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Angle between the lines",
+   "goal": "One formula",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Angle between the lines",
+     "items": [
+      "**tan θ = |2√(h² − ab)/(a + b)|** for the acute angle θ.",
+      "**Perpendicular: a + b = 0**. **Coincident: h² = ab**.",
+      "3x² − 4√3 xy + 3y² = 0: tan θ = 2√3/6 = 1/√3, so 30°.",
+      "2x² + 7xy + 3y² = 0: tan θ = 5/5 = 1, so 45°.",
+      "4x² + 5xy + y² = 0: tan θ = 3/5.",
+      "Angle 45° means 4(h² − ab) = (a + b)², so 4h² = a² + 6ab + b².",
+      "Angle 60° means 4(h² − ab) = 3(a + b)²."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Pair making a given angle with a line",
+   "goal": "Use the angle of the line",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Pair making a given angle with a line",
+     "items": [
+      "Pair making an equilateral triangle with a horizontal line such as y = 3: slopes ±√3, so 3x² − y² = 0.",
+      "With a vertical line such as x = 3: slopes ±1/√3, so x² − 3y² = 0.",
+      "Lines through the origin at 60° with the Y-axis: 30° with the X-axis, so x² − 3y² = 0.",
+      "Lines at 30° with 3x + 2y = 11: put |(m + 3/2)/(1 − 3m/2)| = 1/√3.",
+      "So 3(2m + 3)² = (2 − 3m)². This gives 3m² + 48m + 23 = 0.",
+      "With m = y/x the pair is 23x² + 48xy + 3y² = 0."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Bisectors of the angles",
+   "goal": "Always a perpendicular pair",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Bisectors of the angles",
+     "items": [
+      "The bisectors of ax² + 2hxy + by² = 0 are **(x² − y²)/(a − b) = xy/h**.",
+      "Example: x² + 3xy + 2y² = 0. (x² − y²)/(−1) = xy/(3/2), so 3x² + 2xy − 3y² = 0.",
+      "Example: 5x² + 6xy − y² = 0. (x² − y²)/6 = xy/3, so x² − 2xy − y² = 0.",
+      "Check: in the answer a + b = 0, because the two bisectors are perpendicular."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "General equation as a pair",
+   "goal": "A determinant must be zero",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "General equation as a pair",
+     "items": [
+      "The general equation is a pair of lines if **abc + 2fgh − af² − bg² − ch² = 0**.",
+      "For real lines we also need h² − ab ≥ 0.",
+      "The same condition as a determinant: rows (a, h, g), (h, b, f), (g, f, c).",
+      "3x² + 10xy + 3y² + 16y + k = 0: 9k − 192 − 25k = 0, so k = −12.",
+      "kxy + 10x + 6y + 4 = 0: 15k − k² = 0, so k = 15.",
+      "x² + 3xy + 2y² + x − y + k = 0: k = −6.",
+      "x² + y² = 25 is of degree 2 but it is a circle, not a pair of lines."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Factorise the general equation",
+   "goal": "Start from the degree 2 part",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Factorise the general equation",
+     "items": [
+      "2x² + xy − y² + x + 4y − 3 = 0. First part: (2x − y)(x + y).",
+      "Write (2x − y + p)(x + y + q) and compare: p + 2q = 1, p − q = 4.",
+      "So p = 3, q = −1. The lines are 2x − y + 3 = 0 and x + y − 1 = 0.",
+      "Check the constant: pq = −3. Good.",
+      "The angle depends only on the first part: tan θ = 3 here.",
+      "The meeting point comes from solving the two lines: (−2/3, 5/3)."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Meeting point and shifted pairs",
+   "goal": "Move the origin",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Meeting point and shifted pairs",
+     "items": [
+      "Meeting point: **x = (hf − bg)/(ab − h²), y = (gh − af)/(ab − h²)**.",
+      "Pair through (p, q) parallel to a given pair: put x − p for x and y − q for y in the degree 2 part.",
+      "Through (2, −1), parallel to 2x² + 3xy − 9y² = 0: 2(x − 2)² + 3(x − 2)(y + 1) − 9(y + 1)² = 0.",
+      "(x − 2)² − 3(x − 2)(y + 1) + 2(y + 1)² = 0 splits as X = Y and X = 2Y.",
+      "So the lines are x − y − 3 = 0 and x − 2y − 4 = 0."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Parallel pair",
+   "goal": "h² = ab in the general equation",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Two parallel lines and their distance",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"9.2\" y1=\"100\" x2=\"215.6\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"110\" y1=\"186.4\" x2=\"110\" y2=\"8.8\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"211.6\" y=\"115\" fill=\"#222\" font-size=\"12\">X</text><text x=\"117\" y=\"18.8\" fill=\"#222\" font-size=\"12\">Y</text><line x1=\"14\" y1=\"124\" x2=\"172.4\" y2=\"44.8\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"62\" y1=\"172\" x2=\"210.8\" y2=\"97.6\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"86\" y1=\"88\" x2=\"114.8\" y2=\"145.6\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"86.4\" y=\"122.8\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">d</text><line x1=\"14\" y1=\"148\" x2=\"206\" y2=\"52\" stroke=\"#888\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"235\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">h² = ab: parallel lines</text><text x=\"235\" y=\"68\" fill=\"#222\" font-size=\"12\">x − 2y + 2 = 0</text><text x=\"235\" y=\"90\" fill=\"#222\" font-size=\"12\">x − 2y − 4 = 0</text><text x=\"235\" y=\"118\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">d = (2 + 4)/√5 = 6/√5</text><text x=\"235\" y=\"150\" fill=\"#555\" font-size=\"12\">broken line: through the origin,</text><text x=\"235\" y=\"167\" fill=\"#555\" font-size=\"12\">parallel to both</text></svg>",
+       "say": "The degree two part is a perfect square. The two lines have the same slope."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Parallel pair",
+     "items": [
+      "Then the degree 2 part is a perfect square, such as (3x − y)².",
+      "9x² − 6xy + y² + 18x − 6y + 8 = 0: put t = 3x − y. t² + 6t + 8 = 0, so t = −2 or −4.",
+      "Lines 3x − y + 2 = 0 and 3x − y + 4 = 0. Distance = 2/√10.",
+      "Formula: **d = 2√[(g² − ac)/(a(a + b))]**.",
+      "(x − 2y)² + k(x − 2y) = 0 with d = 3: |k| = 3√5."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Triangle made by a pair and a line",
+   "goal": "Height from the origin",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "A pair and a third line",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"27\" y1=\"165\" x2=\"196\" y2=\"165\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"40\" y1=\"178\" x2=\"40\" y2=\"14.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"192\" y=\"180\" fill=\"#222\" font-size=\"12\">X</text><text x=\"47\" y=\"24.2\" fill=\"#222\" font-size=\"12\">Y</text><path d=\"M40 165 L142.5 137.5 L67.5 62.5 Z\" fill=\"#eaf4fb\" stroke=\"#eaf4fb\" stroke-width=\"2\"/><line x1=\"40\" y1=\"165\" x2=\"183\" y2=\"126.7\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"40\" y1=\"165\" x2=\"78.3\" y2=\"22\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"32.2\" y1=\"27.2\" x2=\"177.8\" y2=\"172.8\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><line x1=\"40\" y1=\"165\" x2=\"105\" y2=\"100\" stroke=\"#1e7e34\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"113\" y=\"96\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">x + y = 10</text><text x=\"235\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">x² − 4xy + y² = 0 makes 60°</text><text x=\"235\" y=\"66\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"12\">height = 10/√2 = 5√2</text><text x=\"235\" y=\"92\" fill=\"#222\" font-size=\"12\">side = 2 × height/√3</text><text x=\"235\" y=\"118\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">area = height²/√3 = 50/√3</text></svg>",
+       "say": "The perpendicular from the origin is the height. For an equilateral triangle the area is height squared over root three."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Triangle made by a pair and a line",
+     "items": [
+      "Equilateral triangle of height p: side 2p/√3 and **area p²/√3**.",
+      "x² + 4xy + y² = 0 and x − y = 4: p = 4/√2, p² = 8, so the area is 8/√3.",
+      "General area with lx + my + n = 0: **n²√(h² − ab)/|am² − 2hlm + bl²|**.",
+      "Check the first one: 16√3/|1 + 4 + 1| = 16√3/6 = 8/√3. It agrees.",
+      "x² − y² = 0 and y = 5: vertices (0, 0), (5, 5), (−5, 5). Area 25."
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -106,13 +487,13 @@
      ],
      "rows": [
       [
-       "Sum of slopes",
-       "m₁ + m₂ = −2h/b",
+       "Slopes",
+       "m₁ + m₂ = −2h/b, m₁m₂ = a/b",
        ""
       ],
       [
-       "Product of slopes",
-       "m₁m₂ = a/b",
+       "Difference of slopes",
+       "2√(h² − ab)/|b|",
        ""
       ],
       [
@@ -121,19 +502,49 @@
        ""
       ],
       [
-       "Perpendicular",
+       "Perpendicular lines",
        "a + b = 0",
+       ""
+      ],
+      [
+       "Coincident or parallel",
+       "h² = ab",
+       ""
+      ],
+      [
+       "Perpendicular pair",
+       "bx² − 2hxy + ay² = 0",
+       ""
+      ],
+      [
+       "Ratio of slopes k",
+       "4k h² = (1 + k)² ab",
+       ""
+      ],
+      [
+       "Bisectors",
+       "(x² − y²)/(a − b) = xy/h",
        ""
       ],
       [
        "Pair condition",
        "abc + 2fgh − af² − bg² − ch² = 0",
        ""
+      ],
+      [
+       "Distance of parallel pair",
+       "d = 2√[(g² − ac)/(a(a + b))]",
+       ""
+      ],
+      [
+       "Equilateral triangle",
+       "area = p²/√3",
+       "p = height"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 19
   },
   {
    "t": "step",
@@ -151,29 +562,54 @@
      ],
      "rows": [
       [
-       "Angle between the lines",
-       "a, h, b given",
-       "tan θ formula"
+       "Joint equation",
+       "two lines or conditions",
+       "write both, multiply"
       ],
       [
-       "Perpendicular / coincident",
-       "unknown k",
-       "a + b = 0 or h² = ab"
+       "Separate lines",
+       "homogeneous equation",
+       "factorise or use m"
       ],
       [
-       "Slope relation",
-       "one slope is twice the other",
-       "use sum and product"
+       "Find k from slopes",
+       "sum, product, difference",
+       "−2h/b and a/b"
       ],
       [
-       "Is it a pair of lines?",
-       "general equation",
-       "determinant condition"
+       "Slope ratio",
+       "one is k times the other",
+       "4k h² = (1 + k)² ab"
+      ],
+      [
+       "Perpendicular pair",
+       "pair through the origin",
+       "exchange, change the sign"
+      ],
+      [
+       "Angle",
+       "find θ or an unknown",
+       "tan formula"
+      ],
+      [
+       "Pair condition",
+       "general equation with k",
+       "determinant = 0"
+      ],
+      [
+       "Parallel pair",
+       "distance between lines",
+       "put t for the bracket"
+      ],
+      [
+       "Area",
+       "pair and a third line",
+       "height, or the vertices"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 20
   },
   {
    "t": "step",
@@ -190,21 +626,93 @@
      ],
      "rows": [
       [
-       "x² − 5xy + 6y² = 0. Lines?",
-       "(x − 2y)(x − 3y) = 0."
+       "Find the joint equation of the lines through the origin with slopes 2 and 3.",
+       "(y − 2x)(y − 3x) = 0.\n6x² − 5xy + y² = 0."
       ],
       [
-       "kx² + 4xy − 3y² = 0 perpendicular. k?",
-       "k − 3 = 0 → k = 3."
+       "Find the joint equation of the lines through the origin with inclinations 60° and 120°.",
+       "Slopes √3 and −√3.\n3x² − y² = 0."
       ],
       [
-       "Angle between x² − y² = 0?",
-       "a + b = 0 → 90°."
+       "Find the joint equation of the lines through the origin perpendicular to x + 2y = 19 and 3x + y = 18.",
+       "Lines 2x − y = 0 and x − 3y = 0.\n2x² − 7xy + 3y² = 0."
+      ],
+      [
+       "Lines pass through (−1, 2). One is parallel to x + 3y − 1 = 0, the other perpendicular to 2x − 3y − 1 = 0. Find the joint equation.",
+       "x + 3y − 5 = 0 and 3x + 2y − 1 = 0.\n(x + 3y − 5)(3x + 2y − 1) = 0."
+      ],
+      [
+       "Find the separate equations of x² + 2xy cosec α + y² = 0.",
+       "m = −cosec α ± cot α.\nLines: y sin α = (−1 ± cos α) x."
+      ],
+      [
+       "The slopes of kx² + 5xy + y² = 0 differ by 1. Find k.",
+       "Sum −5, product k.\n25 − 4k = 1, so k = 6."
+      ],
+      [
+       "The sum of the slopes of 2x² + kxy − 3y² = 0 equals their product. Find k.",
+       "k/3 = −2/3, so k = −2."
+      ],
+      [
+       "One slope of 3x² + 4xy + ky² = 0 is three times the other. Find k.",
+       "3h² = 4ab: 3 × 4 = 4 × 3k.\nk = 1."
+      ],
+      [
+       "ax² + 8xy + 5y² = 0. The sum of the slopes is twice the product. Find a.",
+       "−8/5 = 2a/5, so a = −4."
+      ],
+      [
+       "For which k are kx² + 4xy − 4y² = 0 perpendicular lines?",
+       "k − 4 = 0, so k = 4."
+      ],
+      [
+       "Find the angle between the lines (a² − 3b²)x² + 8abxy + (b² − 3a²)y² = 0.",
+       "h² − ab = 16a²b² − (a² − 3b²)(b² − 3a²) = 3(a² + b²)².\nSum of the coefficients of x² and y² = −2(a² + b²).\ntan θ = √3, θ = 60°."
+      ],
+      [
+       "3x² − 8xy + qy² + 2x + 14y + p = 1 is a pair of perpendicular lines. Find p and q.",
+       "q = −3. Let c = p − 1.\n−9c − 56 − 147 + 3 − 16c = 0, so c = −8.\np = −7."
+      ],
+      [
+       "Show that x² + 2xy + 2y² + 2x + 2y + 1 = 0 is not a pair of lines.",
+       "h² − ab = 1 − 2 = −1 < 0.\nSo it is not a pair of real lines."
+      ],
+      [
+       "Find the lines 2x² − xy − 3y² − 6x + 19y − 20 = 0.",
+       "(2x − 3y + p)(x + y + q): p + 2q = −6, p − 3q = 19.\nq = −5, p = 4.\n2x − 3y + 4 = 0 and x + y − 5 = 0."
+      ],
+      [
+       "Find the lines 10(x + 1)² + (x + 1)(y − 2) − 3(y − 2)² = 0.",
+       "With X and Y: (2X − Y)(5X + 3Y) = 0.\n2x − y + 4 = 0 and 5x + 3y − 1 = 0."
+      ],
+      [
+       "Find the distance between the lines 4x² + 4xy + y² − 6x − 3y − 4 = 0.",
+       "t = 2x + y: t² − 3t − 4 = 0, t = 4 or −1.\nd = 5/√5 = √5."
+      ],
+      [
+       "Find the area of the triangle formed by x² − 4xy + y² = 0 and x + y = 10.",
+       "Equilateral, p = 5√2.\nArea = 50/√3."
+      ],
+      [
+       "Find the area of the triangle formed by 2x² − 5xy + 2y² = 0 and x + y = 6.",
+       "Lines y = 2x and x = 2y. Vertices (0, 0), (2, 4), (4, 2).\nArea = ½|4 − 16| = 6."
+      ],
+      [
+       "The lines ax² + 2hxy + by² = 0 make the same angle as 2x² − 5xy + 3y² = 0. Find the relation.",
+       "tan θ = 2√(1/4)/5 = 1/5.\n4(h² − ab)/(a + b)² = 1/25.\n100(h² − ab) = (a + b)²."
+      ],
+      [
+       "Find the bisectors of the angles between 2x² + 7xy + 3y² = 0.",
+       "(x² − y²)/(−1) = xy/(7/2).\n7x² + 2xy − 7y² = 0."
+      ],
+      [
+       "The meeting point of 3x² + 10xy + 3y² + 16y − 12 = 0?",
+       "a = 3, h = 5, b = 3, g = 0, f = 8. ab − h² = −16.\nx = 40/(−16) = −5/2, y = −24/(−16) = 3/2."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -233,7 +741,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -243,16 +751,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Condition for coincident lines? [h² = ab]",
-      "Sum of slopes of x² + 4xy + 3y² = 0? [−4/3]",
-      "Product of slopes there? [1/3]",
-      "Angle when a + b = 0? [90°]"
+      "Joint equation of x = 0 and y = 0? [xy = 0]",
+      "Joint equation of x − y = 0 and x + y = 0? [x² − y² = 0]",
+      "Separate lines of x² − 4y² = 0? [x = 2y, x = −2y]",
+      "Sum of slopes of 3x² + 6xy − 2y² = 0? [3]",
+      "Product of slopes of 3x² + 6xy − 2y² = 0? [−3/2]",
+      "k if x² + 6xy + ky² = 0 is coincident? [9]",
+      "k if kx² − 3xy + 6y² = 0 is perpendicular? [−6]",
+      "Pair perpendicular to x² + 4xy − 5y² = 0? [5x² + 4xy − y² = 0]",
+      "Angle for x² − y² = 0? [90°]",
+      "Angle for x² − 4xy + y² = 0? [60°]",
+      "ab : h² if one slope is twice the other? [8 : 9]",
+      "Slope 1 is one slope of 3x² − 4xy + ky² = 0; k? [1]",
+      "k in 3x² + kxy − y² = 0 if the slopes add to 0? [0]",
+      "Pair equilateral with y = 3? [3x² − y² = 0]",
+      "Meaning of h² = ab in the general equation? [parallel or coincident]",
+      "Area of an equilateral triangle of height 3? [3√3]",
+      "Is x² + y² − 4x + 6y + 13 = 0 a pair of lines? [no, a point]"
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -264,13 +785,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "m₁ + m₂ = −2h/b, m₁m₂ = a/b.",
-      "tan θ = 2√(h² − ab)/|a + b|.",
-      "Perpendicular a + b = 0; coincident h² = ab."
+      "h is half the coefficient of xy.",
+      "Sum of slopes −2h/b, product a/b.",
+      "tan θ = |2√(h² − ab)/(a + b)|.",
+      "a + b = 0: perpendicular. h² = ab: coincident or parallel.",
+      "Perpendicular pair: exchange a and b, change the middle sign.",
+      "Slope ratio k: 4k h² = (1 + k)² ab.",
+      "General pair: the determinant of a, h, g; h, b, f; g, f, c is 0.",
+      "The angle depends only on a, h, b."
      ]
     }
    ],
-   "n": 9
+   "n": 24
   },
   {
    "t": "step",
@@ -282,21 +808,42 @@
      "t": "trick",
      "items": [
       [
-       "Perpendicular check",
-       "add the coefficients of x² and y²."
+       "Given line in the pair",
+       "Take a point of the line, such as (5, −4) for 4x + 5y = 0, and put it in."
+      ],
+      [
+       "Options for lines",
+       "Multiply only the constant terms and the xy terms of the options."
+      ],
+      [
+       "Coefficient sum zero",
+       "If a + 2h + b = 0, then x = y is one of the lines."
+      ],
+      [
+       "Pair condition in a hurry",
+       "Factorise the degree 2 part and compare the x and y terms."
+      ],
+      [
+       "Area",
+       "Find the two other vertices. Then area = ½|x₁y₂ − x₂y₁|."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Forgetting the 2 in 2h.",
-    "Using m₁ + m₂ = 2h/b (sign)."
+    "Taking the full coefficient of xy as h.",
+    "Writing product of slopes as b/a.",
+    "Forgetting the minus sign in −2h/b.",
+    "Forgetting to bring the constant to the left before reading c.",
+    "Taking h² = ab as \"perpendicular\".",
+    "Taking every degree 2 equation as a pair of lines.",
+    "Changing the signs of a and b in the perpendicular pair. Only the middle term changes sign."
    ]
   }
  ]

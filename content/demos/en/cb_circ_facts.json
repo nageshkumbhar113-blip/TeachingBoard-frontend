@@ -1,0 +1,86 @@
+{
+ "kind": "cb_circ_facts",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Respiration and circulation: breathing, transport of gases, blood, heart, blood vessels, lymph, disorders",
+   "goal": "SA node = pacemaker. CO₂ mostly as HCO₃⁻. Bohr effect: more CO₂ → O₂ given up. Lub = AV valves close.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Emphysema is a disorder in which",
+    "opts": {
+     "A": "the bronchi are inflamed by allergy only",
+     "B": "the RBCs are sickle-shaped",
+     "C": "the trachea is blocked by food",
+     "D": "the walls of the alveoli break down"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Lungs load O₂ and unload CO₂; blood carries them; the heart, set off by the SA node, pumps blood through a double circulation."
+      ],
+      "again": "SA node = pacemaker. CO₂ mostly as HCO₃⁻. Bohr effect: more CO₂ → O₂ given up. Lub = AV valves close."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "Smoking is the main cause; the gas-exchange area falls."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, the walls of the alveoli break down.",
+    "trap": "Bohr effect (CO₂ affects O₂ binding) vs Haldane effect (O₂ affects CO₂ binding).",
+    "tip": "Most questions are \"which part / which effect\" — learn them as pairs."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "SA node = pacemaker. CO₂ mostly as HCO₃⁻. Bohr effect: more CO₂ → O₂ given up. Lub = AV valves close.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "The WBCs that make antibodies are the",
+    "opts": {
+     "A": "lymphocytes (B cells)",
+     "B": "neutrophils",
+     "C": "eosinophils",
+     "D": "basophils"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Neutrophils are the most numerous phagocytes."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, lymphocytes (B cells).",
+    "trap": "Bohr effect (CO₂ affects O₂ binding) vs Haldane effect (O₂ affects CO₂ binding)."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "SA node = pacemaker. CO₂ mostly as HCO₃⁻. Bohr effect: more CO₂ → O₂ given up. Lub = AV valves close.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "The first heart sound \"lub\" is due to",
+    "opts": {
+     "A": "closure of the semilunar valves",
+     "B": "opening of the AV valves",
+     "C": "atrial contraction only",
+     "D": "closure of the atrioventricular valves"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "\"Dup\" is the closure of the semilunar valves."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, closure of the atrioventricular valves.",
+    "trap": "Bohr effect (CO₂ affects O₂ binding) vs Haldane effect (O₂ affects CO₂ binding)."
+   }
+  }
+ ]
+}

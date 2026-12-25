@@ -2,9 +2,9 @@
  "id": "cc12_alc",
  "lesson": "Alcohols, Phenols and Ethers",
  "title": "Alcohols, Phenols and Ethers",
- "sub": "classification, preparation, acidity, reactions, tests, named reactions of phenol, ethers",
- "read_min": 20,
- "paper_q": "",
+ "sub": "classification and names, preparation of alcohols and phenol, hydrogen bonding, boiling points, acidic character, Lucas test, ferric chloride test, esterification, dehydration, oxidation, reactions of phenol, Reimer–Tiemann and Kolbe reactions, Williamson synthesis, reactions of ethers with HI, reactions of anisole, uses",
+ "read_min": 75,
+ "paper_q": "about 2 questions in the paper; Lucas test, acidity order, oxidation products, named reactions of phenol, Williamson synthesis and cleavage by HI are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,28 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Classification: 1°, 2°, 3° alcohols; phenols; ethers"
+       "h": "11.2–11.3 Classification and names"
       },
       {
-       "h": "Preparation of alcohols and phenols"
+       "h": "11.4.1 Preparation of alcohols"
       },
       {
-       "h": "Acidity: phenol > water > alcohol"
+       "h": "11.4.2 Preparation of phenol"
       },
       {
-       "h": "Reactions: Lucas test, oxidation, dehydration"
+       "h": "11.4.3 Physical properties"
       },
       {
-       "h": "Phenol: bromination, Kolbe, Reimer–Tiemann"
+       "h": "11.4.4 Tests, acidity, esters, dehydration, oxidation"
       },
       {
-       "h": "Ethers: Williamson synthesis"
+       "h": "Reactions of phenol"
+      },
+      {
+       "h": "11.5 Ethers"
+      },
+      {
+       "h": "11.6 Uses"
       }
      ]
     }
@@ -64,12 +70,16 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Lucas test**: conc. HCl + ZnCl₂; 3° turbid at once, 2° in minutes, 1° not at room temperature.",
-      "Oxidation: 1° → aldehyde → acid; 2° → ketone; 3° resists.",
-      "Phenol is acidic because the phenoxide ion is resonance-stabilised.",
-      "**Kolbe**: sodium phenoxide + CO₂ (398 K, 6 atm) → salicylic acid.",
-      "**Reimer–Tiemann**: phenol + CHCl₃ + NaOH → salicylaldehyde.",
-      "**Williamson**: R–X + R′ONa → R–O–R′."
+      "**Alcohol**: –OH group on a saturated (sp³) carbon atom.",
+      "**Phenol**: –OH group directly on the benzene ring.",
+      "**Ether**: oxygen atom between two alkyl or aryl groups, R–O–R′.",
+      "**Simple ether**: both groups are the same. **Mixed ether**: the groups are different.",
+      "**Lucas reagent**: conc. HCl with anhydrous ZnCl₂.",
+      "**Esterification**: alcohol or phenol + carboxylic acid ⇌ ester + water.",
+      "**Acetylation**: putting a CH₃CO– group in place of H of –OH.",
+      "**PCC**: pyridinium chlorochromate, a mild oxidising agent.",
+      "**Epoxide**: cyclic ether with oxygen in a three-membered ring.",
+      "**Oxonium salt**: formed when the oxygen of an ether takes up H⁺."
      ]
     }
    ],
@@ -77,39 +87,27 @@
   },
   {
    "t": "step",
-   "title": "Phenol reactions in one table",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "11.2 Classification",
+   "goal": "where is –OH",
+   "min": 4,
    "blocks": [
     {
-     "t": "table",
-     "title": "Phenol",
-     "head": [
-      "Reagent",
-      "Product",
-      "Name"
-     ],
-     "rows": [
-      [
-       "Br₂ water",
-       "2,4,6-tribromophenol (white ppt)",
-       "bromination"
-      ],
-      [
-       "CO₂, NaOH, then acid",
-       "salicylic acid",
-       "Kolbe"
-      ],
-      [
-       "CHCl₃ + aq. NaOH",
-       "salicylaldehyde",
-       "Reimer–Tiemann"
-      ],
-      [
-       "Zn dust",
-       "benzene",
-       "reduction"
-      ]
+     "t": "show",
+     "title": "Own drawing — phenol, aromatic alcohol, ether",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M60 58 L79.1 69 L79.1 91 L60 102 L40.9 91 L40.9 69 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"80\" r=\"12.76\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"60\" y1=\"58\" x2=\"60\" y2=\"38\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"32\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"60\" y=\"37\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">OH</text><text x=\"60\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">phenol</text><text x=\"60\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">OH on ring carbon</text><path d=\"M180 58 L199.1 69 L199.1 91 L180 102 L160.9 91 L160.9 69 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"80\" r=\"12.76\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"180\" y1=\"58\" x2=\"180\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"180\" y1=\"40\" x2=\"208\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"38\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"180\" y=\"43\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₂</text><circle cx=\"214\" cy=\"26\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"214\" y=\"31\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">OH</text><text x=\"180\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">benzyl alcohol</text><text x=\"180\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">OH on side chain</text><line x1=\"290\" y1=\"75\" x2=\"325\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"325\" y1=\"55\" x2=\"360\" y2=\"75\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"284\" cy=\"78\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"284\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">R</text><circle cx=\"366\" cy=\"78\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"366\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">R′</text><circle cx=\"325\" cy=\"52\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"325\" y=\"57\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><text x=\"325\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">110°</text><text x=\"325\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ether</text><text x=\"325\" y=\"140\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">bent, slightly polar</text></svg>",
+       "say": "In phenol the O H group is on the ring. In benzyl alcohol it is on the side chain. An ether has oxygen between two carbon groups."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "11.2 Classification",
+     "items": [
+      "Mono-, di-, trihydric: one, two, three –OH groups.",
+      "**1°, 2°, 3°**: by the carbon atom that carries –OH.",
+      "**Allylic**: next to C=C. **Benzylic**: next to the ring. **Vinylic**: –OH on an sp² carbon."
      ]
     }
    ],
@@ -117,20 +115,525 @@
   },
   {
    "t": "step",
-   "title": "Ethers",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "11.3 Names",
+   "goal": "-ol, alkoxy",
+   "min": 5,
    "blocks": [
     {
      "t": "points",
-     "title": "Ethers",
+     "title": "11.3 Names",
      "items": [
-      "Williamson synthesis uses a primary alkyl halide (a 3° halide gives an alkene).",
-      "Ethers are fairly unreactive — they have no O–H bond."
+      "Ether: **alkoxyalkane**; the larger group is the parent. CH₃–O–C₂H₅ is methoxyethane.",
+      "Carbinol system: CH₃OH is carbinol; tert-butyl alcohol is trimethyl carbinol."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Learn these",
+     "head": [
+      "Common name",
+      "IUPAC name"
+     ],
+     "rows": [
+      [
+       "isobutyl alcohol",
+       "2-methylpropan-1-ol"
+      ],
+      [
+       "tert-butyl alcohol",
+       "2-methylpropan-2-ol"
+      ],
+      [
+       "ethylene glycol",
+       "ethane-1,2-diol"
+      ],
+      [
+       "glycerol",
+       "propane-1,2,3-triol"
+      ],
+      [
+       "o-cresol",
+       "2-methylphenol"
+      ],
+      [
+       "catechol",
+       "benzene-1,2-diol"
+      ],
+      [
+       "resorcinol",
+       "benzene-1,3-diol"
+      ],
+      [
+       "quinol",
+       "benzene-1,4-diol"
+      ],
+      [
+       "pyrogallol",
+       "benzene-1,2,3-triol"
+      ],
+      [
+       "phloroglucinol",
+       "benzene-1,3,5-triol"
+      ],
+      [
+       "anisole",
+       "methoxybenzene"
+      ]
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "11.4.1 Preparation of alcohols",
+   "goal": "five ways",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.4.1 Preparation of alcohols",
+     "items": [
+      "**LiAlH₄ does not touch an isolated C=C**; H₂/Ni reduces both C=C and C=O.",
+      "Propene: hydration gives **propan-2-ol**, hydroboration–oxidation gives **propan-1-ol**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Ways",
+     "head": [
+      "From",
+      "Reagent",
+      "Alcohol"
+     ],
+     "rows": [
+      [
+       "alkyl halide",
+       "aq. KOH or moist Ag₂O",
+       "–OH in place of X"
+      ],
+      [
+       "alkene",
+       "conc. H₂SO₄, then H₂O",
+       "**Markovnikov**"
+      ],
+      [
+       "alkene",
+       "B₂H₆, then H₂O₂/OH⁻",
+       "**anti-Markovnikov**"
+      ],
+      [
+       "aldehyde",
+       "H₂/Ni or LiAlH₄",
+       "1°"
+      ],
+      [
+       "ketone",
+       "H₂/Ni or LiAlH₄",
+       "2°"
+      ],
+      [
+       "carboxylic acid",
+       "LiAlH₄",
+       "1°"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Alcohols from Grignard reagent",
+   "goal": "pick the carbonyl",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Alcohols from Grignard reagent",
+     "items": [
+      "CH₃MgBr + acetone → tert-butyl alcohol."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "R–MgX, then H₃O⁺",
+     "head": [
+      "Carbonyl compound",
+      "Alcohol"
+     ],
+     "rows": [
+      [
+       "HCHO (formaldehyde)",
+       "1°, R–CH₂OH"
+      ],
+      [
+       "any other aldehyde",
+       "2°"
+      ],
+      [
+       "ketone",
+       "3°"
+      ],
+      [
+       "ethylene oxide",
+       "1°, with **two** more carbons"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "11.4.2 Preparation of phenol",
+   "goal": "four ways",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — cumene process, the commercial method",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M50 65 L67.3 75 L67.3 95 L50 105 L32.7 95 L32.7 75 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"85\" r=\"11.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"50\" y1=\"65\" x2=\"50\" y2=\"45\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"50\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">CH(CH₃)₂</text><text x=\"50\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">cumene</text><line x1=\"82\" y1=\"85\" x2=\"140\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"110\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">O₂ (air)</text><text x=\"110\" y=\"104\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">423 K</text><path d=\"M195 65 L212.3 75 L212.3 95 L195 105 L177.7 95 L177.7 75 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"85\" r=\"11.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"195\" y1=\"65\" x2=\"195\" y2=\"45\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"195\" y=\"40\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">(CH₃)₂C–O–O–H</text><text x=\"195\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">cumene hydroperoxide</text><line x1=\"230\" y1=\"85\" x2=\"285\" y2=\"85\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"257\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">dil. HCl</text><path d=\"M320 65 L337.3 75 L337.3 95 L320 105 L302.7 95 L302.7 75 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"320\" cy=\"85\" r=\"11.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"320\" y1=\"65\" x2=\"320\" y2=\"47\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"320\" cy=\"42\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"320\" y=\"47\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">OH</text><text x=\"320\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">phenol</text><text x=\"350\" y=\"90\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">+</text><text x=\"392\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">CH₃COCH₃</text><text x=\"392\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">acetone</text><text x=\"215\" y=\"158\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">catalyst for the first step: cobalt naphthenate</text></svg>",
+       "say": "Cumene is oxidised by air. The hydroperoxide breaks up in dilute acid and gives phenol and acetone."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "11.4.2 Preparation of phenol",
+     "items": [
+      "**Dow process**: chlorobenzene + NaOH at 623 K, 300 atm; then dilute HCl.",
+      "**Benzenesulfonic acid**: neutralise with NaOH, fuse with solid NaOH at 573 K, then acid.",
+      "**Aniline**: NaNO₂ + HCl at 273 K gives the diazonium salt; warm with water → phenol + N₂."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "11.4.3 Physical properties",
+   "goal": "hydrogen bonds",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — two kinds of hydrogen bond",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M95 56 L115.8 68 L115.8 92 L95 104 L74.2 92 L74.2 68 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"80\" r=\"13.919999999999998\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"95\" y1=\"56\" x2=\"95\" y2=\"36\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"116\" y1=\"68\" x2=\"142\" y2=\"56\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"144.6\" y1=\"56\" x2=\"144.6\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"139.4\" y1=\"56\" x2=\"139.4\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"142\" y1=\"56\" x2=\"168\" y2=\"68\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"108\" y1=\"30\" x2=\"134\" y2=\"26\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"98\" cy=\"32\" r=\"16.1\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"98\" y=\"37\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O–H</text><circle cx=\"142\" cy=\"56\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"142\" y=\"61\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">N</text><circle cx=\"142\" cy=\"24\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"142\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><circle cx=\"172\" cy=\"70\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"172\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><text x=\"115\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">o-nitrophenol</text><text x=\"115\" y=\"144\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">H bond inside: steam volatile</text>\n<path d=\"M290 56 L310.8 68 L310.8 92 L290 104 L269.2 92 L269.2 68 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"290\" cy=\"80\" r=\"13.919999999999998\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"290\" y1=\"56\" x2=\"290\" y2=\"36\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"290\" y1=\"104\" x2=\"290\" y2=\"120\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"293\" cy=\"32\" r=\"16.1\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"293\" y=\"37\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O–H</text><circle cx=\"290\" cy=\"126\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"290\" y=\"131\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">NO₂</text><line x1=\"312\" y1=\"28\" x2=\"340\" y2=\"28\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"352\" cy=\"28\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"352\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">OH₂</text><text x=\"375\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">p-nitrophenol</text><text x=\"375\" y=\"96\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">H bond with water:</text><text x=\"375\" y=\"112\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">more soluble</text><text x=\"295\" y=\"154\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">higher boiling point</text></svg>",
+       "say": "In ortho nitrophenol the hydrogen bond is inside the molecule. In para nitrophenol it is formed with other molecules and with water."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "11.4.3 Physical properties",
+     "items": [
+      "Alcohols boil **much higher** than ethers and alkanes of similar mass: 1-hexanol 430 K, methyl pentyl ether 373 K, heptane 371 K.",
+      "Butyl alcohols: n (118 °C) > iso (108) > sec (99.5) > tert (83).",
+      "Lower alcohols mix with water. Solubility falls as the carbon chain grows.",
+      "In 100 g water: p-nitrophenol 1.7 g, o-nitrophenol 0.2 g."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "11.4.4 Tests",
+   "goal": "alcohol or phenol, 1°, 2° or 3°",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.4.4 Tests",
+     "items": [
+      "**Lucas test**: **3° turbid at once**; **2° slowly**; **1° only on heating**. The turbidity is the insoluble alkyl chloride."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Tests",
+     "head": [
+      "Test",
+      "Alcohol",
+      "Phenol"
+     ],
+     "rows": [
+      [
+       "Blue litmus",
+       "no change",
+       "turns red"
+      ],
+      [
+       "NaOH",
+       "no reaction",
+       "dissolves"
+      ],
+      [
+       "NaHCO₃",
+       "no reaction",
+       "no reaction"
+      ],
+      [
+       "Neutral FeCl₃",
+       "no colour",
+       "**deep violet or green**"
+      ],
+      [
+       "Na metal",
+       "H₂ gas",
+       "H₂ gas"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Acidic character",
+   "goal": "stability of the anion",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Acidic character",
+     "items": [
+      "**Phenol > water > alcohol**. Phenoxide ion is stabilised by **resonance**; alkoxide ion is made unstable by the +I effect.",
+      "Alcohols: CH₃OH > 1° > 2° > 3°.",
+      "**Electron-withdrawing** groups (–NO₂, –Cl) at o and p make phenol **more** acidic. **Electron-giving** groups (–CH₃, –OCH₃) make it less acidic.",
+      "p-nitrophenol > phenol > p-cresol > ethanol > tert-butyl alcohol.",
+      "2,4,6-Trinitrophenol (**picric acid**) is a strong acid."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Esterification",
+   "goal": "three reagents",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Esterification",
+     "items": [
+      "With **acid** (conc. H₂SO₄): reversible; remove water to get more ester.",
+      "With **acid anhydride**: acid catalyst.",
+      "With **acid chloride**: pyridine, which takes up HCl.",
+      "**Aspirin**: salicylic acid + acetic anhydride → acetylsalicylic acid + CH₃COOH.",
+      "Acetylation counts –OH groups: each adds **42** to the molar mass."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Dehydration",
+   "goal": "Saytzeff again",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Dehydration",
+     "items": [
+      "Conc. H₂SO₄, H₃PO₄ or Al₂O₃ → alkene. Ease: **3° > 2° > 1°**.",
+      "Butan-2-ol → **but-2-ene** (major) + but-1-ene.",
+      "**Temperature decides for ethanol**: 413 K → ethoxyethane; 443 K → ethene.",
+      "Steps: protonation, slow loss of water to a carbocation, fast loss of H⁺."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Oxidation of alcohols",
+   "goal": "aldehyde, ketone or acid",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — oxidation of 1°, 2° and 3° alcohols",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"45\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">1° RCH₂OH</text><line x1=\"95\" y1=\"31\" x2=\"160\" y2=\"31\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"127\" y=\"22\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">PCC</text><text x=\"200\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">R–CHO</text><line x1=\"235\" y1=\"31\" x2=\"300\" y2=\"31\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"267\" y=\"22\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">KMnO₄</text><text x=\"345\" y=\"36\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">R–COOH</text><text x=\"45\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">2° R₂CHOH</text><line x1=\"95\" y1=\"81\" x2=\"160\" y2=\"81\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"127\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">CrO₃</text><text x=\"200\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">R₂C=O</text><text x=\"320\" y=\"86\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">ketone: stops here</text><text x=\"45\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">3° R₃COH</text><line x1=\"95\" y1=\"129\" x2=\"160\" y2=\"129\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\" marker-end=\"url(#ar)\"/><text x=\"200\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">resists</text><text x=\"330\" y=\"134\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">hot Cu, 573 K: alkene</text></svg>",
+       "say": "A primary alcohol gives an aldehyde and then an acid. A secondary alcohol gives a ketone. A tertiary alcohol resists oxidation."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Oxidation of alcohols",
+     "items": [
+      "**PCC** stops at the aldehyde. KMnO₄, K₂Cr₂O₇ and HNO₃ go on to the acid.",
+      "3° alcohols break into smaller acids only with strong oxidising agents at high temperature."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Vapour over hot copper, 573 K",
+     "head": [
+      "Alcohol",
+      "Product"
+     ],
+     "rows": [
+      [
+       "1°",
+       "aldehyde"
+      ],
+      [
+       "2°",
+       "ketone"
+      ],
+      [
+       "3°",
+       "**alkene** (dehydration)"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Reactions of phenol",
+   "goal": "activated ring, o and p",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own map — reactions of phenol",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"165\" y=\"100\" width=\"100\" height=\"30\" fill=\"#fdebd0\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"119\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">PHENOL</text><line x1=\"165\" y1=\"105\" x2=\"128\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"8\" y=\"14\" width=\"118\" height=\"30\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"67\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">tribromophenol</text><text x=\"67\" y=\"58\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">Br₂ water, white solid</text><line x1=\"165\" y1=\"115\" x2=\"128\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"8\" y=\"100\" width=\"118\" height=\"30\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"67\" y=\"119\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">picric acid</text><text x=\"67\" y=\"144\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">conc. HNO₃</text><line x1=\"165\" y1=\"126\" x2=\"128\" y2=\"188\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"8\" y=\"178\" width=\"118\" height=\"30\" fill=\"#e9f7ef\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"67\" y=\"197\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">salicylaldehyde</text><text x=\"67\" y=\"222\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">CHCl₃ + NaOH</text><line x1=\"265\" y1=\"105\" x2=\"302\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"304\" y=\"14\" width=\"118\" height=\"30\" fill=\"#e9f7ef\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"363\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">salicylic acid</text><text x=\"363\" y=\"58\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">NaOH, then CO₂</text><line x1=\"265\" y1=\"115\" x2=\"302\" y2=\"115\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"304\" y=\"100\" width=\"118\" height=\"30\" fill=\"#fef9e7\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"363\" y=\"119\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">benzoquinone</text><text x=\"363\" y=\"144\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">CrO₃</text><line x1=\"265\" y1=\"126\" x2=\"302\" y2=\"188\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"304\" y=\"178\" width=\"118\" height=\"30\" fill=\"#fef9e7\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"363\" y=\"197\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">benzene</text><text x=\"363\" y=\"222\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">Zn dust, heat</text><line x1=\"215\" y1=\"130\" x2=\"215\" y2=\"176\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"160\" y=\"178\" width=\"110\" height=\"30\" fill=\"#fef9e7\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"197\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">cyclohexanol</text><text x=\"215\" y=\"222\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">H₂, Ni, 433 K</text></svg>",
+       "say": "Phenol is in the centre. Follow each arrow to see the reagent and the product."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Reactions of phenol",
+     "items": [
+      "**Bromine water** → 2,4,6-tribromophenol. **Br₂ in CS₂**, low temperature → p-bromophenol (major).",
+      "**Dilute HNO₃** → o- and p-nitrophenol. **Conc. HNO₃ + H₂SO₄** → picric acid.",
+      "**Conc. H₂SO₄**: 293 K → ortho; **373 K → para** phenolsulfonic acid.",
+      "**Reimer–Tiemann**: CHCl₃ + aq. NaOH, then acid → **salicylaldehyde**. With CCl₄ → salicylic acid.",
+      "**Kolbe**: sodium phenoxide + CO₂ at 398 K, 6 atm, then acid → **salicylic acid**. The electrophile is CO₂.",
+      "Zinc dust removes the oxygen: phenol → benzene."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "11.5.1 Preparation of ethers",
+   "goal": "choose the 1° halide",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.5.1 Preparation of ethers",
+     "items": [
+      "**Williamson synthesis**: R–X + R′–ONa → R–O–R′ + NaX. It is **SN2**.",
+      "The halide must be **primary**. 2° and 3° halides give **alkenes**.",
+      "tert-Butyl methyl ether: use **CH₃Br + (CH₃)₃CONa**, not tert-butyl bromide + CH₃ONa.",
+      "Aryl halides do not react. For anisole use C₆H₅ONa + CH₃I.",
+      "Dehydration of 1° alcohols at 413 K gives only **symmetrical** ethers."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "11.5.2 Properties of ethers",
+   "goal": "neutral, low boiling",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.5.2 Properties of ethers",
+     "items": [
+      "C–O–C angle 110°, so a small dipole moment (diethyl ether 1.18 D).",
+      "Boiling points are near those of alkanes: **no hydrogen bonds between ether molecules**. They do form them with water.",
+      "Cold conc. H₂SO₄ → **oxonium salt** (soluble). This separates ethers from alkanes.",
+      "With air they form **explosive peroxides**, so they are kept in airtight brown bottles."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Reactions of ethers",
+   "goal": "where HI cuts",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Reactions of ethers",
+     "items": [
+      "Hot dilute H₂SO₄ under pressure → two alcohols. PCl₅ → two alkyl chlorides + POCl₃.",
+      "**HI > HBr > HCl.** R–O–R′ + HI → R–I + R′–OH; excess HI gives two iodides.",
+      "**1° and 2° groups: SN2**. I⁻ takes the **smaller** group: CH₃OC₂H₅ → **CH₃I + C₂H₅OH**.",
+      "**A tertiary group: SN1**. (CH₃)₃C–O–CH₃ → **(CH₃)₃C–I + CH₃OH**.",
+      "**Anisole + HI → phenol + CH₃I**, because the ring–O bond is stronger."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Ring reactions of anisole (–OCH₃ is o, p directing and activating)",
+     "head": [
+      "Reagent",
+      "Major product"
+     ],
+     "rows": [
+      [
+       "Br₂ in CH₃COOH",
+       "p-bromoanisole"
+      ],
+      [
+       "CH₃Cl, AlCl₃",
+       "4-methoxytoluene"
+      ],
+      [
+       "CH₃COCl, AlCl₃",
+       "4-methoxyacetophenone"
+      ],
+      [
+       "HNO₃, H₂SO₄",
+       "4-nitroanisole"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "11.6 Uses",
+   "goal": "match",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "11.6 Uses",
+     "items": [
+      "Methanol: solvent for paints and varnishes. Ethanol: solvent, antifreeze.",
+      "Phenol: **bakelite**, antiseptics.",
+      "Diethyl ether: solvent for Grignard reagents and fats; an old anaesthetic."
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -148,24 +651,44 @@
      ],
      "rows": [
       [
+       "Alcohol with sodium",
+       "2ROH + 2Na → 2RONa + H₂",
+       ""
+      ],
+      [
+       "Lucas",
+       "ROH + HCl → RCl + H₂O",
+       "ZnCl₂"
+      ],
+      [
+       "Phenol, FeCl₃",
+       "3ArOH + FeCl₃ → (ArO)₃Fe + 3HCl",
+       "violet"
+      ],
+      [
        "Williamson",
        "RX + R′ONa → ROR′ + NaX",
+       "SN2"
+      ],
+      [
+       "Ethanol, 413 K",
+       "2C₂H₅OH → C₂H₅OC₂H₅ + H₂O",
        ""
       ],
       [
-       "Dehydration",
-       "C₂H₅OH → C₂H₄ + H₂O (conc. H₂SO₄, heat)",
+       "Ethanol, 443 K",
+       "C₂H₅OH → C₂H₄ + H₂O",
        ""
       ],
       [
-       "Kolbe",
-       "C₆H₅ONa + CO₂ → salicylic acid",
+       "Number of –OH groups",
+       "(M of acetyl product − M)/42",
        ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 19
   },
   {
    "t": "step",
@@ -183,29 +706,49 @@
      ],
      "rows": [
       [
-       "Name the reaction",
-       "reagents with phenol",
-       "Kolbe / Reimer–Tiemann"
-      ],
-      [
-       "Distinguish 1°, 2°, 3°",
-       "Lucas test",
-       "speed of turbidity"
-      ],
-      [
        "Acidity order",
-       "phenol, water, ethanol",
-       "phenol > water > ethanol"
+       "phenols, alcohols",
+       "withdrawing raises, giving lowers"
       ],
       [
-       "Oxidation product",
-       "2° alcohol",
-       "ketone"
+       "Lucas test",
+       "time for turbidity",
+       "3° at once, 1° on heating"
+      ],
+      [
+       "Oxidation",
+       "reagent and class",
+       "PCC or KMnO₄"
+      ],
+      [
+       "Grignard",
+       "carbonyl compound",
+       "HCHO 1°, aldehyde 2°, ketone 3°"
+      ],
+      [
+       "Ether + HI",
+       "groups",
+       "smaller group or 3° group gets I"
+      ],
+      [
+       "Williamson",
+       "choose reactants",
+       "1° halide"
+      ],
+      [
+       "Phenol reaction",
+       "name or product",
+       "CHCl₃: aldehyde; CO₂: acid"
+      ],
+      [
+       "Boiling point",
+       "isomers",
+       "OH first, then branching"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -222,21 +765,77 @@
      ],
      "rows": [
       [
-       "Propan-2-ol + oxidising agent?",
-       "acetone (ketone)."
+       "Increasing boiling point: n-butyl alcohol, (CH₃)₂CHOCH₃, tert-butyl alcohol?",
+       "Ether has no H bond; branching lowers → **ether < tert-butyl < n-butyl**."
       ],
       [
-       "Phenol + bromine water?",
-       "white ppt of 2,4,6-tribromophenol."
+       "Reagent to change an alkene into the anti-Markovnikov alcohol?",
+       "**B₂H₆, then H₂O₂/NaOH**."
       ],
       [
-       "Make ethyl methyl ether?",
-       "C₂H₅Br + CH₃ONa (Williamson)."
+       "CH₃CH=CHCH₂CHO with LiAlH₄, and with H₂/Ni?",
+       "**CH₃CH=CHCH₂CH₂OH**; **CH₃CH₂CH₂CH₂CH₂OH**."
+      ],
+      [
+       "Alcohol C₄H₁₀O that resists oxidation?",
+       "**2-methylpropan-2-ol**."
+      ],
+      [
+       "Optically active alcohol C₄H₁₀O?",
+       "**Butan-2-ol**; C-2 has four different groups."
+      ],
+      [
+       "Resorcinol distilled with zinc dust gives?",
+       "Both O atoms go → **benzene**."
+      ],
+      [
+       "Which cannot form a hydrogen bond with water: C₂H₅OCH₃, C₄H₁₀, phenol, propan-1-ol?",
+       "**Butane**."
+      ],
+      [
+       "Order of acid strength: ethanol, tert-butyl alcohol, phenol, p-nitrophenol?",
+       "**p-nitrophenol > phenol > ethanol > tert-butyl alcohol**."
+      ],
+      [
+       "Convert propan-1-ol to propan-2-ol.",
+       "Al₂O₃, 623 K → propene; conc. H₂SO₄, then H₂O → **propan-2-ol**."
+      ],
+      [
+       "An alcohol gives H₂ with Na and C₂H₄O with PCC. Name it.",
+       "The aldehyde is CH₃CHO → **ethanol**."
+      ],
+      [
+       "How to make ethyl isopropyl ether?",
+       "**C₂H₅Cl + sodium isopropoxide**. The reverse choice gives propene."
+      ],
+      [
+       "Ether A, C₅H₁₂O, with excess HI gives two iodides. Their hydrolysis gives B and C. B is oxidised to an acid and C to a ketone. Find A.",
+       "B is 1° and C is 2°, 5 carbons in all → B ethanol, C propan-2-ol; A = **ethyl isopropyl ether**."
+      ],
+      [
+       "Same question: name D and E.",
+       "D = **acetic acid**, E = **acetone**."
+      ],
+      [
+       "Test to tell ethanol from ethyl bromide?",
+       "Sodium metal: **ethanol gives H₂ gas**."
+      ],
+      [
+       "M rises from 92 to 218 on acetylation. How many –OH groups?",
+       "(218 − 92)/42 = **3** (glycerol)."
+      ],
+      [
+       "Phenol from 78 g benzene through complete steps? (M = 78, 94)",
+       "1 mol gives at most 1 mol → **94 g**."
+      ],
+      [
+       "CH₃MgBr + CH₃CHO, then H₃O⁺?",
+       "**Propan-2-ol**, a 2° alcohol."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -293,7 +892,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -303,16 +902,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Fastest Lucas test? [tertiary alcohol]",
-      "Kolbe product? [salicylic acid]",
-      "Reimer–Tiemann product? [salicylaldehyde]",
-      "Why is phenol more acidic than ethanol? [resonance-stabilised phenoxide]"
+      "IUPAC name of isobutyl alcohol? [2-methylpropan-1-ol]",
+      "Structure class of benzyl alcohol? [primary aromatic alcohol]",
+      "By-product of the cumene process? [acetone]",
+      "Alcohol giving turbidity at once with Lucas reagent? [tertiary]",
+      "Colour test for phenol? [neutral FeCl₃]",
+      "Does phenol react with NaHCO₃? [no]",
+      "Best reagent for 1° alcohol to aldehyde? [PCC]",
+      "3° alcohol over copper at 573 K? [alkene]",
+      "Ethanol and H₂SO₄ at 413 K? [ethoxyethane]",
+      "Phenol with bromine water? [2,4,6-tribromophenol]",
+      "Common name of 2,4,6-trinitrophenol? [picric acid]",
+      "Product of Reimer–Tiemann reaction? [salicylaldehyde]",
+      "Electrophile in Kolbe reaction? [CO₂]",
+      "Mechanism of Williamson synthesis? [SN2]",
+      "Anisole with HI? [phenol + CH₃I]",
+      "Ether with cold conc. H₂SO₄? [oxonium salt]",
+      "Why are ethers kept in brown bottles? [they form explosive peroxides]"
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -324,13 +936,25 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Lucas: 3° at once.",
-      "Kolbe → –COOH; Reimer–Tiemann → –CHO.",
-      "Williamson: RX + RONa."
+      "–OH on ring: phenol; on side chain: alcohol.",
+      "Hydroboration: anti-Markovnikov.",
+      "LiAlH₄ leaves C=C.",
+      "Grignard: HCHO 1°, RCHO 2°, ketone 3°.",
+      "Cumene → phenol + acetone.",
+      "Lucas: 3° at once, 2° slowly, 1° on heating.",
+      "Phenol: violet with FeCl₃; no reaction with NaHCO₃.",
+      "–NO₂ raises acidity; –CH₃ lowers it.",
+      "PCC stops at aldehyde.",
+      "Hot Cu: aldehyde, ketone, alkene.",
+      "413 K ether, 443 K ethene.",
+      "CHCl₃/NaOH: –CHO. CO₂: –COOH.",
+      "Williamson: 1° halide.",
+      "HI: I⁻ goes to the smaller group, or to the 3° group.",
+      "Anisole + HI: phenol + CH₃I."
      ]
     }
    ],
-   "n": 10
+   "n": 24
   },
   {
    "t": "step",
@@ -342,21 +966,45 @@
      "t": "trick",
      "items": [
       [
-       "Phenol + Br₂ water",
-       "three Br at 2, 4, 6 — no catalyst needed."
+       "Isomer test",
+       "C₂H₆O: H₂ with sodium means ethanol; no gas means dimethyl ether."
+      ],
+      [
+       "–OH count",
+       "divide the rise in molar mass by 42."
+      ],
+      [
+       "Phenol rule",
+       "aldehyde has less oxygen, so CHCl₃; acid has more, so CO₂ or CCl₄."
+      ],
+      [
+       "Aryl ether + HX",
+       "the ring always keeps the oxygen."
+      ],
+      [
+       "Sulfonation",
+       "low temperature ortho, high temperature para."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Swapping Kolbe and Reimer–Tiemann products.",
-    "Using a 3° halide in Williamson synthesis."
+    "Saying phenol gives CO₂ with NaHCO₃.",
+    "Mixing Lucas order: 3° is the fastest.",
+    "Using KMnO₄ when the aldehyde is wanted.",
+    "Choosing a tertiary halide in Williamson synthesis.",
+    "Writing iodobenzene from anisole and HI.",
+    "Taking the larger group for R–I in SN2 cleavage.",
+    "Saying o-nitrophenol is more soluble than p-nitrophenol.",
+    "Giving tribromophenol for Br₂ in CS₂.",
+    "Forgetting that hydration follows Markovnikov rule.",
+    "Calling benzyl alcohol a phenol."
    ]
   }
  ]

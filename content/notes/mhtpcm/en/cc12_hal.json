@@ -2,9 +2,9 @@
  "id": "cc12_hal",
  "lesson": "Halogen Derivatives",
  "title": "Halogen Derivatives",
- "sub": "classification, preparation, SN1 and SN2, elimination, named reactions, polyhalogen compounds",
- "read_min": 20,
- "paper_q": "",
+ "sub": "classification and names, preparation from alcohols, alkenes and by halogen exchange, Sandmeyer reaction, boiling points, optical isomerism, nucleophilic substitution, SN1 and SN2 mechanisms, elimination and Saytzeff rule, Grignard reagent, Wurtz, Fittig and Wurtz–Fittig reactions, haloarenes, uses and harm of polyhalogen compounds",
+ "read_min": 75,
+ "paper_q": "about 2 to 3 questions in the paper; named reactions, SN1 or SN2 order, Saytzeff product, KCN against AgCN and chiral molecules are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Classification: alkyl, allyl, benzyl, vinyl, aryl halides"
+       "h": "10.1–10.2 Classification and names"
       },
       {
-       "h": "Preparation: from alcohols (Lucas reagent, PCl₅, SOCl₂), Finkelstein, Sandmeyer"
+       "h": "10.3 Preparation"
       },
       {
-       "h": "Nucleophilic substitution: SN1 and SN2"
+       "h": "10.4 Physical properties"
       },
       {
-       "h": "Elimination with alcoholic KOH"
+       "h": "10.5 Optical isomerism"
       },
       {
-       "h": "Reaction with metals: Wurtz"
+       "h": "10.6 Nucleophilic substitution; SN1 and SN2"
       },
       {
-       "h": "Uses and effects of polyhalogen compounds"
+       "h": "10.6.5 Elimination"
+      },
+      {
+       "h": "Reactions with metals"
+      },
+      {
+       "h": "Reactions of haloarenes"
+      },
+      {
+       "h": "10.7 Polyhalogen compounds"
       }
      ]
     }
@@ -64,12 +73,18 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**SN2**: one step, back-side attack, inversion; fastest for 1°.",
-      "**SN1**: two steps through a carbocation, racemisation; fastest for 3°.",
-      "**Finkelstein**: R–Cl/R–Br + NaI (dry acetone) → R–I.",
-      "**Sandmeyer**: ArN₂⁺Cl⁻ + CuCl/HCl → Ar–Cl.",
-      "**Wurtz**: 2R–X + 2Na (dry ether) → R–R.",
-      "Aryl halides react slowly in substitution because the C–X bond has partial double-bond character."
+      "**Alkyl halide** (haloalkane): halogen joined to an sp³ carbon of an open or saturated chain.",
+      "**Aryl halide** (haloarene): halogen joined directly to an sp² carbon of an aromatic ring.",
+      "**Allylic halide**: halogen on the sp³ carbon next to C=C. **Benzylic halide**: on the sp³ carbon next to a benzene ring.",
+      "**Vinylic halide**: halogen on an sp² carbon of C=C.",
+      "**Chiral carbon**: carbon joined to four different groups.",
+      "**Enantiomers**: two forms that are mirror images and do not fit on each other.",
+      "**Racemic mixture**: equal amounts of d and l forms; optically inactive.",
+      "**Nucleophilic substitution** (SN): a nucleophile takes the place of the leaving group.",
+      "**Walden inversion**: the arrangement around carbon turns inside out in an SN2 reaction.",
+      "**Dehydrohalogenation**: loss of HX from neighbouring carbon atoms to form an alkene.",
+      "**Ambident nucleophile**: can attack through two different atoms, such as CN⁻ and NO₂⁻.",
+      "**Grignard reagent**: alkyl or aryl magnesium halide, R–Mg–X."
      ]
     }
    ],
@@ -77,30 +92,591 @@
   },
   {
    "t": "step",
-   "title": "SN2: inversion",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "10.1 Classification",
+   "goal": "which carbon holds X",
+   "min": 5,
    "blocks": [
     {
      "t": "show",
-     "title": "",
+     "title": "Own drawing — kinds of halides",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 340 110\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"10\" y=\"60\" fill=\"#222\">HO⁻</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"56\" x2=\"70\" y2=\"56\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"110\" y1=\"56\" x2=\"160\" y2=\"56\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"56\" x2=\"95\" y2=\"20\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"56\" x2=\"125\" y2=\"20\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"56\" x2=\"92\" y2=\"90\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"56\" r=\"12\" fill=\"#f5b041\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"104\" y=\"61\" fill=\"#222\">C</text><text x=\"165\" y=\"61\" fill=\"#222\">Br</text><text x=\"195\" y=\"61\" fill=\"#222\">→ inverted + Br⁻</text></svg>",
-       "say": "The nucleophile attacks from the side opposite the leaving group, so the molecule turns inside out like an umbrella."
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"45\" x2=\"45\" y2=\"30\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"45\" y1=\"30\" x2=\"70\" y2=\"45\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"70\" y1=\"45\" x2=\"95\" y2=\"30\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"28\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"100\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">X</text><text x=\"58\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">alkyl halide, sp³</text>\n<line x1=\"161.3\" y1=\"47.2\" x2=\"186.3\" y2=\"32.2\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"158.7\" y1=\"42.8\" x2=\"183.7\" y2=\"27.8\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"185\" y1=\"30\" x2=\"210\" y2=\"45\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"210\" y1=\"45\" x2=\"235\" y2=\"30\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"240\" cy=\"28\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"240\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">X</text><text x=\"200\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">allylic, sp³</text>\n<path d=\"M320 20 L337.3 30 L337.3 50 L320 60 L302.7 50 L302.7 30 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"320\" cy=\"40\" r=\"11.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"337\" y1=\"30\" x2=\"362\" y2=\"45\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"362\" y1=\"45\" x2=\"387\" y2=\"30\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"392\" cy=\"28\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"392\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">X</text><text x=\"350\" y=\"78\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">benzylic, sp³</text>\n<line x1=\"61.3\" y1=\"142.3\" x2=\"89.3\" y2=\"126.3\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"58.7\" y1=\"137.7\" x2=\"86.7\" y2=\"121.7\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"140\" x2=\"60\" y2=\"112\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"106\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"60\" y=\"111\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">X</text><text x=\"70\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">vinylic, sp²</text>\n<path d=\"M210 115 L227.3 125 L227.3 145 L210 155 L192.7 145 L192.7 125 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"210\" cy=\"135\" r=\"11.6\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"210\" y1=\"115\" x2=\"210\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"210\" cy=\"92\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"210\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">X</text><text x=\"210\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">aryl halide, sp²</text><text x=\"345\" y=\"112\" text-anchor=\"middle\" fill=\"#1e8449\" font-size=\"11\">sp³ C–X: reacts easily</text><text x=\"345\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">sp² C–X: short, strong,</text><text x=\"345\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">reacts with difficulty</text></svg>",
+       "say": "Look at the carbon that carries the halogen. If it is s p three, the halide is alkyl, allylic or benzylic. If it is s p two, the halide is vinylic or aryl."
       }
      ]
     },
     {
      "t": "points",
-     "title": "SN2: inversion",
+     "title": "10.1 Classification",
      "items": [
-      "Aqueous KOH → alcohol (substitution); alcoholic KOH → alkene (elimination).",
-      "Saytzeff rule: the more substituted alkene is the main product of elimination."
+      "By number of halogen atoms: mono, di, tri, poly.",
+      "**1°, 2°, 3°**: count the carbon atoms joined to the C–X carbon."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Names",
+     "head": [
+      "Formula",
+      "Common name",
+      "IUPAC name"
+     ],
+     "rows": [
+      [
+       "(CH₃)₂CHCH₂Br",
+       "isobutyl bromide",
+       "1-bromo-2-methylpropane"
+      ],
+      [
+       "(CH₃)₃CBr",
+       "tert-butyl bromide",
+       "2-bromo-2-methylpropane"
+      ],
+      [
+       "(CH₃)₃CCH₂Cl",
+       "neopentyl chloride",
+       "1-chloro-2,2-dimethylpropane"
+      ],
+      [
+       "CH₂=CHCl",
+       "vinyl chloride",
+       "chloroethene"
+      ],
+      [
+       "CH₂=CHCH₂Br",
+       "allyl bromide",
+       "3-bromopropene"
+      ]
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "10.3 From alcohols",
+   "goal": "three reagents",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.3 From alcohols",
+     "items": [
+      "**HX**: R–OH + HX → R–X + H₂O. Order of alcohols: **3° > 2° > 1°**.",
+      "HCl needs **anhydrous ZnCl₂** for 1° and 2° alcohols (Grooves' process). Conc. HCl + ZnCl₂ is **Lucas reagent**.",
+      "HBr is made in the flask from NaBr + H₂SO₄. HI is made from NaI + **H₃PO₄**, because H₂SO₄ would oxidise HI to I₂.",
+      "**Phosphorus halides**: 3ROH + PX₃ → 3RX + H₃PO₃. ROH + PCl₅ → RCl + POCl₃ + HCl.",
+      "**Thionyl chloride** (preferred): ROH + SOCl₂ → RCl + **SO₂↑ + HCl↑**. Both by-products are gases, so the product is pure."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "10.3.2 From alkenes",
+   "goal": "Markovnikov or peroxide",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.3.2 From alkenes",
+     "items": [
+      "**Markovnikov**: H goes to the carbon that already has more H. Propene + HBr → **2-bromopropane**.",
+      "**Peroxide effect**: only for **HBr**. Propene + HBr with peroxide → **1-bromopropane**.",
+      "With HI, peroxide makes no difference: propene gives 2-iodopropane.",
+      "Alkene + Br₂ in CCl₄ → vicinal dibromide. At high temperature Cl₂ replaces the **allylic** hydrogen.",
+      "Halogenation of alkanes is not used, because it gives a mixture."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "10.3.3 Halogen exchange",
+   "goal": "Finkelstein and Swartz",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.3.3 Halogen exchange",
+     "items": [
+      "**Finkelstein**: R–Cl + NaI → R–I + NaCl↓ in dry **acetone**.",
+      "**Swartz**: R–Cl + AgF → R–F + AgCl↓. Also Hg₂F₂, AsF₃, SbF₃. Best method for alkyl **fluorides**."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "10.3.4 Haloarenes",
+   "goal": "ring substitution or diazonium",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.3.4 Haloarenes",
+     "items": [
+      "Benzene + Cl₂ or Br₂ with Fe, FeCl₃ or AlCl₃ in the **dark** → halobenzene.",
+      "Toluene + Br₂ with Fe → **o- and p-bromotoluene**. In light the CH₃ group is attacked instead.",
+      "Iodination is reversible; HNO₃ or HIO₄ removes HI.",
+      "**Sandmeyer**: benzene diazonium salt + CuCl/HCl or CuBr/HBr → aryl chloride or bromide."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "10.4 Physical properties",
+   "goal": "boiling points",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.4 Physical properties",
+     "items": [
+      "Boiling point: **RI > RBr > RCl > RF**. It rises with the carbon chain and falls with **branching**.",
+      "C₄H₉Br: n-butyl 375 K > sec-butyl 364 K > tert-butyl 346 K.",
+      "Dipole moment is highest for **CH₃Cl** (1.860 D), a little above CH₃F (1.847 D).",
+      "Insoluble in water: they **cannot form hydrogen bonds** with it.",
+      "**p-Dichlorobenzene** has the highest melting point (323 K) among the isomers, because its symmetric molecules pack well."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "C–X bond in CH₃–X",
+     "head": [
+      "X",
+      "Length (pm)",
+      "Enthalpy (kJ/mol)",
+      "Boiling point (K)"
+     ],
+     "rows": [
+      [
+       "F",
+       "139",
+       "452",
+       "194.6"
+      ],
+      [
+       "Cl",
+       "178",
+       "351",
+       "248.8"
+      ],
+      [
+       "Br",
+       "193",
+       "293",
+       "276.6"
+      ],
+      [
+       "I",
+       "214",
+       "234",
+       "315.4"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "10.5 Optical isomerism",
+   "goal": "four different groups",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — enantiomers of 2-chlorobutane",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"105\" y1=\"70\" x2=\"105\" y2=\"30\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"105\" y1=\"70\" x2=\"67\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M105 70 L141 80 L136 92 Z\" fill=\"#333\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"105\" y1=\"70\" x2=\"119\" y2=\"104\" stroke=\"#333\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"105\" cy=\"26\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"105\" y=\"31\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃</text><circle cx=\"59\" cy=\"92\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"59\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"151\" cy=\"92\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"151\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><circle cx=\"123\" cy=\"114\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"123\" y=\"119\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C₂H₅</text><circle cx=\"105\" cy=\"70\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"105\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">C*</text><line x1=\"215\" y1=\"15\" x2=\"215\" y2=\"125\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"325\" y1=\"70\" x2=\"325\" y2=\"30\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"325\" y1=\"70\" x2=\"363\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M325 70 L289 80 L294 92 Z\" fill=\"#333\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"325\" y1=\"70\" x2=\"311\" y2=\"104\" stroke=\"#333\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"325\" cy=\"26\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"325\" y=\"31\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃</text><circle cx=\"371\" cy=\"92\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"371\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"279\" cy=\"92\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"279\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><circle cx=\"307\" cy=\"114\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"307\" y=\"119\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C₂H₅</text><circle cx=\"325\" cy=\"70\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"325\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">C*</text><text x=\"215\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">mirror</text><text x=\"215\" y=\"159\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">2-chlorobutane: C* carries four different groups</text></svg>",
+       "say": "The starred carbon carries four different groups. The two forms are mirror images, like the left and the right hand."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "10.5 Optical isomerism",
+     "items": [
+      "Plane-polarised light comes from a **Nicol prism**. A substance that rotates its plane is optically active.",
+      "**d or (+)**: to the right. **l or (−)**: to the left.",
+      "Enantiomers have the same melting point, boiling point and density. Only the **sign of rotation** differs.",
+      "**Racemic mixture** (dl or ±): equal amounts cancel each other; rotation is zero.",
+      "**Fischer projection**: horizontal bonds come above the plane, vertical bonds go below it. **Wedge formula**: solid wedge above, broken wedge below."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "10.6.2 Nucleophilic substitution",
+   "goal": "one table for all",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.6.2 Nucleophilic substitution",
+     "items": [
+      "Order of halides: **R–I > R–Br > R–Cl**, since the C–I bond is the weakest.",
+      "KCN is ionic, so the free CN⁻ attacks through **carbon**. AgCN is covalent, so only **nitrogen** is free to attack.",
+      "KCN adds **one carbon atom** to the chain.",
+      "**Test for halogen**: warm with NaOH, acidify with dilute HNO₃, add AgNO₃ → precipitate of AgX."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "R–X with reagents",
+     "head": [
+      "Reagent",
+      "Product",
+      "Type"
+     ],
+     "rows": [
+      [
+       "NaOH or KOH (aq)",
+       "R–OH",
+       "alcohol"
+      ],
+      [
+       "NaOR′",
+       "R–O–R′",
+       "ether (Williamson)"
+      ],
+      [
+       "R′COOAg",
+       "R′COOR",
+       "ester"
+      ],
+      [
+       "NH₃ (alc., excess)",
+       "R–NH₂",
+       "primary amine"
+      ],
+      [
+       "**KCN** (alc.)",
+       "R–CN",
+       "nitrile"
+      ],
+      [
+       "**AgCN** (alc.)",
+       "R–NC",
+       "isocyanide"
+      ],
+      [
+       "**KNO₂**",
+       "R–O–N=O",
+       "alkyl nitrite"
+      ],
+      [
+       "**AgNO₂**",
+       "R–NO₂",
+       "nitroalkane"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "10.6.3 SN2 mechanism",
+   "goal": "one step, back side",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — SN2 on methyl bromide",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"28\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">HO⁻</text><line x1=\"45\" y1=\"67\" x2=\"66\" y2=\"67\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"92\" y1=\"67\" x2=\"82\" y2=\"32\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"92\" y1=\"67\" x2=\"76\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"92\" y1=\"67\" x2=\"84\" y2=\"104\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"92\" y1=\"67\" x2=\"128\" y2=\"67\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"82\" cy=\"28\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"82\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"70\" cy=\"92\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"70\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"86\" cy=\"110\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"86\" y=\"115\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"92\" cy=\"67\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"92\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><circle cx=\"133\" cy=\"67\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"133\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"13\">Br</text>\n<line x1=\"155\" y1=\"67\" x2=\"177\" y2=\"67\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"200\" y1=\"67\" x2=\"226\" y2=\"67\" stroke=\"#333\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"226\" y1=\"67\" x2=\"254\" y2=\"67\" stroke=\"#333\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"226\" y1=\"67\" x2=\"226\" y2=\"32\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"226\" y1=\"67\" x2=\"214\" y2=\"98\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"226\" y1=\"67\" x2=\"240\" y2=\"98\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"226\" cy=\"28\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"226\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"212\" cy=\"104\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"212\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"243\" cy=\"104\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"243\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"195\" cy=\"67\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"195\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">HO</text><circle cx=\"226\" cy=\"67\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"226\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><circle cx=\"262\" cy=\"67\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"262\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"13\">Br</text><text x=\"226\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">transition state</text><text x=\"226\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">5 groups around C</text>\n<line x1=\"281\" y1=\"67\" x2=\"303\" y2=\"67\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"322\" y1=\"67\" x2=\"354\" y2=\"67\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"354\" y1=\"67\" x2=\"364\" y2=\"32\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"354\" y1=\"67\" x2=\"370\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"354\" y1=\"67\" x2=\"362\" y2=\"104\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"320\" cy=\"67\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"320\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">HO</text><circle cx=\"364\" cy=\"28\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"364\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"377\" cy=\"92\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"377\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"362\" cy=\"110\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"362\" y=\"115\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text><circle cx=\"354\" cy=\"67\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"354\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><text x=\"405\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"13\">+ Br⁻</text><text x=\"80\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">attack from the back</text><text x=\"355\" y=\"146\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">inverted, like an umbrella</text><text x=\"215\" y=\"168\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">one step: rate = k[CH₃Br][OH⁻]</text></svg>",
+       "say": "Hydroxide attacks from the side opposite to bromine. In the transition state five groups are around carbon. The three hydrogens then turn over like an umbrella."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "10.6.3 SN2 mechanism",
+     "items": [
+      "**Second order**: rate = k[RX][Nu⁻].",
+      "Bond making and bond breaking happen **together**.",
+      "Result at a chiral carbon: **inversion**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "SN1 mechanism",
+   "goal": "two steps, carbocation",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — SN1 on tert-butyl bromide",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"62\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">(CH₃)₃C–Br</text><line x1=\"115\" y1=\"67\" x2=\"165\" y2=\"67\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"140\" y=\"56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">slow</text><text x=\"140\" y=\"88\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">− Br⁻</text><line x1=\"225\" y1=\"67\" x2=\"225\" y2=\"34\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"225\" y1=\"67\" x2=\"196\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"225\" y1=\"67\" x2=\"254\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"30\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"225\" y=\"35\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃</text><circle cx=\"190\" cy=\"92\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"190\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃</text><circle cx=\"260\" cy=\"92\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"260\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃</text><circle cx=\"225\" cy=\"67\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"225\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">C⁺</text><text x=\"225\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">flat carbocation, sp²</text><text x=\"225\" y=\"138\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">OH⁻ can come from both sides</text><line x1=\"285\" y1=\"67\" x2=\"330\" y2=\"67\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"307\" y=\"56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"11\">fast</text><text x=\"307\" y=\"88\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">+ OH⁻</text><text x=\"380\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">(CH₃)₃C–OH</text><text x=\"215\" y=\"166\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">two steps: rate = k[(CH₃)₃CBr]</text></svg>",
+       "say": "The bromide ion leaves slowly. A flat carbocation is formed. The hydroxide ion then joins quickly from either side."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "SN1 mechanism",
+     "items": [
+      "**First order**: rate = k[RX]; the nucleophile does not matter.",
+      "Result at a chiral carbon: mainly **racemisation**."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "10.6.4 SN1 or SN2",
+   "goal": "the order questions",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.6.4 SN1 or SN2",
+     "items": [
+      "SN2 is blocked by **crowding**. SN1 is helped by a **stable carbocation**.",
+      "**Allylic and benzylic** halides react fast by SN1, because resonance stabilises the carbocation.",
+      "Nucleophile strength: RO⁻ > ROH; NH₃ > H₂O; I⁻ > Cl⁻."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compare",
+     "head": [
+      "Point",
+      "SN1",
+      "SN2"
+     ],
+     "rows": [
+      [
+       "Steps",
+       "two",
+       "one"
+      ],
+      [
+       "Order",
+       "first",
+       "second"
+      ],
+      [
+       "Best substrate",
+       "3° > 2° > 1°",
+       "CH₃X > 1° > 2° > 3°"
+      ],
+      [
+       "Nucleophile",
+       "no effect",
+       "strong one needed"
+      ],
+      [
+       "Solvent",
+       "polar protic",
+       "aprotic or less polar"
+      ],
+      [
+       "Stereochemistry",
+       "racemisation",
+       "inversion"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "10.6.5 Elimination",
+   "goal": "Saytzeff rule",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — two possible alkenes",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"95\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">CH₃–CH₂–CHBr–CH₃</text><text x=\"95\" y=\"50\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">2-bromobutane</text><text x=\"95\" y=\"80\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">alc. KOH, heat</text><line x1=\"180\" y1=\"28\" x2=\"235\" y2=\"28\" stroke=\"#1e8449\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><line x1=\"180\" y1=\"40\" x2=\"235\" y2=\"90\" stroke=\"#777\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"325\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"14\">CH₃–CH=CH–CH₃</text><text x=\"325\" y=\"44\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">but-2-ene: MAJOR</text><text x=\"325\" y=\"92\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">CH₃–CH₂–CH=CH₂</text><text x=\"325\" y=\"110\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">but-1-ene: minor</text><text x=\"215\" y=\"145\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">Saytzeff: more alkyl groups on the double bond, more stable alkene</text></svg>",
+       "say": "Loss of hydrogen from the inner carbon gives but two ene, the more stable alkene. It is the major product."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "10.6.5 Elimination",
+     "items": [
+      "**Aqueous KOH → alcohol** (substitution). **Alcoholic KOH, heat → alkene** (elimination).",
+      "H leaves from the **β-carbon**, X from the α-carbon.",
+      "Alkene stability: R₂C=CR₂ > R₂C=CHR > R₂C=CH₂, RCH=CHR > RCH=CH₂.",
+      "Elimination is favoured by 3° halides, bulky strong bases, high temperature and less polar solvents."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Reactions with metals",
+   "goal": "Grignard and Wurtz family",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Reactions with metals",
+     "items": [
+      "**Grignard**: R–X + Mg → R–Mg–X in dry ether. Carbon becomes negative, a nucleophile.",
+      "With water, alcohol or ammonia, **R–MgX gives R–H**. So everything must be dry.",
+      "Two different halides in Wurtz reaction give **three** alkanes, so it is used for symmetrical alkanes."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "With sodium in dry ether",
+     "head": [
+      "Name",
+      "Reactants",
+      "Product"
+     ],
+     "rows": [
+      [
+       "Wurtz",
+       "2 R–X",
+       "R–R"
+      ],
+      [
+       "Wurtz–Fittig",
+       "Ar–X + R–X",
+       "Ar–R"
+      ],
+      [
+       "Fittig",
+       "2 Ar–X",
+       "Ar–Ar (biphenyl)"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Haloarenes: nucleophilic substitution",
+   "goal": "why so slow",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — effect of nitro groups on C–Cl",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M65 56 L85.8 68 L85.8 92 L65 104 L44.2 92 L44.2 68 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"80\" r=\"13.919999999999998\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"65\" y1=\"56\" x2=\"65\" y2=\"36\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"30\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"65\" y=\"35\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><text x=\"65\" y=\"126\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">C–Cl 169 pm</text><text x=\"65\" y=\"142\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">partly double</text><path d=\"M195 56 L215.8 68 L215.8 92 L195 104 L174.2 92 L174.2 68 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"80\" r=\"13.919999999999998\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"195\" y1=\"56\" x2=\"195\" y2=\"36\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"30\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"195\" y=\"35\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><line x1=\"195\" y1=\"104\" x2=\"195\" y2=\"118\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"124\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"195\" y=\"129\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">NO₂</text><text x=\"195\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">433 K</text><path d=\"M320 56 L340.8 68 L340.8 92 L320 104 L299.2 92 L299.2 68 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"320\" cy=\"80\" r=\"13.919999999999998\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"320\" y1=\"56\" x2=\"320\" y2=\"36\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"320\" cy=\"30\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><line x1=\"320\" y1=\"104\" x2=\"320\" y2=\"118\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"320\" cy=\"124\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"320\" y=\"129\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">NO₂</text><line x1=\"341\" y1=\"68\" x2=\"358\" y2=\"58\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"368\" cy=\"52\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"368\" y=\"57\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">NO₂</text><line x1=\"299\" y1=\"68\" x2=\"282\" y2=\"58\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"52\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"270\" y=\"57\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O₂N</text><text x=\"320\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">warm water is enough</text><text x=\"65\" y=\"12\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">needs 623 K, 300 atm</text></svg>",
+       "say": "Chlorobenzene needs high temperature and pressure. Nitro groups at ortho and para positions make the reaction easy."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Haloarenes: nucleophilic substitution",
+     "items": [
+      "Slow because: **resonance** gives the C–Cl bond double-bond character; the carbon is **sp²**; phenyl cation is unstable; the ring blocks attack from the back.",
+      "**Electron-withdrawing groups at o and p** speed it up. At the meta position there is almost no effect.",
+      "Chlorobenzene 623 K, 300 atm; p-nitro 433 K; 2,4-dinitro 403 K; 2,4,6-trinitro only warm water."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Haloarenes: electrophilic substitution",
+   "goal": "o, p directing yet deactivating",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Haloarenes: electrophilic substitution",
+     "items": [
+      "Halogen pulls electrons (−I) more than it gives them (+R). So the ring is **deactivated**, but o and p positions remain richer.",
+      "**Para product is major.**",
+      "Cl₂/FeCl₃ → 1,4-dichlorobenzene. HNO₃/H₂SO₄ → 1-chloro-4-nitrobenzene.",
+      "Fuming H₂SO₄ → 4-chlorobenzenesulfonic acid.",
+      "CH₃Cl/AlCl₃ → 4-chlorotoluene. CH₃COCl/AlCl₃ → 4-chloroacetophenone."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "10.7 Polyhalogen compounds",
+   "goal": "use and harm",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "10.7 Polyhalogen compounds",
+     "items": [
+      "Chloroform is kept in **dark, filled, airtight bottles**. It is also a source of dichlorocarbene.",
+      "UV light frees Cl from a CFC. **Cl + O₃ → ClO + O₂**, then ClO + O → Cl + O₂; the chlorine is used again and again."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Learn",
+     "head": [
+      "Compound",
+      "Use",
+      "Harm"
+     ],
+     "rows": [
+      [
+       "CH₂Cl₂",
+       "solvent, aerosol propellant",
+       "dizziness; harms the cornea"
+      ],
+      [
+       "CHCl₃",
+       "solvent; to make R-22",
+       "forms **phosgene** in air and light"
+      ],
+      [
+       "CCl₄",
+       "solvent, cleaning",
+       "harms liver; greenhouse gas"
+      ],
+      [
+       "CHI₃",
+       "antiseptic",
+       "irritates skin"
+      ],
+      [
+       "Freons (CCl₂F₂)",
+       "refrigerant",
+       "destroy ozone"
+      ],
+      [
+       "DDT",
+       "insecticide",
+       "stays in fat; banned"
+      ]
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -119,28 +695,48 @@
      "rows": [
       [
        "SN2 rate",
-       "rate = k[RX][Nu⁻]",
-       ""
+       "k[RX][Nu⁻]",
+       "second order"
       ],
       [
        "SN1 rate",
-       "rate = k[RX]",
-       ""
+       "k[RX]",
+       "first order"
       ],
       [
-       "Wurtz",
-       "2RX + 2Na → R–R + 2NaX",
+       "Thionyl chloride",
+       "ROH + SOCl₂ → RCl + SO₂ + HCl",
        ""
       ],
       [
        "Finkelstein",
-       "RX + NaI → RI + NaX",
+       "RCl + NaI → RI + NaCl",
+       "acetone"
+      ],
+      [
+       "Swartz",
+       "RCl + AgF → RF + AgCl",
        ""
+      ],
+      [
+       "Grignard",
+       "RX + Mg → RMgX",
+       "dry ether"
+      ],
+      [
+       "Wurtz",
+       "2RX + 2Na → R–R + 2NaX",
+       "dry ether"
+      ],
+      [
+       "Number of optical isomers",
+       "2ⁿ",
+       "n different chiral carbons"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 19
   },
   {
    "t": "step",
@@ -159,23 +755,48 @@
      "rows": [
       [
        "Name the reaction",
-       "reagents given",
-       "match: NaI/acetone, CuCl, Na/ether"
+       "reagent",
+       "NaI: Finkelstein; AgF: Swartz"
       ],
       [
-       "SN1 or SN2",
-       "1°, 3°, inversion, racemisation",
-       "crowded → SN1"
+       "Product with KCN, AgCN, KNO₂, AgNO₂",
+       "metal",
+       "K: ionic; Ag: covalent"
       ],
       [
-       "Product with KOH",
-       "aqueous or alcoholic",
-       "alcohol or alkene"
+       "Order in SN1 or SN2",
+       "structures",
+       "carbocation or crowding"
+      ],
+      [
+       "Major alkene",
+       "alc. KOH",
+       "Saytzeff"
+      ],
+      [
+       "HBr addition",
+       "peroxide or not",
+       "anti-Markovnikov or Markovnikov"
+      ],
+      [
+       "Chiral molecule",
+       "formulae",
+       "four different groups"
+      ],
+      [
+       "Conversion",
+       "two or three steps",
+       "work back from the product"
+      ],
+      [
+       "Boiling point order",
+       "isomers",
+       "less branching, higher"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 20
   },
   {
    "t": "step",
@@ -192,21 +813,81 @@
      ],
      "rows": [
       [
-       "(CH₃)₃C–Br in water. Mechanism?",
-       "SN1 (3° carbocation)."
+       "Major product of CH₃CH=CH₂ + HI with peroxide?",
+       "Peroxide works only with HBr → **CH₃CHI–CH₃**."
       ],
       [
-       "CH₃CH₂Br + NaI in acetone?",
-       "CH₃CH₂I (Finkelstein)."
+       "Which reacts fastest by SN1: 1-iodobutane, 1-iodopropane, 2-iodo-2-methylbutane, 2-iodo-3-methylbutane?",
+       "The 3° one → **2-iodo-2-methylbutane**."
       ],
       [
-       "2-bromobutane + alcoholic KOH. Main product?",
-       "but-2-ene (Saytzeff)."
+       "Which is faster by SN2: 1-chlorobutane or 2-chlorobutane?",
+       "1° is less crowded → **1-chlorobutane**."
+      ],
+      [
+       "Which is faster by SN2: CH₃CH₂CH₂I or CH₃CH₂CH₂Cl?",
+       "I⁻ leaves more easily → **the iodide**."
+      ],
+      [
+       "Chiral one: 1-bromobutane, 1,1-dibromobutane or 2-bromobutane?",
+       "C-2 carries H, Br, CH₃, C₂H₅ → **2-bromobutane**."
+      ],
+      [
+       "Alkyl chloride gives 2,2,5,5-tetramethylhexane in Wurtz reaction. Structure?",
+       "Half of it is (CH₃)₃C–CH₂– → **(CH₃)₃C–CH₂Cl**."
+      ],
+      [
+       "Butanenitrile is made from which chloride with KCN?",
+       "KCN adds one C → **n-propyl chloride**."
+      ],
+      [
+       "A (C₄H₈) + HCl → B; B + aq. alkali → tertiary alcohol C. Find A, B, C.",
+       "A = **2-methylpropene**, B = **tert-butyl chloride**, C = **tert-butyl alcohol**."
+      ],
+      [
+       "2-Bromobutane with alc. KOH gives A; A with Br₂ gives B; B with NaNH₂ gives C.",
+       "A = **but-2-ene**, B = **2,3-dibromobutane**, C = **but-2-yne**."
+      ],
+      [
+       "Convert 2-chloropropane to propan-1-ol.",
+       "alc. KOH → propene; HBr + peroxide → 1-bromopropane; aq. KOH → **propan-1-ol**."
+      ],
+      [
+       "Convert tert-butyl bromide to isobutyl bromide.",
+       "alc. KOH → 2-methylpropene; **HBr + peroxide**."
+      ],
+      [
+       "Convert ethanol to propanenitrile.",
+       "PBr₃ → C₂H₅Br; **alc. KCN** → C₂H₅CN."
+      ],
+      [
+       "Convert propene to 1-nitropropane.",
+       "HBr + peroxide → 1-bromopropane; **AgNO₂**."
+      ],
+      [
+       "Reagent: ethyl bromide to ethyl isocyanide?",
+       "**Alcoholic AgCN**."
+      ],
+      [
+       "Reagent: bromoethane to ethoxyethane?",
+       "**C₂H₅ONa** (Williamson)."
+      ],
+      [
+       "Increasing boiling point: CHBr₃, CH₃Cl, CH₂Br₂, CH₃Br?",
+       "**CH₃Cl < CH₃Br < CH₂Br₂ < CHBr₃**."
+      ],
+      [
+       "Cyclohexyl chloride + Mg in dry ether → A; A + H₂O → B?",
+       "A is the Grignard reagent; B = **cyclohexane**."
+      ],
+      [
+       "Alkenes from 1-bromo-1-methylcyclohexane by elimination: which is major?",
+       "**1-methylcyclohexene**, with three alkyl groups on C=C."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -305,7 +986,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -315,16 +996,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Order of SN2 reactivity? [1° > 2° > 3°]",
-      "Product of SN1 at a chiral carbon? [racemic mixture]",
-      "Reagent in the Sandmeyer reaction? [CuCl / CuBr]",
-      "Why are aryl halides less reactive? [partial double bond C–X]"
+      "Hybridisation of the C–X carbon in vinyl chloride? [sp²]",
+      "Lucas reagent? [conc. HCl + anhydrous ZnCl₂]",
+      "By-products with SOCl₂? [SO₂ and HCl]",
+      "Solvent in Finkelstein reaction? [acetone]",
+      "Best method for alkyl fluorides? [Swartz]",
+      "Highest boiling: CH₃F, CH₃Cl, CH₃Br, CH₃I? [CH₃I]",
+      "Rotation of a racemic mixture? [zero]",
+      "Product of R–X with AgNO₂? [nitroalkane]",
+      "Order of an SN1 reaction? [first]",
+      "Walden inversion belongs to? [SN2]",
+      "Best solvent type for SN1? [polar protic]",
+      "Product of 2-bromobutane with aq. KOH? [butan-2-ol]",
+      "Two bromobenzene + Na? [biphenyl]",
+      "Product of CH₃MgBr with water? [methane]",
+      "Poisonous gas from chloroform in air? [phosgene]",
+      "Freon-12? [CCl₂F₂]",
+      "Major product of nitration of chlorobenzene? [1-chloro-4-nitrobenzene]"
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -336,14 +1030,25 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "SN2: 1°, one step, inversion.",
-      "SN1: 3°, carbocation, racemisation.",
-      "Aq. KOH → alcohol; alc. KOH → alkene.",
-      "Finkelstein, Sandmeyer, Wurtz."
+      "Alkyl, allylic, benzylic: sp³. Vinylic, aryl: sp².",
+      "SOCl₂: gaseous by-products.",
+      "Peroxide effect: HBr only.",
+      "NaI/acetone Finkelstein; AgF Swartz.",
+      "RI boils highest; branching lowers.",
+      "Chiral carbon: four different groups.",
+      "KCN → nitrile; AgCN → isocyanide.",
+      "KNO₂ → nitrite; AgNO₂ → nitro.",
+      "SN2: one step, inversion, 1° best.",
+      "SN1: two steps, racemisation, 3° best.",
+      "aq. KOH alcohol; alc. KOH alkene.",
+      "Saytzeff: more substituted alkene.",
+      "Grignard needs dry conditions.",
+      "Haloarene: –NO₂ at o, p helps SN.",
+      "Halogen on ring: o, p directing but deactivating."
      ]
     }
    ],
-   "n": 9
+   "n": 24
   },
   {
    "t": "step",
@@ -355,21 +1060,45 @@
      "t": "trick",
      "items": [
       [
-       "Crowded carbon",
-       "favours SN1; open carbon favours SN2."
+       "K or Ag",
+       "K salt: the usual atom of the ion (C of CN, O of NO₂) attacks. Ag salt: nitrogen attacks."
+      ],
+      [
+       "Wurtz backwards",
+       "cut the symmetrical alkane in the middle and put X on each half."
+      ],
+      [
+       "1-ol from alkene",
+       "think HBr + peroxide, then aq. KOH."
+      ],
+      [
+       "Neopentyl halide",
+       "it is 1° but very crowded, so SN2 is very slow."
+      ],
+      [
+       "Same boiling order",
+       "heavier halogen, then longer chain, then less branching."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Swapping aqueous and alcoholic KOH products.",
-    "Giving SN2 a racemic product."
+    "Applying the peroxide effect to HCl or HI.",
+    "Using aqueous KOH to get an alkene.",
+    "Writing isocyanide for KCN.",
+    "Saying the rate of SN1 rises with more OH⁻.",
+    "Calling vinyl chloride an allylic halide.",
+    "Taking but-1-ene as the major product.",
+    "Letting water touch a Grignard reagent.",
+    "Saying chlorobenzene is activated because Cl is o, p directing.",
+    "Thinking a meta nitro group helps substitution.",
+    "Taking the boiling point of enantiomers as different."
    ]
   }
  ]

@@ -23,17 +23,101 @@
     if (n < 1000) { const h = Math.floor(n / 100), r = n % 100; return (h === 1 ? 'एकशे' : MR[h] + 'शे') + (r ? ' ' + MR[r] : ''); }
     if (n < 100000) { const t = Math.floor(n / 1000), r = n % 1000; return mrInt(t) + ' हजार' + (r ? ' ' + mrInt(r) : ''); }
     if (n < 10000000) { const l = Math.floor(n / 100000), r = n % 100000; return mrInt(l) + ' लाख' + (r ? ' ' + mrInt(r) : ''); }
-    return String(n);
+    if (n < 1e12) { const c = Math.floor(n / 10000000), r = n % 10000000; return mrInt(c) + ' कोटी' + (r ? ' ' + mrInt(r) : ''); }   // 2026-12-24: crores were read digit by digit
+    return String(n).split('').map(d => MR[+d]).join(' ');
   }
   const mrNum = s => { s = String(s).replace(/,/g, ''); const [a, b] = s.split('.'); return mrInt(+a) + (b ? ' पूर्णांक ' + b.split('').map(d => MR[+d]).join(' ') : ''); };
   const FRAC = { mr: { '½': 'अर्धा', '¼': 'एक चतुर्थांश', '¾': 'तीन चतुर्थांश', '⅓': 'एक तृतीयांश', '⅔': 'दोन तृतीयांश', '⅕': 'एक पंचमांश', '⅛': 'एक अष्टमांश' },
     en: { '½': 'one half', '¼': 'one quarter', '¾': 'three quarters', '⅓': 'one third', '⅔': 'two thirds', '⅕': 'one fifth', '⅛': 'one eighth' } };
-  const SYM = { mr: { '%': ' टक्के', '÷': ' भागिले ', '×': ' गुणिले ', '−': ' वजा ', '+': ' अधिक ', '=': ' म्हणजे ', '₹': ' रुपये ', '°': ' अंश', '√': ' वर्गमूळ ', 'π': ' पाय ' },
-    en: { '%': ' percent', '÷': ' divided by ', '×': ' times ', '−': ' minus ', '+': ' plus ', '=': ' is ', '₹': ' rupees ', '°': ' degrees', '√': ' root ', 'π': ' pi ' } };
-  function sayWord(w, lang) {
-    let t = String(w).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}⭐✅✓✗⚡⚠]/gu, '').replace(/[()"“”‘’…\[\]{}|*]/g, ' ').replace(/(^|\s)'|'(\s|$)/g, '$1 $2');
+  const SYM = { mr: { '%': ' टक्के', '÷': ' भागिले ', '×': ' गुणिले ', '−': ' वजा ', '+': ' अधिक ', '=': ' म्हणजे ', '₹': ' रुपये ', '°': ' अंश ', '√': ' वर्गमूळ ', 'π': ' पाय ' },
+    en: { '%': ' percent', '÷': ' divided by ', '×': ' times ', '−': ' minus ', '+': ' plus ', '=': ' is ', '₹': ' rupees ', '°': ' degrees ', '√': ' root ', 'π': ' pi ' } };
+  // ── units (owner 2026-12-24 "teacher is always perfect"): "20 m/s" → "20 metres per second" / "वीस मीटर प्रति सेकंद",
+  // "5 से.मी." → "पाच सेंटीमीटर". A unit is read as a unit only right after a number: in the same word ("5cm", "20m/s"),
+  // in a whole line ("… 5 cm …"), or when the word before is a number (the notes are read word by word).
+  // key → [English plural, English singular, Marathi, kind] (kind: t = time, l = length — for "per second squared" / "per square metre")
+  const UNIT = {
+    m: ['metres', 'metre', 'मीटर', 'l'], cm: ['centimetres', 'centimetre', 'सेंटीमीटर', 'l'], mm: ['millimetres', 'millimetre', 'मिलिमीटर', 'l'], km: ['kilometres', 'kilometre', 'किलोमीटर', 'l'],
+    nm: ['nanometres', 'nanometre', 'नॅनोमीटर', 'l'], 'μm': ['micrometres', 'micrometre', 'मायक्रोमीटर', 'l'], 'µm': ['micrometres', 'micrometre', 'मायक्रोमीटर', 'l'], 'Å': ['angstrom', 'angstrom', 'अँगस्ट्रॉम', 'l'],
+    s: ['seconds', 'second', 'सेकंद', 't'], sec: ['seconds', 'second', 'सेकंद', 't'], min: ['minutes', 'minute', 'मिनिट', 't'], h: ['hours', 'hour', 'तास', 't'], hr: ['hours', 'hour', 'तास', 't'],
+    g: ['grams', 'gram', 'ग्रॅम'], kg: ['kilograms', 'kilogram', 'किलोग्रॅम'], mg: ['milligrams', 'milligram', 'मिलिग्रॅम'], L: ['litres', 'litre', 'लीटर'], l: ['litres', 'litre', 'लीटर'],
+    ml: ['millilitres', 'millilitre', 'मिलिलीटर'], mL: ['millilitres', 'millilitre', 'मिलिलीटर'], mol: ['moles', 'mole', 'मोल'], N: ['newtons', 'newton', 'न्यूटन'], J: ['joules', 'joule', 'ज्यूल'],
+    kJ: ['kilojoules', 'kilojoule', 'किलोज्यूल'], K: ['kelvin', 'kelvin', 'केल्व्हिन'], Hz: ['hertz', 'hertz', 'हर्ट्झ'], V: ['volts', 'volt', 'व्होल्ट'], W: ['watts', 'watt', 'वॅट'], Pa: ['pascals', 'pascal', 'पास्कल'],
+    rad: ['radians', 'radian', 'रेडियन'], rev: ['revolutions', 'revolution', 'फेरे'], atm: ['atmospheres', 'atmosphere', 'ॲटमॉस्फिअर'], eV: ['electron volts', 'electron volt', 'इलेक्ट्रॉन व्होल्ट'], 'Ω': ['ohms', 'ohm', 'ओम'],
+    // Marathi abbreviations in the Marathi notes
+    'चौ.से.मी.': ['square centimetres', 'square centimetre', 'चौरस सेंटीमीटर'], 'चौ.मी.': ['square metres', 'square metre', 'चौरस मीटर'], 'घ.से.मी.': ['cubic centimetres', 'cubic centimetre', 'घन सेंटीमीटर'], 'घ.मी.': ['cubic metres', 'cubic metre', 'घन मीटर'],
+    'से.मी.': ['centimetres', 'centimetre', 'सेंटीमीटर', 'l'], 'सें.मी.': ['centimetres', 'centimetre', 'सेंटीमीटर', 'l'], 'सेमी': ['centimetres', 'centimetre', 'सेंटीमीटर', 'l'], 'कि.मी.': ['kilometres', 'kilometre', 'किलोमीटर', 'l'], 'किमी': ['kilometres', 'kilometre', 'किलोमीटर', 'l'],
+    'मि.मी.': ['millimetres', 'millimetre', 'मिलिमीटर', 'l'], 'मिमी': ['millimetres', 'millimetre', 'मिलिमीटर', 'l'], 'मी.': ['metres', 'metre', 'मीटर', 'l'], 'मी': ['metres', 'metre', 'मीटर', 'l'],
+    'कि.ग्रॅ.': ['kilograms', 'kilogram', 'किलोग्रॅम'], 'किग्रॅ': ['kilograms', 'kilogram', 'किलोग्रॅम'], 'ग्रॅ.': ['grams', 'gram', 'ग्रॅम'], 'मि.ली.': ['millilitres', 'millilitre', 'मिलिलीटर'], 'मिली': ['millilitres', 'millilitre', 'मिलिलीटर'],
+    'ली.': ['litres', 'litre', 'लीटर'], 'लि.': ['litres', 'litre', 'लीटर'], 'से.': ['seconds', 'second', 'सेकंद', 't'], 'से': ['seconds', 'second', 'सेकंद', 't'], 'मि.': ['minutes', 'minute', 'मिनिटे', 't'], 'ता.': ['hours', 'hour', 'तास', 't'], 'रु.': ['rupees', 'rupee', 'रुपये'],
+  };
+  const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const U_ALT = Object.keys(UNIT).sort((a, b) => b.length - a.length).map(reEsc).join('|');
+  const U_POW = '(²|³|\\^2|\\^3)?';
+  const U_EXPR = `(${U_ALT})${U_POW}(?:\\s*\\/\\s*(${U_ALT})${U_POW})?`;
+  const U_END = '(?=$|[\\s,;:!?)\\]]|\\.(?:\\s|$))';
+  const U_IN = new RegExp(`([\\d⁰¹²³⁴⁵⁶⁷⁸⁹])(\\s*)${U_EXPR}${U_END}`, 'g'), U_START = new RegExp(`^${U_EXPR}${U_END}`);
+  const MR_ANYW = { 'चौ.से.मी.': 'चौरस सेंटीमीटर', 'चौ.सेमी.': 'चौरस सेंटीमीटर', 'चौ.सेमी': 'चौरस सेंटीमीटर', 'चौ.मी.': 'चौरस मीटर', 'चौ.कि.मी.': 'चौरस किलोमीटर', 'चौ.किमी': 'चौरस किलोमीटर',
+    'घ.से.मी.': 'घन सेंटीमीटर', 'घ.सेमी.': 'घन सेंटीमीटर', 'घ.सेमी': 'घन सेंटीमीटर', 'घ.मी.': 'घन मीटर', 'से.मी.': 'सेंटीमीटर', 'सें.मी.': 'सेंटीमीटर', 'कि.मी.': 'किलोमीटर', 'मि.मी.': 'मिलिमीटर',
+    'कि.ग्रॅ.': 'किलोग्रॅम', 'मि.ली.': 'मिलिलीटर' };
+  const MR_ANY = new RegExp(`(?<![\\u0900-\\u097F])(?:${Object.keys(MR_ANYW).sort((a, b) => b.length - a.length).map(k => k.split('.').map(reEsc).join('\\.\\s*')).join('|')})(?![\\u0900-\\u097F])`, 'g');
+  // a real word on both sides of "/" means "or" (have/had, Max/min, DNA/RNA, मराठी/English); maths names and
+  // symbols (sin, Ip, IC, 3x) mean "over"
+  const MATHW = new Set(['sin', 'cos', 'tan', 'cot', 'sec', 'cosec', 'log', 'ln', 'exp', 'lim']);
+  const isWord = s => s === 'a' || s === 'an' || (/^[a-z]{2,}$/.test(s) && /[aeiouy]/.test(s) && !MATHW.has(s)) || /^[A-Z][a-z]{2,}$/.test(s) || /^[A-Z]{3,}$/.test(s) || /^I{1,3}$/.test(s) || /^[ऀ-ॿ]{2,}$/.test(s);
+  const PAIR1 = new Set(['m/s', 'N/m', 'J/s']);   // one-letter pairs that are surely units (L/g, h/g are formulas)
+  const U_ALONE = new RegExp(`^(${U_ALT})${U_POW}\\/(${U_ALT})${U_POW}$`);   // a joined unit with no number: m/s, N/m², km/h
+  function unitWords(a, pa, b, pb, lang, one) {
+    const M = lang === 'mr', A = UNIT[a], B = b && UNIT[b], p2 = x => x === '²' || x === '^2', p3 = x => x === '³' || x === '^3';
+    let s = M ? A[2] : (one && !B ? A[1] : A[0]);
+    if (p2(pa)) s = (M ? 'चौरस ' : 'square ') + s; else if (p3(pa)) s = (M ? 'घन ' : 'cubic ') + s;
+    if (B) {
+      let d = M ? B[2] : B[1];
+      if (pb && B[3] === 't') d += M ? ' वर्ग' : ' squared';
+      else if (p2(pb)) d = (M ? 'चौरस ' : 'square ') + d; else if (p3(pb)) d = (M ? 'घन ' : 'cubic ') + d;
+      s += (M ? ' प्रति ' : ' per ') + d;
+    }
+    return s;
+  }
+  function sayUnits(t, lang, prev) {
+    // in the word / line: a number then its unit (a glued one-letter unit like "1990s" stays as it is)
+    // a glued one-letter unit only with a power or a sure pair: "1990s", "2L/g", "2h/g" (formulas) stay as they are
+    // a power before a unit only as a power of ten ("10⁻⁵ m"); "πr² h", "n² J" are formulas
+    t = t.replace(U_IN, (m, d, sp, a, pa, b, pb, off, str) => ((!sp && a.length === 1 && !(b ? PAIR1.has(a + '/' + b) : pa)) || (/[⁰-⁹¹²³]/.test(d) && !/10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]*$/.test(str.slice(0, off + 1))) ? m : `${d} ${unitWords(a, pa, b, pb, lang, false)}`));
+    // the word before was a number: this word is its unit ("5 cm" read word by word); "5 sq cm" → "square centimetres"
+    const pv = String(prev || '').replace(/[,;:)]+$/, '');
+    if (/^sq\.?$/i.test(t) && /\d$/.test(pv)) return '';
+    const sq = /^sq\.?$/i.test(pv);
+    // a number before: plain digits, ½, or a power of ten ("10⁻⁵ m")
+    if (lang === 'mr' && /^चौ\.$/.test(t.trim())) return 'चौरस';   // "चौ. सेमी" read word by word
+    if (lang === 'mr' && /^घ\.$/.test(t.trim())) return 'घन';
+    // a one-letter unit (m, s, h, L, J …) only after a real number or a power of ten: "½ m v²", "πr² h", "½ L I²" are formulas
+    const numPrev = /^[\d.,]+$/.test(pv) || /\d\s*[×x]?\s*10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+$/.test(pv) || /^10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+$/.test(pv);
+    if (/[\d½¼¾⁰¹²³⁴⁵⁶⁷⁸⁹]$/.test(pv) || sq || /^(चौ|घ)\.$/.test(pv)) t = t.replace(U_START, (m, a, pa, b, pb) => (a.length === 1 && !b && !pa && !sq && !numPrev ? m : (sq ? (lang === 'mr' ? 'चौरस ' : 'square ') : '') + unitWords(a, pa, b, pb, lang, pv === '1')));
+    // Marathi dotted units are units anywhere ("एकक चौ.मी.", "चौ. सेमी") — the one-part ones (मी. से. ता. ली.) only after a number, they end sentences too
+    if (lang === 'mr') t = t.replace(MR_ANY, m => MR_ANYW[m.replace(/\s+/g, '')] || m);
+    // temperature and angles: °C / °F, 8°4′ (degrees, minutes)
+    const M = lang === 'mr';
+    t = t.replace(/°\s*C(?![A-Za-z])/g, M ? ' अंश सेल्सिअस ' : ' degrees Celsius ').replace(/°\s*F(?![A-Za-z])/g, M ? ' अंश फॅरनहाइट ' : ' degrees Fahrenheit ')
+      .replace(/°\s*(\d+)\s*′/g, M ? ' अंश $1 मिनिटे ' : ' degrees $1 minutes ');
+    return t;
+  }
+  function sayWord(w, lang, prev, next) {
+    // a "/" touching a bracket divides: (y₂ − y₁)/(x₂ − x₁), (dy/dt)/(dx/dt) → over / छेद (kept as "∕" until the end, the brackets go first)
+    let t = String(w).replace(/([σπ])\*/g, lang === 'mr' ? '$1 स्टार ' : '$1 star ').replace(/\)\s*\/|\/\s*\(/g, m => m.replace('/', ' ∕ ')).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}⭐✅✓✗⚡⚠]/gu, '').replace(/[()"“”‘’…\[\]{}|*]/g, ' ').replace(/(^|\s)'|'(\s|$)/g, '$1 $2');
     if (!t.trim()) return '';
-    if (t.trim() === '/') return lang === 'mr' ? 'किंवा' : 'or';
+    if (t.trim() === '/') {
+      const p = String(prev || '').replace(/[,;:]+$/, ''), n = String(next || '').replace(/[,.;:!?]+$/, ''), wd = x => x !== 'a' && isWord(x);
+      return wd(p) || wd(n) || (p === 'a' && /^an/.test(n)) ? (lang === 'mr' ? 'किंवा' : 'or') : lang === 'mr' ? 'छेद' : 'over';
+    }   // "मराठी / English" or; "(a + b) / (c + d)", "3x / x" divide
+    t = sayUnits(t, lang, prev);
+    // maths "/": dy/dx, R/100, p/q, 2T/r → "by" / "over" (छेद); two real words (have/had, आणि/किंवा) stay "or" below
+    t = t.replace(/\bd([a-z])\/d([a-z])\b/g, ' d $1 by d $2 ').replace(/\bd\/d([a-z])\b/g, ' d by d $1 ')
+      .replace(/([A-Za-z0-9²³)ऀ-ॿ]+)\/([A-Za-z0-9²³(√πऀ-ॿ]+)/g, (m, x, y) => {
+        const u = m.match(U_ALONE); if (u && (u[1].length > 1 || u[3].length > 1 || PAIR1.has(u[1] + '/' + u[3]))) return unitWords(u[1], u[2], u[3], u[4], lang, false);   // "the unit is m/s" (no number before)
+        return (isWord(x) && isWord(y)) || (x === 'a' && y === 'an') || (/^\d+$/.test(x) && /^\d+$/.test(y)) ? m : `${x} ${lang === 'mr' ? 'छेद' : 'over'} ${y}`;
+      })
+      // a "/" left beside a space or a bracket: "(S + D)/2", "v²/ rg", "1/√a" → over / छेद (a "/" between two spaces stays "or" below)
+      .replace(/(?<=\S)\/(?=\s)|(?<=\s)\/(?=\S)/g, lang === 'mr' ? ' छेद ' : ' over ');
     // maths (MHT-CET, 2026-12-23): ∫ with its limits, ⁿCᵣ / ⁿPᵣ, primes after a letter (f′, y″) — before the generic powers
     const SUBC = '₀₁₂₃₄₅₆₇₈₉', SUPC = '⁰¹²³⁴⁵⁶⁷⁸⁹', LETC = { 'ₐ': 'a', 'ₑ': 'e', 'ₒ': 'o', 'ₓ': 'x', '₋': ' minus ', '₊': ' plus ', 'ᵃ': 'a', 'ᵇ': 'b', 'ᶜ': 'c', 'ᵉ': 'e', 'ˣ': 'x', 'ⁿ': 'n', 'ᵗ': 't', '⁻': ' minus ', 'ᵣ': 'r' };
     const limW = s => [...s].map(c => (SUBC.includes(c) ? SUBC.indexOf(c) : SUPC.includes(c) ? SUPC.indexOf(c) : LETC[c] || c)).join('');
@@ -67,9 +151,13 @@
       .replace(/Ω/g, M ? ' ओम ' : ' ohm ').replace(/∫/g, M ? ' इंटिग्रल ' : ' integral of ').replace(/∞/g, M ? ' अनंत ' : ' infinity ').replace(/[⇒∴]/g, M ? ' म्हणून ' : ' so ').replace(/∵/g, M ? ' कारण ' : ' because ').replace(/∈/g, M ? ' चा घटक ' : ' belongs to ').replace(/∉/g, M ? ' चा घटक नाही ' : ' does not belong to ').replace(/∪/g, M ? ' युनियन ' : ' union ').replace(/∩/g, M ? ' इंटरसेक्शन ' : ' intersection ').replace(/⊂/g, M ? ' उपसंच ' : ' subset of ').replace(/∂/g, M ? ' डेल ' : ' partial ').replace(/∧/g, M ? ' आणि ' : ' and ').replace(/∨/g, M ? ' किंवा ' : ' or ').replace(/(?<=\b[pqr]\)?\s?)→(?=\s?[~(]?[pqr]\b)/g, M ? ' तर ' : ' implies ').replace(/~/g, M ? ' नाही ' : ' not ').replace(/∀/g, M ? ' प्रत्येक ' : ' for all ').replace(/∃/g, M ? ' असा आहे ' : ' there exists ').replace(/∓/g, M ? ' वजा अधिक ' : ' minus plus ').replace(/(?<=[A-Za-z0-9])_(?=[A-Za-z0-9])/g, ' ').replace(/ᵠ/g, M ? ' घात q ' : ' to the power q ').replace(/[↔⇔]/g, M ? ' जर आणि फक्त जर ' : ' if and only if ').replace(/≡/g, M ? ' समतुल्य ' : ' is equivalent to ').replace(/(?<=\b[pqr]\)?\s?)→(?=\s?[~(]?[pqr]\b)/g, M ? ' तर ' : ' implies ')
       .replace(/î/g, ' i cap ').replace(/ĵ/g, ' j cap ').replace(/̂/g, ' cap ').replace(/ₓ/g, ' x ').replace(/ₐ/g, ' a ').replace(/ₑ/g, ' e ').replace(/ₒ/g, ' o ').replace(/ₘ/g, ' m ').replace(/ₙ/g, ' n ').replace(/ₚ/g, ' p ').replace(/ₜ/g, ' t ').replace(/ₖ/g, ' k ').replace(/ₗ/g, ' l ').replace(/ₛ/g, ' s ').replace(/ₕ/g, ' h ').replace(/ᵣ/g, ' r ').replace(/ᵥ/g, ' v ').replace(/⁄/g, ' over ').replace(/ħ/g, ' h bar ').replace(/Å/g, ' angstrom ').replace(/[⇌⇄]/g, M ? ' समतोल ' : ' in equilibrium with ').replace(/[↑]/g, M ? ' वायू ' : ' gas ').replace(/[↓]/g, M ? ' अवक्षेप ' : ' precipitate ').replace(/≤/g, M ? ' पेक्षा कमी किंवा बरोबर ' : ' at most ').replace(/≥/g, M ? ' पेक्षा जास्त किंवा बरोबर ' : ' at least ').replace(/Ψ/g, M ? ' साई ' : ' psi ')
       .replace(/●/g, M ? ' काळे वर्तुळ ' : ' black circle ').replace(/○/g, M ? ' पांढरे वर्तुळ ' : ' white circle ').replace(/[◇◆]/g, M ? ' चौकोन ' : ' diamond ').replace(/■/g, M ? ' काळा चौरस ' : ' black square ').replace(/▲/g, M ? ' त्रिकोण ' : ' triangle ')
-      .replace(/\s\/\s|(?<=[^\d\s])\/(?=[^\d\s])/g, M ? ' किंवा ' : ' or ').replace(/[–—⇄⟂^]/g, ', ');
+      // "x / y" between two real words is "or" (मराठी / English); beside a symbol it divides (k q₁ q₂ / r²)
+      .replace(/(\S*)\s\/\s(\S*)/g, (m, x, y) => { return `${x} ${isWord(x) && isWord(y) ? (M ? 'किंवा' : 'or') : M ? 'छेद' : 'over'} ${y}`; })
+      .replace(/(?<=[^\d\s])\/(?=[^\d\s])/g, M ? ' किंवा ' : ' or ').replace(/[–—⇄⟂^]/g, ', ');
     t = t.replace(/[%÷×−+=₹°√π]/g, c => SYM[lang][c]).replace(/[·;]/g, '. ').replace(/[→←↔:]/g, ', ').replace(/(\d)-(?=\d)/g, M ? '$1 ते ' : '$1 to ').replace(/-(?=\d)/g, lang === 'mr' ? ' वजा ' : ' minus ');
-    if (lang === 'mr') t = t.replace(/\d[\d,]*(\.\d+)?/g, mrNum);
+    if (lang === 'mr') t = t.replace(/\d+(?:,\d+)*(\.\d+)?/g, mrNum);   // "100," keeps its comma (the pause)
+    // any "/" still left is maths ("λ/2", "v²/ rg"): over / छेद — never read as "slash"
+    t = t.replace(/[\/∕]/g, lang === 'mr' ? ' छेद ' : ' over ');
     return t.replace(/\s+/g, ' ').trim();
   }
   // a line → its words (spans .w on the page) and the text said, with where each word starts in that text
@@ -96,13 +184,13 @@
     let text = '', starts = [], cell = null;
     const heads = el.tagName === 'TR' ? [...(el.closest('table')?.querySelectorAll('thead th') || [])].map(th => th.textContent.trim()) : [];
     const stop = () => { text = text.replace(/[\s,]+$/, ''); if (text && !/[.?!।:]$/.test(text)) text += '.'; };
-    words.forEach(w => {
+    words.forEach((w, wi) => {
       const td = w.closest('td,th');
       if (el.tagName === 'TR' && td !== cell) {   // a new cell: close the last one, say the column's name before it
         if (cell) { stop(); const h = String(heads[[...el.children].indexOf(td)] || '').split('/')[0].replace(/\s*·\s*/g, lang === 'mr' ? ' व ' : ' and ').trim(); if (h) text += (text ? ' ' : '') + sayWord(h, lang) + ':'; }
         cell = td;
       }
-      const s = w.closest('.nv-yr') ? '' : sayWord(w.textContent, lang), glue = /^[,.]/.test(s) || !text || (w.dataset.g && !/[.,:]$/.test(text)) ? '' : ' '; starts.push(s ? text.length + glue.length : -1); if (s) text += glue + s;
+      const s = w.closest('.nv-yr') ? '' : sayWord(w.textContent, lang, wi ? words[wi - 1].textContent : '', words[wi + 1] ? words[wi + 1].textContent : ''), glue = /^[,.]/.test(s) || !text || (w.dataset.g && !/[.,:]$/.test(text)) ? '' : ' '; starts.push(s ? text.length + glue.length : -1); if (s) text += glue + s;
     });
     stop();
     return { words, text, starts };

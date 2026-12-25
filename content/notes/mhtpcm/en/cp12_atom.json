@@ -2,9 +2,9 @@
  "id": "cp12_atom",
  "lesson": "Structure of Atoms and Nuclei",
  "title": "Structure of Atoms and Nuclei",
- "sub": "Bohr model, hydrogen spectrum, nuclear size, mass defect, binding energy, radioactive decay",
- "read_min": 20,
- "paper_q": "",
+ "sub": "Dalton and Thomson models, Geiger–Marsden alpha scattering, Rutherford nuclear model and its difficulties, line spectra of hydrogen and spectral series, Bohr postulates, radii, speeds and energies of orbits, ionisation and excitation energy, Rydberg formula, limitations of Bohr model, de Broglie explanation, nucleons, isotopes, isobars and isotones, atomic mass unit, nuclear size and density, nuclear force, mass defect and binding energy, binding energy curve, alpha, beta and gamma decay, decay law, half-life and mean life, activity, fission, chain reaction and reactors, fusion in stars",
+ "read_min": 50,
+ "paper_q": "about 2–3 questions in the paper; Bohr radius and energy, spectral wavelengths, binding energy, half-life and decay problems are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -40,22 +40,40 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Rutherford model and its limits"
+       "h": "15.1–15.2 Dalton and Thomson models"
       },
       {
-       "h": "Bohr's postulates; radius, speed, energy"
+       "h": "15.3 Geiger–Marsden experiment"
       },
       {
-       "h": "Hydrogen spectrum: Lyman, Balmer, Paschen"
+       "h": "15.4 Rutherford’s model and its difficulties"
       },
       {
-       "h": "Nucleus: size R = R₀A^(1/3), mass defect, binding energy"
+       "h": "15.5 Atomic spectra; hydrogen series"
       },
       {
-       "h": "Radioactivity: α, β, γ and the decay law"
+       "h": "15.6 Bohr’s postulates; radii, speeds, energies"
       },
       {
-       "h": "Fission and fusion"
+       "h": "Rydberg formula; limitations; de Broglie explanation"
+      },
+      {
+       "h": "15.7 Nucleus: constituents, units, size, density, nuclear force"
+      },
+      {
+       "h": "15.8 Mass defect and binding energy"
+      },
+      {
+       "h": "15.9 Alpha, beta and gamma decay"
+      },
+      {
+       "h": "15.10 Decay law; half-life; mean life; activity"
+      },
+      {
+       "h": "15.11 Fission, chain reaction, reactors"
+      },
+      {
+       "h": "Fusion and energy of stars"
       }
      ]
     }
@@ -72,12 +90,13 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Bohr energy** Eₙ = −13.6/n² eV (hydrogen); radius rₙ = 0.53 n² Å.",
-      "**Angular momentum** is quantised: m v r = n h/2π.",
-      "**Rydberg**: 1/λ = R (1/n₁² − 1/n₂²), R = 1.097 × 10⁷ m⁻¹.",
-      "**Mass defect** Δm = (mass of separate nucleons) − (mass of nucleus).",
-      "**Binding energy** = Δm c²; 1 u = 931.5 MeV.",
-      "**Half-life** T½ = 0.693/λ; mean life τ = 1/λ."
+      "**Nucleus**: the tiny (about 10 fm) central part of an atom holding all its positive charge and about 99.9 % of its mass.",
+      "**Ionisation energy**: least energy needed to free an electron from the ground state (13.6 eV for hydrogen).",
+      "**Excitation energy**: energy needed to lift an electron from the ground state to a higher level.",
+      "**Isotopes**: same Z, different A. **Isobars**: same A, different Z. **Isotones**: same number of neutrons.",
+      "**Atomic mass unit u**: 1/12 of the mass of a carbon-12 atom = 1.6605 × 10⁻²⁷ kg = 931.5 MeV/c².",
+      "**Mass defect**: ΔM = Zm(p) + Nm(n) − M; **binding energy** E(B) = ΔM c².",
+      "**Half-life**: time for half of the radioactive nuclei to decay; **activity**: decays per second (Bq)."
      ]
     }
    ],
@@ -85,26 +104,18 @@
   },
   {
    "t": "step",
-   "title": "Energy levels of hydrogen",
-   "goal": "understand, then use",
+   "title": "15.1–15.2 Early atomic models",
+   "goal": "Dalton and Thomson",
    "min": 3,
    "blocks": [
     {
-     "t": "show",
-     "title": "",
-     "frames": [
-      {
-       "svg": "<svg viewBox=\"0 0 330 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"40\" y1=\"170\" x2=\"220\" y2=\"170\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"174\" fill=\"#222\">n=1  −13.6 eV</text><line x1=\"40\" y1=\"90\" x2=\"220\" y2=\"90\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"94\" fill=\"#222\">n=2  −3.4</text><line x1=\"40\" y1=\"55\" x2=\"220\" y2=\"55\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"59\" fill=\"#222\">n=3  −1.51</text><line x1=\"40\" y1=\"38\" x2=\"220\" y2=\"38\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"42\" fill=\"#222\">n=4  −0.85</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"70\" y1=\"90\" x2=\"70\" y2=\"168\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"50\" y=\"130\" fill=\"#222\">Lyman</text><line x1=\"140\" y1=\"55\" x2=\"140\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"148\" y=\"78\" fill=\"#222\">Balmer</text></svg>",
-       "say": "Jumps down to n equal 1 give the Lyman series (ultraviolet); to n equal 2 the Balmer series (visible)."
-      }
-     ]
-    },
-    {
      "t": "points",
-     "title": "Energy levels of hydrogen",
+     "title": "15.1–15.2 Early atomic models",
      "items": [
-      "Lyman → n = 1 (UV); Balmer → n = 2 (visible); Paschen → n = 3 (infrared).",
-      "Ionisation energy of hydrogen = 13.6 eV."
+      "Leucippus and Democritus first imagined indivisible atoms. **Dalton**: matter is made of indestructible atoms; atoms of one element are identical; atoms combine to form compounds.",
+      "J. J. Thomson’s cathode-ray experiments showed atoms contain negatively charged **electrons** — so atoms are not indestructible.",
+      "**Thomson model (1903)**: a sphere of uniform positive charge with electrons embedded (plum pudding); total charge zero.",
+      "It explained ions and why only electrons come out, but failed the scattering test."
      ]
     }
    ],
@@ -112,21 +123,393 @@
   },
   {
    "t": "step",
-   "title": "Decay",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "15.3–15.4 Alpha scattering and Rutherford’s model",
+   "goal": "tiny massive nucleus",
+   "min": 5,
    "blocks": [
     {
      "t": "points",
-     "title": "Decay",
+     "title": "15.3–15.4 Alpha scattering and Rutherford’s model",
      "items": [
-      "N = N₀ e^(−λt); after n half-lives N = N₀/2ⁿ.",
-      "α decay: A − 4, Z − 2. β⁻ decay: A same, Z + 1. γ: no change in A or Z.",
-      "Fission splits a heavy nucleus; fusion joins light nuclei — both release energy because binding energy per nucleon rises."
+      "Geiger and Marsden (1908–1913) fired a narrow beam of alpha particles at thin gold foil and counted flashes on a movable screen.",
+      "Most passed straight through; only about 0.14 % were deflected more than 0.1°; about **1 in 8000** turned back more than 90°; a few came back nearly 180°.",
+      "Thomson’s spread-out charge could only give tiny deflections. Large deflections need a small, massive, highly charged centre.",
+      "**Rutherford model**: all positive charge and 99.9 % of mass in a **nucleus** about 10 fm across (10⁻⁵ of the atom, 10⁻¹⁵ of its volume); electrons orbit it like planets; the atom is mostly empty.",
+      "Alpha (radius 1.8 fm) aimed head-on at gold (Z = 79, radius 6.23 fm) and just touching: K = k(2e)(79e)/(8.03 fm) ≈ **28.3 MeV**."
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "15.4.1 Difficulties with Rutherford’s model",
+   "goal": "why it failed",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.4.1 Difficulties with Rutherford’s model",
+     "items": [
+      "An orbiting electron accelerates and, by Maxwell’s theory, should radiate continuously.",
+      "It would lose energy, spiral into the nucleus and the atom would collapse; the emitted frequency would change continuously.",
+      "Real atoms are stable, do not radiate unless excited, and give **line spectra** of fixed frequencies."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "15.5 Atomic spectra",
+   "goal": "hydrogen series",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.5 Atomic spectra",
+     "items": [
+      "Hot solids give a continuous spectrum; hot hydrogen gas gives only certain lines — a **line spectrum** (visible lines at 656, 486, 434, 410 nm).",
+      "Lines fall into series: **Lyman** (UV), **Balmer** (visible), **Paschen**, **Brackett**, **Pfund** (infrared).",
+      "All obey **1/λ = R(1/n² − 1/m²)**, with n = 1, 2, 3… for Lyman, Balmer, Paschen… and m = n + 1, n + 2…",
+      "Within a series lines crowd together towards the short-wavelength **series limit** λ = n²/R.",
+      "Each element has its own set of lines, so spectra identify elements. Rutherford’s model could not explain them."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "15.6 Bohr’s postulates",
+   "goal": "stable orbits and jumps",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — hydrogen energy levels and spectral series (not to scale)",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"90\" y1=\"200\" x2=\"370\" y2=\"200\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"20\" y=\"204\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">n = 1</text><text x=\"374\" y=\"204\" fill=\"#222\" font-size=\"10\">-13.6 eV</text><line x1=\"90\" y1=\"110\" x2=\"370\" y2=\"110\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"20\" y=\"114\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">n = 2</text><text x=\"374\" y=\"114\" fill=\"#222\" font-size=\"10\">-3.4 eV</text><line x1=\"90\" y1=\"78\" x2=\"370\" y2=\"78\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"20\" y=\"82\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">n = 3</text><text x=\"374\" y=\"82\" fill=\"#222\" font-size=\"10\">-1.51 eV</text><line x1=\"90\" y1=\"60\" x2=\"370\" y2=\"60\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"20\" y=\"64\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">n = 4</text><text x=\"374\" y=\"64\" fill=\"#222\" font-size=\"10\">-0.85 eV</text><line x1=\"90\" y1=\"48\" x2=\"370\" y2=\"48\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"20\" y=\"52\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">n = 5</text><text x=\"374\" y=\"52\" fill=\"#222\" font-size=\"10\">-0.54 eV</text><line x1=\"90\" y1=\"30\" x2=\"370\" y2=\"30\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"20\" y=\"34\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">n = ∞</text><text x=\"374\" y=\"34\" fill=\"#222\" font-size=\"10\">0</text>\n<line x1=\"110\" y1=\"110\" x2=\"110\" y2=\"196\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"130\" y1=\"78\" x2=\"130\" y2=\"196\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"150\" y1=\"60\" x2=\"150\" y2=\"196\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"100\" y=\"222\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"11\">Lyman (UV)</text>\n<line x1=\"200\" y1=\"78\" x2=\"200\" y2=\"107\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"220\" y1=\"60\" x2=\"220\" y2=\"107\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"240\" y1=\"48\" x2=\"240\" y2=\"107\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"196\" y=\"132\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Balmer (visible)</text>\n<line x1=\"300\" y1=\"60\" x2=\"300\" y2=\"75\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"320\" y1=\"48\" x2=\"320\" y2=\"75\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"290\" y=\"96\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">Paschen (IR)</text></svg>",
+       "say": "Hydrogen levels get closer together as n increases and approach zero. Jumps down to n equals one give the Lyman series in the ultraviolet, to n equals two the visible Balmer series, and to n equals three the infrared Paschen series."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "15.6 Bohr’s postulates",
+     "items": [
+      "**1.** Electrons move in circular orbits; the electrostatic attraction gives the centripetal force.",
+      "**2.** Only orbits with angular momentum **m v r = nh/2π** are allowed; in these **stationary orbits** the electron does not radiate.",
+      "**3.** An electron jumping from a higher to a lower orbit emits one photon: **hν = E(m) − E(n)**.",
+      "n is the **principal quantum number**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "15.6.1 Radius and speed of orbits",
+   "goal": "r ∝ n², v ∝ 1/n",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.6.1 Radius and speed of orbits",
+     "items": [
+      "From mv²/r = Ze²/(4πε₀r²) and mvr = nh/2π:",
+      "**r(n) = ε₀h²n²/(πm e² Z)**; for hydrogen r(1) = **a₀ = 0.053 nm** (Bohr radius), so **r(n) = a₀n²/Z**.",
+      "**v(n) = Ze²/(2ε₀nh)**; for hydrogen v(1) ≈ 2.19 × 10⁶ m/s (about c/137), v ∝ Z/n.",
+      "Third orbit of hydrogen: r = 9a₀ ≈ **0.477 nm**. Fourth orbit is smaller than the eighth by **4** times.",
+      "Singly ionised helium (Z = 2) has the smallest first orbit among H, He⁺, D, T.",
+      "Revolutions per second ∝ Z²/n³: about 6.6 × 10¹⁵ for n = 1.",
+      "So in n = 2, in 10⁻⁸ s, an electron makes about **8.2 × 10⁶** turns.",
+      "Angular speed is largest in n = 1.",
+      "There ω = v/r ≈ (2.19 × 10⁶)/(5.3 × 10⁻¹¹) ≈ **4.1 × 10¹⁶ rad/s**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "15.6.2 Energy of the electron",
+   "goal": "E = −13.6 Z²/n² eV",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.6.2 Energy of the electron",
+     "items": [
+      "KE = ½mv² = Ze²/(8πε₀r); PE = −Ze²/(4πε₀r); so **E = −KE = PE/2**.",
+      "**E(n) = −m e⁴Z²/(8ε₀²h²n²) = −13.6 Z²/n² eV**. Negative means bound.",
+      "Hydrogen: −13.6, −3.4, −1.51, −0.85 eV… levels crowd towards 0 as n → ∞.",
+      "n = 1 is the **ground state**; higher n are **excited states**.",
+      "Excitation energies of n = 2 and n = 3: **10.2 eV** and **12.09 eV**. Ionisation energy (binding energy) of hydrogen: **13.6 eV**.",
+      "Forming a hydrogen atom from a free proton and electron releases 13.6 eV."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Rydberg formula and line wavelengths",
+   "goal": "1/λ = RZ²(1/n² − 1/m²)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rydberg formula and line wavelengths",
+     "items": [
+      "hν = E(m) − E(n) gives **1/λ = R Z²(1/n² − 1/m²)**.",
+      "Here **R = m e⁴/(8ε₀²h³c) ≈ 1.097 × 10⁷ m⁻¹**, matching the observed formula.",
+      "Paschen lines (n = 3, m = 4, 5, 6): **1876 nm, 1282 nm, 1094 nm**.",
+      "Longest wavelength comes from the smallest energy gap: of 2→1, 5→4, 7→6 and 8→7, it is **8 → 7**.",
+      "Series limits from Lyman 911.6 Å: Balmer 4 × 911.6 ≈ **3646 Å**, Paschen 9× ≈ **8204 Å**, Brackett 16× ≈ **14,586 Å**.",
+      "First Lyman line frequency = Lyman limit − Balmer limit (ν(2→1) = ν(∞→1) − ν(∞→2)).",
+      "Shortest Lyman line = 1/R ≈ 91.2 nm; shortest Balmer = 4/R ≈ 365 nm."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "15.6.3–15.6.4 Limits of Bohr; de Broglie’s reason",
+   "goal": "standing electron waves",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.6.3–15.6.4 Limits of Bohr; de Broglie’s reason",
+     "items": [
+      "Bohr’s model fails for atoms with more than one electron, cannot explain fine splitting of lines or their different intensities, and assumes the quantum rule without reason.",
+      "De Broglie: treat the orbiting electron as a **standing wave**; the orbit must hold a whole number of wavelengths: **2πr = nλ**.",
+      "With λ = h/mv: mvr = nh/2π — exactly Bohr’s second postulate.",
+      "A full explanation needs quantum mechanics."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "15.7 The nucleus",
+   "goal": "nucleons, symbols, units",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.7 The nucleus",
+     "items": [
+      "Protons (charge +e) and neutrons (no charge) are **nucleons**; m(p) ≈ 1836 m(e), m(n) slightly more than m(p).",
+      "**Z** = protons (= electrons in the atom), **N** = neutrons, **A = Z + N** mass number. Chemistry depends on Z.",
+      "Hydrogen, deuterium, tritium (A = 1, 2, 3) are **isotopes**. H-3 and He-3 are **isobars**. H-3 and He-4 are **isotones** (two neutrons each).",
+      "Masses: m(e) = 0.00055 u = 0.511 MeV/c²; m(p) = 1.007276 u = 938.28 MeV/c²; m(n) = 1.008665 u = 939.57 MeV/c²; m(H atom) = 1.007825 u.",
+      "**1 u = 1.6605 × 10⁻²⁷ kg = 931.5 MeV/c²** (E = mc²)."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Size, density and nuclear force",
+   "goal": "R = R₀A^(1/3)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Size, density and nuclear force",
+     "items": [
+      "**R = R₀ A^(1/3)** with R₀ = 1.2 fm. Volume ∝ A, so **density is the same for all nuclei**: about **2.3 × 10¹⁷ kg/m³** (osmium, the densest element, is only 2.2 × 10⁴).",
+      "Ge-70: R = 1.2 × 70^(1/3) ≈ **4.95 fm**, density ≈ **2.3 × 10¹⁷ kg/m³**.",
+      "Protons repel each other; the **strong nuclear force** holds the nucleus together.",
+      "It is the strongest force (about 50–60 times the electric force at nuclear distances), mostly attractive.",
+      "It has a very **short range** (a few fm) and is **charge independent** (n–n, p–p, n–p the same)."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "15.8 Mass defect and binding energy",
+   "goal": "E(B) = ΔMc²",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — binding energy per nucleon against mass number",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"190\" x2=\"380\" y2=\"190\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"200\" x2=\"40\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"360\" y=\"208\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><text x=\"6\" y=\"24\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">BE/A</text>\n<path d=\"M48 172 C55 120 60 80 75 62 C90 50 110 42 140 38 C170 36 200 38 250 44 C300 50 340 56 370 62\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/>\n<circle cx=\"140\" cy=\"38\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"126\" y=\"30\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Fe-56 (about 8.8 MeV)</text><circle cx=\"48\" cy=\"172\" r=\"4\" fill=\"#555\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"54\" y=\"180\" fill=\"#222\" font-size=\"10\">H-2 lowest</text>\n<text x=\"56\" y=\"120\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">fusion →</text><text x=\"286\" y=\"80\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"11\">← fission</text><text x=\"330\" y=\"72\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">U</text>\n<text x=\"110\" y=\"150\" fill=\"#222\" font-size=\"11\">most stable: A ≈ 50–80</text><text x=\"350\" y=\"208\" fill=\"#222\" font-size=\"10\"></text><text x=\"134\" y=\"208\" fill=\"#222\" font-size=\"10\">56</text><text x=\"330\" y=\"208\" fill=\"#222\" font-size=\"10\">238</text></svg>",
+       "say": "Binding energy per nucleon rises steeply for light nuclei, is highest near iron, and falls slowly for heavy nuclei. Fusing light nuclei or splitting heavy ones moves towards the peak and releases energy."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "15.8 Mass defect and binding energy",
+     "items": [
+      "A nucleus weighs less than its separate nucleons: **ΔM = Zm(p) + Nm(n) − M(nucleus)**.",
+      "This mass appears as the energy released when the nucleus forms: **E(B) = ΔM c²** = ΔM(u) × 931.5 MeV.",
+      "With atomic masses: E(B) = [Zm(H) + Nm(n) − M(atom)]c² (electron masses cancel).",
+      "Li-7 (7.016 u): E(B) = (3 × 1.007825 + 4 × 1.00866 − 7.016) × 931.5 ≈ **39.2 MeV**.",
+      "Alpha (4.00151 u, nuclear): (2 × 1.00728 + 2 × 1.00866 − 4.00151) × 931.5 ≈ **28.3 MeV**.",
+      "Am-244 (244.06428 u): E(B) ≈ 1834 MeV → **≈ 7.5 MeV per nucleon**.",
+      "**E(B)/A** measures stability: lowest for deuterium, rises to a plateau for A ≈ 50–80, peak near **Fe-56**, slowly falls for heavy nuclei."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "15.9 Radioactive decay: alpha",
+   "goal": "loses 2p + 2n",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.9 Radioactive decay: alpha",
+     "items": [
+      "Becquerel (1896) found uranium salts darkened photographic plates without sunlight; the rays were bent by magnets. Marie Curie named radioactivity and found radium (Nobel 1903 with Becquerel and Pierre Curie).",
+      "Unstable **parent** nuclei change to more stable **daughter** nuclei by emitting particles.",
+      "**Alpha decay**: X(A, Z) → Y(A − 4, Z − 2) + He-4. All nuclei with A > 210 tend to do this (too many protons).",
+      "Example: Bi-212 (Z = 83) → Tl-208 (Z = 81) + α.",
+      "**Q = [m(X) − m(Y) − m(He)]c²** (atomic masses) = kinetic energy of the products.",
+      "Pu-238 → U-234 + α: Q = (238.04955 − 234.04095 − 4.002603) × 931.5 ≈ **5.59 MeV**."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Beta and gamma decay",
+   "goal": "n → p and photons",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Beta and gamma decay",
+     "items": [
+      "**Beta minus**: inside the nucleus n → p + e⁻ + antineutrino; A same, Z up by 1. Example Co-60 → Ni-60 + e⁻ + antineutrino.",
+      "**Beta plus**: p → n + e⁺ + neutrino (only inside a nucleus, since a free neutron is heavier); A same, Z down by 1. Example Na-22 → Ne-22 + e⁺ + neutrino.",
+      "Q for β⁻ with atomic masses: [m(X) − m(Y)]c². For β⁺ with atomic masses: [m(X) − m(Y) − 2m(e)]c².",
+      "Na-22 → Ne-22: atomic difference 0.003052 u = 2.84 MeV; minus 2m(e)c² (1.02 MeV) gives β⁺ maximum KE ≈ **1.82 MeV** (neutrino taking none).",
+      "**Gamma decay**: an excited nucleus drops to a lower level and emits a gamma photon; A and Z unchanged. Nuclear levels are keV–MeV apart, so the photons are gamma rays.",
+      "Fe-57 formed at 136 keV can emit one 136 keV gamma, or 122 keV then 14 keV.",
+      "Chains: U-238 goes through 14 alpha and beta steps to stable Pb-206."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "15.10 Decay law",
+   "goal": "N = N₀e^(−λt)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — radioactive decay curve",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40\" y1=\"190\" x2=\"385\" y2=\"190\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"40\" y1=\"200\" x2=\"40\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"370\" y=\"208\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">t</text><text x=\"6\" y=\"24\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">N</text><path d=\"M40 30.0 L43 34.1 L46 38.1 L49 42.0 L52 45.8 L55 49.5 L58 53.1 L61 56.6 L64 60.0 L67 63.4 L70 66.6 L73 69.8 L76 72.9 L79 75.9 L82 78.8 L85 81.7 L88 84.4 L91 87.1 L94 89.8 L97 92.4 L100 94.9 L103 97.3 L106 99.7 L109 102.0 L112 104.3 L115 106.5 L118 108.6 L121 110.7 L124 112.7 L127 114.7 L130 116.6 L133 118.5 L136 120.4 L139 122.1 L142 123.9 L145 125.6 L148 127.2 L151 128.8 L154 130.4 L157 131.9 L160 133.4 L163 134.9 L166 136.3 L169 137.7 L172 139.0 L175 140.3 L178 141.6 L181 142.8 L184 144.1 L187 145.2 L190 146.4 L193 147.5 L196 148.6 L199 149.7 L202 150.7 L205 151.7 L208 152.7 L211 153.6 L214 154.6 L217 155.5 L220 156.4 L223 157.2 L226 158.1 L229 158.9 L232 159.7 L235 160.5 L238 161.2 L241 162.0 L244 162.7 L247 163.4 L250 164.1 L253 164.7 L256 165.4 L259 166.0 L262 166.6 L265 167.2 L268 167.8 L271 168.4 L274 168.9 L277 169.5 L280 170.0 L283 170.5 L286 171.0 L289 171.5 L292 172.0 L295 172.4 L298 172.9 L301 173.3 L304 173.8 L307 174.2 L310 174.6 L313 175.0 L316 175.4 L319 175.7 L322 176.1 L325 176.5 L328 176.8 L331 177.1 L334 177.5 L337 177.8 L340 178.1 L343 178.4 L346 178.7 L349 179.0 L352 179.3 L355 179.6 L358 179.8 L361 180.1 L364 180.3 L367 180.6 L370 180.8 L373 181.1 L376 181.3 L379 181.5\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<line x1=\"120\" y1=\"110\" x2=\"120\" y2=\"190\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"40\" y1=\"110\" x2=\"120\" y2=\"110\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"200\" y1=\"150\" x2=\"200\" y2=\"190\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"40\" y1=\"150\" x2=\"200\" y2=\"150\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"170\" x2=\"280\" y2=\"190\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<text x=\"8\" y=\"34\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">N₀</text><text x=\"8\" y=\"114\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">N₀/2</text><text x=\"8\" y=\"154\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">N₀/4</text><text x=\"104\" y=\"206\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">T½</text><text x=\"186\" y=\"206\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">2T½</text><text x=\"266\" y=\"206\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">3T½</text>\n<text x=\"220\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">N = N₀ e^(−λt)</text><text x=\"220\" y=\"80\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">T½ = 0.693 / λ</text></svg>",
+       "say": "The number of undecayed nuclei falls exponentially. After one half-life half remain, after two half-lives a quarter, after three an eighth."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "15.10 Decay law",
+     "items": [
+      "We cannot tell when one nucleus will decay, but the number decaying in dt is proportional to N: **dN = −λN dt** (λ = decay constant).",
+      "Integrating: **N = N₀ e^(−λt)**.",
+      "**Activity A = −dN/dt = λN = A₀e^(−λt)**. Unit **becquerel** (1 decay/s); **1 curie = 3.7 × 10¹⁰ Bq**.",
+      "**Half-life T½ = ln 2/λ = 0.693/λ**. After n half-lives N = N₀/2ⁿ (two half-lives → N/4).",
+      "**Mean life τ = 1/λ**, so T½ = 0.693 τ.",
+      "Other exponential decays: damped pendulum amplitude, cooling of a body, discharging capacitor (Q = Q₀e^(−t/RC))."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Decay problems",
+   "goal": "putting numbers in",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Decay problems",
+     "items": [
+      "T½ = 3.2 days: λ = 0.2166 per day ≈ 2.51 × 10⁻⁶ s⁻¹; τ ≈ **4.62 days**.",
+      "Activity 350 → 175 per second in one hour → T½ = **1 hour**.",
+      "Carbon dating: living 15.3, old charcoal 12.3 decays per g per min, λ = 3.839 × 10⁻¹² s⁻¹.",
+      "t = ln(15.3/12.3)/λ ≈ 5.69 × 10¹⁰ s ≈ **1800 years**.",
+      "5 mg of Sr-90 (T½ = 28 y): N ≈ 3.35 × 10¹⁹ and λ ≈ 7.8 × 10⁻¹⁰ s⁻¹.",
+      "So A ≈ **2.6 × 10¹⁰ Bq**.",
+      "10 mCi of Co-60 (T½ = 5.3 y) needs about **8.9 × 10⁻⁶ g**.",
+      "Rate 10¹⁰ per h at 20 h and 6.3 × 10⁹ per h at 30 h: λ = ln(1/0.63)/10 h → T½ ≈ **15 h**; N₀ ≈ **5.45 × 10¹¹**.",
+      "Co-57 (T½ = 272 d): τ ≈ 3.39 × 10⁷ s; 2 μCi means N ≈ 2.5 × 10¹² nuclei; after a year about **0.79 μCi**.",
+      "Steady daughter count in a chain: λ(p)N(p) = λ(d)N(d)."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "15.11 Nuclear fission",
+   "goal": "splitting heavy nuclei",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "15.11 Nuclear fission",
+     "items": [
+      "Nuclear reactions release MeV per event against a few eV for chemical reactions — about a million times more per kilogram.",
+      "Heavy nuclei (A ≈ 230) split into two middle nuclei with higher E(B)/A: the lost mass appears as energy — **fission**.",
+      "Natural uranium is over 99 % U-238 and under 1 % U-235. U-235 absorbs a **slow neutron** to form U-236, which splits.",
+      "Possible splits of U-236: I-137 + Y-97 + 2n, or Ba-140 + Kr-94 + 2n.",
+      "Another split: Sb-133 + Nb-99 + 4n.",
+      "U-236 → I-137 + Y-97 + 2n: Q = 0.19011 u × 931.5 ≈ **177 MeV**.",
+      "About 2.7 neutrons per fission can cause more fissions: a **chain reaction**. Uncontrolled → explosion (atom bomb); controlled → **nuclear reactor**.",
+      "India has 22 reactors; the largest is at Kudankulam, Tamil Nadu.",
+      "3000 MW of heat with 202.8 MeV per fission needs about 8 × 10²⁴ fissions a day ≈ **3.1 kg of U-235 per day**."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Nuclear fusion",
+   "goal": "energy of stars",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Nuclear fusion",
+     "items": [
+      "Light nuclei (A < 40) joining into a heavier one move up the E(B)/A curve and release MeV: **fusion**.",
+      "Nuclei must come within about 1 fm against their repulsion, so the gas must be extremely hot (millions of kelvin); hotter for larger Z.",
+      "The Sun (core about 10⁷ K) turns four protons into helium in steps.",
+      "Net: 4p → α + 2e⁺ + neutrinos + about **26.7 MeV** (24.7 MeV leaving out positron annihilation).",
+      "With m(p) = 1.00728 u, m(α) = 4.001506 u: Q = (4 × 1.00728 − 4.001506 − 2 × 0.00055) × 931.5 ≈ **24.7 MeV**.",
+      "Stars build elements up to iron by fusion; beyond iron fusion needs energy, so heavier elements form in stellar explosions. Light elements (D, He, Li, Be, B) formed in the first 200 s after the big bang.",
+      "Li-7 + p → 2α (atomic masses 7.016, 1.007825, 4.0026 u): Q ≈ 0.0186 u × 931.5 ≈ **17.3 MeV**."
+     ]
+    }
+   ],
+   "n": 20
   },
   {
    "t": "step",
@@ -144,39 +527,59 @@
      ],
      "rows": [
       [
-       "Energy",
-       "Eₙ = −13.6/n² eV",
-       "eV"
-      ],
-      [
-       "Radius",
-       "rₙ = 0.53 n² Å",
-       "Å"
-      ],
-      [
        "Rydberg",
-       "1/λ = R(1/n₁² − 1/n₂²)",
-       "m⁻¹"
+       "1/λ = RZ²(1/n² − 1/m²)",
+       "R = 1.097 × 10⁷ m⁻¹"
+      ],
+      [
+       "Bohr radius",
+       "r(n) = a₀n²/Z",
+       "a₀ = 0.053 nm"
+      ],
+      [
+       "Orbit speed",
+       "v(n) = Ze²/(2ε₀nh)",
+       "∝ Z/n"
+      ],
+      [
+       "Energy",
+       "E(n) = −13.6 Z²/n² eV",
+       "E = −KE = PE/2"
+      ],
+      [
+       "Bohr rule",
+       "mvr = nh/2π; 2πr = nλ",
+       ""
       ],
       [
        "Nuclear radius",
-       "R = R₀A^(1/3)",
-       "fm"
+       "R = 1.2 A^(1/3) fm",
+       "density constant"
       ],
       [
        "Binding energy",
-       "BE = Δm × 931.5 MeV",
-       "MeV"
+       "E(B) = [Zm(H) + Nm(n) − M]c²",
+       "1 u = 931.5 MeV"
       ],
       [
-       "Decay",
-       "N = N₀/2ⁿ, T½ = 0.693/λ",
+       "Decay law",
+       "N = N₀e^(−λt); A = λN",
+       "1 Ci = 3.7 × 10¹⁰ Bq"
+      ],
+      [
+       "Half / mean life",
+       "T½ = 0.693/λ; τ = 1/λ",
+       ""
+      ],
+      [
+       "Q value",
+       "Q = (mass before − mass after) × 931.5 MeV",
        ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 21
   },
   {
    "t": "step",
@@ -194,29 +597,49 @@
      ],
      "rows": [
       [
-       "Energy / radius of an orbit",
-       "n given",
-       "−13.6/n², 0.53n²"
+       "Bohr orbit quantities",
+       "n, Z",
+       "r ∝ n²/Z, v ∝ Z/n, E ∝ Z²/n²"
       ],
       [
-       "Wavelength of a line",
-       "transition n₂ → n₁",
-       "Rydberg"
+       "Spectral line",
+       "two levels",
+       "Rydberg formula"
       ],
       [
-       "Amount left after time t",
-       "half-life given",
-       "N₀/2ⁿ"
+       "Series limits",
+       "one limit known",
+       "scale by n²"
       ],
       [
-       "Daughter nucleus",
-       "α and β emissions",
-       "A − 4, Z − 2 per α; Z + 1 per β"
+       "Distance of closest approach",
+       "alpha energy, Z",
+       "K = k·2e·Ze/r"
+      ],
+      [
+       "Binding energy",
+       "atomic masses",
+       "ΔM × 931.5"
+      ],
+      [
+       "Q of decays / reactions",
+       "masses",
+       "mass lost × 931.5"
+      ],
+      [
+       "Half-life and activity",
+       "λ, N, mass",
+       "A = λN"
+      ],
+      [
+       "Dating",
+       "activity ratio",
+       "t = ln(A₀/A)/λ"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 22
   },
   {
    "t": "step",
@@ -233,21 +656,65 @@
      ],
      "rows": [
       [
-       "Energy of hydrogen in n = 3?",
-       "−13.6/9 = −1.51 eV."
+       "Radius of the third orbit of hydrogen?",
+       "9a₀ ≈ **0.477 nm**."
       ],
       [
-       "T½ = 5 days. Fraction left after 20 days?",
-       "4 half-lives → 1/16."
+       "Energies and excitation energies of n = 2, 3 in hydrogen?",
+       "−3.4, −1.51 eV; **10.2 eV**, **12.09 eV**."
       ],
       [
-       "²³⁸U emits one α. New A and Z?",
-       "234 and 90."
+       "First three Paschen lines?",
+       "**1876, 1282, 1094 nm**."
+      ],
+      [
+       "Balmer, Paschen, Brackett limits from Lyman 911.6 Å?",
+       "**3646, 8204, 14,586 Å**."
+      ],
+      [
+       "Alpha just touching a gold nucleus (radii 1.8 and 6.23 fm). Its energy?",
+       "**≈ 28.3 MeV**."
+      ],
+      [
+       "Radius and density of Ge-70?",
+       "**≈ 4.95 fm**, **≈ 2.3 × 10¹⁷ kg/m³**."
+      ],
+      [
+       "Binding energy of Li-7 (7.016 u)?",
+       "**≈ 39.2 MeV**."
+      ],
+      [
+       "Binding energy per nucleon of Am-244?",
+       "**≈ 7.5 MeV**."
+      ],
+      [
+       "Q of Pu-238 → U-234 + α?",
+       "**≈ 5.59 MeV**."
+      ],
+      [
+       "T½ = 3.2 days. λ and τ?",
+       "**2.51 × 10⁻⁶ s⁻¹**, **4.62 days**."
+      ],
+      [
+       "Activity halves in one hour. T½?",
+       "**1 h**."
+      ],
+      [
+       "Charcoal 12.3 vs living 15.3 decays per g per min. Age?",
+       "**≈ 1800 years**."
+      ],
+      [
+       "Energy of U-236 → I-137 + Y-97 + 2n?",
+       "**≈ 177 MeV**."
+      ],
+      [
+       "Fuel for 3000 MW thermal, 202.8 MeV per fission?",
+       "**≈ 3.1 kg U-235 per day**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 23
   },
   {
    "t": "step",
@@ -277,7 +744,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 24
   },
   {
    "t": "step",
@@ -287,17 +754,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Radius of n = 2 orbit in terms of n = 1? [4 times]",
-      "Series in the visible region? [Balmer]",
-      "Mean life when λ = 0.1 per s? [10 s]",
-      "Mass number change in β decay? [none]",
-      "Ionisation energy of H? [13.6 eV]"
+      "Fraction of alphas turned back beyond 90°? [about 1 in 8000]",
+      "Size of a nucleus? [about 10 fm]",
+      "Bohr’s quantum condition? [mvr = nh/2π]",
+      "Energy of hydrogen ground state? [−13.6 eV]",
+      "Visible hydrogen series? [Balmer]",
+      "Relation of total energy and KE? [E = −KE]",
+      "Which nuclear property is the same for all nuclei? [density]",
+      "Range of nuclear force? [a few fm]",
+      "Most stable nucleus region? [around iron, A ≈ 56]",
+      "Change in Z and A in alpha decay? [Z − 2, A − 4]",
+      "Nuclei left after two half-lives? [N/4]",
+      "Energy source of stars? [fusion]"
      ]
     }
    ],
-   "n": 9
+   "n": 25
   },
   {
    "t": "step",
@@ -309,14 +783,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Eₙ = −13.6/n² eV; rₙ ∝ n².",
-      "Lyman n=1, Balmer n=2, Paschen n=3.",
-      "N = N₀/2ⁿ; T½ = 0.693/λ.",
-      "α: A−4, Z−2; β⁻: Z+1."
+      "Thomson plum pudding → Rutherford nucleus (alpha scattering).",
+      "Rutherford fails: radiating electron would collapse; no line spectra.",
+      "Bohr: mvr = nh/2π; hν = ΔE.",
+      "r = 0.053n²/Z nm; E = −13.6Z²/n² eV.",
+      "1/λ = R(1/n² − 1/m²); Lyman UV, Balmer visible.",
+      "de Broglie: 2πr = nλ.",
+      "R = 1.2A^(1/3) fm; density 2.3 × 10¹⁷ kg/m³.",
+      "E(B) = ΔM × 931.5 MeV; peak near Fe.",
+      "α: A − 4, Z − 2; β⁻: Z + 1; β⁺: Z − 1; γ: no change.",
+      "N = N₀e^(−λt); T½ = 0.693/λ; fission and fusion."
      ]
     }
    ],
-   "n": 10
+   "n": 26
   },
   {
    "t": "step",
@@ -328,22 +808,39 @@
      "t": "trick",
      "items": [
       [
-       "Half-lives",
-       "count them: t/T½, then divide by 2 that many times."
+       "Scaling Bohr",
+       "r ∝ n²/Z, v ∝ Z/n, E ∝ Z²/n², period ∝ n³/Z²."
+      ],
+      [
+       "Line count",
+       "from level n, possible lines = n(n − 1)/2."
+      ],
+      [
+       "Fraction left",
+       "N/N₀ = (½)^(t/T½)."
+      ],
+      [
+       "Energy per u",
+       "1 u of mass ↔ 931.5 MeV."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 27
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Writing the energy as positive.",
-    "Changing A in β decay.",
-    "Mixing mean life (1/λ) with half-life (0.693/λ)."
+    "Saying the electron’s energy rises (more negative) with n.",
+    "Using r ∝ n instead of n².",
+    "Taking the longest wavelength from the biggest jump.",
+    "Saying nuclear density increases with A.",
+    "Forgetting 2m(e) in β⁺ Q values with atomic masses.",
+    "Thinking a free proton can undergo β⁺ decay.",
+    "Saying half the nuclei are gone after one mean life — that is after one half-life.",
+    "Thinking fusion beyond iron releases energy."
    ]
   }
  ]

@@ -1,0 +1,86 @@
+{
+ "kind": "cb_health",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Human health: immunity, antibodies, vaccines, diseases and their pathogens, cancer, addiction",
+   "goal": "Antibody H₂L₂. IgG crosses placenta, IgA in colostrum, IgE in allergy. Vaccine = active; antiserum = passive.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The antibody mainly involved in allergic reactions is",
+    "opts": {
+     "A": "IgG",
+     "B": "IgM",
+     "C": "IgE",
+     "D": "IgD"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "The body defends itself by innate barriers and acquired immunity (B cells → antibodies, T cells → cell killing); every disease has its own pathogen and carrier."
+      ],
+      "again": "Antibody H₂L₂. IgG crosses placenta, IgA in colostrum, IgE in allergy. Vaccine = active; antiserum = passive."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "It makes mast cells release histamine."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, IgE.",
+    "trap": "Anopheles (malaria) vs Aedes (dengue) vs Culex (filariasis).",
+    "tip": "Learn \"disease → pathogen → carrier → test\" as one line."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Antibody H₂L₂. IgG crosses placenta, IgA in colostrum, IgE in allergy. Vaccine = active; antiserum = passive.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "Ringworm is caused by",
+    "opts": {
+     "A": "fungi like Microsporum and Trichophyton",
+     "B": "a virus",
+     "C": "a worm",
+     "D": "a protozoan"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Dry scaly patches appear on the skin."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, fungi like Microsporum and Trichophyton.",
+    "trap": "Anopheles (malaria) vs Aedes (dengue) vs Culex (filariasis)."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Antibody H₂L₂. IgG crosses placenta, IgA in colostrum, IgE in allergy. Vaccine = active; antiserum = passive.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "An antibody molecule has",
+    "opts": {
+     "A": "only light chains",
+     "B": "four heavy chains",
+     "C": "two heavy and two light chains",
+     "D": "one heavy and one light chain"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "The chains are joined by disulphide bonds (H₂L₂)."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, two heavy and two light chains.",
+    "trap": "Anopheles (malaria) vs Aedes (dengue) vs Culex (filariasis)."
+   }
+  }
+ ]
+}

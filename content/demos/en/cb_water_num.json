@@ -1,0 +1,104 @@
+{
+ "kind": "cb_water_num",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Water potential: ψw = ψs + ψp and the direction of water movement",
+   "goal": "Pure water ψw = 0; solutes make it negative; wall pressure adds.",
+   "demo": {
+    "title": "Solved example",
+    "q": "Cell A: ψs = −0.4 MPa, ψp = 0.2 MPa. Cell B: ψs = −0.6 MPa, ψp = 0.6 MPa. Water moves",
+    "opts": {
+     "A": "from cell B to cell A",
+     "B": "both ways equally",
+     "C": "in neither direction",
+     "D": "from cell A to cell B"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Water moves from a place of higher water potential to lower; ψw of a cell = solute potential + pressure potential."
+      ],
+      "again": "Pure water ψw = 0; solutes make it negative; wall pressure adds."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "ψw(A) = −0.2 MPa, ψw(B) = 0 MPa."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "Water moves from higher (less negative) to lower water potential."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, from cell B to cell A.",
+    "trap": "Thinking water moves to the \"higher\" (larger number) — with negatives, −0.3 is higher than −0.8.",
+    "tip": "Work out both ψw values, then water goes towards the more negative one."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Pure water ψw = 0; solutes make it negative; wall pressure adds.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "A plant cell has osmotic (solute) potential −1.5 MPa and pressure potential 0.3 MPa. Its water potential is",
+    "opts": {
+     "A": "3.3 MPa",
+     "B": "1.8 MPa",
+     "C": "−1.8 MPa",
+     "D": "−1.2 MPa"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "ψw = ψs + ψp."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "−1.5 MPa + 0.3 MPa = −1.2 MPa."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, −1.2 MPa.",
+    "trap": "Thinking water moves to the \"higher\" (larger number) — with negatives, −0.3 is higher than −0.8."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Pure water ψw = 0; solutes make it negative; wall pressure adds.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "A plant cell has osmotic (solute) potential −1.5 MPa and pressure potential 0.4 MPa. Its water potential is",
+    "opts": {
+     "A": "−1.1 MPa",
+     "B": "3.4 MPa",
+     "C": "1.9 MPa",
+     "D": "−1.9 MPa"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "ψw = ψs + ψp."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "−1.5 MPa + 0.4 MPa = −1.1 MPa."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, −1.1 MPa.",
+    "trap": "Thinking water moves to the \"higher\" (larger number) — with negatives, −0.3 is higher than −0.8."
+   }
+  }
+ ]
+}

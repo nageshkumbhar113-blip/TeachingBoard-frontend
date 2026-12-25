@@ -2,9 +2,9 @@
  "id": "cp11_mip",
  "lesson": "Motion in a Plane (Std XI)",
  "title": "Motion in a Plane (Std XI)",
- "sub": "projectile motion, uniform circular motion, relative velocity",
- "read_min": 20,
- "paper_q": "",
+ "sub": "displacement and path length, average and instantaneous velocity and speed, acceleration, x–t and v–t graphs, equations of motion, free fall, relative velocity, motion in a plane in vector form, projectile motion (time of flight, range, height, path), uniform circular motion, centripetal acceleration and force, conical pendulum",
+ "read_min": 40,
+ "paper_q": "about 1–2 questions in the paper (Std XI part); projectile and relative velocity are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -12,7 +12,7 @@
    "items": [
     {
      "stars": 3,
-     "topic": "Projectile: range, height, time",
+     "topic": "Projectile: range, maximum height, time of flight, equation of path; relative velocity; v–t graph area; centripetal acceleration",
      "form": "",
      "keys": [
       "cp_m11_proj"
@@ -32,19 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Motion in two dimensions with vectors"
+       "h": "3.2 Rectilinear motion: displacement, path length, average and instantaneous velocity and speed, acceleration"
       },
       {
-       "h": "Projectile thrown at an angle"
+       "h": "Graphs: x–t slope = velocity; v–t slope = acceleration, area = displacement"
       },
       {
-       "h": "Time of flight, greatest height, range"
+       "h": "Equations of motion (graphical derivation); free fall; 1 : 3 : 5 : 7 rule"
       },
       {
-       "h": "Horizontal projectile from a height"
+       "h": "Relative velocity in a line"
       },
       {
-       "h": "Uniform circular motion: centripetal acceleration"
+       "h": "3.3 Motion in two dimensions: position vector, velocity and acceleration components"
+      },
+      {
+       "h": "3.3.3 Equations of motion in vector form — two independent motions"
+      },
+      {
+       "h": "3.3.4 Relative velocity in a plane"
+      },
+      {
+       "h": "3.3.5 Projectile motion: T, H, R, maximum range, path is a parabola"
+      },
+      {
+       "h": "3.4 Uniform circular motion: period, angular speed, centripetal acceleration and force"
+      },
+      {
+       "h": "Conical pendulum"
       }
      ]
     }
@@ -61,12 +76,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Projectile**: moves under gravity only; horizontal speed stays u cos θ.",
-      "**Time of flight** T = 2u sin θ / g.",
-      "**Greatest height** H = u² sin²θ /(2g).",
-      "**Range** R = u² sin 2θ / g; largest at 45° (R = u²/g).",
-      "Angles θ and (90° − θ) give the same range.",
-      "**Centripetal acceleration** a = v²/r = rω²."
+      "**Displacement**: change in position vector, Δx = x₂ − x₁; a vector. **Path length**: actual distance covered; a scalar, never less than |displacement|.",
+      "**Average velocity** = displacement ÷ time interval (vector). **Average speed** = path length ÷ time interval (scalar).",
+      "**Instantaneous velocity**: v = dx/dt, the limit of average velocity as Δt → 0; the **slope of the tangent** to the x–t graph.",
+      "**Instantaneous speed** always equals the magnitude of instantaneous velocity.",
+      "**Acceleration**: rate of change of velocity, a = dv/dt; dimensions [L¹ M⁰ T⁻²]; slope of the v–t graph.",
+      "**Relative velocity** of A with respect to B: v_AB = v_A − v_B.",
+      "**Projectile**: any object in flight after being thrown, moving under gravity alone (air resistance neglected).",
+      "**Uniform circular motion (UCM)**: motion along a circle with constant speed; the velocity changes direction, so there is an acceleration towards the centre."
      ]
     }
    ],
@@ -74,30 +91,437 @@
   },
   {
    "t": "step",
-   "title": "The path of a projectile",
-   "goal": "understand, then use",
+   "title": "3.2 Displacement and path length",
+   "goal": "the difference with one example",
    "min": 3,
    "blocks": [
     {
+     "t": "points",
+     "title": "3.2 Displacement and path length",
+     "items": [
+      "A body on the x-axis goes from x = 2 m to x = 5 m: path length 3 m, displacement 3 m along +x.",
+      "It then comes back to x = 4 m: path length 3 + 1 = 4 m, displacement 4 − 2 = 2 m along +x.",
+      "It then goes to x = 1 m: path length 4 + 3 = 7 m, displacement 1 − 2 = −1 m, that is 1 m along −x.",
+      "Displacement can be zero (round trip) while path length is not.",
+      "Moving in one direction only along a line → |displacement| = path length and |average velocity| = average speed.",
+      "If the body turns back, average speed is **larger** than the magnitude of average velocity."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Average and instantaneous values",
+   "goal": "when they are equal",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Average and instantaneous values",
+     "items": [
+      "Example: P to Q (1 km) in 10 min, back to R, the midpoint, in 4 min. Path = 1.5 km, displacement = 0.5 km, time 14 min.",
+      "Average speed = 1.5 / 14 km/min ≈ 6.43 km/h. Average velocity = 0.5 / 14 km/min ≈ 2.14 km/h."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Uniform and non-uniform motion",
+     "head": [
+      "",
+      "Uniform rectilinear motion",
+      "Non-uniform motion"
+     ],
+     "rows": [
+      [
+       "Average and instantaneous velocity",
+       "equal",
+       "different"
+      ],
+      [
+       "Average and instantaneous speed",
+       "equal, = |velocity|",
+       "different"
+      ],
+      [
+       "Average speed and |average velocity|",
+       "equal",
+       "may differ"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Reading x–t graphs",
+   "goal": "slope gives velocity",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Reading x–t graphs",
+     "items": [
+      "Average velocity between two times = slope of the **chord** joining the two points.",
+      "As the time interval shrinks, the chord turns into the **tangent** — its slope is the instantaneous velocity.",
+      "An x–t graph can never be vertical (that would mean infinite velocity) and a body cannot be at two places at once."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "x–t graphs",
+     "head": [
+      "Shape",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "horizontal line",
+       "at rest, velocity 0"
+      ],
+      [
+       "straight line rising",
+       "uniform velocity along +x"
+      ],
+      [
+       "straight line falling",
+       "uniform velocity along −x"
+      ],
+      [
+       "zig-zag of straight pieces",
+       "oscillation with constant speed, velocity changes sign"
+      ],
+      [
+       "curve",
+       "non-uniform velocity; instantaneous velocity = slope of the tangent"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Reading v–t graphs and the equations of motion",
+   "goal": "area = displacement",
+   "min": 5,
+   "blocks": [
+    {
      "t": "show",
-     "title": "",
+     "title": "Own drawing — v–t graph for uniform acceleration",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"130\" x2=\"250\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><path d=\"M20 130 Q130 -20 240 130\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"20\" y1=\"130\" x2=\"70\" y2=\"70\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"55\" y=\"110\" fill=\"#222\">θ</text><text x=\"70\" y=\"65\" fill=\"#222\">u</text><line x1=\"130\" y1=\"55\" x2=\"130\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"135\" y=\"95\" fill=\"#222\">H</text><text x=\"120\" y=\"145\" fill=\"#222\">R</text></svg>",
-       "say": "The path is a parabola: steady speed sideways, slowing and falling up and down."
+       "svg": "<svg viewBox=\"0 0 360 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"50\" y1=\"180\" x2=\"330\" y2=\"180\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"50\" y1=\"180\" x2=\"50\" y2=\"15\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"334\" y=\"184\" fill=\"#222\" font-size=\"12\">t</text><text x=\"40\" y=\"14\" fill=\"#222\" font-size=\"12\">v</text>\n<path d=\"M50 120 L270 40 L270 180 L50 180 Z\" fill=\"#e3f2ff\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M50 120 L270 40 L270 120 Z\" fill=\"#ffe3d6\" stroke=\"none\" stroke-width=\"2\"/>\n<line x1=\"50\" y1=\"120\" x2=\"270\" y2=\"40\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><line x1=\"50\" y1=\"120\" x2=\"270\" y2=\"120\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"270\" y1=\"40\" x2=\"270\" y2=\"180\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<text x=\"150\" y=\"155\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">u t  (rectangle)</text><text x=\"205\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">½ a t²</text>\n<text x=\"36\" y=\"124\" fill=\"#222\" font-size=\"12\">u</text><text x=\"276\" y=\"44\" fill=\"#222\" font-size=\"12\">v</text><text x=\"270\" y=\"196\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">t</text><text x=\"30\" y=\"196\" fill=\"#222\" font-size=\"12\">O</text>\n<text x=\"180\" y=\"30\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">slope = a</text></svg>",
+       "say": "Velocity grows in a straight line from u to v. The slope is the acceleration. The blue rectangle is u t. The orange triangle is half a t squared. Together they make the displacement."
       }
      ]
     },
     {
      "t": "points",
-     "title": "The path of a projectile",
+     "title": "Reading v–t graphs and the equations of motion",
      "items": [
-      "Thrown horizontally from height h: time t = √(2h/g), distance = u √(2h/g).",
-      "At the top the velocity is u cos θ (horizontal) and the acceleration is still g downwards."
+      "Slope of the v–t graph = acceleration; **area under the v–t graph = displacement** (velocity axis must start at zero).",
+      "Uniform acceleration → straight v–t line; non-uniform → curve, and instantaneous acceleration = slope of the tangent.",
+      "First equation (slope): a = (v − u) / t → **v = u + at**.",
+      "Second equation (area = rectangle + triangle): s = ut + ½ (v − u) t → **s = ut + ½ at²**.",
+      "Third equation (average velocity): s = ((u + v) / 2) × ((v − u) / a) → **v² = u² + 2as**.",
+      "Distance in the n-th second: sₙ = u + (a / 2)(2n − 1)."
      ]
     }
    ],
-   "n": 3
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Free fall and the 1 : 3 : 5 rule",
+   "goal": "uniform acceleration g",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Free fall and the 1 : 3 : 5 rule",
+     "items": [
+      "**Free fall**: a body starting from rest falls under gravity alone (air resistance negligible over a few metres). a = g, constant near the Earth.",
+      "Take equal time intervals t₀ from rest and write A = ½g. First interval: d₁ = A t₀².",
+      "Second: d₂ = A(4t₀² − t₀²) = 3d₁. Third: d₃ = A(9t₀² − 4t₀²) = 5d₁.",
+      "So the distances are in the ratio **1 : 3 : 5 : 7 …** — true for any motion from rest with uniform acceleration.",
+      "Total distances after t₀, 2t₀, 3t₀ are in the ratio 1 : 4 : 9 (s ∝ t²).",
+      "Book example: a stone is thrown up at 15 m/s and a ball is dropped from 30 m at the same instant, directly above it.",
+      "Distances: 15t − 5t² and 5t². They add up to 30, so 15t = 30 → t = 2 s.",
+      "They meet at 15 × 2 − 5 × 4 = **10 m** above the ground."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Relative velocity in a line",
+   "goal": "subtract the velocities",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Relative velocity in a line",
+     "items": [
+      "**v_AB = v_A − v_B** (velocity of A as seen by B). v_BA = v_B − v_A = −v_AB.",
+      "Same direction: relative speed = difference of speeds (a faster train overtaking yours seems slow).",
+      "Opposite directions: relative speed = **sum** of speeds.",
+      "Book example: A at 300 km/h, B at 350 km/h the opposite way. v_AB = 300 − (−350) = **650 km/h**.",
+      "A plane C has 100 km/h relative to A, parallel to it: v_C = v_CA + v_A = 100 + 300 = **400 km/h**.",
+      "Time to cross or overtake = (sum of lengths) ÷ relative speed."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "3.3 Motion in two dimensions — components",
+   "goal": "velocity and acceleration as vectors",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.3 Motion in two dimensions — components",
+     "items": [
+      "Position vector r = xî + yĵ; displacement Δr = Δx î + Δy ĵ.",
+      "Average velocity v_av = Δr / Δt, along the displacement; magnitude √((v_av)x² + (v_av)y²), tan θ = (v_av)y / (v_av)x.",
+      "Instantaneous velocity v = dr/dt = vx î + vy ĵ with vx = dx/dt, vy = dy/dt. It is along the **tangent to the path**.",
+      "tan θ = vy / vx = dy/dx — the slope of the path.",
+      "Acceleration a = dv/dt; ax = d²x/dt², ay = d²y/dt²; magnitude √(ax² + ay²).",
+      "In a plane, average speed and |average velocity| usually differ: one full circle gives displacement 0 but path 2πr.",
+      "Book example: r = 5tî + 5tĵ gives v = 5î + 5ĵ m/s, constant, 5√2 m/s at 45°. r = 5tî + 10t²ĵ gives a = 20ĵ m/s²."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "3.3.3 Equations of motion in vector form",
+   "goal": "two independent straight-line motions",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.3.3 Equations of motion in vector form",
+     "items": [
+      "**v = u + a t** and **s = u t + ½ a t²** (vectors).",
+      "In components: vx = ux + ax t, vy = uy + ay t; x = ux t + ½ ax t², y = uy t + ½ ay t².",
+      "The x equations contain only x parts and the y equations only y parts.",
+      "**Key idea**: motion in a plane splits into two **independent** motions along perpendicular directions.",
+      "Book example: u = 5î + 10ĵ m/s, a = 2î + 3ĵ m/s², t = 5 s.",
+      "v = 15î + 25ĵ m/s, |v| = √850 ≈ 29.2 m/s at tan⁻¹(25/15) ≈ 59° to x.",
+      "s = 50î + 87.5ĵ m, |s| ≈ 100.8 m."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "3.3.4 Relative velocity in a plane",
+   "goal": "vector subtraction; chains of subscripts",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.3.4 Relative velocity in a plane",
+     "items": [
+      "v_AB = v_A − v_B and v_BA = v_B − v_A: equal in size, opposite in direction.",
+      "Chain rule of subscripts: v_AZ = v_AB + v_BC + … + v_YZ (inner letters cancel).",
+      "Book example: plane north 300 km/h (relative to the Earth), wind east to west 100 km/h.",
+      "v_AW = v_AE − v_WE = 300ĵ − (−100î) = 100î + 300ĵ.",
+      "|v_AW| = 100√10 ≈ 316 km/h, at tan⁻¹ 3 ≈ 71.6° north of east.",
+      "Rain and man: rain appears to fall along v_rain − v_man; tilt the umbrella towards that direction.",
+      "Boat across a river (width d, boat speed v in still water, river speed u): heading straight across takes the least time t = d / v and drifts u d / v downstream.",
+      "To reach the point straight opposite, head upstream at sin α = u / v; then time = d / √(v² − u²)."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "3.3.5 Projectile — velocity and position at time t",
+   "goal": "set up the two motions",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — path of a projectile",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"190\" x2=\"360\" y2=\"190\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"30\" y1=\"190\" x2=\"30\" y2=\"20\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"364\" y=\"194\" fill=\"#222\" font-size=\"12\">x</text><text x=\"26\" y=\"16\" fill=\"#222\" font-size=\"12\">y</text>\n<path d=\"M30 190 Q185 -40 340 190\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/>\n<line x1=\"30\" y1=\"190\" x2=\"85\" y2=\"120\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"66\" y=\"120\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">u</text><path d=\"M58 190 A28 28 0 0 0 52 172\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"62\" y=\"182\" fill=\"#222\" font-size=\"12\">θ</text>\n<line x1=\"185\" y1=\"75\" x2=\"245\" y2=\"75\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"190\" y=\"66\" fill=\"#1e7d32\" font-size=\"11\">u cos θ only (vy = 0)</text>\n<line x1=\"185\" y1=\"75\" x2=\"185\" y2=\"190\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"190\" y=\"140\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">H</text>\n<line x1=\"340\" y1=\"190\" x2=\"360\" y2=\"215\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<text x=\"185\" y=\"210\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">R = u² sin 2θ / g</text><text x=\"26\" y=\"206\" fill=\"#222\" font-size=\"12\">O</text><text x=\"336\" y=\"206\" fill=\"#222\" font-size=\"12\">Q</text><text x=\"180\" y=\"92\" fill=\"#222\" font-size=\"12\">P</text></svg>",
+       "say": "Thrown at speed u at angle theta. Horizontal velocity u cos theta never changes. Vertical velocity becomes zero at the top P. The path is a parabola."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "3.3.5 Projectile — velocity and position at time t",
+     "items": [
+      "Thrown from the ground with speed u at angle θ to the horizontal: ux = u cos θ, uy = u sin θ; ax = 0, ay = −g.",
+      "**vx = u cos θ** (never changes), **vy = u sin θ − g t**.",
+      "**x = u cos θ · t**, **y = u sin θ · t − ½ g t²**.",
+      "Direction at time t: tan α = vy / vx; speed = √(vx² + vy²).",
+      "At the top: vy = 0, velocity = u cos θ (horizontal), acceleration still g downwards.",
+      "Speed at landing = u (same height); the velocity makes −θ with the horizontal.",
+      "Air resistance would make the time of descent longer than the time of ascent and the best angle more than 45°."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Projectile — time of flight, maximum height, range",
+   "goal": "derive the three results",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Projectile — time of flight, maximum height, range",
+     "items": [
+      "Time to the top: 0 = u sin θ − g t₀ → t₀ = u sin θ / g.",
+      "**Time of flight T = 2u sin θ / g** (up and down take equal time).",
+      "**Maximum height H = u² sin²θ / (2g)**.",
+      "**Range R = u cos θ × T = 2 ux uy / g = u² sin 2θ / g**.",
+      "Maximum range at θ = 45°: **R_max = u² / g**; then H = R_max / 4.",
+      "**Complementary angles** θ and 90° − θ give the **same range**, but different heights and times.",
+      "For such a pair, T₁ T₂ = 2R / g and H₁ + H₂ = u² / (2g).",
+      "Useful links: R = 4H cot θ (so R = 4H at θ = 76°); H / T² = g / 8."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Projectile at a glance",
+     "head": [
+      "θ",
+      "Range",
+      "Height"
+     ],
+     "rows": [
+      [
+       "15° and 75°",
+       "equal",
+       "75° much higher"
+      ],
+      [
+       "30° and 60°",
+       "equal (u² √3 / 2g)",
+       "H(60°) = 3 H(30°)"
+      ],
+      [
+       "45°",
+       "maximum u² / g",
+       "u² / 4g"
+      ],
+      [
+       "90°",
+       "zero",
+       "maximum u² / 2g"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Projectile — the path is a parabola",
+   "goal": "equation of trajectory",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Projectile — the path is a parabola",
+     "items": [
+      "From x = u cos θ · t, t = x / (u cos θ). Put it in y.",
+      "**y = x tan θ − g x² / (2u² cos²θ)**.",
+      "This has the form y = Ax + Bx² (A = tan θ, B = −g / (2u² cos²θ)) → a **parabola**.",
+      "Another form: y = x tan θ (1 − x / R).",
+      "Thrown horizontally from height h with speed u: time t = √(2h / g), horizontal distance = u √(2h / g), path y = g x² / (2u²)."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "3.4 Uniform circular motion — period and angular speed",
+   "goal": "T, ω, v = ωr",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.4 Uniform circular motion — period and angular speed",
+     "items": [
+      "Speed constant, velocity always **tangent** to the circle, so its direction keeps changing → acceleration needed.",
+      "The acceleration must be perpendicular to the velocity, constant in size and always **towards the centre** = **centripetal acceleration**; the force causing it = centripetal force.",
+      "Period **T = 2πr / v**. Angular speed **ω = 2π / T** (rad/s) = 2π n (n = revolutions per second).",
+      "**v = ω r**. The radius vector sweeps equal angles in equal times.",
+      "Example: the Moon in a nearly circular orbit — gravity of the Earth supplies the centripetal force."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Centripetal acceleration and force",
+   "goal": "derivation in one line",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Centripetal acceleration and force",
+     "items": [
+      "r = r cos ωt î + r sin ωt ĵ.",
+      "v = dr/dt = −rω sin ωt î + rω cos ωt ĵ; |v| = ωr.",
+      "a = dv/dt = −ω² (r cos ωt î + r sin ωt ĵ) = **−ω² r**. The minus sign shows it points to the centre.",
+      "**a = ω² r = v² / r = ω v**; **F = m ω² r = m v² / r**.",
+      "In UCM: speed, |a|, |F|, ω and kinetic energy are constant; velocity, acceleration and momentum (vectors) keep changing.",
+      "Centripetal force is not a new kind of force: it is the resultant of the real forces (tension, gravity, friction).",
+      "Conversely, if the resultant force is always towards a centre and constant in size, the motion is circular."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Conical pendulum",
+   "goal": "period formula",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — conical pendulum",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 340 236\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"100\" y1=\"20\" x2=\"240\" y2=\"20\" stroke=\"#555\" stroke-width=\"3\"/><text x=\"170\" y=\"14\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">O (support)</text>\n<line x1=\"170\" y1=\"20\" x2=\"250\" y2=\"160\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"170\" y1=\"20\" x2=\"170\" y2=\"160\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M170 60 A40 40 0 0 0 190 55\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"176\" y=\"74\" fill=\"#222\" font-size=\"12\">θ</text>\n<path d=\"M90 160 A80 18 0 0 0 250 160 A80 18 0 0 0 90 160\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"250\" cy=\"160\" r=\"9\" fill=\"#ffd27f\" stroke=\"#222\" stroke-width=\"2\"/>\n<line x1=\"250\" y1=\"160\" x2=\"250\" y2=\"215\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"256\" y=\"212\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">mg</text>\n<line x1=\"250\" y1=\"160\" x2=\"214\" y2=\"97\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"196\" y=\"100\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"13\">T</text>\n<line x1=\"250\" y1=\"160\" x2=\"182\" y2=\"160\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"150\" y=\"196\" fill=\"#8e44ad\" font-size=\"11\">T sin θ → centre</text>\n<text x=\"172\" y=\"120\" fill=\"#222\" font-size=\"12\">h</text><text x=\"205\" y=\"156\" fill=\"#222\" font-size=\"12\">r</text>\n<text x=\"10\" y=\"206\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">T cos θ = mg</text><text x=\"10\" y=\"224\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">T sin θ = m v² / r</text></svg>",
+       "say": "The bob moves in a horizontal circle. The vertical part of tension balances the weight. The horizontal part of tension pulls towards the centre."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Conical pendulum",
+     "items": [
+      "A bob on a string of length l moves in a **horizontal circle**; the string traces a cone with its vertex at the support.",
+      "Forces: weight mg down, tension T along the string. Resolve T.",
+      "**T cos θ = mg** (no vertical motion) and **T sin θ = m v² / r** (centripetal).",
+      "Divide: tan θ = v² / (r g), so v = √(r g tan θ).",
+      "Period = 2πr / v = 2π √(r / (g tan θ)); with r = l sin θ:",
+      "**Period = 2π √(l cos θ / g) = 2π √(h / g)**, where h = l cos θ is the height of the support above the circle.",
+      "Tension T = mg / cos θ — always more than mg."
+     ]
+    }
+   ],
+   "n": 17
   },
   {
    "t": "step",
@@ -115,34 +539,79 @@
      ],
      "rows": [
       [
-       "Time of flight",
-       "T = 2u sin θ / g",
-       "s"
+       "Average velocity / speed",
+       "Δx / Δt ; path length / Δt",
+       ""
       ],
       [
-       "Greatest height",
+       "Instantaneous",
+       "v = dx/dt, a = dv/dt = d²x/dt²",
+       ""
+      ],
+      [
+       "Equations of motion",
+       "v = u + at, s = ut + ½at², v² = u² + 2as",
+       "uniform a"
+      ],
+      [
+       "n-th second",
+       "sₙ = u + a(2n − 1)/2",
+       ""
+      ],
+      [
+       "Relative velocity",
+       "v_AB = v_A − v_B",
+       "chain v_AZ = v_AB + … + v_YZ"
+      ],
+      [
+       "Projectile velocity",
+       "vx = u cos θ, vy = u sin θ − gt",
+       ""
+      ],
+      [
+       "Time of flight",
+       "T = 2u sin θ / g",
+       ""
+      ],
+      [
+       "Maximum height",
        "H = u² sin²θ / 2g",
-       "m"
+       ""
       ],
       [
        "Range",
-       "R = u² sin 2θ / g",
-       "m"
+       "R = u² sin 2θ / g = 2ux uy / g",
+       "R_max = u² / g at 45°"
+      ],
+      [
+       "Path",
+       "y = x tan θ − g x² / (2u² cos²θ)",
+       "parabola"
       ],
       [
        "Horizontal throw",
-       "t = √(2h/g)",
-       "s"
+       "t = √(2h / g), x = u √(2h / g)",
+       ""
+      ],
+      [
+       "UCM",
+       "T = 2πr / v, ω = 2π / T, v = ωr",
+       ""
       ],
       [
        "Centripetal",
-       "a = v²/r",
-       "m/s²"
+       "a = v² / r = ω² r, F = m v² / r",
+       "towards the centre"
+      ],
+      [
+       "Conical pendulum",
+       "Period = 2π √(l cos θ / g), tan θ = v² / rg",
+       ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 18
   },
   {
    "t": "step",
@@ -160,24 +629,64 @@
      ],
      "rows": [
       [
-       "Range / height / time",
-       "speed and angle given",
-       "use the three formulas"
+       "Average speed vs velocity",
+       "body turns back",
+       "path ÷ time vs displacement ÷ time"
+      ],
+      [
+       "Graph questions",
+       "slope or area asked",
+       "x–t slope = v; v–t slope = a, area = s"
+      ],
+      [
+       "Free fall / thrown up",
+       "height, time, meeting point",
+       "equations with g; add distances when they meet"
+      ],
+      [
+       "Ratio of distances",
+       "successive seconds from rest",
+       "1 : 3 : 5 : 7"
+      ],
+      [
+       "Relative velocity",
+       "trains, planes, wind, rain, river",
+       "v_A − v_B as vectors"
+      ],
+      [
+       "Vector motion",
+       "r(t) given",
+       "differentiate once for v, twice for a"
+      ],
+      [
+       "Projectile T, H, R",
+       "u and θ given",
+       "standard formulas; ux uy form saves time"
       ],
       [
        "Same range",
        "two angles",
-       "θ and 90° − θ"
+       "complementary angles"
       ],
       [
-       "Horizontal throw",
-       "from a cliff or table",
-       "t = √(2h/g)"
+       "R and H link",
+       "\"range = n × height\"",
+       "R = 4H cot θ"
+      ],
+      [
+       "Centripetal",
+       "speed and radius",
+       "v² / r, ω² r"
+      ],
+      [
+       "Conical pendulum",
+       "angle, length, period",
+       "T cos θ = mg, T sin θ = mv² / r"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 19
   },
   {
    "t": "step",
@@ -194,21 +703,69 @@
      ],
      "rows": [
       [
-       "u = 20 m/s at 45° (g = 10). Range?",
-       "400 × 1 / 10 = 40 m."
+       "A body goes 1 km to Q in 10 min and returns halfway in 4 min. Average speed and average velocity?",
+       "Path 1.5 km, displacement 0.5 km, time 14 min. Speed = 1.5 × 60 / 14 ≈ **6.43 km/h**; velocity = 0.5 × 60 / 14 ≈ **2.14 km/h**."
       ],
       [
-       "u = 20 m/s at 30°. Time of flight?",
-       "2 × 20 × ½ /10 = 2 s."
+       "A plane needs a 500 m run from rest in 30 s with constant acceleration. Take-off speed?",
+       "s = ½ a t² → a = 2 × 500 / 900 = 10/9 m/s². v = a t = 33.3 m/s = **120 km/h**."
       ],
       [
-       "Ball rolled off a 20 m cliff at 5 m/s. Distance?",
-       "t = 2 s → 10 m."
+       "A car at 72 km/h stops in 4 s with uniform retardation. Stopping distance?",
+       "u = 20 m/s, a = −5 m/s². s = u² / 2|a| = 400 / 10 = **40 m**."
+      ],
+      [
+       "A body falls from rest. Ratio of distances in the 1st, 2nd and 3rd seconds?",
+       "**1 : 3 : 5**."
+      ],
+      [
+       "A stone is thrown up at 20 m/s (g = 10 m/s²). Maximum height and total time?",
+       "H = u² / 2g = 400 / 20 = **20 m**; time = 2u / g = **4 s**."
+      ],
+      [
+       "Trains 100 m and 150 m long run at 54 km/h and 36 km/h in opposite directions. Crossing time?",
+       "Relative speed = 15 + 10 = 25 m/s; distance = 250 m; t = **10 s**."
+      ],
+      [
+       "r = 3t² î + 4t ĵ m. Velocity and acceleration at t = 1 s?",
+       "v = 6t î + 4ĵ → 6î + 4ĵ, |v| = √52 ≈ **7.2 m/s**. a = **6î m/s²** (constant)."
+      ],
+      [
+       "A stone has ux = 15 m/s, uy = 20 m/s (g = 10). Position and velocity after 3 s; H and R?",
+       "x = 45 m; y = 60 − 45 = 15 m. vy = 20 − 30 = −10 m/s → speed √325 ≈ **18 m/s** at tan⁻¹(2/3) ≈ 33.7° below horizontal. H = 400 / 20 = **20 m**; R = 2 × 15 × 20 / 10 = **60 m**."
+      ],
+      [
+       "A ball is thrown at 20 m/s at 30° (g = 10). Find T, H, R.",
+       "T = 2 × 20 × ½ / 10 = **2 s**. H = 400 × ¼ / 20 = **5 m**. R = 400 × sin 60° / 10 = 40 × 0.866 ≈ **34.6 m**."
+      ],
+      [
+       "Maximum range of a gun is 2 km. Maximum height reached at that angle?",
+       "At 45°: H = R_max / 4 = **0.5 km**."
+      ],
+      [
+       "For what angle is the range equal to the maximum height?",
+       "R = 4H cot θ = H → tan θ = 4 → **θ = tan⁻¹ 4 ≈ 76°**."
+      ],
+      [
+       "A ball rolls off a 20 m high table at 5 m/s (g = 10). Time and landing distance?",
+       "t = √(2 × 20 / 10) = **2 s**; x = 5 × 2 = **10 m**."
+      ],
+      [
+       "A 50 g body moves in a circle at 25 m/s with ω = 5 rad/s. Radius and centripetal force?",
+       "r = v / ω = **5 m**. F = m v² / r = 0.05 × 625 / 5 = **6.25 N**."
+      ],
+      [
+       "A conical pendulum has l = 1 m and θ = 60° (g = 9.8). Period?",
+       "Period = 2π √(1 × 0.5 / 9.8) = 2π × 0.2259 ≈ **1.42 s**."
+      ],
+      [
+       "A man walks at 3 km/h; rain falls vertically at 4 km/h. How should he hold his umbrella?",
+       "Rain relative to man = 4 down + 3 backwards, 5 km/h. Tilt the umbrella **forward at tan⁻¹(3/4) ≈ 37°** from the vertical."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -237,7 +794,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -247,16 +804,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Angle for the greatest range? [45°]",
-      "Speed at the top for u at θ? [u cos θ]",
-      "Range at 30° equals range at? [60°]",
-      "Time to fall 45 m from rest (g = 10)? [3 s]"
+      "Slope of an x–t graph gives? [velocity]",
+      "Area under an a–t graph gives? [change in velocity]",
+      "Can average speed be less than |average velocity|? [no]",
+      "Velocity at the top of a projectile? [u cos θ, horizontal]",
+      "Acceleration at the top of a projectile? [g downwards]",
+      "Angle for maximum range? [45°]",
+      "Angle with the same range as 25°? [65°]",
+      "Range = 4 × height at what angle? [45°]",
+      "Two trains at 40 and 60 km/h in the same direction: relative speed? [20 km/h]",
+      "Which stays constant in UCM: speed, velocity or acceleration? [speed]",
+      "Centripetal acceleration of 10 m/s in a 5 m circle? [20 m/s²]",
+      "Period of a conical pendulum depends on? [l cos θ = h, and g]"
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -268,12 +833,19 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "T = 2u sin θ/g; H = u² sin²θ/2g; R = u² sin 2θ/g.",
-      "Horizontal speed never changes."
+      "Displacement vector, path scalar; average velocity = Δx / Δt, average speed = path / Δt.",
+      "x–t slope = v; v–t slope = a; v–t area = displacement.",
+      "v = u + at, s = ut + ½at², v² = u² + 2as; from rest 1 : 3 : 5.",
+      "v_AB = v_A − v_B; chain the subscripts.",
+      "Plane motion = two independent straight-line motions.",
+      "Projectile: T = 2u sin θ / g, H = u² sin²θ / 2g, R = u² sin 2θ / g; 45° max; complementary angles same R.",
+      "Path y = x tan θ − g x² / (2u² cos²θ) — parabola.",
+      "UCM: v = ωr, a = v² / r = ω² r to the centre, F = mv² / r.",
+      "Conical pendulum: period 2π √(l cos θ / g)."
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -285,21 +857,43 @@
      "t": "trick",
      "items": [
       [
-       "H and T",
-       "H = gT²/8."
+       "Range from components",
+       "R = 2 ux uy / g — no angle needed."
+      ],
+      [
+       "Pairs",
+       "θ and 90° − θ: same R; heights add to u² / 2g."
+      ],
+      [
+       "Top of the path",
+       "speed = u cos θ, KE there = KE₀ cos²θ."
+      ],
+      [
+       "Horizontal throw",
+       "time depends only on the height, not on the speed."
+      ],
+      [
+       "Relative speed",
+       "same direction subtract, opposite directions add."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using sin θ for the range.",
-    "Saying the velocity is zero at the top."
+    "Using path length for average velocity.",
+    "Saying acceleration is zero at the top of a projectile — it is g.",
+    "Writing H = u² sin 2θ / 2g — the height has sin²θ.",
+    "Using 45° for maximum height — maximum height is at 90°.",
+    "Taking the area under the v–t graph from a shifted velocity axis.",
+    "Calling uniform circular motion unaccelerated — velocity changes direction.",
+    "Adding speeds for trains in the same direction.",
+    "Writing the conical pendulum period with l instead of l cos θ."
    ]
   }
  ]

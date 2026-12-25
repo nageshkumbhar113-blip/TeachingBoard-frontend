@@ -1,0 +1,86 @@
+{
+ "kind": "cb_rep_pl",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Reproduction in plants: vegetative propagation, gametophytes, pollination, double fertilization, seeds",
+   "goal": "Embryo sac: 7 cells, 8 nuclei. Syngamy + triple fusion = double fertilization. Endosperm 3n, embryo 2n.",
+   "demo": {
+    "title": "Solved example",
+    "q": "In the artificial vegetative propagation of rose, the common method is",
+    "opts": {
+     "A": "tuber",
+     "B": "rhizome",
+     "C": "bulb",
+     "D": "cutting"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "A flower makes male (pollen) and female (embryo sac) gametophytes; pollen reaches the stigma; two male gametes do double fertilization — embryo (2n) and endosperm (3n)."
+      ],
+      "again": "Embryo sac: 7 cells, 8 nuclei. Syngamy + triple fusion = double fertilization. Endosperm 3n, embryo 2n."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "Stem cuttings root easily in rose, sugarcane and Bougainvillea."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, cutting.",
+    "trap": "Mixing up parthenocarpy (fruit without fertilization) and parthenogenesis (embryo from an unfertilized egg).",
+    "tip": "The paper asks names — pollination by bat / bird / snail, the cells of the embryo sac, and the ploidy of each part."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Embryo sac: 7 cells, 8 nuclei. Syngamy + triple fusion = double fertilization. Endosperm 3n, embryo 2n.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "The ploidy of the endosperm in angiosperms is",
+    "opts": {
+     "A": "diploid (2n)",
+     "B": "triploid (3n)",
+     "C": "tetraploid (4n)",
+     "D": "haploid (n)"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Two polar nuclei (n + n) + one male gamete (n) = 3n."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, triploid (3n).",
+    "trap": "Mixing up parthenocarpy (fruit without fertilization) and parthenogenesis (embryo from an unfertilized egg)."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Embryo sac: 7 cells, 8 nuclei. Syngamy + triple fusion = double fertilization. Endosperm 3n, embryo 2n.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "A persistent remains of the nucellus in a seed is called",
+    "opts": {
+     "A": "endosperm",
+     "B": "scutellum",
+     "C": "pericarp",
+     "D": "perisperm"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Black pepper and beet have perisperm."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, perisperm.",
+    "trap": "Mixing up parthenocarpy (fruit without fertilization) and parthenogenesis (embryo from an unfertilized egg)."
+   }
+  }
+ ]
+}

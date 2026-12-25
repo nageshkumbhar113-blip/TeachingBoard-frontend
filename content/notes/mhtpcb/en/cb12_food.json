@@ -1025,6 +1025,92 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which is NOT a cyanobacterial biofertilizer?",
+       "o": [
+        "Anabaena",
+        "Nostoc",
+        "Oscillatoria",
+        "Rhizobium"
+       ],
+       "k": 3,
+       "steps": [
+        "Rhizobium is a bacterium living in the root nodules of legumes."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "What is changing the heredity of crops on purpose to get better varieties called?",
+       "o": [
+        "genetics",
+        "traditional biotechnology",
+        "horticulture",
+        "plant breeding"
+       ],
+       "k": 3,
+       "steps": [
+        "Plant breeding selects and crosses plants to get wanted characters."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "The fleshy pedicel of which fruit is fermented to make \"fenny\" in Goa?",
+       "o": [
+        "cashew",
+        "jackfruit",
+        "fig",
+        "banana"
+       ],
+       "k": 0,
+       "steps": [
+        "Fenny is made from the cashew apple."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Put the steps of plant breeding in order: (i) collection of variability, (ii) hybridization, (iii) selection of parents, (iv) release of the new variety, (v) testing of superior recombinants.",
+       "o": [
+        "i, ii, iii, v, iv",
+        "i, iii, ii, v, iv",
+        "i, ii, iii, iv, v",
+        "v, i, ii, iii, iv"
+       ],
+       "k": 1,
+       "steps": [
+        "First collect, then choose the parents, then cross them.",
+        "Then select the best offspring, test and release."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Streptomycin is obtained from",
+       "o": [
+        "Streptomyces griseus",
+        "Streptomyces venezuelae",
+        "Streptomyces erythreus",
+        "Streptomyces aurifaciens"
+       ],
+       "k": 0,
+       "steps": [
+        "S. griseus gives streptomycin. S. venezuelae gives chloramphenicol.",
+        "S. erythreus gives erythromycin."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 29
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -1049,7 +1135,7 @@
      ]
     }
    ],
-   "n": 29
+   "n": 30
   },
   {
    "t": "step",
@@ -1071,7 +1157,7 @@
      ]
     }
    ],
-   "n": 30
+   "n": 31
   },
   {
    "t": "step",
@@ -1102,7 +1188,7 @@
     }
    ],
    "quick": 1,
-   "n": 31
+   "n": 32
   },
   {
    "t": "trap",

@@ -698,6 +698,108 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which step of glycolysis makes ATP?",
+       "o": [
+        "glucose-6-phosphate → fructose-6-phosphate",
+        "3-PGA → 2-PGA",
+        "phosphoenol pyruvate → pyruvate",
+        "2-PGA → phosphoenol pyruvate"
+       ],
+       "k": 2,
+       "steps": [
+        "PEP gives its phosphate to ADP: substrate-level phosphorylation.",
+        "The other three steps only rearrange the molecule or remove water."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which product of glycolysis enters the matrix of the mitochondrion?",
+       "o": [
+        "glucose",
+        "pyruvic acid",
+        "acetyl CoA",
+        "oxaloacetic acid"
+       ],
+       "k": 1,
+       "steps": [
+        "Glycolysis in the cytoplasm ends in pyruvic acid.",
+        "It changes to acetyl CoA only inside the matrix."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "How many dehydrogenation steps are there in one turn of the Krebs cycle?",
+       "o": [
+        "one",
+        "two",
+        "three",
+        "four"
+       ],
+       "k": 3,
+       "steps": [
+        "Three steps give NADH and one step gives FADH₂.",
+        "3 + 1 = 4."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "With what does acetyl CoA join to start the Krebs cycle?",
+       "o": [
+        "succinate",
+        "fumarate",
+        "oxaloacetate",
+        "malate"
+       ],
+       "k": 2,
+       "steps": [
+        "Acetyl (2C) + oxaloacetate (4C) → citrate (6C)."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "How does pyruvate change into acetyl CoA?",
+       "o": [
+        "oxidative carboxylation",
+        "oxidative decarboxylation",
+        "acetylation and carboxylation",
+        "reductive decarboxylation"
+       ],
+       "k": 1,
+       "steps": [
+        "CO₂ is lost: decarboxylation.",
+        "Hydrogen goes to NAD⁺: oxidation."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "The cytochromes of the electron transport system are",
+       "o": [
+        "glycoproteins",
+        "glycolipids",
+        "sulphur proteins",
+        "proteins with iron"
+       ],
+       "k": 3,
+       "steps": [
+        "The iron changes between Fe²⁺ and Fe³⁺ as electrons pass."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -721,7 +823,7 @@
      ]
     }
    ],
-   "n": 19
+   "n": 20
   },
   {
    "t": "step",
@@ -742,7 +844,7 @@
      ]
     }
    ],
-   "n": 20
+   "n": 21
   },
   {
    "t": "step",
@@ -773,7 +875,7 @@
     }
    ],
    "quick": 1,
-   "n": 21
+   "n": 22
   },
   {
    "t": "trap",

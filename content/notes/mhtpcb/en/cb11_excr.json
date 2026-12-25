@@ -761,6 +761,111 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Match the squamous cells of Bowman's capsule, the ciliated cells of the neck and the cuboidal cells of the PCT with their work.",
+       "o": [
+        "filtration, passage of the filtrate, reabsorption",
+        "reabsorption, filtration, passage of the filtrate",
+        "passage of the filtrate, reabsorption, filtration",
+        "filtration, reabsorption, passage of the filtrate"
+       ],
+       "k": 0,
+       "steps": [
+        "Thin squamous cells let the blood filter through.",
+        "Cilia of the neck push the filtrate on.",
+        "Cuboidal cells with a brush border reabsorb."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "What is NOT present in primary urine?",
+       "o": [
+        "vitamins",
+        "amino acids",
+        "glucose",
+        "blood cells and large proteins"
+       ],
+       "k": 3,
+       "steps": [
+        "The filter lets only small molecules pass.",
+        "Primary urine is like plasma without proteins."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "In oliguria the urine of an adult is less than",
+       "o": [
+        "400 ml a day",
+        "800 ml a day",
+        "1000 ml a day",
+        "1200 ml a day"
+       ],
+       "k": 0,
+       "steps": [
+        "Normal urine is about 1.5 litres a day.",
+        "Less than 400 ml a day is oliguria."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "The external urethral sphincter is made of",
+       "o": [
+        "skeletal muscle, involuntary",
+        "smooth muscle, involuntary",
+        "skeletal muscle, voluntary",
+        "smooth muscle, voluntary"
+       ],
+       "k": 2,
+       "steps": [
+        "It is under our control, so it is skeletal muscle.",
+        "The internal sphincter is smooth and involuntary."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Marine bony fishes and desert amphibians have kidneys without a working glomerulus. They excrete only by",
+       "o": [
+        "diffusion",
+        "tubular secretion",
+        "glomerular filtration",
+        "selective reabsorption"
+       ],
+       "k": 1,
+       "steps": [
+        "No filtration means less water loss.",
+        "The tubule cells push the wastes into the urine."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Which hormone keeps water in the body?",
+       "o": [
+        "renin",
+        "calcitriol",
+        "erythropoietin",
+        "ADH"
+       ],
+       "k": 3,
+       "steps": [
+        "ADH makes the DCT and collecting duct take back water.",
+        "More ADH gives less, concentrated urine."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -785,7 +890,7 @@
      ]
     }
    ],
-   "n": 22
+   "n": 23
   },
   {
    "t": "step",
@@ -808,7 +913,7 @@
      ]
     }
    ],
-   "n": 23
+   "n": 24
   },
   {
    "t": "step",
@@ -839,7 +944,7 @@
     }
    ],
    "quick": 1,
-   "n": 24
+   "n": 25
   },
   {
    "t": "trap",

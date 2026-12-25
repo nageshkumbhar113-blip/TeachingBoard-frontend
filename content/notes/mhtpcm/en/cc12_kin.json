@@ -2,9 +2,9 @@
  "id": "cc12_kin",
  "lesson": "Chemical Kinetics",
  "title": "Chemical Kinetics",
- "sub": "rate, rate law, order and molecularity, integrated rate laws, half-life, temperature and catalysts",
- "read_min": 20,
- "paper_q": "",
+ "sub": "average and instantaneous rate, rate and stoichiometry, rate law and rate constant, order, elementary reactions and molecularity, rate determining step, first order and zero order integrated laws, half-life, gas phase and pseudo-first order reactions, collision theory, activation energy, Arrhenius equation, effect of temperature and catalyst",
+ "read_min": 70,
+ "paper_q": "about 2 questions in the paper; first order calculations, half-life, order from data, rate relations and activation energy are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,28 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Rate of reaction and its units"
+       "h": "6.2 Average and instantaneous rate; stoichiometry"
       },
       {
-       "h": "Rate law, order and molecularity"
+       "h": "6.3 Rate law, rate constant, order"
       },
       {
-       "h": "Zero-order and first-order integrated laws"
+       "h": "6.4 Molecularity; rate determining step"
       },
       {
-       "h": "Half-life"
+       "h": "6.5 First order: law, half-life, graphs, gas phase"
       },
       {
-       "h": "Pseudo-first-order reactions"
+       "h": "6.5.8 Zero order; 6.5.9 pseudo-first order"
       },
       {
-       "h": "Effect of temperature: Arrhenius equation; catalysts"
+       "h": "6.6 Collision theory"
+      },
+      {
+       "h": "6.7 Arrhenius equation"
+      },
+      {
+       "h": "6.8 Catalyst"
       }
      ]
     }
@@ -64,12 +70,16 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Rate law**: rate = k[A]ᵐ[B]ⁿ; order = m + n (found by experiment).",
-      "**Molecularity**: number of particles colliding in one elementary step (1, 2, rarely 3).",
-      "**First order**: k = (2.303/t) log₁₀([A]₀/[A]); t½ = 0.693/k.",
-      "**Zero order**: [A] = [A]₀ − kt; t½ = [A]₀/(2k).",
-      "**Activation energy** Ea: the energy barrier; k = A e^(−Ea/RT).",
-      "**Catalyst**: lowers Ea, does not change ΔH or the equilibrium."
+      "**Rate of reaction**: decrease in concentration of a reactant, or increase in concentration of a product, per unit time.",
+      "**Rate law**: rate in terms of concentrations of reactants raised to powers found by experiment.",
+      "**Rate constant** k: rate when all concentrations are 1 M; it depends on temperature, not on concentration.",
+      "**Order**: sum of the powers of the concentration terms in the rate law.",
+      "**Molecularity**: number of reactant molecules taking part in an elementary reaction.",
+      "**Rate determining step**: the slowest step of a reaction with many steps.",
+      "**Reaction intermediate**: formed in one step and used up in a later step.",
+      "**Half-life** t½: time in which the concentration of the reactant falls to half its initial value.",
+      "**Activation energy** Ea: minimum kinetic energy the colliding molecules must have to react.",
+      "**Catalyst**: increases the rate without being consumed."
      ]
     }
    ],
@@ -77,26 +87,27 @@
   },
   {
    "t": "step",
-   "title": "Concentration falls with time",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "6.2 Average and instantaneous rate",
+   "goal": "slope of a graph",
+   "min": 4,
    "blocks": [
     {
      "t": "show",
-     "title": "",
+     "title": "Own drawing — concentration against time",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 260 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"140\" x2=\"250\" y2=\"140\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"140\" x2=\"30\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"240\" y=\"155\" fill=\"#222\">t</text><text x=\"5\" y=\"20\" fill=\"#222\">[A]</text><path d=\"M30 25 Q70 100 240 132\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"30\" y1=\"82\" x2=\"75\" y2=\"82\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"75\" y1=\"82\" x2=\"75\" y2=\"140\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"78\" y=\"155\" fill=\"#222\">t½</text><text x=\"110\" y=\"60\" fill=\"#222\">first order: same fraction</text></svg>",
-       "say": "In a first-order reaction the same fraction reacts in each half-life, whatever the starting amount."
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"45\" y1=\"130\" x2=\"195\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"45\" y1=\"130\" x2=\"45\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"120\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">time</text><text x=\"49\" y=\"14\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">[reactant]</text><path d=\"M45 30 Q75 105 190 120\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"48\" y1=\"58\" x2=\"128\" y2=\"128\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"83\" cy=\"90\" r=\"4\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"135\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">tangent at t₁</text><text x=\"120\" y=\"165\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">slope = −rate</text><line x1=\"255\" y1=\"130\" x2=\"405\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"255\" y1=\"130\" x2=\"255\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"330\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">time</text><text x=\"259\" y=\"14\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">[product]</text><path d=\"M255 130 Q285 52 400 36\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"3\"/><text x=\"330\" y=\"165\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">slope = +rate</text></svg>",
+       "say": "The slope of the tangent at a point gives the rate at that instant. The curve becomes flatter with time, so the rate falls."
       }
      ]
     },
     {
      "t": "points",
-     "title": "Concentration falls with time",
+     "title": "6.2 Average and instantaneous rate",
      "items": [
-      "After n half-lives (1/2)ⁿ of the reactant is left.",
-      "Time for 99% = 2 × time for 90%; 99.9% = 3 × time for 90%."
+      "Average rate = −Δ[A]/Δt = +Δ[B]/Δt. Instantaneous rate = −d[A]/dt.",
+      "Unit: **mol dm⁻³ s⁻¹**.",
+      "The minus sign makes the rate positive, because [A] falls."
      ]
     }
    ],
@@ -104,46 +115,433 @@
   },
   {
    "t": "step",
-   "title": "Units of k and temperature",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "Rate and stoichiometry",
+   "goal": "divide by the coefficient",
+   "min": 5,
    "blocks": [
     {
      "t": "points",
-     "title": "Units of k and temperature",
+     "title": "Rate and stoichiometry",
      "items": [
-      "log₁₀(k₂/k₁) = Ea(T₂ − T₁)/(2.303 R T₁T₂).",
-      "Hydrolysis of an ester in plenty of water is pseudo-first-order."
+      "Take aA + bB → cC + dD. For reactants: **rate = −(1/a) d[A]/dt = −(1/b) d[B]/dt**.",
+      "For products: **rate = (1/c) d[C]/dt = (1/d) d[D]/dt**.",
+      "2N₂O₅ → 4NO₂ + O₂, N₂O₅ disappears at 0.02 mol dm⁻³ s⁻¹. Rate = **0.01**, NO₂ forms at **0.04**, O₂ at **0.01**.",
+      "**Shortcut**: speeds of substances are in the ratio of their coefficients."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "6.3 Rate law",
+   "goal": "powers from experiment",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.3 Rate law",
+     "items": [
+      "**rate = k[A]ˣ[B]ʸ**. The powers x and y come from **experiment**, not from the balanced equation.",
+      "x = 1: doubling [A] doubles the rate. x = 2: rate becomes 4 times. x = 0: no change.",
+      "NO₂ + CO → NO + CO₂ has rate = k[NO₂]². CO is **zero order**.",
+      "CH₃CHO → CH₄ + CO has rate = k[CH₃CHO]^(3/2). **Order can be a fraction.**",
+      "H₂ + I₂ → 2HI has rate = k[H₂][I₂], second order."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Order from initial rates",
+   "goal": "change one at a time",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Order from initial rates",
+     "items": [
+      "Rows 1 and 2: [A] × 1.5, rate × 1.5 → x = 1.",
+      "Rows 1 and 3: both doubled, rate × 8 = 2 × 2ʸ → 2ʸ = 4 → y = 2.",
+      "**rate = k[A][B]²**, order 3."
      ]
     },
     {
      "t": "table",
-     "title": "Units of the rate constant",
+     "title": "A + B → P",
+     "head": [
+      "[A]",
+      "[B]",
+      "Rate in M s⁻¹"
+     ],
+     "rows": [
+      [
+       "0.4",
+       "0.2",
+       "4.0 × 10⁻⁵"
+      ],
+      [
+       "0.6",
+       "0.2",
+       "6.0 × 10⁻⁵"
+      ],
+      [
+       "0.8",
+       "0.4",
+       "3.2 × 10⁻⁴"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Unit of the rate constant",
+   "goal": "tells the order",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Unit of the rate constant",
+     "items": [
+      "k = 4.98 × 10⁻⁴ **s⁻¹** → the reaction is of the first order."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Order and unit of k",
      "head": [
       "Order",
-      "Unit of k",
-      "Half-life"
+      "Unit",
+      "Half-life depends on"
      ],
      "rows": [
       [
        "0",
        "mol L⁻¹ s⁻¹",
-       "[A]₀/2k"
+       "[A]₀ directly"
       ],
       [
        "1",
        "s⁻¹",
-       "0.693/k"
+       "not on [A]₀"
       ],
       [
        "2",
-       "L mol⁻¹ s⁻¹",
-       "1/(k[A]₀)"
+       "mol⁻¹ L s⁻¹",
+       "1/[A]₀"
+      ],
+      [
+       "n",
+       "(mol L⁻¹)^(1 − n) s⁻¹",
+       "[A]₀^(1 − n)"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "6.4 Molecularity and mechanism",
+   "goal": "the slow step decides",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.4 Molecularity and mechanism",
+     "items": [
+      "Unimolecular: O₃ → O₂ + O. Bimolecular: O₃ + O → 2O₂.",
+      "2NO₂Cl → 2NO₂ + Cl₂. Slow: NO₂Cl → NO₂ + Cl. Fast: NO₂Cl + Cl → NO₂ + Cl₂. So **rate = k[NO₂Cl]**.",
+      "Cl is the **intermediate**. It does not appear in the rate law or in the overall equation.",
+      "For an elementary step the coefficients are the powers."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Order and molecularity",
+     "head": [
+      "Point",
+      "Order",
+      "Molecularity"
+     ],
+     "rows": [
+      [
+       "Found by",
+       "experiment",
+       "theory"
+      ],
+      [
+       "Meaning",
+       "sum of powers in the rate law",
+       "molecules in an elementary step"
+      ],
+      [
+       "Values",
+       "0, whole or fraction",
+       "whole number only, never 0"
+      ],
+      [
+       "Used for",
+       "any reaction",
+       "elementary reaction only"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "6.5 First order law",
+   "goal": "log of a ratio",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.5 First order law",
+     "items": [
+      "−d[A]/dt = k[A]. Integration gives ln([A]₀/[A]) = kt.",
+      "**k = (2.303/t) log₁₀([A]₀/[A]ₜ) = (2.303/t) log₁₀(a/(a − x))**.",
+      "Also [A]ₜ = [A]₀e^(−kt).",
+      "Here a − x is what is **left**, not what has reacted.",
+      "Examples: decomposition of H₂O₂ and N₂O₅; all **radioactive decay**."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "6.5.3 Half-life of the first order",
+   "goal": "0.693/k",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — equal half-lives",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"50\" y1=\"130\" x2=\"260\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"50\" y1=\"130\" x2=\"50\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"155\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">time</text><text x=\"54\" y=\"14\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">[A]</text><path d=\"M50 30 Q72 70 100 80 Q125 97 150 105 Q190 118 250 123\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"50\" y1=\"80\" x2=\"100\" y2=\"80\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"100\" y1=\"80\" x2=\"100\" y2=\"130\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"50\" y1=\"105\" x2=\"150\" y2=\"105\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"150\" y1=\"105\" x2=\"150\" y2=\"130\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"50\" y1=\"117.5\" x2=\"200\" y2=\"117.5\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"200\" y1=\"117.5\" x2=\"200\" y2=\"130\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"32\" y=\"34\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">100</text><text x=\"34\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">50</text><text x=\"34\" y=\"108\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">25</text><text x=\"30\" y=\"121\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">12.5</text><text x=\"75\" y=\"168\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">t½</text><text x=\"125\" y=\"168\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">t½</text><text x=\"175\" y=\"168\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">t½</text><line x1=\"52\" y1=\"156\" x2=\"98\" y2=\"156\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"102\" y1=\"156\" x2=\"148\" y2=\"156\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"152\" y1=\"156\" x2=\"198\" y2=\"156\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"280\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">First order:</text><text x=\"280\" y=\"80\" fill=\"#222\" font-size=\"12\">every half-life is equal.</text><text x=\"280\" y=\"105\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">left = (1/2)ⁿ</text></svg>",
+       "say": "In each half life the amount becomes half: one hundred, fifty, twenty five, and so on. The time gaps are equal."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "6.5.3 Half-life of the first order",
+     "items": [
+      "Put [A]ₜ = [A]₀/2: **t½ = 0.693/k**. It does not depend on [A]₀.",
+      "After n half-lives, left = **(1/2)ⁿ**. 75% done = 2 half-lives; 87.5% = 3.",
+      "**Times for 90%, 99%, 99.9% are in the ratio 1 : 2 : 3.** t(90%) = 2.303/k = 3.32 t½."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Graphs",
+   "goal": "read the slope",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — three straight lines",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"35\" y1=\"130\" x2=\"130\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"35\" y1=\"130\" x2=\"35\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"82.5\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">time</text><text x=\"39\" y=\"14\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">log [A]</text><line x1=\"35\" y1=\"40\" x2=\"125\" y2=\"115\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text x=\"82\" y=\"168\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">slope −k/2.303</text><line x1=\"180\" y1=\"130\" x2=\"275\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"180\" y1=\"130\" x2=\"180\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"227.5\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">[A]</text><text x=\"184\" y=\"14\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">rate</text><line x1=\"180\" y1=\"130\" x2=\"268\" y2=\"35\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text x=\"227\" y=\"168\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">slope k</text><line x1=\"325\" y1=\"130\" x2=\"420\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"325\" y1=\"130\" x2=\"325\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"372.5\" y=\"148\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">time</text><text x=\"329\" y=\"14\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">[A]</text><line x1=\"325\" y1=\"35\" x2=\"412\" y2=\"125\" stroke=\"#c0392b\" stroke-width=\"3\"/><text x=\"372\" y=\"168\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">slope −k</text><text x=\"155\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">first</text><text x=\"155\" y=\"74\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">order</text><text x=\"385\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">zero order</text></svg>",
+       "say": "For the first order, log of concentration against time is a falling line. For the zero order, the concentration itself against time is a falling line."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Graphs",
+     "items": [
+      "Rate against [A]: a line through the origin for the first order, and a **horizontal** line for the zero order."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Straight-line graphs",
+     "head": [
+      "Graph",
+      "Order",
+      "Slope"
+     ],
+     "rows": [
+      [
+       "log₁₀[A] against t",
+       "first",
+       "−k/2.303"
+      ],
+      [
+       "ln[A] against t",
+       "first",
+       "−k"
+      ],
+      [
+       "log₁₀([A]₀/[A]) against t",
+       "first, through origin",
+       "k/2.303"
+      ],
+      [
+       "[A] against t",
+       "zero",
+       "−k"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "6.5.7 First order in the gas phase",
+   "goal": "use pressures",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.5.7 First order in the gas phase",
+     "items": [
+      "A(g) → B(g) + C(g). Start with P₀; after time t the total is P.",
+      "Fall in A is x = P − P₀. So P(A) = P₀ − x = **2P₀ − P**.",
+      "**k = (2.303/t) log₁₀(P₀/(2P₀ − P))**.",
+      "SO₂Cl₂: 0.5 → 0.6 bar in 100 s. k = 0.02303 × log(0.5/0.4) = **2.23 × 10⁻³ s⁻¹**.",
+      "For another equation, count the new moles again; do not use this formula blindly."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "6.5.8 Zero order",
+   "goal": "constant rate",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.5.8 Zero order",
+     "items": [
+      "Rate = k. **[A]ₜ = [A]₀ − kt**.",
+      "**t½ = [A]₀/(2k)**: proportional to the initial concentration.",
+      "The reaction **finishes** in time [A]₀/k = 2t½.",
+      "Examples: NH₃ on hot platinum, N₂O on platinum, PH₃ on hot tungsten at high pressure.",
+      "Reason: the metal surface is fully covered, so more gas makes no difference."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "6.5.9 Pseudo-first order",
+   "goal": "one reactant in excess",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "6.5.9 Pseudo-first order",
+     "items": [
+      "CH₃COOCH₃ + H₂O → CH₃COOH + CH₃OH. Water is in large excess, so [H₂O] stays constant.",
+      "rate = k′[ester][H₂O] = **k[ester]**. Molecularity 2, order 1.",
+      "Hydrolysis of cane sugar in much water is of the same type."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "6.6 Collision theory",
+   "goal": "energy and direction",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — orientation of molecules",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><circle cx=\"40\" cy=\"45\" r=\"13\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"40\" y=\"49\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><line x1=\"56\" y1=\"45\" x2=\"84\" y2=\"45\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><circle cx=\"102\" cy=\"45\" r=\"13\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"102\" y=\"49\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">C</text><circle cx=\"126\" cy=\"45\" r=\"13\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"126\" y=\"49\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">B</text><text x=\"82\" y=\"85\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">A meets C first</text><text x=\"82\" y=\"103\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">no reaction</text><circle cx=\"205\" cy=\"45\" r=\"13\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"205\" y=\"49\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><line x1=\"221\" y1=\"45\" x2=\"249\" y2=\"45\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><circle cx=\"267\" cy=\"45\" r=\"13\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"267\" y=\"49\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">B</text><circle cx=\"291\" cy=\"45\" r=\"13\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"291\" y=\"49\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">C</text><line x1=\"310\" y1=\"45\" x2=\"338\" y2=\"45\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><circle cx=\"355\" cy=\"45\" r=\"13\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"355\" y=\"49\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><circle cx=\"379\" cy=\"45\" r=\"13\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"379\" y=\"49\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">B</text><circle cx=\"410\" cy=\"45\" r=\"13\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"410\" y=\"49\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">C</text><text x=\"300\" y=\"85\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">A meets B first, with enough energy</text><text x=\"300\" y=\"103\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"12\">A–B + C is formed</text><text x=\"215\" y=\"130\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">reaction: A + C–B → A–B + C</text></svg>",
+       "say": "If A strikes the wrong end, nothing happens. If A strikes B with enough energy, the new bond forms."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "6.6 Collision theory",
+     "items": [
+      "Collisions are far more than reactions. A collision succeeds only with (1) **energy of at least Ea** and (2) **proper orientation**.",
+      "Fraction with enough energy: **f = e^(−Ea/RT)**.",
+      "For Ea = 75 kJ at 298 K, f is about 7 × 10⁻¹⁴."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "6.6.4 Energy barrier and catalyst",
+   "goal": "lower the hill",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — energy barrier",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"50\" y1=\"165\" x2=\"290\" y2=\"165\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"50\" y1=\"165\" x2=\"50\" y2=\"15\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"170\" y=\"185\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">progress of reaction</text><text x=\"24\" y=\"20\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">energy</text><path d=\"M60 110 H85 C125 110 130 28 160 28 C190 28 195 145 235 145 H280\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3\"/><path d=\"M85 110 C125 110 135 66 160 66 C185 66 195 145 235 145\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/><line x1=\"85\" y1=\"110\" x2=\"135\" y2=\"110\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"108\" y1=\"108\" x2=\"108\" y2=\"34\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"105\" y1=\"28\" x2=\"160\" y2=\"28\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"92\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">Ea</text><line x1=\"255\" y1=\"110\" x2=\"255\" y2=\"141\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"160\" y1=\"110\" x2=\"262\" y2=\"110\" stroke=\"#777\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"275\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">ΔH</text><text x=\"68\" y=\"126\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">reactants</text><text x=\"262\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">products</text><text x=\"205\" y=\"24\" fill=\"#222\" font-size=\"11\">activated complex</text><text x=\"310\" y=\"60\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">red: no catalyst</text><text x=\"310\" y=\"78\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"11\">green: with catalyst</text><text x=\"310\" y=\"103\" fill=\"#222\" font-size=\"11\">ΔH does not change</text></svg>",
+       "say": "The reactants must climb the barrier. A catalyst gives another path with a lower barrier. The start and the end stay the same."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "6.6.4 Energy barrier and catalyst",
+     "items": [
+      "At the top is the **activated complex**: old bond breaking, new bond forming.",
+      "**ΔH = Ea(forward) − Ea(reverse)**. Endothermic: Ea(forward) is larger.",
+      "A **catalyst** lowers Ea for both directions. It does **not** change ΔH, ΔG or the equilibrium constant.",
+      "H₂O₂ decomposition: 76 kJ mol⁻¹ without catalyst, 57 with I⁻. KClO₃ is catalysed by MnO₂."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "6.7 Arrhenius equation",
+   "goal": "k and temperature",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — energy distribution at two temperatures",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"45\" y1=\"140\" x2=\"290\" y2=\"140\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"45\" y1=\"140\" x2=\"45\" y2=\"15\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M200 140 L200 104 Q235 128 285 134 L285 140 Z\" fill=\"#f5b7b1\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M200 140 L200 128 Q230 137 285 138 L285 140 Z\" fill=\"#85c1e9\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M45 140 C80 135 85 25 110 25 C140 25 150 135 285 138\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M45 140 C95 135 105 55 140 55 C180 55 195 128 285 134\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"200\" y1=\"140\" x2=\"200\" y2=\"60\" stroke=\"#333\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"200\" y=\"54\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Ea</text><text x=\"165\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">kinetic energy</text><text x=\"48\" y=\"12\" fill=\"#222\" font-size=\"11\">fraction of molecules</text><text x=\"72\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">T₁</text><text x=\"172\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">T₂</text><text x=\"300\" y=\"60\" fill=\"#222\" font-size=\"11\">T₂ is higher than T₁.</text><text x=\"300\" y=\"80\" fill=\"#222\" font-size=\"11\">More molecules lie</text><text x=\"300\" y=\"96\" fill=\"#222\" font-size=\"11\">beyond Ea at T₂.</text></svg>",
+       "say": "At the higher temperature the curve is lower and wider. The area beyond the activation energy is larger, so the rate is larger."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "6.7 Arrhenius equation",
+     "items": [
+      "**k = A e^(−Ea/RT)**. A is the frequency (pre-exponential) factor.",
+      "log₁₀k = log₁₀A − Ea/(2.303RT). Graph of log₁₀k against 1/T: slope = **−Ea/(2.303R)**, intercept log₁₀A.",
+      "Two temperatures: **log₁₀(k₂/k₁) = Ea(T₂ − T₁)/(2.303 R T₁T₂)**.",
+      "Larger Ea → rate changes **more** with temperature.",
+      "If k doubles from 303 to 313 K, Ea = **54.7 kJ mol⁻¹**."
+     ]
+    }
+   ],
+   "n": 17
   },
   {
    "t": "step",
@@ -161,27 +559,42 @@
      ],
      "rows": [
       [
+       "Rate and coefficients",
+       "rate = −(1/a)d[A]/dt = (1/c)d[C]/dt",
+       "mol L⁻¹ s⁻¹"
+      ],
+      [
+       "Rate law",
+       "rate = k[A]ˣ[B]ʸ",
+       ""
+      ],
+      [
        "First order",
-       "k = (2.303/t) log([A]₀/[A])",
+       "k = (2.303/t) log([A]₀/[A]ₜ)",
        "s⁻¹"
       ],
       [
-       "First-order half-life",
+       "First order half-life",
        "t½ = 0.693/k",
        "s"
       ],
       [
+       "Amount left",
+       "(1/2)ⁿ, n = t/t½",
+       ""
+      ],
+      [
+       "Gas phase A → B + C",
+       "k = (2.303/t) log(P₀/(2P₀ − P))",
+       "s⁻¹"
+      ],
+      [
        "Zero order",
-       "[A] = [A]₀ − kt",
-       "M"
+       "[A]ₜ = [A]₀ − kt; t½ = [A]₀/(2k)",
+       ""
       ],
       [
-       "Zero-order half-life",
-       "t½ = [A]₀/2k",
-       "s"
-      ],
-      [
-       "Arrhenius",
+       "Arrhenius equation",
        "k = A e^(−Ea/RT)",
        ""
       ],
@@ -189,11 +602,16 @@
        "Two temperatures",
        "log(k₂/k₁) = Ea(T₂ − T₁)/(2.303RT₁T₂)",
        ""
+      ],
+      [
+       "Heat of reaction",
+       "ΔH = Ea(f) − Ea(r)",
+       "kJ mol⁻¹"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 18
   },
   {
    "t": "step",
@@ -211,29 +629,49 @@
      ],
      "rows": [
       [
-       "k from half-life",
-       "first-order t½",
-       "k = 0.693/t½"
+       "Rates of different substances",
+       "balanced equation",
+       "ratio of coefficients"
       ],
       [
-       "Fraction left",
-       "time = n half-lives",
-       "(1/2)ⁿ"
+       "Order from data",
+       "table of initial rates",
+       "compare two rows"
       ],
       [
-       "Time for x % completion",
-       "k given",
-       "2.303/k log(100/(100 − x))"
+       "Rate constant",
+       "rate and concentrations",
+       "k = rate/([A]ˣ[B]ʸ)"
       ],
       [
-       "Order from rate data",
-       "concentration doubled, rate ×4",
-       "2ⁿ = 4 → n = 2"
+       "k or time for first order",
+       "percent reacted",
+       "use the fraction left"
+      ],
+      [
+       "Half-life",
+       "two times or k",
+       "0.693/k or (1/2)ⁿ"
+      ],
+      [
+       "Zero order",
+       "[A] falls evenly",
+       "[A]₀ − kt"
+      ],
+      [
+       "Activation energy",
+       "k at two temperatures",
+       "Arrhenius, T in kelvin"
+      ],
+      [
+       "Mechanism",
+       "slow and fast steps",
+       "rate law from the slow step"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 19
   },
   {
    "t": "step",
@@ -250,21 +688,85 @@
      ],
      "rows": [
       [
-       "t½ = 20 min. k?",
-       "0.693/20 = 0.0347 min⁻¹."
+       "3I⁻ + S₂O₈²⁻ → I₃⁻ + 2SO₄²⁻. SO₄²⁻ forms at 0.022 M s⁻¹. Other rates?",
+       "reaction rate 0.011; I₃⁻ **0.011**; S₂O₈²⁻ **0.011**; I⁻ **0.033 M s⁻¹**."
       ],
       [
-       "t½ = 10 min. Left after 40 min?",
-       "4 half-lives → 6.25%."
+       "rate = k[NOBr]² is 6.5 × 10⁻⁶ M s⁻¹ at 2 × 10⁻³ M. k?",
+       "6.5 × 10⁻⁶/(4 × 10⁻⁶) = **1.625 M⁻¹ s⁻¹**."
       ],
       [
-       "[A] doubled, rate doubled. Order?",
-       "1."
+       "First order in A, second in B; rate 3.6 × 10⁻² at [A] = 0.2, [B] = 0.1. k?",
+       "3.6 × 10⁻²/(0.2 × 0.01) = **18 M⁻² s⁻¹**."
+      ],
+      [
+       "Doubling [A] doubles the rate. [A] × 3 and [B] × 2 make it 6 times. Order?",
+       "x = 1; 6 = 3 × 2ʸ → y = 1; total **2**."
+      ],
+      [
+       "[A], [B], rate: 0.3, 0.05, 0.15; 0.6, 0.05, 0.30; 0.6, 0.2, 1.20. Rate law and k?",
+       "A first order; [B] × 4 gives rate × 4, first order. rate = k[A][B]; k = 0.15/0.015 = **10 M⁻¹ s⁻¹**."
+      ],
+      [
+       "t½ = 990 s, [A]₀ = 0.08 M. [A] after 35 min?",
+       "k = 7 × 10⁻⁴; kt = 1.47; e^(−1.47) = 0.230; **0.0184 M**."
+      ],
+      [
+       "60% reacts in 45 min (first order). t½?",
+       "k = (2.303/45) log 2.5 = 0.0204 min⁻¹; t½ = **34 min**."
+      ],
+      [
+       "[A] falls from 20 to 8 mmol dm⁻³ in 38 min. t½?",
+       "k = (2.303/38) × 0.398 = 0.0241; t½ = **28.7 min**."
+      ],
+      [
+       "[A] falls from 0.8 M to 0.2 M in 12 h (first order). t½?",
+       "one-fourth left = 2 half-lives → **6 h**."
+      ],
+      [
+       "t½ = 1.7 h. Time for 20% to react?",
+       "k = 0.4076 h⁻¹; t = (2.303/k) log(100/80) = 0.547 h = **32.8 min**."
+      ],
+      [
+       "30% decomposes in 40 min. t½?",
+       "k = (2.303/40) log(100/70) = 8.92 × 10⁻³; t½ = **77.7 min**."
+      ],
+      [
+       "Zero order: [A]₀ = 0.1 M, k = 2 × 10⁻³ M s⁻¹. t½ and time to finish?",
+       "0.1/(4 × 10⁻³) = **25 s**; **50 s**."
+      ],
+      [
+       "k = 0.045 s⁻¹ at 293 K and 0.6 s⁻¹ at 313 K. Ea?",
+       "log 13.33 = 1.125; Ea = 1.125 × 19.147 × 293 × 313/20 = **98.8 kJ mol⁻¹**."
+      ],
+      [
+       "Ea = 240 kJ mol⁻¹, A = 1.6 × 10¹³ s⁻¹. k at 600 K?",
+       "log(A/k) = 240000/(19.147 × 600) = 20.89; k = **2.06 × 10⁻⁸ s⁻¹**."
+      ],
+      [
+       "t½ is 900 min at 820 K; Ea = 250 kJ mol⁻¹. t½ at 720 K?",
+       "log ratio = (250000/19.147) × 100/(820 × 720) = 2.21; ratio 163; **1.46 × 10⁵ min**."
+      ],
+      [
+       "Ea = 104 kJ mol⁻¹, k = 3.7 × 10⁻⁵ s⁻¹ at 25 °C. k at 30 °C?",
+       "log ratio = (104000/19.147) × 5/(298 × 303) = 0.301; k doubles → **7.4 × 10⁻⁵ s⁻¹**."
+      ],
+      [
+       "log₁₀k = 14.34 − 1.25 × 10⁴/T. Ea?",
+       "1.25 × 10⁴ × 19.147 = **239.3 kJ mol⁻¹**."
+      ],
+      [
+       "Fraction of molecules with Ea = 50 kJ mol⁻¹ at 300 K?",
+       "e^(−20.05) = **2 × 10⁻⁹**."
+      ],
+      [
+       "NO₂ + F₂ → NO₂F + F (slow); F + NO₂ → NO₂F (fast). Rate law and intermediate?",
+       "**rate = k[NO₂][F₂]**; intermediate **F**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 20
   },
   {
    "t": "step",
@@ -335,7 +837,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 21
   },
   {
    "t": "step",
@@ -345,17 +847,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Unit of k for first order? [s⁻¹]",
-      "Half-life of first order depends on [A]₀? [no]",
-      "Does a catalyst change ΔH? [no]",
-      "Rate ×9 when [A] ×3. Order? [2]",
-      "Time for 99.9% vs 90%? [3 times]"
+      "Unit of rate? [mol dm⁻³ s⁻¹]",
+      "Does k depend on concentration? [no]",
+      "Order of a reaction with k in mol dm⁻³ s⁻¹? [zero]",
+      "Can molecularity be zero? [no]",
+      "Can order be a fraction? [yes]",
+      "Which step decides the rate? [the slowest]",
+      "Fraction left after 4 half-lives? [1/16]",
+      "Slope of ln[A] against t for first order? [−k]",
+      "t½ of zero order when [A]₀ is doubled? [doubled]",
+      "Order of hydrolysis of an ester in excess water? [one]",
+      "Two conditions for a useful collision? [energy, orientation]",
+      "Effect of a catalyst on ΔH? [none]",
+      "Effect of a catalyst on Ea? [lowers it]",
+      "Slope of log k against 1/T? [−Ea/2.303R]",
+      "Endothermic reaction: larger Ea? [forward]",
+      "Order of radioactive decay? [first]",
+      "t(99.9%) ÷ t(90%) for first order? [3]"
      ]
     }
    ],
-   "n": 9
+   "n": 22
   },
   {
    "t": "step",
@@ -367,14 +881,22 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "First order: t½ = 0.693/k; (1/2)ⁿ left.",
-      "Zero order: t½ = [A]₀/2k.",
-      "Order from experiment; molecularity from the step.",
-      "Catalyst lowers Ea only."
+      "Divide each d/dt by its coefficient.",
+      "Powers come from experiment.",
+      "Order: sum of powers; molecularity: molecules in one step.",
+      "Slow step gives the rate law.",
+      "First order: k = (2.303/t) log(a/(a − x)).",
+      "t½ = 0.693/k.",
+      "90 : 99 : 99.9% = 1 : 2 : 3.",
+      "Zero order: [A]₀ − kt, t½ = [A]₀/2k.",
+      "Excess water → pseudo-first order.",
+      "f = e^(−Ea/RT).",
+      "log(k₂/k₁) = Ea(T₂ − T₁)/(2.303RT₁T₂).",
+      "Catalyst: lower Ea, same ΔH, same K."
      ]
     }
    ],
-   "n": 10
+   "n": 23
   },
   {
    "t": "step",
@@ -386,22 +908,45 @@
      "t": "trick",
      "items": [
       [
-       "90/99/99.9%",
-       "times are in the ratio 1 : 2 : 3 for first order."
+       "Half-life counting",
+       "75% = 2, 87.5% = 3, 93.75% = 4 half-lives."
+      ],
+      [
+       "Logs",
+       "log 2 = 0.301, log 2.5 = 0.398, log 4 = 0.602."
+      ],
+      [
+       "2.303R",
+       "19.147 J K⁻¹ mol⁻¹; keep it ready for Arrhenius sums."
+      ],
+      [
+       "Doubling per 10 K",
+       "near room temperature this means Ea is about 50 to 55 kJ mol⁻¹."
+      ],
+      [
+       "Order test",
+       "constant half-life → first order; half-life falls with [A]₀ → zero order."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using the fraction reacted in place of the fraction left in the log.",
-    "Thinking a first-order half-life depends on concentration.",
-    "Confusing order with molecularity."
+    "Using the percent reacted in place of the percent left.",
+    "Taking powers from the balanced equation.",
+    "Forgetting to divide by the coefficient.",
+    "Using °C in the Arrhenius equation.",
+    "Mixing kJ of Ea with J of R.",
+    "Writing the intermediate in the rate law.",
+    "Saying a catalyst shifts equilibrium.",
+    "Using t½ = 0.693/k for zero order.",
+    "Confusing slopes −k and −k/2.303.",
+    "Using 2P₀ − P when the equation is not A → B + C."
    ]
   }
  ]

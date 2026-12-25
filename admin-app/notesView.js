@@ -145,3 +145,40 @@
   E.demo = { has: (kind, lang) => !!DI(kind, lang).length, items: DI, steps: demoSteps, note: demoNote, kinds: lang => [...Object.keys(DD(lang)), ...Object.keys((root.DEMO_DATA || {}).alias || {}).filter(k => DI(k, lang).length)] };
   E.notes = { list, get, html, css, stepKeys };
 })(typeof window !== 'undefined' ? window : globalThis);
+
+// √ with its bar (owner 2026-12-24 "वरची रेघ दिसत नाही, किती अंक √ मध्ये आहेत ते कळत नाही"): the line is drawn over
+// everything under the root — "√(L/g)" → √ L/g with one bar, "√2gh" → the bar over 2gh. Any text on the page, any time.
+(function rootBarsInstall(root) {
+  if (!root.document || root.__rootBars) return; root.__rootBars = true;
+  const D = root.document, RAD = /^[0-9A-Za-zπθλμρσωα-ω.⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]+/;
+  function bars(el) {
+    if (!el || !el.ownerDocument) return;
+    const W = D.createTreeWalker(el, 4, { acceptNode: n => (/[√∛∜]/.test(n.nodeValue) && n.parentElement && !n.parentElement.closest('.rt,script,style,textarea,input,svg') ? 1 : 3) });
+    const list = []; while (W.nextNode()) list.push(W.currentNode);
+    for (const n of list) {
+      const s = n.nodeValue, f = D.createDocumentFragment(); let i = 0, last = 0;
+      while (i < s.length) {
+        if (!'√∛∜'.includes(s[i])) { i++; continue; }
+        let j = i + 1, rad = '';
+        if (s[j] === '(') { let d = 0, k = j; for (; k < s.length; k++) { if (s[k] === '(') d++; else if (s[k] === ')' && --d === 0) break; } if (k < s.length) { rad = s.slice(j + 1, k); j = k + 1; } }
+        else { const m = s.slice(j).match(RAD); if (m) { rad = m[0]; j += rad.length; } }
+        if (!rad) { i++; continue; }
+        f.append(s.slice(last, i));
+        const sp = D.createElement('span'); sp.className = 'rt'; sp.append(s[i]);
+        const r = D.createElement('span'); r.className = 'rt-r'; r.textContent = rad; sp.append(r); f.append(sp);
+        last = i = j;
+      }
+      if (last) { f.append(s.slice(last)); n.replaceWith(f); }
+    }
+  }
+  const css = D.createElement('style');
+  css.textContent = '.rt{white-space:nowrap}.rt-r{border-top:.09em solid currentColor;padding:0 .1em 0 .05em;margin-left:.02em;display:inline-block;line-height:1.15}';
+  let todo = new Set(), queued = false;
+  const flush = () => { queued = false; const a = [...todo]; todo = new Set(); a.forEach(bars); };
+  const start = () => {
+    D.head.append(css); bars(D.body);
+    new MutationObserver(ms => { for (const m of ms) { const t = m.type === 'characterData' ? m.target.parentElement : m.target; if (t) todo.add(t); } if (!queued) { queued = true; (root.requestAnimationFrame || setTimeout)(flush); } })
+      .observe(D.body, { childList: true, subtree: true, characterData: true });
+  };
+  if (D.body) start(); else D.addEventListener('DOMContentLoaded', start);
+})(typeof window !== 'undefined' ? window : globalThis);

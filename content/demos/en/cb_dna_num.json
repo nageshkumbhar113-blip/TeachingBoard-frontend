@@ -1,0 +1,104 @@
+{
+ "kind": "cb_dna_num",
+ "auto": 1,
+ "items": [
+  {
+   "title": "DNA numbers: Chargaff's rule, length and turns, mRNA, codons and amino acids",
+   "goal": "A = T, G = C ⇒ A + G = 50%. Length = bp × 0.34 nm; 10 bp a turn. Amino acids = codons − 1 (stop).",
+   "demo": {
+    "title": "Solved example",
+    "q": "A B-DNA molecule has 5000 base pairs. The number of complete turns of the helix is (10 base pairs per turn)",
+    "opts": {
+     "A": "1001",
+     "B": "250",
+     "C": "500",
+     "D": "1000"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Base pairing (A–T, G–C; A–U in RNA) and the triplet code give every number in this chapter."
+      ],
+      "again": "A = T, G = C ⇒ A + G = 50%. Length = bp × 0.34 nm; 10 bp a turn. Amino acids = codons − 1 (stop)."
+     },
+     {
+      "h": "Step 1",
+      "board": [
+       "One turn = 10 base pairs = 3.4 nm."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "5000 ÷ 10 = 500 turns."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 500.",
+    "trap": "Counting the stop codon as an amino acid, or writing T in mRNA.",
+    "tip": "For a % question, write A + G = 50 first; for an mRNA question, change T to U last."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "A = T, G = C ⇒ A + G = 50%. Length = bp × 0.34 nm; 10 bp a turn. Amino acids = codons − 1 (stop).",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "A double-stranded DNA has 24% adenine. The percentage of guanine is",
+    "opts": {
+     "A": "76%",
+     "B": "12%",
+     "C": "26%",
+     "D": "38%"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "A = T and G = C (Chargaff), so A + G = 50%."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "G = C = 50 − 24 = 26%."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, 26%.",
+    "trap": "Counting the stop codon as an amino acid, or writing T in mRNA."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "A = T, G = C ⇒ A + G = 50%. Length = bp × 0.34 nm; 10 bp a turn. Amino acids = codons − 1 (stop).",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "A mature mRNA has a coding part of 303 nucleotides from the start codon AUG up to and including the stop codon. The polypeptide has",
+    "opts": {
+     "A": "300 amino acids",
+     "B": "101 amino acids",
+     "C": "303 amino acids",
+     "D": "100 amino acids"
+    },
+    "steps": [
+     {
+      "h": "Step 1",
+      "board": [
+       "Three nucleotides = one codon = one amino acid."
+      ]
+     },
+     {
+      "h": "Step 2",
+      "board": [
+       "303 ÷ 3 = 101 codons; the stop codon adds no amino acid ⇒ 100."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, 100 amino acids.",
+    "trap": "Counting the stop codon as an amino acid, or writing T in mRNA."
+   }
+  }
+ ]
+}

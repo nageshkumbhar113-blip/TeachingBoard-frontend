@@ -2,9 +2,9 @@
  "id": "cm11_fun",
  "lesson": "Functions (Std XI)",
  "title": "Functions (Std XI)",
- "sub": "relations and functions, domain and range, kinds of functions, composition, inverse",
- "read_min": 20,
- "paper_q": "",
+ "sub": "function, domain, co-domain, range, one-one and onto, basic functions and graphs, logarithms, modulus and greatest integer function, algebra of functions, composition, inverse, even, odd and periodic functions",
+ "read_min": 60,
+ "paper_q": "about 1 question in the paper; domain and range, composition, inverse, kinds of functions and logarithm equations are favourites; the ideas return in Limits, Continuity and Differentiation",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Relation and function"
+       "h": "6.1 Function; domain, co-domain, range"
       },
       {
-       "h": "Domain, co-domain, range"
+       "h": "One-one, onto"
       },
       {
-       "h": "One-one, onto, bijective functions"
+       "h": "Vertical and horizontal line tests"
       },
       {
-       "h": "Composite functions"
+       "h": "Basic functions and graphs"
       },
       {
-       "h": "Inverse functions"
+       "h": "Finding domain and range"
       },
       {
-       "h": "Special functions: modulus, greatest integer, signum"
+       "h": "Exponential and logarithmic functions"
+      },
+      {
+       "h": "6.2 Algebra of functions"
+      },
+      {
+       "h": "Composition"
+      },
+      {
+       "h": "Inverse function"
+      },
+      {
+       "h": "Piecewise: |x|, [x], sgn x"
+      },
+      {
+       "h": "Even, odd, periodic"
       }
      ]
     }
@@ -64,12 +79,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "A function gives each input exactly one output.",
-      "One-one: different inputs give different outputs.",
-      "Onto: every element of the co-domain is an output.",
-      "Bijective = one-one and onto; only these have inverses.",
-      "(f ∘ g)(x) = f(g(x)).",
-      "Domain of √(f(x)): f(x) ≥ 0; of 1/f(x): f(x) ≠ 0."
+      "**Function f: A → B**: a rule that gives each element of A exactly one element of B.",
+      "**Domain**: the set A. **Co-domain**: the set B. **Range**: the set of values really taken, a part of B.",
+      "**One-one (injective)**: different elements have different images.",
+      "**Onto (surjective)**: range = co-domain.",
+      "**Bijective**: one-one and onto. Only such a function has an inverse.",
+      "**Composite function**: (g ∘ f)(x) = g(f(x)).",
+      "**Even function**: f(−x) = f(x). **Odd function**: f(−x) = −f(x).",
+      "**Period**: the smallest positive T with f(x + T) = f(x) for every x."
      ]
     }
    ],
@@ -77,22 +94,488 @@
   },
   {
    "t": "step",
-   "title": "Finding the inverse",
-   "goal": "understand, then use",
+   "title": "What is a function?",
+   "goal": "One input, one output",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Finding the inverse",
+     "title": "What is a function?",
      "items": [
-      "Write y = f(x).",
-      "Solve for x in terms of y.",
-      "Swap the letters: f⁻¹(x).",
-      "Check: f(f⁻¹(x)) = x."
+      "Every element of A must have an image, and only one image. Two elements of A may share an image.",
+      "As ordered pairs: no first element is repeated. {(1, 0), (3, 3), (2, −1), (4, 1), (2, 2)} is not a function, because 2 has two images.",
+      "x + y² = 9 does not give y as a function of x: for x = 5, y = ±2. But x² − y = 25 does.",
+      "The range is always a part of the co-domain.",
+      "Two functions are equal only if they have the same domain and the same values. So x²/x and x are not equal: 0 is missing from the first."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "One-one and onto",
+   "goal": "Four kinds of mapping",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Kinds of functions",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><ellipse cx=\"28\" cy=\"50\" rx=\"17\" ry=\"42\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"1.5\"/><ellipse cx=\"90\" cy=\"50\" rx=\"17\" ry=\"42\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"32\" y1=\"28\" x2=\"85\" y2=\"17\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"32\" y1=\"50\" x2=\"85\" y2=\"39\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"32\" y1=\"72\" x2=\"85\" y2=\"83\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><circle cx=\"28\" cy=\"28\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"50\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"72\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"17\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"39\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"61\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"83\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">one-one, not onto</text><text x=\"59\" y=\"126\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\"></text><ellipse cx=\"136\" cy=\"50\" rx=\"17\" ry=\"42\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"1.5\"/><ellipse cx=\"198\" cy=\"50\" rx=\"17\" ry=\"42\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"140\" y1=\"28\" x2=\"193\" y2=\"50\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"140\" y1=\"50\" x2=\"193\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"140\" y1=\"72\" x2=\"193\" y2=\"72\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><circle cx=\"136\" cy=\"28\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"136\" cy=\"50\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"136\" cy=\"72\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"198\" cy=\"28\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"198\" cy=\"50\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"198\" cy=\"72\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"167\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">one-one and onto</text><text x=\"167\" y=\"126\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">has an inverse</text><ellipse cx=\"244\" cy=\"50\" rx=\"17\" ry=\"42\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"1.5\"/><ellipse cx=\"306\" cy=\"50\" rx=\"17\" ry=\"42\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"248\" y1=\"17\" x2=\"301\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"248\" y1=\"39\" x2=\"301\" y2=\"50\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"248\" y1=\"61\" x2=\"301\" y2=\"50\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"248\" y1=\"83\" x2=\"301\" y2=\"72\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><circle cx=\"244\" cy=\"17\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"244\" cy=\"39\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"244\" cy=\"61\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"244\" cy=\"83\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"306\" cy=\"28\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"306\" cy=\"50\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"306\" cy=\"72\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"275\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">onto, not one-one</text><text x=\"275\" y=\"126\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\"></text><ellipse cx=\"352\" cy=\"50\" rx=\"17\" ry=\"42\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"1.5\"/><ellipse cx=\"414\" cy=\"50\" rx=\"17\" ry=\"42\" fill=\"#fdfefe\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"356\" y1=\"28\" x2=\"409\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"356\" y1=\"50\" x2=\"409\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"356\" y1=\"72\" x2=\"409\" y2=\"50\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><circle cx=\"352\" cy=\"28\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"352\" cy=\"50\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"352\" cy=\"72\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"414\" cy=\"28\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"414\" cy=\"50\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"414\" cy=\"72\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"383\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">neither</text><text x=\"383\" y=\"126\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\"></text></svg>",
+       "say": "One-one means no two arrows meet. Onto means no point on the right is left without an arrow."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "One-one and onto",
+     "items": [
+      "Test for one-one: put f(a) = f(b) and show that a = b. To disprove it, give two inputs with one output.",
+      "Test for onto: put y = f(x), solve for x, and see whether every y of the co-domain works.",
+      "x² on R → R: neither one-one nor onto. x² on N → N: one-one, not onto. x³ on R → R: both. x³ on Z → Z: one-one, not onto.",
+      "The answer depends on the domain and the co-domain, not only on the formula."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Line tests on a graph",
+   "goal": "Vertical for function, horizontal for one-one",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Two tests",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"16\" y1=\"110\" x2=\"131.2\" y2=\"110\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"70\" y1=\"156.8\" x2=\"70\" y2=\"20\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><path d=\"M119.6 129.8 L117.2 128.9 L114.8 127.9 L112.4 127 L110.2 126 L108 125.1 L105.8 124.1 L103.8 123.2 L101.8 122.2 L99.8 121.3 L97.9 120.4 L96.1 119.4 L94.3 118.5 L92.6 117.5 L91 116.6 L89.4 115.6 L87.9 114.7 L86.4 113.7 L85 112.8 L83.7 111.8 L82.4 110.9 L81.2 110 L80 109 L79 108.1 L77.9 107.1 L77 106.2 L76.1 105.2 L75.2 104.3 L74.5 103.3 L73.8 102.4 L73.1 101.5 L72.5 100.5 L72 99.6 L71.5 98.6 L71.1 97.7 L70.8 96.7 L70.5 95.8 L70.3 94.8 L70.1 93.9 L70 92.9 L70 92 L70 91.1 L70.1 90.1 L70.3 89.2 L70.5 88.2 L70.8 87.3 L71.1 86.3 L71.5 85.4 L72 84.4 L72.5 83.5 L73.1 82.6 L73.8 81.6 L74.5 80.7 L75.2 79.7 L76.1 78.8 L77 77.8 L77.9 76.9 L79 75.9 L80 75 L81.2 74 L82.4 73.1 L83.7 72.2 L85 71.2 L86.4 70.3 L87.9 69.3 L89.4 68.4 L91 67.4 L92.6 66.5 L94.3 65.5 L96.1 64.6 L97.9 63.7 L99.8 62.7 L101.8 61.8 L103.8 60.8 L105.8 59.9 L108 58.9 L110.2 58 L112.4 57 L114.8 56.1 L117.2 55.1 L119.6 54.2\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"98.8\" y1=\"151.4\" x2=\"98.8\" y2=\"30.8\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"161\" y1=\"110\" x2=\"276.2\" y2=\"110\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"215\" y1=\"156.8\" x2=\"215\" y2=\"20\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><path d=\"M173.6 32.8 L174.6 37.5 L175.7 42.1 L176.7 46.5 L177.7 50.9 L178.8 55.1 L179.8 59.2 L180.8 63.2 L181.9 67.1 L182.9 70.8 L184 74.4 L185 77.9 L186 81.3 L187.1 84.6 L188.1 87.8 L189.1 90.8 L190.2 93.7 L191.2 96.5 L192.2 99.2 L193.3 101.8 L194.3 104.2 L195.3 106.5 L196.4 108.7 L197.4 110.8 L198.4 112.8 L199.5 114.6 L200.5 116.3 L201.5 117.9 L202.6 119.4 L203.6 120.8 L204.7 122 L205.7 123.2 L206.7 124.2 L207.8 125.1 L208.8 125.9 L209.8 126.5 L210.9 127 L211.9 127.5 L212.9 127.8 L214 127.9 L215 128 L216 127.9 L217.1 127.8 L218.1 127.5 L219.1 127 L220.2 126.5 L221.2 125.9 L222.2 125.1 L223.3 124.2 L224.3 123.2 L225.4 122 L226.4 120.8 L227.4 119.4 L228.5 117.9 L229.5 116.3 L230.5 114.6 L231.6 112.8 L232.6 110.8 L233.6 108.7 L234.7 106.5 L235.7 104.2 L236.7 101.8 L237.8 99.2 L238.8 96.5 L239.8 93.7 L240.9 90.8 L241.9 87.8 L242.9 84.6 L244 81.3 L245 77.9 L246.1 74.4 L247.1 70.8 L248.1 67.1 L249.2 63.2 L250.2 59.2 L251.2 55.1 L252.3 50.9 L253.3 46.5 L254.3 42.1 L255.4 37.5 L256.4 32.8\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"161\" y1=\"74\" x2=\"269\" y2=\"74\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"306\" y1=\"110\" x2=\"421.2\" y2=\"110\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"360\" y1=\"156.8\" x2=\"360\" y2=\"20\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><path d=\"M316.8 154.2 L317.9 149.7 L319 145.3 L320 141.2 L321.1 137.3 L322.2 133.7 L323.3 130.2 L324.4 126.9 L325.4 123.9 L326.5 121 L327.6 118.2 L328.7 115.7 L329.8 113.3 L330.8 111.1 L331.9 109.1 L333 107.2 L334.1 105.4 L335.2 103.8 L336.2 102.3 L337.3 101 L338.4 99.8 L339.5 98.7 L340.6 97.7 L341.6 96.8 L342.7 96 L343.8 95.3 L344.9 94.7 L346 94.1 L347 93.7 L348.1 93.3 L349.2 93 L350.3 92.7 L351.4 92.5 L352.4 92.3 L353.5 92.2 L354.6 92.1 L355.7 92.1 L356.8 92 L357.8 92 L358.9 92 L360 92 L361.1 92 L362.2 92 L363.2 92 L364.3 91.9 L365.4 91.9 L366.5 91.8 L367.6 91.7 L368.6 91.5 L369.7 91.3 L370.8 91 L371.9 90.7 L373 90.3 L374 89.9 L375.1 89.3 L376.2 88.7 L377.3 88 L378.4 87.2 L379.4 86.3 L380.5 85.3 L381.6 84.2 L382.7 83 L383.8 81.7 L384.8 80.2 L385.9 78.6 L387 76.8 L388.1 74.9 L389.2 72.9 L390.2 70.7 L391.3 68.3 L392.4 65.8 L393.5 63 L394.6 60.1 L395.6 57.1 L396.7 53.8 L397.8 50.3 L398.9 46.7 L400 42.8 L401 38.7 L402.1 34.3 L403.2 29.8\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"306\" y1=\"74\" x2=\"414\" y2=\"74\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"70\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">not a function</text><text x=\"215\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">function,</text><text x=\"215\" y=\"188\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">not one-one</text><text x=\"360\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">one-one function</text></svg>",
+       "say": "A vertical line may meet the graph of a function only once. If every horizontal line also meets it at most once, the function is one-one."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Line tests on a graph",
+     "items": [
+      "Domain: the shadow of the graph on the X-axis. Range: the shadow on the Y-axis.",
+      "A function that always rises or always falls is one-one."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Counting functions",
+   "goal": "A has m elements, B has n",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Counting functions",
+     "items": [
+      "All functions: **nᵐ**. All relations: 2ᵐⁿ.",
+      "One-one functions: ⁿPₘ, if m ≤ n. Otherwise 0.",
+      "Bijections: n!, only if m = n.",
+      "Onto functions to a set of 2 elements: 2ᵐ − 2. To a set of 3 elements: 3ᵐ − 3 · 2ᵐ + 3.",
+      "Example: A has 4 elements and B has 3. Onto functions: 81 − 48 + 3 = 36."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Graphs to know by heart",
+   "goal": "See domain and range at once",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Six basic graphs",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 275\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"14.2\" y1=\"65\" x2=\"133.2\" y2=\"65\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"72\" y1=\"109.2\" x2=\"72\" y2=\"7.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"21\" y1=\"14\" x2=\"72\" y2=\"65\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"72\" y1=\"65\" x2=\"123\" y2=\"14\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text x=\"72\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">y = |x|</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"157.2\" y1=\"65\" x2=\"276.2\" y2=\"65\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"215\" y1=\"109.2\" x2=\"215\" y2=\"7.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"181\" y1=\"99\" x2=\"198\" y2=\"99\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"181\" cy=\"99\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"198\" cy=\"99\" r=\"3\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"198\" y1=\"82\" x2=\"215\" y2=\"82\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"198\" cy=\"82\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"82\" r=\"3\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"215\" y1=\"65\" x2=\"232\" y2=\"65\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"215\" cy=\"65\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"232\" cy=\"65\" r=\"3\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"232\" y1=\"48\" x2=\"249\" y2=\"48\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"232\" cy=\"48\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"249\" cy=\"48\" r=\"3\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"249\" y1=\"31\" x2=\"266\" y2=\"31\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"249\" cy=\"31\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"266\" cy=\"31\" r=\"3\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"215\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">y = [x]</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"300.2\" y1=\"65\" x2=\"419.2\" y2=\"65\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"358\" y1=\"109.2\" x2=\"358\" y2=\"7.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"303.6\" y1=\"82\" x2=\"358\" y2=\"82\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"358\" y1=\"48\" x2=\"412.4\" y2=\"48\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"358\" cy=\"48\" r=\"3\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"358\" cy=\"82\" r=\"3\" fill=\"#fff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"358\" cy=\"65\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"358\" y=\"127\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">y = sgn x</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"14.2\" y1=\"203\" x2=\"133.2\" y2=\"203\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"72\" y1=\"247.2\" x2=\"72\" y2=\"145.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><path d=\"M77.6 151.5 L78.2 156.7 L78.9 160.9 L79.5 164.5 L80.1 167.5 L80.8 170 L81.4 172.2 L82 174.2 L82.7 175.9 L83.3 177.4 L83.9 178.8 L84.6 180 L85.2 181.1 L85.8 182.1 L86.4 183 L87.1 183.8 L87.7 184.6 L88.3 185.3 L89 186 L89.6 186.6 L90.2 187.1 L90.9 187.7 L91.5 188.2 L92.1 188.6 L92.8 189.1 L93.4 189.5 L94 189.9 L94.7 190.2 L95.3 190.6 L95.9 190.9 L96.5 191.2 L97.2 191.5 L97.8 191.8 L98.4 192.1 L99.1 192.3 L99.7 192.6 L100.3 192.8 L101 193 L101.6 193.2 L102.2 193.4 L102.9 193.6 L103.5 193.8 L104.1 194 L104.7 194.2 L105.4 194.3 L106 194.5 L106.6 194.7 L107.3 194.8 L107.9 195 L108.5 195.1 L109.2 195.2 L109.8 195.4 L110.4 195.5 L111.1 195.6 L111.7 195.7 L112.3 195.8 L113 195.9 L113.6 196.1 L114.2 196.2 L114.8 196.3 L115.5 196.4 L116.1 196.4 L116.7 196.5 L117.4 196.6 L118 196.7 L118.6 196.8 L119.3 196.9 L119.9 197 L120.5 197 L121.2 197.1 L121.8 197.2 L122.4 197.3 L123.1 197.3 L123.7 197.4 L124.3 197.5 L124.9 197.5 L125.6 197.6 L126.2 197.7 L126.8 197.7 L127.5 197.8 L128.1 197.8\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M15.9 208.2 L16.5 208.2 L17.1 208.3 L17.7 208.3 L18.3 208.4 L19 208.4 L19.6 208.5 L20.2 208.6 L20.8 208.6 L21.4 208.7 L22 208.8 L22.6 208.9 L23.2 208.9 L23.9 209 L24.5 209.1 L25.1 209.2 L25.7 209.2 L26.3 209.3 L26.9 209.4 L27.5 209.5 L28.1 209.6 L28.8 209.7 L29.4 209.8 L30 209.9 L30.6 210 L31.2 210.1 L31.8 210.2 L32.4 210.3 L33 210.4 L33.6 210.5 L34.3 210.7 L34.9 210.8 L35.5 210.9 L36.1 211 L36.7 211.2 L37.3 211.3 L37.9 211.5 L38.5 211.6 L39.2 211.8 L39.8 212 L40.4 212.1 L41 212.3 L41.6 212.5 L42.2 212.7 L42.8 212.9 L43.4 213.1 L44.1 213.3 L44.7 213.6 L45.3 213.8 L45.9 214.1 L46.5 214.3 L47.1 214.6 L47.7 214.9 L48.3 215.2 L48.9 215.5 L49.6 215.9 L50.2 216.2 L50.8 216.6 L51.4 217 L52 217.5 L52.6 217.9 L53.2 218.4 L53.8 218.9 L54.5 219.5 L55.1 220.1 L55.7 220.7 L56.3 221.4 L56.9 222.1 L57.5 223 L58.1 223.8 L58.7 224.8 L59.4 225.8 L60 227 L60.6 228.3 L61.2 229.7 L61.8 231.3 L62.4 233.1 L63 235.2 L63.6 237.6 L64.2 240.3 L64.9 243.5\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text x=\"72\" y=\"265\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">y = 1/x</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"157.2\" y1=\"203\" x2=\"276.2\" y2=\"203\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"215\" y1=\"247.2\" x2=\"215\" y2=\"145.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><path d=\"M158.9 201.3 L160 201.2 L161 201.1 L162.1 201 L163.1 201 L164.2 200.9 L165.2 200.8 L166.3 200.7 L167.3 200.6 L168.4 200.5 L169.4 200.3 L170.5 200.2 L171.5 200.1 L172.6 200 L173.6 199.9 L174.7 199.7 L175.7 199.6 L176.8 199.4 L177.8 199.3 L178.9 199.1 L179.9 198.9 L181 198.8 L182 198.6 L183.1 198.4 L184.1 198.2 L185.2 198 L186.2 197.7 L187.3 197.5 L188.4 197.3 L189.4 197 L190.5 196.8 L191.5 196.5 L192.6 196.2 L193.6 195.9 L194.7 195.6 L195.7 195.3 L196.8 194.9 L197.8 194.6 L198.9 194.2 L199.9 193.8 L201 193.4 L202 193 L203.1 192.5 L204.1 192.1 L205.2 191.6 L206.2 191.1 L207.3 190.6 L208.3 190 L209.4 189.5 L210.4 188.9 L211.5 188.3 L212.5 187.6 L213.6 186.9 L214.6 186.2 L215.7 185.5 L216.8 184.7 L217.8 183.9 L218.9 183.1 L219.9 182.2 L221 181.3 L222 180.4 L223.1 179.4 L224.1 178.3 L225.2 177.3 L226.2 176.1 L227.3 175 L228.3 173.7 L229.4 172.5 L230.4 171.1 L231.5 169.7 L232.5 168.3 L233.6 166.7 L234.6 165.1 L235.7 163.5 L236.7 161.8 L237.8 159.9 L238.8 158.1 L239.9 156.1 L240.9 154 L242 151.9 L243.1 149.6\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"215\" cy=\"186\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"215\" y=\"265\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">y = 2ˣ</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"300.2\" y1=\"203\" x2=\"419.2\" y2=\"203\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"358\" y1=\"247.2\" x2=\"358\" y2=\"145.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><path d=\"M360.9 246.5 L361.6 241.2 L362.3 236.9 L362.9 233.3 L363.6 230.1 L364.3 227.3 L365 224.7 L365.7 222.4 L366.4 220.3 L367.1 218.4 L367.8 216.6 L368.4 215 L369.1 213.4 L369.8 211.9 L370.5 210.5 L371.2 209.2 L371.9 208 L372.6 206.8 L373.2 205.7 L373.9 204.6 L374.6 203.6 L375.3 202.6 L376 201.6 L376.7 200.7 L377.4 199.8 L378 199 L378.7 198.1 L379.4 197.3 L380.1 196.6 L380.8 195.8 L381.5 195.1 L382.2 194.4 L382.9 193.7 L383.5 193 L384.2 192.4 L384.9 191.7 L385.6 191.1 L386.3 190.5 L387 189.9 L387.7 189.4 L388.3 188.8 L389 188.2 L389.7 187.7 L390.4 187.2 L391.1 186.7 L391.8 186.2 L392.5 185.7 L393.1 185.2 L393.8 184.7 L394.5 184.2 L395.2 183.8 L395.9 183.3 L396.6 182.9 L397.3 182.5 L398 182 L398.6 181.6 L399.3 181.2 L400 180.8 L400.7 180.4 L401.4 180 L402.1 179.6 L402.8 179.3 L403.4 178.9 L404.1 178.5 L404.8 178.2 L405.5 177.8 L406.2 177.4 L406.9 177.1 L407.6 176.8 L408.2 176.4 L408.9 176.1 L409.6 175.8 L410.3 175.4 L411 175.1 L411.7 174.8 L412.4 174.5 L413.1 174.2 L413.7 173.9 L414.4 173.6 L415.1 173.3 L415.8 173\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"375\" cy=\"203\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"358\" y=\"265\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">y = log₂ x</text></svg>",
+       "say": "These six graphs come again and again in limits, continuity and integration."
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Domain and range",
+     "head": [
+      "Function",
+      "Domain",
+      "Range"
+     ],
+     "rows": [
+      [
+       "ax + b, a ≠ 0",
+       "R",
+       "R"
+      ],
+      [
+       "x²",
+       "R",
+       "[0, ∞)"
+      ],
+      [
+       "√x",
+       "[0, ∞)",
+       "[0, ∞)"
+      ],
+      [
+       "1/x",
+       "R − {0}",
+       "R − {0}"
+      ],
+      [
+       "aˣ",
+       "R",
+       "(0, ∞)"
+      ],
+      [
+       "log x",
+       "(0, ∞)",
+       "R"
+      ],
+      [
+       "|x|",
+       "R",
+       "[0, ∞)"
+      ],
+      [
+       "[x]",
+       "R",
+       "Z"
+      ],
+      [
+       "sgn x",
+       "R",
+       "{−1, 0, 1}"
+      ],
+      [
+       "sin x, cos x",
+       "R",
+       "[−1, 1]"
+      ],
+      [
+       "tan x",
+       "R − {odd multiples of π/2}",
+       "R"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Finding the domain",
+   "goal": "What is not allowed?",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Finding the domain",
+     "items": [
+      "Write all conditions and take the common part.",
+      "Example: √(9 − x²): [−3, 3]. Example: √((x − 2)(5 − x)): [2, 5].",
+      "Example: log₁₀(x² − 5x + 6): x < 2 or x > 3.",
+      "Example: log of (x² − 4) with base (x + 5). We need x² > 4, x > −5 and x ≠ −4. Domain: (−5, −4) ∪ (−4, −2) ∪ (2, ∞).",
+      "Example: √(6 − 2ˣ − 2³⁻ˣ). Put t = 2ˣ: t² − 6t + 8 ≤ 0, so 2 ≤ t ≤ 4. Domain: [1, 2].",
+      "Example: 1/√(||x| − 1| − 3). We need ||x| − 1| > 3, so |x| > 4. Domain: x < −4 or x > 4."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Conditions",
+     "head": [
+      "Part of the formula",
+      "Condition"
+     ],
+     "rows": [
+      [
+       "1/g(x)",
+       "g(x) ≠ 0"
+      ],
+      [
+       "√g(x)",
+       "g(x) ≥ 0"
+      ],
+      [
+       "1/√g(x)",
+       "g(x) > 0"
+      ],
+      [
+       "log g(x)",
+       "g(x) > 0"
+      ],
+      [
+       "log with base b(x)",
+       "b(x) > 0 and b(x) ≠ 1"
+      ],
+      [
+       "sin⁻¹g(x), cos⁻¹g(x)",
+       "−1 ≤ g(x) ≤ 1"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Finding the range",
+   "goal": "Solve for x",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Finding the range",
+     "items": [
+      "Method 1: put y = f(x), solve for x, and see for which y the answer is real and in the domain.",
+      "Example: y = (x + 4)/(x − 2). Then x = (2y + 4)/(y − 1). Range: R − {1}. In general (ax + b)/(cx + d) has range R − {a/c}.",
+      "Method 2: a quadratic in x must have D ≥ 0. Example: y = x/(1 + x²): yx² − x + y = 0, so 1 − 4y² ≥ 0. Range [−½, ½].",
+      "Example: y = (6 − 4x²)/(4x + 5). D ≥ 0 gives (y − 2)(y − 3) ≥ 0. Range: y ≤ 2 or y ≥ 3.",
+      "Method 3: build it from known bounds. Example: 1/(2 − sin 3x). The denominator lies in [1, 3], so the range is [1/3, 1].",
+      "Method 4: complete the square. x² − 6x + 11 = (x − 3)² + 2 has range [2, ∞).",
+      "a sin x + b cos x + c has range [c − r, c + r] with r = √(a² + b²)."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Exponential and logarithmic functions",
+   "goal": "Inverse of each other",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Exponential and logarithmic functions",
+     "items": [
+      "**y = logₐx means x = aʸ**, with a > 0, a ≠ 1 and x > 0.",
+      "logₐ1 = 0 and logₐa = 1. Product: log mn = log m + log n. Quotient: log(m/n) = log m − log n. Power: log mᵏ = k log m.",
+      "Change of base: logₐx = log x/log a. If base and number change places, the value becomes its reciprocal: log₂8 = 3 and log₈2 = 1/3.",
+      "The number a raised to the power logₐx is x itself. Example: 3 raised to the power 2 log₃5 is 25.",
+      "If a > 1 both functions rise. If 0 < a < 1 both fall, and an inequality turns round.",
+      "log(x + y) is **not** log x + log y, and (log x)ⁿ is not n log x."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Logarithm equations",
+   "goal": "One log on each side, then check",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Logarithm equations",
+     "items": [
+      "Always check that every log in the question has a positive argument.",
+      "Example: log 2 + log(x + 3) − log(3x − 5) = log 3. Then 2(x + 3) = 3(3x − 5), so 7x = 21 and x = 3. Both logs exist.",
+      "Example: log₂x + log₄x + log₁₆x = 21/4. With t = log₂x: t(1 + ½ + ¼) = 21/4, t = 3, x = 8.",
+      "Example: log((x + y)/3) = ½ log x + ½ log y. Then (x + y)² = 9xy, so x/y + y/x = 7.",
+      "Example: x + log₁₀(1 + 2ˣ) = x log₁₀5 + log₁₀6. Then 2ˣ(1 + 2ˣ) = 6, 2ˣ = 2, x = 1."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Algebra of functions",
+   "goal": "Common part of the domains",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Algebra of functions",
+     "items": [
+      "(f ± g)(x) = f(x) ± g(x), (fg)(x) = f(x)g(x), (f/g)(x) = f(x)/g(x).",
+      "The domain is the common part of the two domains. For f/g also remove the zeros of g.",
+      "Example: f = 5x², g = √(4 − x). Domain of f + g and fg: x ≤ 4. Domain of f/g: x < 4."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Composition",
+   "goal": "The inside function works first",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Two machines in a row",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><text x=\"22\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"16\">x</text><line x1=\"34\" y1=\"57\" x2=\"88\" y2=\"57\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"92\" y=\"35\" width=\"76\" height=\"44\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"130\" y=\"63\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">f</text><line x1=\"168\" y1=\"57\" x2=\"240\" y2=\"57\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"203\" y=\"48\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">f(x)</text><rect x=\"244\" y=\"35\" width=\"76\" height=\"44\" fill=\"#fdebd0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"282\" y=\"63\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">g</text><line x1=\"320\" y1=\"57\" x2=\"372\" y2=\"57\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"402\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">g(f(x))</text><path d=\"M22 75 Q215 135 398 78\" fill=\"none\" stroke=\"#1e8449\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"215\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">(g ∘ f)(x): first f, then g</text></svg>",
+       "say": "The output of f becomes the input of g. In g of f of x, the function f works first."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Composition",
+     "items": [
+      "(f ∘ g)(x) = f(g(x)). In general f ∘ g ≠ g ∘ f.",
+      "Example: f(x) = 2/(x + 5), g(x) = x² − 1. (f ∘ g)(x) = 2/(x² + 4). (g ∘ f)(3) = (1/4)² − 1 = −15/16.",
+      "If f and g are one-one, so is g ∘ f. If both are onto, so is g ∘ f.",
+      "Repeated composition: f(x) = x/√(1 + x²) gives f(f(x)) = x/√(1 + 2x²), and next x/√(1 + 3x²).",
+      "To find f from f(g(x)): put g(x) = t. Example: f(x + 1/x) = x² + 1/x² gives f(t) = t² − 2."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Inverse function",
+   "goal": "Solve y = f(x) for x",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Mirror images",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"23\" y1=\"125\" x2=\"200.6\" y2=\"125\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"95\" y1=\"197\" x2=\"95\" y2=\"14.6\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"32.6\" y1=\"187.4\" x2=\"191\" y2=\"29\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M25.4 121.8 L26.9 121.6 L28.4 121.5 L29.9 121.3 L31.4 121.2 L32.9 121 L34.4 120.8 L35.9 120.6 L37.4 120.5 L38.9 120.3 L40.4 120 L41.9 119.8 L43.4 119.6 L44.9 119.4 L46.4 119.1 L47.9 118.8 L49.4 118.6 L50.9 118.3 L52.4 118 L53.9 117.7 L55.4 117.4 L56.9 117 L58.4 116.7 L59.9 116.3 L61.4 115.9 L62.9 115.5 L64.4 115.1 L65.9 114.6 L67.4 114.2 L68.9 113.7 L70.4 113.2 L71.9 112.7 L73.4 112.1 L74.9 111.6 L76.4 111 L77.9 110.4 L79.4 109.7 L80.9 109 L82.4 108.3 L83.9 107.6 L85.4 106.8 L86.9 106 L88.4 105.2 L89.9 104.3 L91.4 103.4 L92.9 102.4 L94.4 101.4 L95.9 100.4 L97.4 99.3 L98.9 98.1 L100.4 96.9 L101.9 95.7 L103.4 94.4 L104.9 93.1 L106.4 91.6 L107.9 90.2 L109.4 88.6 L110.9 87 L112.4 85.3 L113.9 83.6 L115.4 81.7 L116.9 79.8 L118.4 77.8 L119.9 75.7 L121.4 73.6 L122.9 71.3 L124.4 68.9 L125.9 66.4 L127.4 63.8 L128.9 61.1 L130.4 58.3 L131.9 55.3 L133.4 52.2 L134.9 49 L136.4 45.7 L137.9 42.1 L139.4 38.5 L140.9 34.6 L142.4 30.6 L143.9 26.5 L145.4 22.1\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M98.1 195.6 L99.3 184.2 L100.6 175.6 L101.8 168.8 L103 163 L104.2 158.1 L105.4 153.8 L106.7 150 L107.9 146.5 L109.1 143.4 L110.3 140.5 L111.6 137.9 L112.8 135.4 L114 133.1 L115.2 130.9 L116.4 128.9 L117.7 127 L118.9 125.2 L120.1 123.5 L121.3 121.8 L122.5 120.2 L123.8 118.7 L125 117.3 L126.2 115.9 L127.4 114.6 L128.6 113.3 L129.9 112.1 L131.1 110.9 L132.3 109.7 L133.5 108.6 L134.8 107.5 L136 106.5 L137.2 105.5 L138.4 104.5 L139.6 103.5 L140.9 102.6 L142.1 101.7 L143.3 100.8 L144.5 99.9 L145.7 99.1 L147 98.3 L148.2 97.5 L149.4 96.7 L150.6 95.9 L151.8 95.1 L153.1 94.4 L154.3 93.7 L155.5 93 L156.7 92.3 L157.9 91.6 L159.2 90.9 L160.4 90.3 L161.6 89.7 L162.8 89 L164.1 88.4 L165.3 87.8 L166.5 87.2 L167.7 86.6 L168.9 86 L170.2 85.5 L171.4 84.9 L172.6 84.4 L173.8 83.8 L175 83.3 L176.3 82.8 L177.5 82.3 L178.7 81.7 L179.9 81.2 L181.1 80.7 L182.4 80.3 L183.6 79.8 L184.8 79.3 L186 78.8 L187.3 78.4 L188.5 77.9 L189.7 77.5 L190.9 77 L192.1 76.6 L193.4 76.2 L194.6 75.7 L195.8 75.3\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3\"/><circle cx=\"119\" cy=\"77\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"143\" cy=\"101\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"77\" y=\"77\" fill=\"#222\" font-size=\"11\">(1, 2)</text><text x=\"149\" y=\"115\" fill=\"#222\" font-size=\"11\">(2, 1)</text><text x=\"225\" y=\"50\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">y = 2ˣ</text><text x=\"225\" y=\"72\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">y = log₂ x</text><text x=\"225\" y=\"102\" fill=\"#222\" font-size=\"12\">A function and its inverse are</text><text x=\"225\" y=\"119\" fill=\"#222\" font-size=\"12\">mirror images in the line y = x.</text><text x=\"225\" y=\"146\" fill=\"#222\" font-size=\"12\">Domain and range change places.</text></svg>",
+       "say": "If the graph of f passes through one comma two, the graph of the inverse passes through two comma one."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Inverse function",
+     "items": [
+      "f⁻¹ exists only if f is one-one and onto. **f(a) = b means f⁻¹(b) = a**.",
+      "Steps: write y = f(x), solve for x, then change the names.",
+      "Example: f(x) = (2x + 1)/(x − 3). xy − 3y = 2x + 1, x = (3y + 1)/(y − 2). So f⁻¹(x) = (3x + 1)/(x − 2), x ≠ 2.",
+      "Short rule: the inverse of (ax + b)/(cx + d) is (−dx + b)/(cx − a). If a = −d, the function is its own inverse.",
+      "(g ∘ f)⁻¹ = f⁻¹ ∘ g⁻¹.",
+      "f⁻¹(x) is not 1/f(x).",
+      "For one value only, do not find the inverse. Example: f(x) = 9 − 5x; f⁻¹(−1) is the x with 9 − 5x = −1, that is 2."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Modulus function",
+   "goal": "Distance on the number line",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Modulus function",
+     "items": [
+      "|x| = x for x ≥ 0 and −x for x < 0. Also √(x²) = |x|.",
+      "|x| < m means −m < x < m. |x| > m means x < −m or x > m (m > 0).",
+      "|x − a| is the distance of x from a. Example: |4x − 5| ≤ 3 gives 2 ≤ 4x ≤ 8, so ½ ≤ x ≤ 2.",
+      "Sum of two moduli: mark the critical points and work part by part.",
+      "Example: |x − 1| + |x + 2| = 8. For x < −2: −2x − 1 = 8, x = −9/2. Between: 3 = 8, impossible. For x > 1: 2x + 1 = 8, x = 7/2.",
+      "The least value of |x − a| + |x − b| is |a − b|."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Greatest integer and fractional part",
+   "goal": "Step down to the integer",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Greatest integer and fractional part",
+     "items": [
+      "[x] is the greatest integer less than or equal to x. [3.7] = 3, [5] = 5, **[−2.3] = −3**.",
+      "[x] = n means n ≤ x < n + 1.",
+      "Fractional part {x} = x − [x]. It lies in [0, 1) and has period 1. {−2.3} = 0.7.",
+      "[x + n] = [x] + n for an integer n. [x] + [−x] is 0 for an integer x and −1 otherwise.",
+      "Example: [x]² − 5[x] + 6 = 0 gives [x] = 2 or 3, so x is in [2, 4)."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Even, odd and periodic functions",
+   "goal": "Symmetry and repetition",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Even, odd and periodic functions",
+     "items": [
+      "Even: x², cos x, |x|; symmetric about the Y-axis. Odd: x³, sin x, tan x; symmetric about the origin.",
+      "Every function is the sum of an even part ½[f(x) + f(−x)] and an odd part ½[f(x) − f(−x)].",
+      "log((1 + x)/(1 − x)) and log(x + √(x² + 1)) are odd.",
+      "Periods: sin x and cos x: 2π. tan x: π. |sin x|, sin²x: π. |sin x| + |cos x|: π/2.",
+      "If f(x) has period T, then f(ax + b) has period T/|a|. Example: tan 3x: π/3.",
+      "Sum of two periodic functions: take the LCM of the periods. sin 3x + cos 2x: LCM of 2π/3 and π is 2π."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Functional equations",
+   "goal": "Guess the pattern",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Functional equations",
+     "items": [
+      "Example: f(x + y) = f(x)f(y) and f(1) = 3. Then f(4) = 3⁴ = 81.",
+      "Example: f(x) = log((1 + x)/(1 − x)). Then f(2x/(1 + x²)) = log of ((1 + x)/(1 − x))² = 2f(x).",
+      "Example: 2f(x) + f(1/x) = 3x. Put 1/x for x: 2f(1/x) + f(x) = 3/x. Solve: f(x) = 2x − 1/x."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Common patterns",
+     "head": [
+      "Rule",
+      "Function"
+     ],
+     "rows": [
+      [
+       "f(x + y) = f(x) + f(y)",
+       "kx"
+      ],
+      [
+       "f(x + y) = f(x) f(y)",
+       "aˣ"
+      ],
+      [
+       "f(xy) = f(x) + f(y)",
+       "k log x"
+      ],
+      [
+       "f(xy) = f(x) f(y)",
+       "xⁿ"
+      ]
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -110,24 +593,69 @@
      ],
      "rows": [
       [
-       "Composition",
-       "(f ∘ g)(x) = f(g(x))",
+       "Composite",
+       "(g ∘ f)(x) = g(f(x))",
        ""
       ],
       [
-       "Inverse check",
-       "f(f⁻¹(x)) = x",
+       "Inverse",
+       "f(a) = b ⇔ f⁻¹(b) = a",
        ""
       ],
       [
-       "Number of functions A → B",
-       "|B|^|A|",
+       "Inverse of a composite",
+       "(g ∘ f)⁻¹ = f⁻¹ ∘ g⁻¹",
        ""
+      ],
+      [
+       "Number of functions",
+       "nᵐ; one-one ⁿPₘ",
+       "from m to n elements"
+      ],
+      [
+       "Range of (ax + b)/(cx + d)",
+       "R − {a/c}",
+       "ad ≠ bc"
+      ],
+      [
+       "Logarithm",
+       "logₐx = y ⇔ x = aʸ",
+       "x > 0, a > 0, a ≠ 1"
+      ],
+      [
+       "Log rules",
+       "log mn = log m + log n; log mᵏ = k log m",
+       ""
+      ],
+      [
+       "Change of base",
+       "logₐx = log x/log a",
+       ""
+      ],
+      [
+       "Modulus",
+       "|x| < m ⇔ −m < x < m",
+       "m > 0"
+      ],
+      [
+       "Greatest integer",
+       "[x] = n ⇔ n ≤ x < n + 1",
+       ""
+      ],
+      [
+       "Period",
+       "f(ax + b) has period T/|a|",
+       ""
+      ],
+      [
+       "Range",
+       "a sin x + b cos x + c: [c − r, c + r]",
+       "r = √(a² + b²)"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 19
   },
   {
    "t": "step",
@@ -146,28 +674,53 @@
      "rows": [
       [
        "Domain",
-       "roots, fractions, logs",
-       "inside root ≥ 0, denominator ≠ 0, log input > 0"
+       "root, log or fraction",
+       "write the conditions, common part"
       ],
       [
-       "Composition",
-       "f(g(x))",
-       "put g inside f"
+       "Range",
+       "fraction or trigonometric",
+       "solve for x, D ≥ 0, or bounds"
+      ],
+      [
+       "One-one, onto",
+       "domain and co-domain given",
+       "f(a) = f(b); solve y = f(x)"
+      ],
+      [
+       "Composite value",
+       "f(g(2))",
+       "inside first"
+      ],
+      [
+       "Find f from f(g(x))",
+       "given composite",
+       "put g(x) = t"
       ],
       [
        "Inverse",
-       "f(x) linear",
-       "solve and swap"
+       "linear or fraction",
+       "solve for x"
       ],
       [
-       "Kind of function",
-       "one-one / onto",
-       "test outputs"
+       "Log equation",
+       "several logs",
+       "combine, solve, check"
+      ],
+      [
+       "Modulus or [x]",
+       "equation or inequality",
+       "cases"
+      ],
+      [
+       "Period",
+       "trigonometric",
+       "T/|a| and LCM"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 20
   },
   {
    "t": "step",
@@ -184,21 +737,97 @@
      ],
      "rows": [
       [
-       "f(x) = 2x + 3. f⁻¹(x)?",
-       "(x − 3)/2."
+       "f(x) = ax² − bx + 6, f(2) = 3, f(4) = 30. Find a and b.",
+       "4a − 2b = −3 and 16a − 4b = 24, that is 4a − b = 6.\nSubtract: b = 9, a = 15/4."
       ],
       [
-       "f(x) = x², g(x) = x + 1. f(g(2))?",
-       "9."
+       "f(x) = (a − x)/(b − x), f(2) is not defined and f(3) = 5. Find a and b.",
+       "b = 2. (a − 3)/(−1) = 5, a = −2."
       ],
       [
-       "Domain of √(x − 2)?",
-       "x ≥ 2."
+       "Find the domain of √(x − 3)/√(7 − x).",
+       "x ≥ 3 and x < 7: [3, 7)."
+      ],
+      [
+       "Find the range of √(16 − x²).",
+       "0 ≤ 16 − x² ≤ 16.\nRange [0, 4]."
+      ],
+      [
+       "Find the range of 3 sin x − 4 cos x + 7.",
+       "r = 5: [2, 12]."
+      ],
+      [
+       "Find the range of (x² + x + 1)/(x² − x + 1).",
+       "(y − 1)x² − (y + 1)x + (y − 1) = 0. D: (y + 1)² − 4(y − 1)² ≥ 0.\n(3 − y)(3y − 1) ≥ 0: range [1/3, 3]."
+      ],
+      [
+       "Is f: N → N, f(x) = x² + x + 1 one-one? onto?",
+       "It rises on N, so it is one-one.\nf(1) = 3, so 1 is never a value. Not onto."
+      ],
+      [
+       "f(x) = x² + 1, g(x) = 2x − 3. Find (g ∘ f)(2) and (f ∘ g)(2).",
+       "g(5) = 7. f(1) = 2."
+      ],
+      [
+       "f(x) = 3x − 2 and (g ∘ f)(x) = 6x + 1. Find g(x).",
+       "Put 3x − 2 = t, x = (t + 2)/3.\ng(t) = 2(t + 2) + 1 = 2t + 5."
+      ],
+      [
+       "f(x) = (3x + 2)/(5x − 3). Find f(f(x)).",
+       "a = −d, so f is its own inverse.\nf(f(x)) = x."
+      ],
+      [
+       "f(x) = (x − 1)/(x + 1). Find f(f(x)).",
+       "[(x − 1) − (x + 1)]/[(x − 1) + (x + 1)] = −2/(2x) = −1/x."
+      ],
+      [
+       "f: R → R, f(x) = x³ + 5. Find f⁻¹(x).",
+       "x = ∛(y − 5).\nf⁻¹(x) = ∛(x − 5)."
+      ],
+      [
+       "Find the value of log₂81 × log₃16.",
+       "= 4 log₂3 × 4 log₃2 = 16."
+      ],
+      [
+       "If log 2 = a and log 3 = b, write log 96.",
+       "96 = 2⁵ × 3.\n5a + b."
+      ],
+      [
+       "Solve 2 log₁₀x = 1 + log₁₀(x + 11/10).",
+       "x² = 10x + 11: (x − 11)(x + 1) = 0.\nx = 11, since x > 0."
+      ],
+      [
+       "Solve log₃(x + 1) + log₃(x − 1) = 1.",
+       "x² − 1 = 3, x = ±2. Only x = 2 is allowed."
+      ],
+      [
+       "Solve |x − 3| + |x − 5| = 2.",
+       "The distance between 3 and 5 is 2, so every point between them works.\n3 ≤ x ≤ 5."
+      ],
+      [
+       "Solve |x² − 5x| = 6.",
+       "x² − 5x − 6 = 0: x = 6, −1. x² − 5x + 6 = 0: x = 2, 3.\nFour solutions."
+      ],
+      [
+       "Find the number of integers in the domain of √(log₁₀((5x − x²)/4)).",
+       "(5x − x²)/4 ≥ 1: x² − 5x + 4 ≤ 0, 1 ≤ x ≤ 4.\nFour integers."
+      ],
+      [
+       "Find the period of sin(2x/3) + cos(x/2).",
+       "3π and 4π. LCM = 12π."
+      ],
+      [
+       "Is f(x) = x(2ˣ − 1)/(2ˣ + 1) even or odd?",
+       "(2ˣ − 1)/(2ˣ + 1) is odd and x is odd.\nThe product is even."
+      ],
+      [
+       "An open box is made from a 30 cm square sheet by cutting squares of side x from the corners. Write the volume and its domain.",
+       "V = x(30 − 2x)².\nDomain 0 < x < 15."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -227,7 +856,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -237,16 +866,30 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "18 questions — answers in brackets",
      "items": [
-      "Domain of 1/(x − 1)? [x ≠ 1]",
-      "f(x) = x³ one-one? [yes]",
-      "(f ∘ g)(x) for f = 2x, g = x + 3? [2x + 6]",
-      "Greatest integer [2.7]? [2]"
+      "Domain of log(x − 5)? [x > 5]",
+      "Domain of 1/(x² − 9)? [R − {3, −3}]",
+      "Range of |x| + 2? [[2, ∞)]",
+      "Range of 5 − x²? [(−∞, 5]]",
+      "f(x) = 2x² − 3x + 4; f(7)? [81]",
+      "[−3.2]? [−4]",
+      "Functions from 3 elements to 4? [64]",
+      "One-one functions from 3 elements to 4? [24]",
+      "f(x) = 3x + 1, f⁻¹(7)? [2]",
+      "Inverse of (x − 5)/8? [8x + 5]",
+      "Period of cos 4x? [π/2]",
+      "Is x + x³ odd? [yes]",
+      "log₂(1/8)? [−3]",
+      "log₄81 ÷ log₄9? [2]",
+      "Solve 5²ˣ⁺⁷ = 125? [x = −2]",
+      "Least value of |x − 2| + |x + 4|? [6]",
+      "f(x) = 1/(1 − x); f(f(f(x)))? [x]",
+      "|x| ≤ 0 has which solution? [x = 0]"
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -258,13 +901,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "One input → one output.",
-      "Bijective → inverse exists.",
-      "f ∘ g: g first."
+      "Function: every input, one output.",
+      "One-one: no two arrows meet. Onto: range = co-domain.",
+      "Domain: root ≥ 0, log > 0, denominator ≠ 0.",
+      "Range: solve for x or use D ≥ 0.",
+      "g ∘ f: f works first.",
+      "Inverse: mirror in y = x; domain and range change places.",
+      "[−2.3] = −3; √(x²) = |x|.",
+      "Check every log solution."
      ]
     }
    ],
-   "n": 9
+   "n": 24
   },
   {
    "t": "step",
@@ -276,21 +924,43 @@
      "t": "trick",
      "items": [
       [
-       "Domain",
-       "check roots, denominators and logs."
+       "Own inverse",
+       "(ax + b)/(cx − a) is its own inverse."
+      ],
+      [
+       "Range of a fraction",
+       "(ax + b)/(cx + d) never takes the value a/c."
+      ],
+      [
+       "Domain in MCQs",
+       "Try an easy number from each option, such as 0 or 1."
+      ],
+      [
+       "Composite three times",
+       "If f(f(x)) is simple, use it again and look for a cycle."
+      ],
+      [
+       "x + 1/x",
+       "For x > 0 its least value is 2, so its range is [2, ∞)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Doing f first in f ∘ g.",
-    "Inverting a function that is not one-one."
+    "Writing √(x²) = x. It is |x|.",
+    "Taking f⁻¹(x) as 1/f(x).",
+    "Mixing the order in f ∘ g.",
+    "Taking [−2.3] = −2.",
+    "Forgetting base ≠ 1 in a logarithm.",
+    "Writing log(x + y) = log x + log y.",
+    "Calling x² onto R. Its range is [0, ∞).",
+    "Cancelling a factor and then forgetting the point that is not in the domain."
    ]
   }
  ]

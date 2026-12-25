@@ -2,9 +2,9 @@
  "id": "cc12_ion",
  "lesson": "Ionic Equilibria",
  "title": "Ionic Equilibria",
- "sub": "acids and bases, Ostwald's law, pH, hydrolysis, buffers, solubility product, common ion effect",
- "read_min": 20,
- "paper_q": "",
+ "sub": "strong and weak electrolytes, degree of dissociation, Arrhenius, Bronsted-Lowry and Lewis theories, dissociation constants, Ostwald's dilution law, ionic product of water, pH and pOH, hydrolysis of four types of salts, buffer solutions, solubility product, condition of precipitation, common ion effect",
+ "read_min": 65,
+ "paper_q": "about 2 questions in the paper; pH, degree of dissociation, buffer pH, Ksp and solubility are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -40,22 +40,28 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Strong and weak electrolytes"
+       "h": "3.2 Strong and weak electrolytes; degree of dissociation"
       },
       {
-       "h": "Acid–base theories: Arrhenius, Bronsted–Lowry, Lewis"
+       "h": "3.3 Three theories of acids and bases"
       },
       {
-       "h": "Ostwald's dilution law"
+       "h": "3.4 Dissociation constants; Ostwald's dilution law"
       },
       {
-       "h": "Ionic product of water and pH"
+       "h": "3.5–3.6 Ionic product of water; pH scale"
       },
       {
-       "h": "Salt hydrolysis and buffer solutions"
+       "h": "3.7 Hydrolysis of salts"
       },
       {
-       "h": "Solubility product and the common ion effect"
+       "h": "3.8 Buffer solutions"
+      },
+      {
+       "h": "3.9 Solubility product; precipitation"
+      },
+      {
+       "h": "3.10 Common ion effect"
       }
      ]
     }
@@ -72,12 +78,16 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Bronsted acid**: proton donor; **base**: proton acceptor.",
-      "**Lewis acid**: electron-pair acceptor (BF₃, AlCl₃); **Lewis base**: donor (NH₃).",
-      "**Kw** = [H₃O⁺][OH⁻] = 1 × 10⁻¹⁴ at 298 K; pH + pOH = 14.",
-      "**Ostwald**: α = √(Ka/c) for a weak electrolyte.",
-      "**Buffer**: resists change of pH (weak acid + its salt).",
-      "**Ksp**: product of ion concentrations of a saturated solution, each to its power."
+      "**Degree of dissociation** α: fraction of the total moles of electrolyte that dissociates at equilibrium.",
+      "**Bronsted acid**: donates a proton. **Bronsted base**: accepts a proton.",
+      "**Conjugate acid–base pair**: an acid and a base that differ by one proton.",
+      "**Lewis acid**: accepts a share in an electron pair. **Lewis base**: donates a share in an electron pair.",
+      "**Ionic product of water**: Kw = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ at 298 K.",
+      "**pH**: negative logarithm to base 10 of the H⁺ concentration in mol dm⁻³.",
+      "**Hydrolysis of a salt**: reaction of its cation, anion or both with the ions of water.",
+      "**Buffer solution**: resists a drastic change in pH when a little strong acid, strong base or water is added.",
+      "**Solubility product** Ksp: product of ion concentrations in a saturated solution, each raised to its coefficient.",
+      "**Common ion effect**: a strong electrolyte with a common ion suppresses the ionisation of a weak electrolyte."
      ]
     }
    ],
@@ -85,18 +95,38 @@
   },
   {
    "t": "step",
-   "title": "pH in four lines",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "3.2 Strong and weak electrolytes",
+   "goal": "complete or partial",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "pH in four lines",
+     "title": "3.2 Strong and weak electrolytes",
      "items": [
-      "Strong acid of 10⁻ⁿ M: pH = n.",
-      "Strong base of 10⁻ⁿ M: pOH = n, pH = 14 − n.",
-      "Weak acid: [H₃O⁺] = √(Ka c).",
-      "Buffer: pH = pKa + log₁₀([salt]/[acid])."
+      "α = moles dissociated ÷ total moles. Percent dissociation = 100α.",
+      "If the concentration is c, each ion of a 1 : 1 electrolyte has concentration **αc**.",
+      "A salt that dissolves very little, like AgCl, is still a **strong** electrolyte: whatever dissolves is fully ionised."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two kinds",
+     "head": [
+      "Kind",
+      "Dissociation",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Strong",
+       "almost complete",
+       "HCl, HNO₃, H₂SO₄, NaOH, KOH, most salts"
+      ],
+      [
+       "Weak",
+       "partial, equilibrium",
+       "CH₃COOH, HF, HCOOH, H₂S, NH₄OH"
+      ]
      ]
     }
    ],
@@ -104,52 +134,442 @@
   },
   {
    "t": "step",
-   "title": "Hydrolysis and Ksp",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "3.3 Three theories",
+   "goal": "H⁺, proton, electron pair",
+   "min": 5,
    "blocks": [
     {
      "t": "points",
-     "title": "Hydrolysis and Ksp",
+     "title": "3.3 Three theories",
      "items": [
-      "AB: Ksp = S²; AB₂: 4S³; A₂B₃: 108S⁵.",
-      "A precipitate forms when the ionic product exceeds Ksp.",
-      "Common ion effect: adding a common ion lowers the solubility."
+      "**Lewis acids**: H⁺, BF₃, AlCl₃, metal cations. **Lewis bases**: NH₃, H₂O, F⁻.",
+      "All Bronsted bases are Lewis bases, because they use an electron pair to hold the proton.",
+      "But all Bronsted acids are **not** Lewis acids."
      ]
     },
     {
      "t": "table",
-     "title": "Salt hydrolysis",
+     "title": "Acid and base",
      "head": [
-      "Salt of",
-      "Example",
-      "Solution"
+      "Theory",
+      "Acid",
+      "Base",
+      "Limit"
      ],
      "rows": [
       [
-       "strong acid + strong base",
-       "NaCl",
-       "neutral"
+       "Arrhenius",
+       "gives H⁺ in water",
+       "gives OH⁻ in water",
+       "only water; cannot explain NH₃, Na₂CO₃"
       ],
       [
-       "strong acid + weak base",
-       "NH₄Cl",
-       "acidic"
+       "Bronsted–Lowry (1923)",
+       "gives a proton",
+       "takes a proton",
+       "needs a proton"
       ],
       [
-       "weak acid + strong base",
-       "CH₃COONa",
-       "basic"
-      ],
-      [
-       "weak acid + weak base",
-       "CH₃COONH₄",
-       "depends on Ka and Kb"
+       "Lewis (1923)",
+       "takes an electron pair",
+       "gives an electron pair",
+       "widest theory"
       ]
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Conjugate acid–base pairs",
+   "goal": "add or remove one H⁺",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — two conjugate pairs",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"20\" y=\"60\" width=\"70\" height=\"32\" fill=\"#f9d6d5\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"55\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">HCl</text><text x=\"105\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">+</text><rect x=\"120\" y=\"60\" width=\"70\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"155\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">NH₃</text><line x1=\"200\" y1=\"76\" x2=\"235\" y2=\"76\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"245\" y=\"60\" width=\"70\" height=\"32\" fill=\"#f9d6d5\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"280\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">NH₄⁺</text><text x=\"330\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"15\">+</text><rect x=\"345\" y=\"60\" width=\"70\" height=\"32\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"380\" y=\"81\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">Cl⁻</text><path d=\"M55 58 V30 H380 V58\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"217\" y=\"24\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">pair 1: HCl and Cl⁻</text><path d=\"M155 94 V118 H280 V94\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"217\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">pair 2: NH₄⁺ and NH₃</text><text x=\"217\" y=\"152\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">red: acid (gives H⁺)    blue: base (takes H⁺)</text></svg>",
+       "say": "Hydrogen chloride gives its proton to ammonia. Each acid and the base formed from it make one conjugate pair."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Conjugate acid–base pairs",
+     "items": [
+      "**Conjugate base** = acid − H⁺. H₂SO₄ → HSO₄⁻; HCO₃⁻ → CO₃²⁻.",
+      "**Conjugate acid** = base + H⁺. NH₃ → NH₄⁺; OH⁻ → H₂O.",
+      "Conjugate base of [Zn(H₂O)₄]²⁺ is [Zn(H₂O)₃OH]⁺.",
+      "**Water is amphoteric**: base with HCl, acid with NH₃.",
+      "A strong acid has a weak conjugate base."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "3.4 Dissociation constants",
+   "goal": "Ka and Kb",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.4 Dissociation constants",
+     "items": [
+      "HA ⇌ H⁺ + A⁻: **Ka = [H⁺][A⁻]/[HA]**.",
+      "BOH ⇌ B⁺ + OH⁻: **Kb = [B⁺][OH⁻]/[BOH]**.",
+      "A larger Ka means a stronger acid. HF (7.2 × 10⁻⁴) is stronger than CH₃COOH (1.8 × 10⁻⁵), and that is stronger than HCN (4.0 × 10⁻¹⁰).",
+      "Ka and Kb change only with temperature."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "3.4.2 Ostwald's dilution law",
+   "goal": "α = √(Ka/c)",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.4.2 Ostwald's dilution law",
+     "items": [
+      "Take 1 mol of HA in V litres, so c = 1/V. At equilibrium [H⁺] = [A⁻] = αc and [HA] = (1 − α)c.",
+      "**Ka = α²c/(1 − α)**.",
+      "For a weak acid 1 − α is nearly 1, so **Ka = α²c** and **α = √(Ka/c) = √(KaV)**.",
+      "**On dilution α increases** as the square root of the volume.",
+      "But [H⁺] = αc = **√(Ka c)** falls on dilution, so the pH rises.",
+      "The same acid at two concentrations: **α₁²c₁ = α₂²c₂**.",
+      "If α is about 5% or more, keep the full formula with 1 − α."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "3.5 Water ionises itself",
+   "goal": "Kw = 10⁻¹⁴",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.5 Water ionises itself",
+     "items": [
+      "2H₂O ⇌ H₃O⁺ + OH⁻.",
+      "In pure water at 298 K both ions are 1.0 × 10⁻⁷ mol L⁻¹, so **Kw = 1.0 × 10⁻¹⁴**.",
+      "Ionisation absorbs heat. When water is heated Kw rises and the pH falls below 7, but water is still **neutral**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "3.6 pH and pOH",
+   "goal": "pH + pOH = 14",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — pH scale",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"50\" width=\"26\" height=\"26\" fill=\"#e74c3c\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"33\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">0</text><rect x=\"46\" y=\"50\" width=\"26\" height=\"26\" fill=\"#ec7063\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"59\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">1</text><rect x=\"72\" y=\"50\" width=\"26\" height=\"26\" fill=\"#f1948a\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"85\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">2</text><rect x=\"98\" y=\"50\" width=\"26\" height=\"26\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"111\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">3</text><rect x=\"124\" y=\"50\" width=\"26\" height=\"26\" fill=\"#fad7a0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"137\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">4</text><rect x=\"150\" y=\"50\" width=\"26\" height=\"26\" fill=\"#fcf3cf\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"163\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">5</text><rect x=\"176\" y=\"50\" width=\"26\" height=\"26\" fill=\"#fef9e7\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"189\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">6</text><rect x=\"202\" y=\"50\" width=\"26\" height=\"26\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">7</text><rect x=\"228\" y=\"50\" width=\"26\" height=\"26\" fill=\"#d1f2eb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"241\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">8</text><rect x=\"254\" y=\"50\" width=\"26\" height=\"26\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"267\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">9</text><rect x=\"280\" y=\"50\" width=\"26\" height=\"26\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"293\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">10</text><rect x=\"306\" y=\"50\" width=\"26\" height=\"26\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"319\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">11</text><rect x=\"332\" y=\"50\" width=\"26\" height=\"26\" fill=\"#5dade2\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"345\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">12</text><rect x=\"358\" y=\"50\" width=\"26\" height=\"26\" fill=\"#3498db\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"371\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">13</text><rect x=\"384\" y=\"50\" width=\"26\" height=\"26\" fill=\"#2e86c1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"397\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">14</text><text x=\"105\" y=\"38\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">acidic: [H₃O⁺] above 10⁻⁷</text><text x=\"315\" y=\"38\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">basic: [H₃O⁺] below 10⁻⁷</text><line x1=\"85\" y1=\"78\" x2=\"85\" y2=\"96\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"85\" y=\"110\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">gastric juice</text><text x=\"85\" y=\"124\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">about 2</text><line x1=\"225\" y1=\"78\" x2=\"225\" y2=\"96\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"225\" y=\"110\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">blood 7.36 to 7.42</text><text x=\"225\" y=\"124\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">neutral: 7</text><line x1=\"371\" y1=\"78\" x2=\"371\" y2=\"96\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"371\" y=\"110\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">0.1 M NaOH</text><text x=\"371\" y=\"124\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">13</text></svg>",
+       "say": "Seven is neutral at 298 kelvin. Smaller numbers are acidic and larger numbers are basic."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "3.6 pH and pOH",
+     "items": [
+      "**pH = −log₁₀[H₃O⁺]**, pOH = −log₁₀[OH⁻], **pH + pOH = 14** at 298 K (Sorensen, 1909).",
+      "One unit of pH means **10 times** in H⁺ concentration.",
+      "Strong acid 0.01 M HCl: pH = 2. For 0.01 M H₂SO₄, [H⁺] = 0.02 M, pH = **1.7**.",
+      "Weak acid: [H⁺] = αc = √(Ka c).",
+      "From pH to [H⁺]: pH 3.12 → 10⁻³·¹² = 10⁻⁴ × 10⁰·⁸⁸ = **7.59 × 10⁻⁴ M**.",
+      "**10⁻⁸ M HCl** is still acidic. Water gives H⁺ too, so pH is a little **below 7** (about 6.98)."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Mixing a strong acid and a strong base",
+   "goal": "count millimoles",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Mixing a strong acid and a strong base",
+     "items": [
+      "Find millimoles = M × mL for each. Subtract. Divide by the **total** volume.",
+      "75 mL of 0.2 M HCl + 25 mL of 0.2 M NaOH: 15 − 5 = 10 mmol in 100 mL = 0.1 M → **pH 1**.",
+      "50 mL of each at 0.1 M: exactly neutral, pH 7."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "3.7 Hydrolysis of salts",
+   "goal": "the strong one wins",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.7 Hydrolysis of salts",
+     "items": [
+      "CH₃COO⁻ + H₂O ⇌ CH₃COOH + **OH⁻** → basic.",
+      "Cu²⁺ + 4H₂O ⇌ Cu(OH)₂ + 2**H₃O⁺** → acidic and slightly turbid. A little **H₂SO₄** makes the solution clear.",
+      "**Ka > Kb**: acidic (NH₄F). **Ka < Kb**: basic (NH₄CN). **Ka = Kb**: neutral (CH₃COONH₄)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four types of salts",
+     "head": [
+      "Salt of",
+      "Examples",
+      "Ion that hydrolyses",
+      "Solution"
+     ],
+     "rows": [
+      [
+       "strong acid, strong base",
+       "NaCl, Na₂SO₄, KNO₃",
+       "none",
+       "neutral"
+      ],
+      [
+       "strong acid, weak base",
+       "NH₄Cl, CuSO₄, NH₄NO₃",
+       "cation",
+       "acidic"
+      ],
+      [
+       "weak acid, strong base",
+       "CH₃COONa, KCN, Na₂CO₃",
+       "anion",
+       "basic"
+      ],
+      [
+       "weak acid, weak base",
+       "CH₃COONH₄, NH₄CN, NH₄F",
+       "both",
+       "compare Ka and Kb"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "3.8 Buffer solutions",
+   "goal": "Henderson–Hasselbalch",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — how a buffer works",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"135\" y=\"45\" width=\"160\" height=\"70\" fill=\"#eafaf1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"66\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">buffer</text><text x=\"215\" y=\"84\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">much CH₃COOH</text><text x=\"215\" y=\"102\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">and much CH₃COO⁻</text><line x1=\"55\" y1=\"80\" x2=\"130\" y2=\"80\" stroke=\"#c0392b\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"85\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">acid H⁺</text><text x=\"68\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">CH₃COO⁻</text><text x=\"68\" y=\"115\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">takes it up</text><line x1=\"375\" y1=\"80\" x2=\"300\" y2=\"80\" stroke=\"#1e6bd6\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"345\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">base OH⁻</text><text x=\"362\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">CH₃COOH</text><text x=\"362\" y=\"115\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">takes it up</text><text x=\"215\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"12\">pH stays almost the same</text></svg>",
+       "say": "The salt part takes up added acid. The weak acid part takes up added base. So the p H hardly changes."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "3.8 Buffer solutions",
+     "items": [
+      "If salt and acid are equal, **pH = pKa**.",
+      "Ratio 10 : 1 → pH = pKa + 1. Ratio 1 : 10 → pH = pKa − 1.",
+      "**Dilution does not change the pH** of a buffer: the ratio stays the same.",
+      "Strong acid + its salt (HCl + NaCl) is **not** a buffer."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two types",
+     "head": [
+      "Type",
+      "Made of",
+      "Equation"
+     ],
+     "rows": [
+      [
+       "Acidic",
+       "weak acid + its salt with a strong base: CH₃COOH + CH₃COONa",
+       "pH = pKa + log([salt]/[acid])"
+      ],
+      [
+       "Basic",
+       "weak base + its salt with a strong acid: NH₄OH + NH₄Cl",
+       "pOH = pKb + log([salt]/[base])"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "3.8.4 Uses of buffers",
+   "goal": "five fields",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.8.4 Uses of buffers",
+     "items": [
+      "**Blood**: pH 7.36 to 7.42, kept by HCO₃⁻ + H₂CO₃. A change of 0.2 units can cause death.",
+      "**Soil**: carbonates, bicarbonates, phosphates and organic acids act as buffers.",
+      "**Medicine**: sodium citrate keeps penicillin preparations stable.",
+      "**Analysis**: NH₄OH + NH₄Cl keeps pH 8 to 10 for precipitating group III A cations.",
+      "**Industry**: paper, dye, ink, paint and drugs."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "3.9 Solubility product",
+   "goal": "write the ions, then S",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.9 Solubility product",
+     "items": [
+      "Rule: for x cations and y anions, **Ksp = xˣ yʸ S^(x + y)**.",
+      "The solid does not appear in Ksp, since its concentration is constant.",
+      "Molar solubility = solubility in g L⁻¹ ÷ molar mass.",
+      "Ksp values can be compared directly for solubility only when the salts are of the **same type**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Ksp and molar solubility S",
+     "head": [
+      "Type",
+      "Example",
+      "Ksp",
+      "S"
+     ],
+     "rows": [
+      [
+       "AB",
+       "AgCl, AgBr, BaSO₄",
+       "S²",
+       "√Ksp"
+      ],
+      [
+       "AB₂ or A₂B",
+       "PbI₂, CaF₂, Ag₂CrO₄",
+       "4S³",
+       "(Ksp/4)^(1/3)"
+      ],
+      [
+       "AB₃",
+       "Al(OH)₃, Cr(OH)₃",
+       "27S⁴",
+       "(Ksp/27)^(1/4)"
+      ],
+      [
+       "A₂B₃ or A₃B₂",
+       "Bi₂S₃, Ca₃(PO₄)₂",
+       "108S⁵",
+       "(Ksp/108)^(1/5)"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "3.9.3 Will it precipitate?",
+   "goal": "compare IP with Ksp",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "3.9.3 Will it precipitate?",
+     "items": [
+      "When solutions are mixed, **find the new concentrations first**. Equal volumes: each is halved.",
+      "Then put the powers: for BaF₂, IP = [Ba²⁺][F⁻]².",
+      "Lime removes temporary hardness: OH⁻ changes HCO₃⁻ to CO₃²⁻, and CaCO₃ (Ksp = 4.5 × 10⁻⁹) precipitates."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Ionic product (IP)",
+     "head": [
+      "Compare",
+      "Solution",
+      "Precipitate"
+     ],
+     "rows": [
+      [
+       "IP < Ksp",
+       "unsaturated",
+       "no"
+      ],
+      [
+       "IP = Ksp",
+       "saturated",
+       "just at equilibrium"
+      ],
+      [
+       "IP > Ksp",
+       "supersaturated",
+       "yes"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "3.10 Common ion effect",
+   "goal": "equilibrium moves back",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — a common ion lowers solubility",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"30\" y=\"30\" width=\"130\" height=\"95\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"55\" y=\"100\" width=\"80\" height=\"22\" fill=\"#d5d8dc\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"95\" y=\"115\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">AgCl solid</text><circle cx=\"60\" cy=\"50\" r=\"11\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"54\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">Ag⁺</text><circle cx=\"125\" cy=\"52\" r=\"11\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"125\" y=\"56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">Ag⁺</text><circle cx=\"85\" cy=\"75\" r=\"11\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"85\" y=\"79\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">Cl⁻</text><circle cx=\"120\" cy=\"82\" r=\"11\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">Cl⁻</text><line x1=\"170\" y1=\"75\" x2=\"255\" y2=\"75\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"212\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">add AgNO₃</text><rect x=\"265\" y=\"30\" width=\"130\" height=\"95\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"290\" y=\"100\" width=\"80\" height=\"22\" fill=\"#d5d8dc\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"330\" y=\"115\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">AgCl solid</text><circle cx=\"295\" cy=\"50\" r=\"11\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"295\" y=\"54\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">Ag⁺</text><circle cx=\"325\" cy=\"48\" r=\"11\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"325\" y=\"52\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">Ag⁺</text><circle cx=\"360\" cy=\"52\" r=\"11\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"360\" y=\"56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">Ag⁺</text><circle cx=\"305\" cy=\"78\" r=\"11\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"305\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">Ag⁺</text><circle cx=\"350\" cy=\"80\" r=\"11\" fill=\"#d5f5e3\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"350\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">Cl⁻</text><text x=\"95\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">[Ag⁺][Cl⁻] = Ksp</text><text x=\"330\" y=\"145\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">Ag⁺ up, Cl⁻ down</text><text x=\"330\" y=\"161\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">product is still Ksp</text></svg>",
+       "say": "Silver nitrate adds more silver ions. Some silver chloride comes down, but the solubility product stays the same."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "3.10 Common ion effect",
+     "items": [
+      "It is a special case of **Le Chatelier's principle**.",
+      "CH₃COONa lowers the ionisation of CH₃COOH. NH₄Cl lowers that of NH₄OH. HCl lowers that of H₂S.",
+      "A common ion lowers the **solubility** but not Ksp.",
+      "AB type in c M of common ion: **S = Ksp/c** nearly. AgCl in 0.1 M NaCl has S = 10Ksp.",
+      "Group II sulphides have very small Ksp, so they precipitate even in H₂S + HCl. Group III B sulphides need ammoniacal H₂S."
+     ]
+    }
+   ],
+   "n": 16
   },
   {
    "t": "step",
@@ -167,39 +587,54 @@
      ],
      "rows": [
       [
-       "pH",
-       "pH = −log₁₀[H₃O⁺]",
-       ""
+       "Ostwald's law",
+       "Ka = α²c/(1 − α) ≈ α²c",
+       "mol L⁻¹"
       ],
       [
-       "Water",
-       "Kw = 1 × 10⁻¹⁴, pH + pOH = 14",
-       ""
-      ],
-      [
-       "Ostwald",
+       "Degree of dissociation",
        "α = √(Ka/c)",
        ""
       ],
       [
        "Weak acid",
-       "[H₃O⁺] = √(Ka c)",
-       "M"
+       "[H⁺] = αc = √(Ka c)",
+       "mol L⁻¹"
       ],
       [
-       "Buffer",
+       "Ionic product of water",
+       "Kw = [H₃O⁺][OH⁻] = 10⁻¹⁴",
+       "298 K"
+      ],
+      [
+       "pH",
+       "−log₁₀[H₃O⁺]; pH + pOH = 14",
+       ""
+      ],
+      [
+       "Acidic buffer",
        "pH = pKa + log([salt]/[acid])",
        ""
       ],
       [
-       "Ksp of AₘBₙ",
-       "Ksp = mᵐ nⁿ S to the power (m + n)",
+       "Basic buffer",
+       "pOH = pKb + log([salt]/[base])",
        ""
+      ],
+      [
+       "Solubility product",
+       "Ksp = xˣ yʸ S^(x + y)",
+       ""
+      ],
+      [
+       "With a common ion (AB)",
+       "S = Ksp/c",
+       "mol L⁻¹"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 17
   },
   {
    "t": "step",
@@ -217,29 +652,49 @@
      ],
      "rows": [
       [
-       "pH of strong acid / base",
-       "concentration 10⁻ⁿ M",
-       "pH = n or 14 − n"
+       "α or Ka of a weak acid",
+       "percent dissociation and c",
+       "Ka = α²c"
       ],
       [
-       "pH of weak acid",
-       "Ka and c",
-       "√(Ka c)"
+       "pH of a strong acid or base",
+       "concentration",
+       "count H⁺ or OH⁻ per formula"
       ],
       [
-       "Buffer pH",
-       "ratio salt : acid",
-       "Henderson–Hasselbalch"
+       "pH of a weak acid",
+       "Ka and c, or α and c",
+       "√(Ka c) or αc"
       ],
       [
-       "Ksp ↔ solubility",
-       "salt formula and S",
-       "write ions with S"
+       "pH of a mixture",
+       "volumes and molarities",
+       "millimoles left ÷ total volume"
+      ],
+      [
+       "Nature of a salt solution",
+       "name of the salt",
+       "the strong parent wins"
+      ],
+      [
+       "pH of a buffer",
+       "Ka, salt, acid",
+       "Henderson equation"
+      ],
+      [
+       "Ksp from solubility",
+       "formula of the salt",
+       "S², 4S³, 27S⁴, 108S⁵"
+      ],
+      [
+       "Precipitation",
+       "two solutions mixed",
+       "dilute, find IP, compare"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 18
   },
   {
    "t": "step",
@@ -256,21 +711,81 @@
      ],
      "rows": [
       [
-       "pH of 10⁻³ M NaOH?",
-       "pOH 3 → pH 11."
+       "A monobasic acid is 0.05% dissociated in 0.02 M solution. Ka?",
+       "(5 × 10⁻⁴)² × 0.02 = **5 × 10⁻⁹**."
       ],
       [
-       "0.1 M acid with Ka = 10⁻⁵. pH?",
-       "[H⁺] = 10⁻³ → pH 3."
+       "Kb of NH₄OH is 1.8 × 10⁻⁵. α in 0.01 M?",
+       "√(1.8 × 10⁻³) = **0.0424**, or 4.24%."
       ],
       [
-       "CaF₂ with S = 2 × 10⁻⁴. Ksp?",
-       "4S³ = 3.2 × 10⁻¹¹."
+       "An acid is 12% dissociated in 0.05 M. Percent in 0.15 M?",
+       "α₂ = 12% × √(0.05/0.15) = 12/1.732 = **6.93%**."
+      ],
+      [
+       "[H₃O⁺] in 0.1 M acetic acid, Ka = 1.8 × 10⁻⁵?",
+       "√(1.8 × 10⁻⁶) = **1.34 × 10⁻³ M**; pH = 2.87."
+      ],
+      [
+       "An acid is 0.04% dissociated in 0.025 M. pH?",
+       "4 × 10⁻⁴ × 0.025 = 10⁻⁵ → **pH 5**."
+      ],
+      [
+       "pH of a weak base BOH is 11.2 in 0.02 M. Percent dissociation?",
+       "pOH = 2.8; [OH⁻] = 1.585 × 10⁻³; ÷ 0.02 = 0.0792 → **7.92%**."
+      ],
+      [
+       "Acetic acid is 5% ionised in 0.1 M solution. Ka without approximation?",
+       "0.05² × 0.1/0.95 = **2.63 × 10⁻⁴**."
+      ],
+      [
+       "pH of a weak monobasic acid is 3.2 at 0.02 M. Ka?",
+       "[H⁺] = 6.31 × 10⁻⁴; Ka ≈ (6.31 × 10⁻⁴)²/0.02 = **2.0 × 10⁻⁵**."
+      ],
+      [
+       "[OH⁻] = 2.87 × 10⁻⁴ M. pH?",
+       "pOH = 3.54 → **pH 10.46**."
+      ],
+      [
+       "Rain water has pH 5.1. [H⁺]?",
+       "10⁻⁵·¹ = **7.94 × 10⁻⁶ M**."
+      ],
+      [
+       "60 mL of 0.1 M HCl + 40 mL of 0.1 M NaOH. pH?",
+       "6 − 4 = 2 mmol in 100 mL = 0.02 M → **pH 1.7**."
+      ],
+      [
+       "Buffer: 0.05 M NaF and 0.015 M HF, Ka = 7.2 × 10⁻⁴. pH?",
+       "pKa = 3.143; log(3.33) = 0.523 → **3.67**."
+      ],
+      [
+       "Buffer: 0.1 M BOH and 0.2 M salt, Kb = 1.8 × 10⁻⁵. pH?",
+       "pOH = 4.745 + 0.301 = 5.046 → **pH 8.95**."
+      ],
+      [
+       "Ksp of AgBr is 5.2 × 10⁻¹³. Solubility in mol and g per dm³ (M = 187.8)?",
+       "S = **7.2 × 10⁻⁷ mol dm⁻³**; × 187.8 = **1.35 × 10⁻⁴ g dm⁻³**."
+      ],
+      [
+       "Equal volumes of 0.1 M MgCl₂ and 0.3 M Na₂C₂O₄ are mixed. Ksp of MgC₂O₄ = 8.56 × 10⁻⁵. Precipitate?",
+       "IP = 0.05 × 0.15 = 7.5 × 10⁻³ > Ksp → **yes**."
+      ],
+      [
+       "20 mL of 0.050 M Ba(NO₃)₂ + 20 mL of 0.020 M NaF. Ksp of BaF₂ = 1.7 × 10⁻⁶. Precipitate?",
+       "IP = 0.025 × (0.010)² = 2.5 × 10⁻⁶ > Ksp → **yes**."
+      ],
+      [
+       "S of CaF₂ is 2 × 10⁻⁴ M. Ksp?",
+       "4 × 8 × 10⁻¹² = **3.2 × 10⁻¹¹**."
+      ],
+      [
+       "Ksp of AgCl = 1.8 × 10⁻¹⁰. Solubility in 0.1 M NaCl?",
+       "1.8 × 10⁻¹⁰/0.1 = **1.8 × 10⁻⁹ M**; in water it is 1.34 × 10⁻⁵ M."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 19
   },
   {
    "t": "step",
@@ -369,7 +884,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 20
   },
   {
    "t": "step",
@@ -379,17 +894,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "pH of pure water at 298 K? [7]",
-      "Lewis acid example? [BF₃]",
-      "NH₄Cl solution is? [acidic]",
-      "Buffer with equal acid and salt: pH? [pKa]",
-      "Ksp of AgCl in terms of S? [S²]"
+      "Is NH₄OH a strong electrolyte? [no]",
+      "α on dilution? [increases]",
+      "Conjugate base of HCO₃⁻? [CO₃²⁻]",
+      "Conjugate acid of NH₃? [NH₄⁺]",
+      "Is BF₃ a Lewis acid or base? [acid]",
+      "Kw at 298 K? [1 × 10⁻¹⁴]",
+      "pH of 10⁻⁸ M HCl? [a little less than 7]",
+      "pH of 0.001 M NaOH? [11]",
+      "Solution of Na₂CO₃? [basic]",
+      "Solution of NH₄CN? [basic]",
+      "Solution of KCl? [neutral]",
+      "Why add H₂SO₄ to CuSO₄ solution? [to stop hydrolysis and turbidity]",
+      "pH of a buffer on dilution? [no change]",
+      "Main buffer of blood? [HCO₃⁻ + H₂CO₃]",
+      "Ksp of Al(OH)₃ in terms of S? [27S⁴]",
+      "IP > Ksp means? [precipitate forms]",
+      "Ksp when a common ion is added? [no change]"
      ]
     }
    ],
-   "n": 9
+   "n": 21
   },
   {
    "t": "step",
@@ -401,14 +928,22 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "pH + pOH = 14.",
-      "Weak acid √(Ka c); α = √(Ka/c).",
-      "Buffer pH = pKa + log(salt/acid).",
-      "AB S², AB₂ 4S³."
+      "α = √(Ka/c); [H⁺] = √(Ka c).",
+      "α₁²c₁ = α₂²c₂.",
+      "Arrhenius: ions in water. Bronsted: proton. Lewis: electron pair.",
+      "Conjugate pair differs by one H⁺.",
+      "Kw = 10⁻¹⁴; pH + pOH = 14.",
+      "Strong parent decides the salt solution.",
+      "Ka > Kb acidic; Ka < Kb basic.",
+      "pH = pKa + log(salt/acid).",
+      "Basic buffer: find pOH first.",
+      "S², 4S³, 27S⁴, 108S⁵.",
+      "IP > Ksp → precipitate.",
+      "Common ion: solubility falls, Ksp same."
      ]
     }
    ],
-   "n": 10
+   "n": 22
   },
   {
    "t": "step",
@@ -420,22 +955,45 @@
      "t": "trick",
      "items": [
       [
-       "Dilution",
-       "diluting a weak acid raises α."
+       "Logs to remember",
+       "log 2 = 0.301, log 3 = 0.477, log 5 = 0.699, log 7 = 0.845."
+      ],
+      [
+       "Weak acid pH",
+       "pH = ½(pKa − log c)."
+      ],
+      [
+       "Tenfold dilution",
+       "a strong acid gains 1 pH unit; a weak acid gains 0.5."
+      ],
+      [
+       "Acetic acid",
+       "pKa = 4.74; an equal mixture with sodium acetate has pH 4.74."
+      ],
+      [
+       "AB₂ type",
+       "divide Ksp by 4, make the power a multiple of 3, then take the cube root."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 23
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Giving pOH as the answer for a base.",
+    "Giving pOH as the answer for a base or a basic buffer.",
+    "Writing pH 8 for 10⁻⁸ M HCl.",
+    "Forgetting that H₂SO₄ gives two H⁺.",
+    "Not halving concentrations on mixing equal volumes.",
     "Using S² for every salt.",
-    "log(acid/salt) in place of log(salt/acid)."
+    "Forgetting to square [F⁻] in BaF₂.",
+    "Turning the ratio over in the Henderson equation.",
+    "Saying hot water with pH 6.8 is acidic.",
+    "Thinking a common ion changes Ksp.",
+    "Using α as a percent in α²c."
    ]
   }
  ]

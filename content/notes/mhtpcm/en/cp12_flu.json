@@ -2,9 +2,9 @@
  "id": "cp12_flu",
  "lesson": "Mechanical Properties of Fluids",
  "title": "Mechanical Properties of Fluids",
- "sub": "pressure, surface tension, capillarity, viscosity, Stokes, Bernoulli",
- "read_min": 20,
- "paper_q": "",
+ "sub": "fluids and ideal fluid, pressure, liquid column, atmospheric, absolute and gauge pressure, hydrostatic paradox, Pascal’s law, hydraulic lift and brakes, barometer and manometer, surface tension, surface energy, angle of contact, effect of impurity and temperature, excess pressure in drops and bubbles, capillarity, streamline and turbulent flow, Reynolds number, viscosity, Stokes’ law, terminal velocity, continuity, Bernoulli’s equation and its uses",
+ "read_min": 50,
+ "paper_q": "about 3–4 questions in the paper; capillary rise, surface energy of drops, terminal velocity, continuity and Bernoulli are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -50,22 +50,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Pressure in a fluid: P = h ρ g"
+       "h": "2.2 Fluids; ideal fluid"
       },
       {
-       "h": "Surface tension and surface energy"
+       "h": "2.3 Pressure; liquid column; atmospheric, absolute and gauge pressure; hydrostatic paradox"
       },
       {
-       "h": "Excess pressure in drops and bubbles"
+       "h": "2.3.5 Pascal’s law; hydraulic lift and brakes"
       },
       {
-       "h": "Angle of contact and capillary rise"
+       "h": "2.3.6 Barometer and open-tube manometer"
       },
       {
-       "h": "Viscosity, Stokes law, terminal velocity"
+       "h": "2.4 Surface tension: molecular theory, surface energy, angle of contact, impurities and temperature"
       },
       {
-       "h": "Equation of continuity and Bernoulli's equation"
+       "h": "2.4.5–2.4.6 Excess pressure: drops and bubbles"
+      },
+      {
+       "h": "2.4.7 Capillarity: rise and fall"
+      },
+      {
+       "h": "2.5–2.6 Fluids in motion: streamline and turbulent flow, Reynolds number, viscosity"
+      },
+      {
+       "h": "2.7 Stokes’ law and terminal velocity"
+      },
+      {
+       "h": "2.8 Equation of continuity"
+      },
+      {
+       "h": "2.9 Bernoulli’s equation and its uses"
       }
      ]
     }
@@ -82,12 +97,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Pressure** at depth h: P = P₀ + h ρ g.",
-      "**Surface tension** T = force per unit length on a line in the surface (N/m) = surface energy per unit area (J/m²).",
-      "**Angle of contact** θ: below 90° the liquid wets the glass and rises (water); above 90° it falls (mercury).",
-      "**Viscosity** η: the liquid's inner friction; unit N s/m² (Pa s).",
-      "**Terminal velocity**: the steady speed when weight = buoyancy + viscous drag.",
-      "**Streamline flow**: every particle follows the path of the one before it."
+      "**Fluid**: a substance that can flow (liquids, gases, plasma); its shear modulus is zero.",
+      "**Ideal fluid**: incompressible, non-viscous, irrotational, steady flow.",
+      "**Pressure** p = F / A (normal force per unit area); scalar; unit pascal (N/m²); 1 bar = 10⁵ Pa; 1 torr = 1 mm of Hg.",
+      "**Surface tension T**: tangential force per unit length on either side of a line drawn on the free surface; unit N/m (= J/m²).",
+      "**Surface energy**: extra potential energy of the surface molecules; work done to increase the area = T × ΔA.",
+      "**Angle of contact θ**: angle between the tangents to the liquid surface and the solid surface at the point of contact, measured inside the liquid.",
+      "**Coefficient of viscosity η**: viscous force per unit area per unit velocity gradient; unit N s/m² (1 poise = 0.1 N s/m²).",
+      "**Terminal velocity**: the constant velocity reached when the net force on a falling body becomes zero."
      ]
     }
    ],
@@ -95,26 +112,18 @@
   },
   {
    "t": "step",
-   "title": "Capillary rise",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "2.2 Fluids and the ideal fluid",
+   "goal": "what makes a fluid",
+   "min": 2,
    "blocks": [
     {
-     "t": "show",
-     "title": "",
-     "frames": [
-      {
-       "svg": "<svg viewBox=\"0 0 240 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"40\" y=\"120\" width=\"160\" height=\"60\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"105\" y=\"20\" width=\"30\" height=\"160\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"107\" y=\"55\" width=\"26\" height=\"123\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M107 55 Q120 68 133 55\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"145\" y=\"70\" fill=\"#222\">h</text><line x1=\"140\" y1=\"58\" x2=\"140\" y2=\"120\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/></svg>",
-       "say": "Water wets glass, so it climbs the thin tube until the weight of the column balances the pull of surface tension."
-      }
-     ]
-    },
-    {
      "t": "points",
-     "title": "Capillary rise",
+     "title": "2.2 Fluids and the ideal fluid",
      "items": [
-      "h = 2 T cos θ / (r ρ g): a thinner tube gives a higher rise (h ∝ 1/r).",
-      "If the tube is shorter than h, water does not overflow — it only changes the curve of its surface."
+      "Fluids take the shape of the container and flow under a force or a pressure difference; they cannot resist a shear force when at rest.",
+      "Solids resist shear stress; ideal fluids bear only normal compressive stress, i.e. pressure. Real fluids resist shear a little (viscosity).",
+      "Ideal fluid: incompressible (constant density), irrotational (no eddies), non-viscous, steady (velocity at a point constant in time).",
+      "Hydrostatics = fluids at rest; hydrodynamics = fluids in motion."
      ]
     }
    ],
@@ -122,17 +131,21 @@
   },
   {
    "t": "step",
-   "title": "Drops and bubbles",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "2.3 Pressure in a liquid",
+   "goal": "p = hρg",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Drops and bubbles",
+     "title": "2.3 Pressure in a liquid",
      "items": [
-      "Excess pressure inside a drop = 2T/r; inside a soap bubble (two surfaces) = 4T/r.",
-      "Work to blow a bubble of radius r = T × 2 × 4πr² (two surfaces).",
-      "When n small drops join into one big drop, surface area falls and energy is released."
+      "p = F / A; dimensions [M L⁻¹ T⁻²]. A sharp knife or needle gives a large pressure from a small force.",
+      "Weight of a liquid column of height h on area A: F = A h ρ g → **p = h ρ g**, independent of the area and of the shape of the vessel.",
+      "Two liquids giving equal pressure: h₁ ρ₁ = h₂ ρ₂, so height ∝ 1 / density.",
+      "**Absolute pressure** at depth h: **p = p₀ + h ρ g**; **gauge pressure** = p − p₀ = h ρ g.",
+      "Above a liquid surface the air pressure falls: p = p₀ − d ρ(air) g.",
+      "Book example: swimmer 6 m deep: h ρ g = 6 × 1000 × 9.8 = **5.88 × 10⁴ Pa** (about 0.6 atm extra).",
+      "Atmospheric pressure = weight of the air column per unit area; highest at sea level. Below it is \"vacuum\"; perfect vacuum has no molecules."
      ]
     }
    ],
@@ -140,22 +153,360 @@
   },
   {
    "t": "step",
-   "title": "Viscosity and flow",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "Hydrostatic paradox and Pascal’s law",
+   "goal": "shape does not matter; pressure is transmitted",
+   "min": 4,
    "blocks": [
     {
      "t": "points",
-     "title": "Viscosity and flow",
+     "title": "Hydrostatic paradox and Pascal’s law",
      "items": [
-      "Stokes law: viscous force F = 6 π η r v.",
-      "Terminal velocity v = 2 r² (ρ − σ) g / (9 η): v ∝ r².",
-      "Continuity: A₁v₁ = A₂v₂ — the narrow part has the fast flow.",
-      "Bernoulli: P + ½ρv² + ρgh = constant along a streamline."
+      "Connected vessels of different shapes fill to the **same level** — pressure depends only on depth (walls push back on the extra liquid).",
+      "**Pascal’s law**: pressure applied to an enclosed fluid at rest is transmitted equally and undiminished to every point and to the walls (gravity neglected).",
+      "Proof: pistons of areas a, 2a, 3a, a/2 need forces F, 2F, 3F, F/2 to stay in place — the same pressure F/a on each.",
+      "**Hydraulic lift**: **F₂ = F₁ × A₂ / A₁** — a small force on a small piston lifts a heavy load on a big piston.",
+      "**Hydraulic brakes**: pedal pushes the master piston (small area); the slave pistons (large area) press the pads with a much larger force.",
+      "Book example: 100 N on a 0.5 cm radius master piston, 2.5 cm radius slave → F₂ = 100 × 25 = 2500 N.",
+      "Car of 1000 kg at 50 km/h → a = 2.5 m/s² → stopping distance = 13.9² / 5 ≈ **38.6 m**."
      ]
     }
    ],
    "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Barometer and manometer",
+   "goal": "measuring pressure",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Barometer and manometer",
+     "items": [
+      "**Mercury barometer** (Torricelli): a 1 m tube filled with mercury and inverted in a dish; the space above is Torricelli’s vacuum (pressure about zero).",
+      "p₀ = h ρ g; normal atmosphere = 76 cm of Hg = 760 mm Hg = 760 torr ≈ 1.013 × 10⁵ Pa.",
+      "**Open-tube manometer**: U-tube with a light liquid; gauge pressure of the gas p − p₀ = h ρ g.",
+      "A low-density liquid gives a larger level difference (easier to read).",
+      "Mercury vapour is poisonous — avoid mercury in the laboratory."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "2.4 Surface tension — molecular theory",
+   "goal": "why the surface is stretched",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.4 Surface tension — molecular theory",
+     "items": [
+      "**Cohesive force**: between molecules of the same substance (strongest in solids). **Adhesive force**: between different substances (glass–water).",
+      "Molecular forces act only up to a few nanometres (**range**); the sphere of that radius is the **sphere of influence**.",
+      "**Surface film**: the top layer as thick as the molecular range.",
+      "A molecule deep inside feels equal pulls on all sides; a molecule in the surface film feels a **net inward pull** (air above is thin).",
+      "So the surface shrinks to the least area and behaves like a **stretched elastic membrane** — surface tension, acting tangential to the surface.",
+      "Gases have no free surface, so no surface tension. Drops are spherical; a greased needle floats; water spiders walk on water."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Surface tension and surface energy",
+   "goal": "T = F / L = W / ΔA",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Surface tension and surface energy",
+     "items": [
+      "**T = F / L**; dimensions [M T⁻²]. Water ≈ 0.073 N/m, mercury ≈ 0.44 N/m, soap solution ≈ 0.025 N/m.",
+      "Example: diameter line of 20 cm on water: F = 0.075 × 0.2 = 1.5 × 10⁻² N.",
+      "Wire frame with a sliding arm of length L: a film has **two surfaces**, so F = 2 T L.",
+      "Pulling the arm by dx: W = 2 T L dx = T dA → **surface energy = T × ΔA**, so T = surface energy per unit area.",
+      "Soap bubble of radius r: area = 2 × 4πr² (two surfaces) → **W = 8πr² T**.",
+      "Book example: r = 1 cm, T = 0.025 N/m: W = 8π × 10⁻⁴ × 0.025 ≈ **6.28 × 10⁻⁵ J**.",
+      "When small drops join into one big drop, the total area falls and energy is **released** (heat)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Angle of contact",
+   "goal": "concave and convex meniscus",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Angle of contact",
+     "items": [
+      "**Acute θ** (adhesion strong): liquid wets the solid, **concave** meniscus — water/glass, kerosene/glass.",
+      "**Obtuse θ** (cohesion strong): liquid does not wet, **convex** meniscus — mercury/glass (about 140°), water/paraffin (about 107°).",
+      "**θ ≈ 0°**: pure water on very clean glass.",
+      "For a drop on a solid: cos θ = (T(solid–air) − T(solid–liquid)) / T(liquid–air). If this would exceed 1, the liquid spreads out and no drop forms.",
+      "θ depends on the pair of substances, impurities and temperature (higher temperature → smaller θ).",
+      "Read a water level at the bottom of the meniscus and a mercury level at its top.",
+      "Waterproofing agents make θ obtuse so water does not wet the cloth."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Impurities and temperature",
+   "goal": "what changes T",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Impurities and temperature",
+     "items": [
+      "A highly soluble substance (common salt) **raises** the surface tension of water.",
+      "A sparingly soluble substance (soap, detergent, phenol) **lowers** it — detergent water wets clothes well and lifts stains.",
+      "Insoluble impurities (dust, oil) lower it; dusty mercury does not form round droplets.",
+      "For most liquids T **falls** as temperature rises (hot water cleans better); molten copper and cadmium are exceptions. T = 0 at the critical temperature.",
+      "Paints and lubricating oils have low surface tension so they spread well."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Excess pressure in drops and bubbles",
+   "goal": "Laplace’s law",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Excess pressure in drops and bubbles",
+     "items": [
+      "Pressure is always **greater on the concave side** of a curved liquid surface.",
+      "Drop of radius r: enlarging by Δr adds area 8πrΔr; work T(8πrΔr) = (pᵢ − p₀)(4πr²)Δr → **pᵢ − p₀ = 2T / r**.",
+      "Soap bubble (two surfaces): **pᵢ − p₀ = 4T / r**.",
+      "Air bubble inside a liquid (one surface): 2T / r.",
+      "Smaller drops and bubbles have **larger** excess pressure (two connected bubbles: the smaller one shrinks into the bigger).",
+      "Book example: excess pressure 80 N/m² in a water drop (T = 7.27 × 10⁻² N/m): r = 2T / 80 ≈ 1.82 mm → diameter ≈ **3.64 mm**."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Capillarity",
+   "goal": "h = 2T cos θ / (rρg)",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — capillary rise and fall",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"20\" y=\"110\" width=\"150\" height=\"80\" fill=\"#d6ecff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"26\" y=\"186\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">water</text>\n<rect x=\"80\" y=\"20\" width=\"20\" height=\"170\" fill=\"none\" stroke=\"#555\" stroke-width=\"2\"/><rect x=\"82\" y=\"40\" width=\"16\" height=\"150\" fill=\"#d6ecff\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M82 46 Q90 36 98 46\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<line x1=\"110\" y1=\"40\" x2=\"110\" y2=\"110\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><line x1=\"105\" y1=\"40\" x2=\"115\" y2=\"40\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"105\" y1=\"110\" x2=\"115\" y2=\"110\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"116\" y=\"80\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">h rises</text>\n<text x=\"120\" y=\"30\" fill=\"#222\" font-size=\"11\">concave, θ < 90°</text>\n<rect x=\"210\" y=\"110\" width=\"150\" height=\"80\" fill=\"#ddd\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"214\" y=\"186\" fill=\"#222\" font-size=\"11\">mercury</text>\n<rect x=\"270\" y=\"60\" width=\"20\" height=\"130\" fill=\"none\" stroke=\"#555\" stroke-width=\"2\"/><rect x=\"272\" y=\"140\" width=\"16\" height=\"50\" fill=\"#ccc\" stroke=\"none\" stroke-width=\"2\"/><path d=\"M272 140 Q280 130 288 140\" fill=\"none\" stroke=\"#555\" stroke-width=\"2\"/>\n<line x1=\"300\" y1=\"110\" x2=\"300\" y2=\"140\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><text x=\"306\" y=\"130\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">h falls</text><text x=\"226\" y=\"50\" fill=\"#222\" font-size=\"11\">convex, θ > 90°</text>\n<text x=\"20\" y=\"14\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">h = 2T cos θ / (r ρ g)</text></svg>",
+       "say": "Water wets glass, its meniscus is concave and it rises in a narrow tube. Mercury does not wet glass, its meniscus is convex and it falls."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Capillarity",
+     "items": [
+      "Liquid rises in a fine tube if it wets the tube (water in glass) and falls if it does not (mercury in glass).",
+      "Examples: oil up a lamp wick, sap in plants, blotting paper, water in rock cracks, a cloth soaking water.",
+      "Pressure method: h ρ g = 2T / R with R = r / cos θ (radius of the meniscus).",
+      "Force method: vertical pull 2πr T cos θ balances the weight πr² h ρ g.",
+      "**h = 2T cos θ / (r ρ g)**; **T = r h ρ g / (2 cos θ)**. Obtuse θ → h negative (fall).",
+      "Narrower tube → higher rise (h ∝ 1 / r); h r = constant for a given liquid.",
+      "Book example: mercury falls 8 mm in a tube of radius 0.5 mm (T = 0.465 N/m, ρ = 13600): cos θ = −0.573 → **θ ≈ 125°**.",
+      "A tube shorter than h does not overflow — the meniscus just becomes flatter (larger radius)."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "2.5–2.6 Fluids in motion; Reynolds number",
+   "goal": "streamline vs turbulent",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.5–2.6 Fluids in motion; Reynolds number",
+     "items": [
+      "**Streamline**: a curve whose tangent gives the velocity at each point. **Flow tube**: a bundle of streamlines that fluid cannot cross.",
+      "Critical velocity **vc = Rn η / (ρ d)**; **Reynolds number Rn = ρ v d / η** (no unit).",
+      "Rn below 1000 → streamline; above 2000 → turbulent; in between → unsteady."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Streamline vs turbulent flow",
+     "head": [
+      "Streamline (laminar)",
+      "Turbulent"
+     ],
+     "rows": [
+      [
+       "velocity below the critical velocity",
+       "velocity above it"
+      ],
+      [
+       "velocity at a point constant in time",
+       "velocity at a point keeps changing"
+      ],
+      [
+       "streamlines never cross; layers slide smoothly",
+       "eddies and whirls; layers mix"
+      ],
+      [
+       "steady river, slow tap",
+       "flooded river, fast tap"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Viscosity",
+   "goal": "Newton’s law of viscosity",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Viscosity",
+     "items": [
+      "Viscosity = fluid friction between layers moving at different speeds (honey high, water low). In a river the middle flows fastest, the banks slowest.",
+      "Liquids: due to cohesive forces; gases: due to momentum carried by molecules between layers.",
+      "**Velocity gradient** dv/dx: change of velocity per unit distance from a fixed layer.",
+      "**Newton’s law: f = η A (dv/dx)**; A = area of the layer (parallel to the flow).",
+      "Unit N s/m² (pascal second); CGS unit poise; 1 N s/m² = 10 poise.",
+      "Heating **lowers** the viscosity of liquids but **raises** that of gases.",
+      "Example: 1 N moves a plate of 10⁻² m² at 2 × 10⁻² m/s on a layer of oil 1.5 mm thick.",
+      "η = F x / (A v) = 1.5 × 10⁻³ / (2 × 10⁻⁴) = **7.5 N s/m²**."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "2.7 Stokes’ law and terminal velocity",
+   "goal": "F = 6πηrv; v = 2r²(ρ − σ)g / 9η",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — forces on a sphere falling in a liquid",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"60\" y=\"10\" width=\"180\" height=\"180\" fill=\"#fff7e0\" stroke=\"#c9a227\" stroke-width=\"2\"/><text x=\"70\" y=\"28\" fill=\"#222\" font-size=\"11\">viscous liquid (η, σ)</text>\n<circle cx=\"150\" cy=\"100\" r=\"18\" fill=\"#888\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"150\" y1=\"118\" x2=\"150\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"156\" y=\"172\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">weight</text>\n<line x1=\"140\" y1=\"82\" x2=\"140\" y2=\"40\" stroke=\"#1e7d32\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"80\" y=\"52\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">upthrust</text><line x1=\"160\" y1=\"82\" x2=\"160\" y2=\"45\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"166\" y=\"56\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">6πηrv</text>\n<text x=\"10\" y=\"196\" fill=\"#222\" font-size=\"11\">at terminal velocity: weight = upthrust + viscous force</text></svg>",
+       "say": "A falling ball feels its weight down, and upthrust and viscous drag up. The drag grows with speed until the forces balance and the speed stays constant."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "2.7 Stokes’ law and terminal velocity",
+     "items": [
+      "**Stokes’ law**: viscous force on a small sphere **F = 6π η r v** (streamline flow).",
+      "Book example: r = 0.3 mm, v = 2 m/s in glycerine with η = 0.833.",
+      "F = 6π × 0.833 × 0.3 × 10⁻³ × 2 ≈ **9.42 × 10⁻³ N**.",
+      "Falling sphere: weight down; upthrust and viscous force up. Drag grows with v until the net force is zero.",
+      "(4/3)πr³ρg = (4/3)πr³σg + 6πηrv → **v(t) = 2 r² (ρ − σ) g / (9η)**.",
+      "v(t) ∝ r²: hailstones of radii 1 : 4 have terminal velocities 1 : 16.",
+      "If σ > ρ (air bubble in a liquid), v is negative — the bubble **rises**.",
+      "η = 2 r² (ρ − σ) g / (9 v(t)) — used to measure viscosity."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "2.8 Equation of continuity",
+   "goal": "A v = constant",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "2.8 Equation of continuity",
+     "items": [
+      "Mass entering one end of a flow tube in time Δt = mass leaving the other: ρA₁v₁Δt = ρA₂v₂Δt.",
+      "**A₁ v₁ = A₂ v₂** (incompressible fluid) — conservation of mass.",
+      "A v = volume flux (m³/s); ρ A v = mass flux. A narrow section → faster flow.",
+      "Pipe diameter 5 cm → 2.5 cm: area ¼, so speed **4 times**.",
+      "Book example: a piston of 2 cm² moving at 2 cm/s pushes liquid out of a 40 mm² outlet.",
+      "v = (2 cm² × 2 cm/s) / 0.4 cm² = 10 cm/s = **0.1 m/s**."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "2.9 Bernoulli’s equation",
+   "goal": "energy per unit volume is constant",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — continuity and Bernoulli’s principle",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 380 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M20 50 L140 50 L220 80 L360 80 L360 120 L220 120 L140 150 L20 150 Z\" fill=\"#e3f2ff\" stroke=\"#1e6bd6\" stroke-width=\"2\"/>\n<line x1=\"40\" y1=\"100\" x2=\"110\" y2=\"100\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"48\" y=\"92\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">v₁ slow</text><line x1=\"250\" y1=\"100\" x2=\"340\" y2=\"100\" stroke=\"#c0392b\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"260\" y=\"92\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">v₂ fast</text>\n<rect x=\"70\" y=\"10\" width=\"12\" height=\"40\" fill=\"#d6ecff\" stroke=\"#555\" stroke-width=\"2\"/><rect x=\"290\" y=\"50\" width=\"12\" height=\"30\" fill=\"#d6ecff\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"88\" y=\"30\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">P₁ high</text><text x=\"306\" y=\"66\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">P₂ low</text>\n<text x=\"20\" y=\"166\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A₁v₁ = A₂v₂;  P + ½ρv² + ρgh = constant</text></svg>",
+       "say": "Where the pipe narrows the fluid speeds up and its pressure drops."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "2.9 Bernoulli’s equation",
+     "items": [
+      "Work done by pressure on a fluid element = change in its KE + PE (work–energy theorem, ideal fluid).",
+      "(P₁ − P₂) dV = ½ ρ dV (v₂² − v₁²) + ρ dV g (h₂ − h₁).",
+      "**P + ½ ρ v² + ρ g h = constant** along a streamline.",
+      "Each term is energy per unit volume: pressure head, velocity head, potential head.",
+      "Same height: where speed is high, pressure is low.",
+      "Example: areas 2 cm² and 1 cm², v₁ = 5 cm/s → v₂ = 10 cm/s; P₁ − P₂ = ½ × 1000 × (0.01 − 0.0025) = **3.75 Pa**.",
+      "For a fluid at rest it reduces to P + ρ g h = constant."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Uses of Bernoulli’s principle",
+   "goal": "efflux, venturi, lift, sprays, roofs",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Uses of Bernoulli’s principle",
+     "items": [
+      "**Speed of efflux** (Torricelli): from a hole h below the free surface of a wide tank, **v = √(2gh)** — like free fall.",
+      "Dam door 20 m below the surface: v = √(2 × 9.8 × 20) ≈ **19.8 m/s**.",
+      "Gauge pressure p before the flow: ½ ρ v² = p → 4 × 10⁵ Pa gives v = √800 ≈ 28.3 m/s.",
+      "**Venturi tube**: at the narrow part speed rises and pressure falls; the level difference h gives P₁ − P₂ = h ρ g, and with A₁v₁ = A₂v₂ the flow rate follows.",
+      "**Aeroplane lift**: air moves faster over the curved top of the wing → lower pressure above → upward dynamic lift.",
+      "**Atomiser, paint gun, carburettor**: fast air over a tube lowers the pressure and draws liquid up as a fine spray.",
+      "**Roofs** in a storm: fast wind above lowers the pressure; air inside at p₀ lifts the roof off.",
+      "A fast heavy vehicle passing a two-wheeler pulls it sideways for the same reason."
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -173,34 +524,64 @@
      ],
      "rows": [
       [
-       "Pressure at depth",
-       "P = P₀ + hρg",
+       "Pressure",
+       "p = F / A; liquid p = hρg",
        "Pa"
       ],
       [
+       "Absolute / gauge",
+       "p = p₀ + hρg; gauge = hρg",
+       ""
+      ],
+      [
+       "Hydraulic lift",
+       "F₂ / F₁ = A₂ / A₁",
+       ""
+      ],
+      [
        "Surface tension",
-       "T = F/L = W/ΔA",
-       "N/m"
+       "T = F / L",
+       "N/m = J/m²"
+      ],
+      [
+       "Surface energy",
+       "W = T ΔA (bubble: 2 surfaces)",
+       ""
       ],
       [
        "Excess pressure",
        "drop 2T/r, bubble 4T/r",
-       "Pa"
+       ""
       ],
       [
        "Capillary rise",
-       "h = 2T cos θ / (r ρ g)",
-       "m"
+       "h = 2T cos θ / (rρg)",
+       "h r constant"
       ],
       [
-       "Stokes law",
+       "Drop on solid",
+       "cos θ = (T(SA) − T(SL)) / T(LA)",
+       ""
+      ],
+      [
+       "Reynolds number",
+       "Rn = ρ v d / η",
+       "< 1000 streamline"
+      ],
+      [
+       "Viscosity",
+       "f = η A dv/dx",
+       "N s/m², 1 = 10 poise"
+      ],
+      [
+       "Stokes",
        "F = 6πηrv",
-       "N"
+       ""
       ],
       [
        "Terminal velocity",
        "v = 2r²(ρ − σ)g / 9η",
-       "m/s"
+       "v ∝ r²"
       ],
       [
        "Continuity",
@@ -210,12 +591,17 @@
       [
        "Bernoulli",
        "P + ½ρv² + ρgh = constant",
-       "Pa"
+       ""
+      ],
+      [
+       "Efflux",
+       "v = √(2gh)",
+       ""
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 19
   },
   {
    "t": "step",
@@ -233,34 +619,59 @@
      ],
      "rows": [
       [
-       "Rise in a capillary",
-       "radius, angle of contact, density",
-       "h = 2T cos θ / rρg"
+       "Pressure at depth",
+       "ocean, swimmer, two liquids",
+       "p₀ + hρg"
       ],
       [
-       "Bubble or drop pressure",
-       "soap bubble, drop, excess",
-       "4T/r bubble, 2T/r drop"
+       "Hydraulic machines",
+       "piston areas or radii",
+       "F ∝ A ∝ r²"
       ],
       [
-       "Drops merge / split",
-       "n drops coalesce, energy released",
-       "equal volume: R = n^(1/3) r"
+       "Surface energy",
+       "bubble formed, frame stretched",
+       "T × ΔA; count surfaces"
       ],
       [
-       "Terminal velocity of a ball",
-       "falls through oil, glycerine",
-       "v ∝ r²"
+       "Drops joining or splitting",
+       "n small drops ↔ one big drop",
+       "R = n^(1/3) r; ΔE = T ΔA"
       ],
       [
-       "Speed in a narrow pipe",
-       "area halves, speed?",
-       "A₁v₁ = A₂v₂"
+       "Excess pressure",
+       "drop, bubble, air bubble under water",
+       "2T/r or 4T/r"
+      ],
+      [
+       "Capillarity",
+       "rise, fall, angle",
+       "h = 2T cos θ / (rρg)"
+      ],
+      [
+       "Viscous force",
+       "plate on oil layer",
+       "η A v / x"
+      ],
+      [
+       "Stokes / terminal velocity",
+       "falling ball, raindrop, bubble",
+       "6πηrv; v ∝ r²"
+      ],
+      [
+       "Continuity",
+       "pipe radius changes",
+       "A v constant; v ∝ 1/d²"
+      ],
+      [
+       "Bernoulli",
+       "pressure difference, efflux, venturi",
+       "P + ½ρv² + ρgh"
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 20
   },
   {
    "t": "step",
@@ -277,21 +688,69 @@
      ],
      "rows": [
       [
-       "Water (T = 0.07 N/m, θ = 0) in a tube of radius 0.1 mm (g = 10). Rise?",
-       "h = 2 × 0.07 / (10⁻⁴ × 1000 × 10) = 0.14 m."
+       "Pressure 200 m below the sea surface (ρ = 1060 kg/m³, p₀ = 1.013 × 10⁵ Pa, g = 9.8)?",
+       "p = 1.013 × 10⁵ + 200 × 1060 × 9.8 ≈ **21.8 × 10⁵ Pa**."
       ],
       [
-       "Excess pressure in a soap bubble of radius 2 cm, T = 0.03 N/m?",
-       "4T/r = 0.12/0.02 = 6 Pa."
+       "Hydraulic lift: input piston 30 cm², output 1500 cm², 25 N applied. Load lifted?",
+       "F₂ = 25 × 1500/30 = **1250 N**."
       ],
       [
-       "A sphere's terminal speed is 2 cm/s; a sphere of double radius?",
-       "v ∝ r² → 8 cm/s."
+       "Work to blow a soap bubble of radius 2 cm (T = 0.07 N/m)?",
+       "W = 8πr²T = 8π × 4 × 10⁻⁴ × 0.07 ≈ **7.04 × 10⁻⁴ J**."
+      ],
+      [
+       "A soap film on a 2 cm × 2 cm frame is stretched to 3 cm × 3 cm (T = 0.03 N/m). Work?",
+       "ΔA = 2 × (9 − 4) cm² = 10⁻³ m²; W = 0.03 × 10⁻³ = **3 × 10⁻⁵ J**."
+      ],
+      [
+       "27 water droplets of radius 0.1 mm join into one drop (T = 0.072 N/m). Energy released?",
+       "R = 3r. ΔA = 4π(27 − 9)r² = 72π × 10⁻⁸ m² → ΔE ≈ **1.63 × 10⁻⁷ J**."
+      ],
+      [
+       "A mercury drop of radius 0.2 cm splits into 8 equal droplets (T = 435.5 dyne/cm). Work done?",
+       "r = 0.1 cm; ΔA = 4π(8 × 0.01 − 0.04) = 0.503 cm²; W ≈ 219 erg = **2.19 × 10⁻⁵ J**."
+      ],
+      [
+       "Gauge pressure in an air bubble of radius 0.2 mm just below a water surface (T = 0.072 N/m)?",
+       "2T / r = 0.144 / 2 × 10⁻⁴ = **720 Pa**."
+      ],
+      [
+       "Water rise in a clean glass tube of radius 0.1 mm (T = 0.07 N/m, θ = 0)?",
+       "h = 2 × 0.07 / (10⁻⁴ × 1000 × 9.8) ≈ **0.143 m**."
+      ],
+      [
+       "Viscous force on a raindrop of diameter 1 mm falling at 2 m/s in air (η = 1.8 × 10⁻⁵)?",
+       "F = 6π × 1.8 × 10⁻⁵ × 5 × 10⁻⁴ × 2 ≈ **3.39 × 10⁻⁷ N**."
+      ],
+      [
+       "Terminal velocity of an air bubble of diameter 0.4 mm in a liquid (η = 0.1, density 900 kg/m³)?",
+       "v = 2 × (2 × 10⁻⁴)² × (1.29 − 900) × 9.8 / 0.9 ≈ **−7.8 × 10⁻⁴ m/s** (it rises)."
+      ],
+      [
+       "Two hailstones have radii 1 : 4. Ratio of terminal velocities?",
+       "v ∝ r² → **1 : 16**."
+      ],
+      [
+       "Water at 2 m/s in a 10 cm pipe; nozzle speed 4 m/s. Nozzle diameter?",
+       "d₂ = d₁ √(v₁/v₂) = 10 / √2 ≈ **7.07 cm**."
+      ],
+      [
+       "Water pressure in a closed pipe is 3 × 10⁵ Pa; it falls to 2 × 10⁵ Pa when the valve opens. Speed of flow?",
+       "½ × 1000 × v² = 10⁵ → v = **√200 ≈ 14.1 m/s**."
+      ],
+      [
+       "Water speeds are 2 m/s and 5 m/s at two points of a horizontal tube. Mercury level difference (ρ(Hg) = 13600)?",
+       "ΔP = ½ × 1000 × 21 = 10500 Pa; h = 10500 / (13600 × 9.8) ≈ **7.9 cm**."
+      ],
+      [
+       "Speed of efflux 20 m below the free surface?",
+       "v = √(2 × 9.8 × 20) ≈ **19.8 m/s**."
       ]
      ]
     }
    ],
-   "n": 8
+   "n": 21
   },
   {
    "t": "step",
@@ -335,7 +794,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 22
   },
   {
    "t": "step",
@@ -345,17 +804,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "Rise when the radius of the tube is halved? [doubles]",
-      "Excess pressure in a drop of radius 1 mm, T = 0.07 N/m? [140 Pa]",
-      "27 drops merge; radius of the big drop? [3r]",
-      "Water flows at 2 m/s in a pipe; speed where the area is one-fourth? [8 m/s]",
-      "Unit of viscosity? [N s/m² or Pa s]"
+      "Shear modulus of a fluid? [zero]",
+      "Does liquid pressure depend on the shape of the vessel? [no]",
+      "Normal atmospheric pressure in torr? [760]",
+      "SI unit of surface tension (energy form)? [J/m²]",
+      "Angle of contact of mercury with glass? [obtuse, about 140°]",
+      "Effect of detergent on surface tension of water? [decreases]",
+      "Excess pressure inside a soap bubble? [4T/r]",
+      "Capillary rise if the tube radius is halved? [doubles]",
+      "Reynolds number for streamline flow? [below 1000]",
+      "Viscosity of gases when heated? [increases]",
+      "Terminal velocity depends on radius as? [r²]",
+      "Principle behind Bernoulli’s equation? [conservation of energy]"
      ]
     }
    ],
-   "n": 10
+   "n": 23
   },
   {
    "t": "step",
@@ -367,14 +833,21 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "h = 2T cos θ / rρg; thinner tube, higher rise.",
-      "Drop 2T/r; bubble 4T/r.",
-      "F = 6πηrv; terminal v ∝ r².",
-      "A v constant; P + ½ρv² + ρgh constant."
+      "p = hρg; absolute p₀ + hρg; gauge hρg; shape does not matter.",
+      "Pascal: pressure transmitted fully; F₂ = F₁ A₂/A₁ (lift, brakes).",
+      "Barometer p₀ = hρg (76 cm Hg); manometer gauge = hρg.",
+      "Surface tension from net inward pull; T = F/L = energy/area.",
+      "Bubble: two surfaces; W = 8πr²T; drops joining release energy.",
+      "θ acute → wets, concave; obtuse → convex; salt raises T, detergent lowers; heat lowers.",
+      "Excess pressure 2T/r (drop), 4T/r (bubble).",
+      "h = 2T cos θ/(rρg); mercury falls.",
+      "Rn = ρvd/η; f = η A dv/dx; liquids thinner when hot, gases thicker.",
+      "Stokes 6πηrv; terminal v = 2r²(ρ − σ)g/9η.",
+      "A₁v₁ = A₂v₂; P + ½ρv² + ρgh constant; v(efflux) = √(2gh)."
      ]
     }
    ],
-   "n": 11
+   "n": 24
   },
   {
    "t": "step",
@@ -386,26 +859,39 @@
      "t": "trick",
      "items": [
       [
-       "n drops merge",
-       "big radius R = n^(1/3) r; energy released because the area falls."
+       "Drops merging",
+       "n drops → one: R = n^(1/3) r; energy released = 4πr²T (n − n^(2/3))."
       ],
       [
-       "Bubble",
-       "two surfaces → double the drop values."
+       "Count surfaces",
+       "film or bubble: 2 surfaces; drop or air bubble in water: 1."
+      ],
+      [
+       "Pipe speeds",
+       "v₁/v₂ = (d₂/d₁)²; halving the diameter makes flow 4 times faster."
+      ],
+      [
+       "Terminal velocity ratio",
+       "same material: v ∝ r²; also falls as η rises."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 12
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using diameter in place of radius in h = 2T cos θ / rρg.",
-    "Using 2T/r for a soap bubble (it is 4T/r).",
-    "Forgetting that a shorter tube does not make water overflow."
+    "Using 2T/r for a soap bubble — it is 4T/r.",
+    "Forgetting the factor 2 (two surfaces) in surface energy of a film or bubble.",
+    "Using cross-section area instead of layer area in f = η A dv/dx.",
+    "Saying viscosity of gases falls with temperature.",
+    "Writing terminal velocity ∝ r instead of r².",
+    "Expecting a short capillary tube to overflow like a fountain.",
+    "Thinking faster flow means higher pressure.",
+    "Forgetting that liquid pressure ignores the shape of the vessel."
    ]
   }
  ]

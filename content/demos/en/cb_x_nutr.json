@@ -1,0 +1,86 @@
+{
+ "kind": "cb_x_nutr",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Human nutrition (Std XI): digestive system, enzymes, absorption, disorders",
+   "goal": "Amylase (mouth) → pepsin (stomach, HCl) → trypsin (activated by enterokinase) → absorption: sugars/amino acids to blood, fats to lacteals.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The dental formula of an adult human is",
+    "opts": {
+     "A": "2133/2133",
+     "B": "2123/2123",
+     "C": "2023/2023",
+     "D": "1223/1223"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Food is broken by enzymes along the gut (mouth → stomach → small intestine) and absorbed in the villi."
+      ],
+      "again": "Amylase (mouth) → pepsin (stomach, HCl) → trypsin (activated by enterokinase) → absorption: sugars/amino acids to blood, fats to lacteals."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "Incisors 2, canine 1, premolars 2, molars 3 in each half jaw."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, 2123/2123.",
+    "trap": "Kwashiorkor (protein only) vs marasmus (protein + calories).",
+    "tip": "Learn \"enzyme → where → acts on → product\" as a table."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "Amylase (mouth) → pepsin (stomach, HCl) → trypsin (activated by enterokinase) → absorption: sugars/amino acids to blood, fats to lacteals.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "Jaundice is a disorder in which",
+    "opts": {
+     "A": "the gall bladder is removed",
+     "B": "proteins are not digested",
+     "C": "the stomach makes too much acid",
+     "D": "bile pigments are deposited and the skin and eyes turn yellow"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Usually due to liver disease or blocked bile flow."
+      ]
+     }
+    ],
+    "answer": "So the right answer is D, bile pigments are deposited and the skin and eyes turn yellow.",
+    "trap": "Kwashiorkor (protein only) vs marasmus (protein + calories)."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "Amylase (mouth) → pepsin (stomach, HCl) → trypsin (activated by enterokinase) → absorption: sugars/amino acids to blood, fats to lacteals.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "Secretin stimulates the pancreas to release",
+    "opts": {
+     "A": "bile",
+     "B": "bicarbonate-rich juice",
+     "C": "pepsin",
+     "D": "insulin"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "It neutralizes the acid chyme."
+      ]
+     }
+    ],
+    "answer": "So the right answer is B, bicarbonate-rich juice.",
+    "trap": "Kwashiorkor (protein only) vs marasmus (protein + calories)."
+   }
+  }
+ ]
+}

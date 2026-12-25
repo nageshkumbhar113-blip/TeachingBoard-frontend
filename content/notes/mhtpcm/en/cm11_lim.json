@@ -2,9 +2,9 @@
  "id": "cm11_lim",
  "lesson": "Limits (Std XI)",
  "title": "Limits (Std XI)",
- "sub": "algebra of limits, standard limits, factorisation, rationalisation, limits at infinity",
- "read_min": 20,
- "paper_q": "",
+ "sub": "meaning of a limit, one-sided limits, algebra of limits, factorisation, rationalisation, power formula, trigonometric limits, substitution, exponential and logarithmic limits, limits at infinity",
+ "read_min": 60,
+ "paper_q": "about 1 question in the paper; 0/0 forms, trigonometric limits, exponential limits and limits at infinity are favourites; Continuity and Differentiation stand on this lesson",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Meaning of a limit; left and right limits"
+       "h": "7.1 Meaning; left and right limits"
       },
       {
        "h": "Algebra of limits"
       },
       {
-       "h": "Factorisation and rationalisation"
+       "h": "7.2 Factorisation and the power formula"
       },
       {
-       "h": "Standard limits"
+       "h": "7.3 Rationalisation"
       },
       {
-       "h": "Limits at infinity"
+       "h": "7.4 Trigonometric limits"
       },
       {
-       "h": "Exponential and logarithmic limits"
+       "h": "7.5 Substitution"
+      },
+      {
+       "h": "7.6 Exponential and logarithmic limits"
+      },
+      {
+       "h": "7.7 Limits at infinity"
+      },
+      {
+       "h": "Squeeze theorem"
+      },
+      {
+       "h": "Finding unknown constants"
       }
      ]
     }
@@ -64,12 +76,12 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "The limit exists when the left and right limits are equal.",
-      "lim x→a (xⁿ − aⁿ)/(x − a) = n aⁿ⁻¹.",
-      "lim x→0 (sin x)/x = 1; lim x→0 (tan x)/x = 1.",
-      "lim x→0 (eˣ − 1)/x = 1; lim x→0 (aˣ − 1)/x = log a.",
-      "lim x→0 log(1 + x)/x = 1; lim x→0 (1 + x)^(1/x) = e.",
-      "At infinity: divide by the highest power of x."
+      "**Limit**: lim x→a f(x) = L means that f(x) comes as near to L as we like when x comes near enough to a, with x ≠ a.",
+      "**Left limit**: x comes near a through values less than a, written x → a⁻.",
+      "**Right limit**: x comes near a through values greater than a, written x → a⁺.",
+      "**Existence**: the limit exists only if the left and right limits exist and are equal.",
+      "**Indeterminate forms**: 0/0, ∞/∞, ∞ − ∞, 0 × ∞, and 1 to the power ∞. Direct substitution gives no answer in these forms.",
+      "**Limit at infinity**: the value to which f(x) settles when x grows without bound."
      ]
     }
    ],
@@ -77,21 +89,428 @@
   },
   {
    "t": "step",
-   "title": "Order of attack",
-   "goal": "understand, then use",
+   "title": "Meaning of a limit",
+   "goal": "Near a, not at a",
    "min": 3,
    "blocks": [
     {
+     "t": "show",
+     "title": "x near a, f(x) near L",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"37.6\" y1=\"150\" x2=\"200\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"60\" y1=\"172.4\" x2=\"60\" y2=\"15.6\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"196\" y=\"165\" fill=\"#222\" font-size=\"12\">X</text><text x=\"67\" y=\"25.6\" fill=\"#222\" font-size=\"12\">Y</text><path d=\"M60 122 L61.5 122 L63.1 121.9 L64.6 121.9 L66.2 121.8 L67.7 121.6 L69.2 121.5 L70.8 121.3 L72.3 121.1 L73.9 120.9 L75.4 120.6 L76.9 120.3 L78.5 120 L80 119.6 L81.6 119.2 L83.1 118.8 L84.6 118.4 L86.2 117.9 L87.7 117.4 L89.3 116.9 L90.8 116.4 L92.3 115.8 L93.9 115.2 L95.4 114.5 L97 113.9 L98.5 113.2 L100 112.5 L101.6 111.7 L103.1 110.9 L104.7 110.1 L106.2 109.3 L107.7 108.4 L109.3 107.5 L110.8 106.6 L112.4 105.7 L113.9 104.7 L115.4 103.7 L117 102.7 L118.5 101.6 L120.1 100.5 L121.6 99.4 L123.1 98.3 L124.7 97.1 L126.2 95.9 L127.8 94.7 L129.3 93.4 L130.8 92.1 L132.4 90.8 L133.9 89.5 L135.5 88.1 L137 86.7 L138.5 85.3 L140.1 83.8 L141.6 82.3 L143.2 80.8 L144.7 79.3 L146.2 77.7 L147.8 76.1 L149.3 74.5 L150.9 72.9 L152.4 71.2 L153.9 69.5 L155.5 67.7 L157 66 L158.6 64.2 L160.1 62.4 L161.6 60.5 L163.2 58.6 L164.7 56.7 L166.3 54.8 L167.8 52.8 L169.3 50.8 L170.9 48.8 L172.4 46.8 L174 44.7 L175.5 42.6 L177 40.5 L178.6 38.3 L180.1 36.1 L181.7 33.9 L183.2 31.7\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"144\" cy=\"80\" r=\"4\" fill=\"#fff\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"144\" y1=\"150\" x2=\"144\" y2=\"82.8\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"60\" y1=\"80\" x2=\"141.2\" y2=\"80\" stroke=\"#999\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"107.6\" y1=\"159.8\" x2=\"139.8\" y2=\"159.8\" stroke=\"#1e8449\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"180.4\" y1=\"159.8\" x2=\"148.2\" y2=\"159.8\" stroke=\"#7d3c98\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"144\" y=\"145\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">a</text><text x=\"44\" y=\"85\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">L</text><text x=\"89.6\" y=\"177.8\" fill=\"#1e8449\" font-size=\"11\">left</text><text x=\"166.4\" y=\"177.8\" fill=\"#7d3c98\" font-size=\"11\">right</text><text x=\"235\" y=\"55\" fill=\"#222\" font-size=\"12\">x comes near a from both sides;</text><text x=\"235\" y=\"73\" fill=\"#222\" font-size=\"12\">x is never equal to a.</text><text x=\"235\" y=\"103\" fill=\"#222\" font-size=\"12\">f(x) comes near L.</text><text x=\"235\" y=\"133\" fill=\"#222\" font-size=\"12\">The value f(a) does not matter:</text><text x=\"235\" y=\"151\" fill=\"#222\" font-size=\"12\">it may even be missing.</text></svg>",
+       "say": "We look at the values of f of x when x is very near a. The value at a itself plays no part."
+      }
+     ]
+    },
+    {
      "t": "points",
-     "title": "Order of attack",
+     "title": "Meaning of a limit",
      "items": [
-      "Put the value first — if the answer is a number, done.",
-      "If you get 0/0, factorise or rationalise or use a standard limit.",
-      "For x → ∞, divide top and bottom by the highest power."
+      "Example: f(x) = (x² − 9)/(x − 3). f(3) does not exist. But for x ≠ 3, f(x) = x + 3, which comes near 6.",
+      "So the limit at 3 is 6 although f(3) is missing.",
+      "For a polynomial the limit is simply the value: lim x→2 (x² + 3x) = 10."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Left and right limits",
+   "goal": "Check both sides when the formula changes",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "No limit at 0",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"21.8\" y1=\"95\" x2=\"193.4\" y2=\"95\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"105\" y1=\"162.6\" x2=\"105\" y2=\"22.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"189.4\" y=\"110\" fill=\"#222\" font-size=\"12\">x</text><text x=\"112\" y=\"32.2\" fill=\"#222\" font-size=\"12\">y</text><line x1=\"27\" y1=\"134\" x2=\"105\" y2=\"134\" stroke=\"#1e8449\" stroke-width=\"3\"/><line x1=\"105\" y1=\"56\" x2=\"183\" y2=\"56\" stroke=\"#7d3c98\" stroke-width=\"3\"/><circle cx=\"105\" cy=\"56\" r=\"4\" fill=\"#fff\" stroke=\"#7d3c98\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"134\" r=\"4\" fill=\"#fff\" stroke=\"#1e8449\" stroke-width=\"2\"/><text x=\"235\" y=\"45\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">y = |x|/x</text><text x=\"235\" y=\"72\" fill=\"#1e8449\" font-size=\"13\">left limit = −1</text><text x=\"235\" y=\"94\" fill=\"#7d3c98\" font-size=\"13\">right limit = 1</text><text x=\"235\" y=\"124\" fill=\"#222\" font-size=\"13\">They differ, so the limit</text><text x=\"235\" y=\"142\" fill=\"#222\" font-size=\"13\">at x = 0 does not exist.</text></svg>",
+       "say": "From the left the value is minus one, and from the right it is plus one. So there is no limit at zero."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Left and right limits",
+     "items": [
+      "Check both sides for |x|, [x], piecewise functions, and expressions with 1/x in a power.",
+      "Put x = a − h for the left limit and x = a + h for the right limit, with h > 0 and h → 0.",
+      "Example: lim x→2⁻ [x] = 1 and lim x→2⁺ [x] = 2. The limit does not exist.",
+      "Example: f(x) = x² + 1 for x < 1 and 3x − 1 for x ≥ 1. Both sides give 2, so the limit is 2."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Algebra of limits",
+   "goal": "Work piece by piece",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Algebra of limits",
+     "items": [
+      "If both limits exist: the limit of a sum, difference or product is the sum, difference or product of the limits.",
+      "For a quotient the limit of the denominator must not be 0.",
+      "lim [f(x)]ⁿ = [lim f(x)]ⁿ.",
+      "If the numerator tends to a non-zero number and the denominator to 0, there is no finite limit."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Which method?",
+   "goal": "First substitute, then choose the tool",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Plan for every limit",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"135\" y=\"8\" width=\"160\" height=\"30\" fill=\"#fdebd0\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"215\" y=\"28\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">put x = a</text><line x1=\"180\" y1=\"38\" x2=\"90\" y2=\"64\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"250\" y1=\"38\" x2=\"330\" y2=\"64\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"20\" y=\"67\" width=\"140\" height=\"30\" fill=\"#d5f5e3\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"90\" y=\"87\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">a number: done</text><rect x=\"245\" y=\"67\" width=\"170\" height=\"30\" fill=\"#fadbd8\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"330\" y=\"87\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0/0, ∞/∞, 1 to the ∞</text><line x1=\"330\" y1=\"97\" x2=\"330\" y2=\"116\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"6\" y=\"128\" width=\"80\" height=\"56\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"46\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">polynomial</text><text x=\"46\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">factorise</text><rect x=\"90\" y=\"128\" width=\"80\" height=\"56\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"130\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">root</text><text x=\"130\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">rationalise</text><rect x=\"174\" y=\"128\" width=\"80\" height=\"56\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"214\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">sin, tan, cos</text><text x=\"214\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">(sin θ)/θ → 1</text><rect x=\"258\" y=\"128\" width=\"80\" height=\"56\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"298\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">aˣ, log</text><text x=\"298\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">standard limits</text><rect x=\"342\" y=\"128\" width=\"80\" height=\"56\" fill=\"#eaf4fb\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"382\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">x → ∞</text><text x=\"382\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">highest power</text><line x1=\"46\" y1=\"119\" x2=\"384\" y2=\"119\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"215\" y=\"205\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">choose the tool by the kind of expression</text></svg>",
+       "say": "Always put the value first. Only if the form is indeterminate do we need a special method."
+      }
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Factorisation",
+   "goal": "Cancel the factor that makes 0",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Factorisation",
+     "items": [
+      "If P(a) = 0 and Q(a) = 0, then (x − a) is a factor of both. Cancel it.",
+      "Example: lim x→2 (x² − 5x + 6)/(x² − 4) = (x − 3)/(x + 2) at 2 = −1/4.",
+      "Example: lim x→1 [1/(x − 1) − 2/(x² − 1)]. Make one fraction: (x + 1 − 2)/(x² − 1) = 1/(x + 1). The limit is ½.",
+      "Use synthetic division for cubics."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "The power formula",
+   "goal": "n times a to the n minus 1",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The power formula",
+     "items": [
+      "**lim x→a (xⁿ − aⁿ)/(x − a) = n aⁿ⁻¹**, for every rational n.",
+      "If n is not an integer, a must be positive.",
+      "Quotient of two such terms: divide both by x − a. So (xᵐ − aᵐ)/(xⁿ − aⁿ) → (m/n) aᵐ⁻ⁿ.",
+      "Example: lim x→2 (x⁵ − 32)/(x³ − 8) = (5/3) × 2² = 20/3.",
+      "Example: lim x→1 (x + x² + … + xⁿ − n)/(x − 1). Split as (x − 1) + (x² − 1) + …. The limit is 1 + 2 + … + n = n(n + 1)/2.",
+      "With a shift: (x + 2) to the power 5/3 minus (a + 2) to the power 5/3, over x − a. The limit is (5/3)(a + 2)^(2/3).",
+      "Small h: lim h→0 [(a + h)ⁿ − aⁿ]/h = n aⁿ⁻¹."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Rationalisation",
+   "goal": "Multiply by the conjugate",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rationalisation",
+     "items": [
+      "Use it when a square root gives 0/0: (√A − √B)(√A + √B) = A − B.",
+      "Example: lim x→2 (√(x + 7) − 3)/(x − 2) = 1/(√9 + 3) = 1/6.",
+      "If roots stand above and below, rationalise both. Example: lim x→4 (3 − √(5 + x))/(1 − √(5 − x)) = −(1 + √(5 − x))/(3 + √(5 + x)) at 4 = −1/3.",
+      "Short rule: near x = 0, √(1 + kx) − 1 behaves like kx/2."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "The limit of (sin θ)/θ",
+   "goal": "The proof by areas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Three areas in a unit circle",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M40 165 L190 165 L190 33.4 Z\" fill=\"#fdebd0\" stroke=\"#c0392b\" stroke-width=\"2\"/><path d=\"M40 165 L190 165 A150 150 0 0 0 152.8 66.1 Z\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M40 165 L190 165 L152.8 66.1 Z\" fill=\"#d5f5e3\" stroke=\"#1e8449\" stroke-width=\"2\"/><text x=\"24\" y=\"171\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><text x=\"195\" y=\"171\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"144.77085937113426\" y=\"58.09229920427903\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">P</text><text x=\"195\" y=\"37.43981501877488\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"74\" y=\"156\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">θ</text><text x=\"235\" y=\"50\" fill=\"#1e8449\" font-size=\"13\">triangle OAP: ½ sin θ</text><text x=\"235\" y=\"74\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">sector OAP: ½ θ</text><text x=\"235\" y=\"98\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">triangle OAB: ½ tan θ</text><text x=\"235\" y=\"130\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">sin θ < θ < tan θ</text><text x=\"235\" y=\"154\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">cos θ < (sin θ)/θ < 1</text></svg>",
+       "say": "The small triangle is inside the sector, and the sector is inside the large triangle. The radius is one."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "The limit of (sin θ)/θ",
+     "items": [
+      "Divide sin θ < θ < tan θ by sin θ and turn the fractions over: cos θ < (sin θ)/θ < 1.",
+      "As θ → 0, cos θ → 1. By the **squeeze theorem** (sin θ)/θ → 1.",
+      "The angle must be in **radians**. For degrees: lim x→0 (sin x°)/x = π/180."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Trigonometric limits",
+   "goal": "Make every sine sit over its own angle",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Trigonometric limits",
+     "items": [
+      "For 1 − cos use 2 sin²(x/2), or multiply by 1 + cos.",
+      "Example: lim x→0 (x tan x)/(1 − cos x) = 1 ÷ ½ = 2.",
+      "Example: lim x→0 (1 − cos x cos 2x)/x². Add the parts: 1/2 + 4/2 = 5/2.",
+      "cos x → 1 is a harmless factor. Replace it by 1 only when it multiplies, not when it is in a sum that becomes 0."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Standard results as x → 0",
+     "head": [
+      "Expression",
+      "Limit"
+     ],
+     "rows": [
+      [
+       "(sin kx)/x",
+       "k"
+      ],
+      [
+       "(tan kx)/x",
+       "k"
+      ],
+      [
+       "(sin mx)/(sin nx)",
+       "m/n"
+      ],
+      [
+       "(1 − cos x)/x²",
+       "½"
+      ],
+      [
+       "(1 − cos kx)/x²",
+       "k²/2"
+      ],
+      [
+       "(cos ax − cos bx)/x²",
+       "(b² − a²)/2"
+      ],
+      [
+       "(tan x − sin x)/x³",
+       "½"
+      ],
+      [
+       "(sin⁻¹x)/x, (tan⁻¹x)/x",
+       "1"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Substitution",
+   "goal": "Bring the point to 0",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Substitution",
+     "items": [
+      "If x → a, put x = a + t (or a − t). Then t → 0 and the standard limits can be used.",
+      "Example: lim x→π/2 (1 − sin x)/(π/2 − x)². With x = π/2 − t: (1 − cos t)/t² → ½.",
+      "Example: lim x→π/4 (√2 − cos x − sin x)/(4x − π)². As cos x + sin x = √2 cos(x − π/4), it is √2(1 − cos t)/(16t²) → √2/32.",
+      "Example: lim x→1 (1 − x) tan(πx/2). With x = 1 − t: t cot(πt/2) → 2/π.",
+      "Sometimes an identity is enough: lim x→π/4 (cosec²x − 2)/(cot x − 1) = lim (cot x + 1) = 2."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Exponential and logarithmic limits",
+   "goal": "Subtract 1 on purpose",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Exponential and logarithmic limits",
+     "items": [
+      "Here log means logₑ.",
+      "Example: (aˣ − bˣ)/x = (aˣ − 1)/x − (bˣ − 1)/x. The limit is log a − log b = log(a/b).",
+      "Example: (6ˣ − 3ˣ − 2ˣ + 1)/x². The top is (3ˣ − 1)(2ˣ − 1). So the limit is log 3 · log 2.",
+      "Example: (3ˣ + 3⁻ˣ − 2)/x² = (3ˣ − 1)²/(3ˣ x²) → (log 3)².",
+      "Example: lim x→5 (log x − log 5)/(x − 5). Put x = 5 + t: log(1 + t/5)/t → 1/5."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Standard results as x → 0",
+     "head": [
+      "Expression",
+      "Limit"
+     ],
+     "rows": [
+      [
+       "(eˣ − 1)/x",
+       "1"
+      ],
+      [
+       "(aˣ − 1)/x",
+       "log a"
+      ],
+      [
+       "log(1 + x)/x",
+       "1"
+      ],
+      [
+       "(1 + x)^(1/x)",
+       "e"
+      ],
+      [
+       "(1 + kx)^(1/x)",
+       "eᵏ"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "The form 1 to the power infinity",
+   "goal": "One formula",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "The form 1 to the power infinity",
+     "items": [
+      "If f(x) → 1 and g(x) → ∞, then **lim f(x)^g(x) = e^k with k = lim [f(x) − 1] g(x)**.",
+      "Example: lim x→0 (1 + 3x)^(2/x): k = 3x × 2/x = 6. The limit is e⁶.",
+      "Example: lim x→∞ ((x + 1)/(x − 2))ˣ: f − 1 = 3/(x − 2), k = 3. The limit is e³.",
+      "Example: lim x→0 ((3x + 2)/(2 − 5x))^(1/x): f − 1 = 8x/(2 − 5x), k = 4. The limit is e⁴.",
+      "Example: lim x→0 (cos x)^(1/x²): k = −½. The limit is 1/√e."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Limits at infinity",
+   "goal": "Divide by the highest power",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Settling to a value",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"40.8\" y1=\"145\" x2=\"232.8\" y2=\"145\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"60\" y1=\"164.2\" x2=\"60\" y2=\"20.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"228.8\" y=\"160\" fill=\"#222\" font-size=\"12\">X</text><text x=\"67\" y=\"30.2\" fill=\"#222\" font-size=\"12\">Y</text><line x1=\"48\" y1=\"97\" x2=\"223.2\" y2=\"97\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M73.4 28.4 L75.3 36.8 L77.2 43.4 L79.1 48.6 L80.9 53 L82.8 56.6 L84.7 59.6 L86.5 62.3 L88.4 64.6 L90.3 66.6 L92.2 68.3 L94 69.9 L95.9 71.3 L97.8 72.6 L99.6 73.8 L101.5 74.8 L103.4 75.8 L105.3 76.6 L107.1 77.4 L109 78.2 L110.9 78.9 L112.8 79.5 L114.6 80.1 L116.5 80.7 L118.4 81.2 L120.2 81.7 L122.1 82.2 L124 82.6 L125.9 83 L127.7 83.4 L129.6 83.8 L131.5 84.1 L133.3 84.4 L135.2 84.7 L137.1 85 L139 85.3 L140.8 85.6 L142.7 85.9 L144.6 86.1 L146.4 86.3 L148.3 86.6 L150.2 86.8 L152.1 87 L153.9 87.2 L155.8 87.4 L157.7 87.6 L159.6 87.7 L161.4 87.9 L163.3 88.1 L165.2 88.2 L167 88.4 L168.9 88.5 L170.8 88.7 L172.7 88.8 L174.5 89 L176.4 89.1 L178.3 89.2 L180.1 89.3 L182 89.4 L183.9 89.6 L185.8 89.7 L187.6 89.8 L189.5 89.9 L191.4 90 L193.2 90.1 L195.1 90.2 L197 90.3 L198.9 90.4 L200.7 90.5 L202.6 90.5 L204.5 90.6 L206.4 90.7 L208.2 90.8 L210.1 90.9 L212 90.9 L213.8 91 L215.7 91.1 L217.6 91.2 L219.5 91.2 L221.3 91.3 L223.2 91.4\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><text x=\"180\" y=\"113\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">y = 2</text><text x=\"270\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">y = (2x + 1.6)/x</text><text x=\"270\" y=\"78\" fill=\"#222\" font-size=\"13\">x → ∞: y → 2</text><text x=\"270\" y=\"100\" fill=\"#222\" font-size=\"13\">x → 0⁺: y → ∞</text></svg>",
+       "say": "As x grows, one over x becomes negligible. The curve settles along the line y equals two."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Limits at infinity",
+     "items": [
+      "1/xⁿ → 0 for n > 0.",
+      "For P(x)/Q(x): equal degrees give the ratio of the leading coefficients. A smaller degree above gives 0. A larger degree above gives no finite limit.",
+      "Example: (3x² + 5x − 1)/(6x² − 7) → ½.",
+      "Example: (2x − 1)²⁰(3x − 1)³⁰/(2x + 1)⁵⁰. Keep the leading terms: 2²⁰ 3³⁰/2⁵⁰. The limit is (3/2)³⁰.",
+      "Example: √(x² + 5x) − x. Rationalise: 5x/(√(x² + 5x) + x) → 5/2.",
+      "With powers: divide by the largest base. (5ⁿ⁺¹ + 3ⁿ)/(5ⁿ + 2ⁿ) → 5.",
+      "For x → −∞ remember √(x²) = −x."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Sums and n → ∞",
+   "goal": "Use the sum formulas",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Sums and n → ∞",
+     "items": [
+      "1 + 2 + … + n = n(n + 1)/2, so divided by n² it tends to ½.",
+      "1² + 2² + … + n² divided by n³ tends to 1/3. Cubes divided by n⁴ tend to ¼.",
+      "Infinite G.P.: a + ar + ar² + … = a/(1 − r) when |r| < 1.",
+      "Example: 1/(1·2) + 1/(2·3) + … + 1/(n(n + 1)) = 1 − 1/(n + 1) → 1.",
+      "n(a^(1/n) − 1) → log a. Put 1/n = t."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Squeeze theorem",
+   "goal": "Trapped between two functions",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Squeeze theorem",
+     "items": [
+      "If g(x) ≤ f(x) ≤ h(x) near a, and g and h have the same limit L, then f also has the limit L.",
+      "Example: −|x| ≤ x sin(1/x) ≤ |x|. So lim x→0 x sin(1/x) = 0.",
+      "But lim x→0 sin(1/x) does not exist: the values go on moving between −1 and 1.",
+      "Example: lim x→∞ (sin x)/x = 0."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Finding constants, and a quick check",
+   "goal": "Use the 0/0 condition",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Finding constants, and a quick check",
+     "items": [
+      "If the denominator tends to 0 and the limit is finite, the numerator must also tend to 0.",
+      "Example: lim x→1 (x² + ax + b)/(x − 1) = 5. Then 1 + a + b = 0. The other factor is x + 1 + a, so 2 + a = 5. a = 3, b = −4.",
+      "**L'Hospital rule** for checking: in a 0/0 or ∞/∞ form, differentiate above and below separately, and take the limit again.",
+      "Example: lim x→0 (eˣ − 1 − x)/x² → (eˣ − 1)/(2x) → ½.",
+      "Use the rule only when the form is really 0/0 or ∞/∞."
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -109,29 +528,64 @@
      ],
      "rows": [
       [
-       "Power rule",
-       "(xⁿ − aⁿ)/(x − a) → naⁿ⁻¹",
+       "Existence",
+       "left limit = right limit",
        ""
       ],
       [
-       "Trig",
-       "sin x/x → 1",
+       "Power",
+       "lim x→a (xⁿ − aⁿ)/(x − a) = n aⁿ⁻¹",
+       ""
+      ],
+      [
+       "Sine",
+       "lim θ→0 (sin θ)/θ = 1",
+       "radians"
+      ],
+      [
+       "Tangent",
+       "lim θ→0 (tan θ)/θ = 1",
+       ""
+      ],
+      [
+       "Cosine",
+       "lim θ→0 (1 − cos kθ)/θ² = k²/2",
        ""
       ],
       [
        "Exponential",
-       "(eˣ − 1)/x → 1",
+       "lim x→0 (aˣ − 1)/x = log a",
+       "e: value 1"
+      ],
+      [
+       "Logarithm",
+       "lim x→0 log(1 + x)/x = 1",
        ""
       ],
       [
-       "e",
-       "(1 + x)^(1/x) → e",
+       "Number e",
+       "lim x→0 (1 + kx)^(1/x) = eᵏ",
        ""
+      ],
+      [
+       "Form 1 to the ∞",
+       "e^k, k = lim [f(x) − 1] g(x)",
+       ""
+      ],
+      [
+       "At infinity",
+       "lim x→∞ 1/xⁿ = 0",
+       "n > 0"
+      ],
+      [
+       "Infinite G.P.",
+       "a/(1 − r)",
+       "|r| < 1"
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 19
   },
   {
    "t": "step",
@@ -149,29 +603,54 @@
      ],
      "rows": [
       [
-       "0/0 polynomial",
+       "Polynomial 0/0",
        "x → a",
-       "factorise or power rule"
+       "factorise or power formula"
       ],
       [
        "Roots",
        "√ in the expression",
-       "rationalise"
+       "conjugate"
       ],
       [
-       "Trig limit",
-       "sin kx / x",
-       "make it sin kx/kx"
+       "Trigonometric, x → 0",
+       "sin, tan, 1 − cos",
+       "own angle below each"
+      ],
+      [
+       "Trigonometric, x → a",
+       "π/4, π/2, π",
+       "x = a + t, or an identity"
+      ],
+      [
+       "Exponential",
+       "aˣ − bˣ, aˣ + a⁻ˣ − 2",
+       "subtract 1, factorise"
+      ],
+      [
+       "Power that depends on x",
+       "f(x)^g(x)",
+       "e^k rule"
       ],
       [
        "At infinity",
-       "ratio of polynomials",
-       "divide by the highest power"
+       "x → ∞, n → ∞",
+       "highest power, largest base"
+      ],
+      [
+       "One-sided",
+       "|x|, [x], two formulas",
+       "left and right separately"
+      ],
+      [
+       "Find a and b",
+       "limit is given",
+       "numerator must be 0"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 20
   },
   {
    "t": "step",
@@ -188,21 +667,93 @@
      ],
      "rows": [
       [
-       "lim x→2 (x² − 4)/(x − 2)?",
-       "4."
+       "lim x→3 (x³ − 27)/(x² − 9)",
+       "(3/2) × 3¹ = 9/2."
       ],
       [
-       "lim x→0 sin 3x / x?",
-       "3."
+       "lim x→−3 (√(x + 7) − 2)/(x + 3)",
+       "1/(√4 + 2) = 1/4."
       ],
       [
-       "lim x→∞ (2x + 1)/(x − 3)?",
-       "2."
+       "lim x→a (√(a + 2x) − √(3x))/(√(3a + x) − 2√x)",
+       "Rationalise both: (a − x)/(3a − 3x) × (√(3a + x) + 2√x)/(√(a + 2x) + √(3x)).\n= (1/3) × 4√a/(2√(3a)) = 2/(3√3)."
+      ],
+      [
+       "lim x→0 (sin 5x − sin 3x)/(sin x)",
+       "5 − 3 = 2."
+      ],
+      [
+       "lim x→0 (1 − cos 4x)/(1 − cos 6x)",
+       "16/36 = 4/9."
+      ],
+      [
+       "lim x→0 (tan x − sin x)/x³",
+       "= (sin x/x) × (1 − cos x)/x² × (1/cos x).\n= 1 × ½ × 1 = ½."
+      ],
+      [
+       "lim x→a (sin x − sin a)/(√x − √a)",
+       "(sin x − sin a)/(x − a) → cos a, and √x + √a → 2√a.\nAnswer: 2√a cos a."
+      ],
+      [
+       "lim x→π (√(1 − cos x) − √2)/sin²x",
+       "Put x = π + t: √(1 + cos t) − √2 = −(1 − cos t)/(√(1 + cos t) + √2).\nDivided by sin²t: −½ ÷ (2√2) = −1/(4√2)."
+      ],
+      [
+       "lim x→0 (15ˣ − 5ˣ − 3ˣ + 1)/sin²x",
+       "= (5ˣ − 1)(3ˣ − 1)/sin²x → log 5 · log 3."
+      ],
+      [
+       "lim x→0 (e^(x²) − cos x)/x²",
+       "e^(x²) − 1 gives 1, and 1 − cos x gives ½.\nTotal 3/2."
+      ],
+      [
+       "lim x→0 (5ˣ − 1)²/(x log(1 + x))",
+       "(log 5)²/1 = (log 5)²."
+      ],
+      [
+       "lim x→2 (3ˣ − 9)/(x − 2)",
+       "9 × (3ᵗ − 1)/t with t = x − 2.\n9 log 3."
+      ],
+      [
+       "lim x→0 ((1 + 5x²)/(1 + 3x²))^(1/x²)",
+       "f − 1 = 2x²/(1 + 3x²), k = 2.\ne²."
+      ],
+      [
+       "lim x→∞ (√(x² + x + 1) − √(x² + 1))",
+       "= x/(sum of the roots) → 1/2."
+      ],
+      [
+       "lim n→∞ (1 + 3 + 5 + … + (2n − 1))/(2n² + 5)",
+       "The sum is n².\nLimit ½."
+      ],
+      [
+       "lim x→−∞ (√(4x² + 1))/(3x − 1)",
+       "√(4x² + 1) = −x√(4 + 1/x²) for x < 0.\nLimit −2/3."
+      ],
+      [
+       "Does lim x→0 e^(1/x) exist?",
+       "Left: 1/x → −∞, value 0. Right: 1/x → ∞, no finite value.\nThe limit does not exist."
+      ],
+      [
+       "f(x) = ax + b for x < 1, 4 at x = 1, b − ax for x > 1, and lim x→1 f(x) = 4. Find a and b.",
+       "a + b = 4 and b − a = 4.\na = 0, b = 4."
+      ],
+      [
+       "Find k if lim x→k (x⁴ − k⁴)/(x − k) is 32 (k real).",
+       "4k³ = 32, k³ = 8.\nk = 2."
+      ],
+      [
+       "lim x→0 (log(3 + x) − log(3 − x))/x",
+       "1/3 + 1/3 = 2/3."
+      ],
+      [
+       "lim x→0 (sin(2 + x) − sin(2 − x))/x",
+       "= 2 cos 2 sin x/x → 2 cos 2."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -231,7 +782,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -241,16 +792,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "lim x→1 (x³ − 1)/(x − 1)? [3]",
-      "lim x→0 tan 2x / x? [2]",
-      "lim x→0 (eˣ − 1)/x? [1]",
-      "lim x→∞ 1/x? [0]"
+      "lim x→1 (x⁷ − 1)/(x − 1)? [7]",
+      "lim x→4 (x − 4)/(√x − 2)? [4]",
+      "lim x→0 (tan 7x)/(sin 2x)? [7/2]",
+      "lim x→0 (1 − cos 2x)/x²? [2]",
+      "lim x→0 (2ˣ − 1)/(3ˣ − 1)? [log 2/log 3]",
+      "lim x→0 log(1 + 4x)/x? [4]",
+      "lim x→0 (1 − 2x)^(1/x)? [e⁻²]",
+      "lim x→∞ (1 + 5/x)ˣ? [e⁵]",
+      "lim x→∞ (7x − 3)/(x² + 1)? [0]",
+      "lim x→3⁻ [x]? [2]",
+      "lim x→3⁺ |x − 3|/(x − 3)? [1]",
+      "lim x→0 x² sin(1/x)? [0]",
+      "lim x→0 (x − x cos 2x)/sin³2x? [1/4]",
+      "lim x→0 (e⁵ˣ − e²ˣ)/x? [3]",
+      "lim n→∞ (3ⁿ + 7ⁿ)/(7ⁿ⁺¹)? [1/7]",
+      "Sum 1 + ½ + ¼ + …? [2]",
+      "lim x→0 (sin x°)/x? [π/180]"
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -262,13 +826,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Put the value first.",
-      "sin x/x → 1, (eˣ − 1)/x → 1.",
-      "(xⁿ − aⁿ)/(x − a) → naⁿ⁻¹."
+      "Substitute first.",
+      "0/0 polynomial: factorise. Root: conjugate.",
+      "(xⁿ − aⁿ)/(x − a) → n aⁿ⁻¹.",
+      "(sin kx)/x → k; (1 − cos kx)/x² → k²/2.",
+      "(aˣ − 1)/x → log a; log(1 + x)/x → 1.",
+      "1 to the ∞: e^k with k = lim (f − 1)g.",
+      "At infinity: highest power decides.",
+      "Left limit = right limit for the limit to exist."
      ]
     }
    ],
-   "n": 9
+   "n": 24
   },
   {
    "t": "step",
@@ -280,21 +849,42 @@
      "t": "trick",
      "items": [
       [
-       "sin kx/x",
-       "→ k."
+       "Small x replacements",
+       "In products: sin x ≈ x, tan x ≈ x, 1 − cos x ≈ x²/2, eˣ − 1 ≈ x, log(1 + x) ≈ x."
+      ],
+      [
+       "L'Hospital check",
+       "Differentiate above and below, only for 0/0 or ∞/∞."
+      ],
+      [
+       "Leading terms",
+       "For x → ∞ keep only the highest power in each bracket."
+      ],
+      [
+       "Root difference",
+       "√(x² + ax) − √(x² + bx) → (a − b)/2 as x → ∞."
+      ],
+      [
+       "Four-term exponentials",
+       "(ab)ˣ − aˣ − bˣ + 1 = (aˣ − 1)(bˣ − 1)."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Cancelling before checking 0/0.",
-    "Using degrees in sin x/x (x must be in radians)."
+    "Using degrees in (sin x)/x.",
+    "Replacing tan x and sin x by x in tan x − sin x. The answer is not 0.",
+    "Differentiating the whole fraction by the quotient rule in the L'Hospital rule.",
+    "Saying 1 to the power ∞ is 1.",
+    "Forgetting √(x²) = −x for x → −∞.",
+    "Not checking both sides for |x| and [x].",
+    "Writing (sin x)/x → 1 when x → ∞. That limit is 0."
    ]
   }
  ]

@@ -2,9 +2,9 @@
  "id": "cm11_circ",
  "lesson": "Circle (Std XI)",
  "title": "Circle (Std XI)",
- "sub": "standard and general equation, centre and radius, tangents",
- "read_min": 20,
- "paper_q": "",
+ "sub": "centre-radius, diameter and general form, circles touching the axes, circle through three points, parametric form, chord, tangent, condition of tangency, director circle, two circles",
+ "read_min": 55,
+ "paper_q": "about 1 to 2 questions in the paper; centre and radius, equation from conditions, tangent and its condition, length of chord and director circle are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,19 +32,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Centre-radius form"
-      },
-      {
-       "h": "General form x² + y² + 2gx + 2fy + c = 0"
+       "h": "6.1 Standard and centre-radius form"
       },
       {
        "h": "Diameter form"
       },
       {
-       "h": "Parametric form"
+       "h": "Circles touching the axes or a line"
       },
       {
-       "h": "Tangent at a point; condition of tangency"
+       "h": "6.2 General equation"
+      },
+      {
+       "h": "Circle through three points"
+      },
+      {
+       "h": "6.3 Parametric form"
+      },
+      {
+       "h": "Position of a point; chord"
+      },
+      {
+       "h": "Tangent at a point"
+      },
+      {
+       "h": "Condition of tangency"
+      },
+      {
+       "h": "Tangents from a point; director circle"
+      },
+      {
+       "h": "Two circles"
       }
      ]
     }
@@ -61,12 +79,13 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "(x − h)² + (y − k)² = r²: centre (h, k), radius r.",
-      "General form: centre (−g, −f), radius √(g² + f² − c).",
-      "Diameter form: (x − x₁)(x − x₂) + (y − y₁)(y − y₂) = 0.",
-      "Parametric: x = r cos θ, y = r sin θ.",
-      "Tangent to x² + y² = r² at (x₁, y₁): xx₁ + yy₁ = r².",
-      "y = mx + c touches x² + y² = r² if c² = r²(1 + m²)."
+      "**Circle**: the set of points of a plane at a fixed distance (radius) from a fixed point (centre).",
+      "**Standard circle**: x² + y² = r², centre at the origin.",
+      "**General equation**: x² + y² + 2gx + 2fy + c = 0 with g² + f² − c > 0.",
+      "**Parameter θ**: the angle that fixes a point (r cos θ, r sin θ) of the circle.",
+      "**Tangent**: a line that meets the circle in two coincident points. It is perpendicular to the radius at the point of contact.",
+      "**Director circle**: the locus of the points from which the two tangents are perpendicular.",
+      "**Concyclic points**: points that lie on one circle."
      ]
     }
    ],
@@ -74,22 +93,357 @@
   },
   {
    "t": "step",
-   "title": "Reading a circle",
-   "goal": "understand, then use",
+   "title": "Standard and centre-radius form",
+   "goal": "Distance formula, squared",
    "min": 3,
    "blocks": [
     {
      "t": "show",
-     "title": "",
+     "title": "Centre and radius",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 220 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"110\" cy=\"80\" r=\"55\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"80\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"110\" y1=\"80\" x2=\"160\" y2=\"57\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"115\" y=\"95\" fill=\"#222\">(h, k)</text><text x=\"135\" y=\"62\" fill=\"#222\">r</text><line x1=\"140\" y1=\"10\" x2=\"200\" y2=\"110\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"165\" y=\"25\" fill=\"#222\">tangent</text></svg>",
-       "say": "Find the centre and radius first; a tangent touches the circle at one point and is perpendicular to the radius there."
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"26\" y1=\"180\" x2=\"242\" y2=\"180\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"50\" y1=\"204\" x2=\"50\" y2=\"16.8\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"238\" y=\"195\" fill=\"#222\" font-size=\"12\">X</text><text x=\"57\" y=\"26.8\" fill=\"#222\" font-size=\"12\">Y</text><circle cx=\"146\" cy=\"93.6\" r=\"62.4\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"93.6\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"102\" y=\"109.6\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">C(h, k)</text><line x1=\"146\" y1=\"93.6\" x2=\"190.2\" y2=\"49.4\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"190.2\" cy=\"49.4\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"198.2\" y=\"47.4\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">P(x, y)</text><text x=\"158.8\" y=\"66\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">r</text><text x=\"265\" y=\"65\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">CP = r</text><text x=\"265\" y=\"92\" fill=\"#222\" font-size=\"13\">(x − h)² + (y − k)² = r²</text><text x=\"265\" y=\"125\" fill=\"#222\" font-size=\"12\">open the brackets:</text><text x=\"265\" y=\"145\" fill=\"#222\" font-size=\"12\">x² + y² + 2gx + 2fy + c = 0</text><text x=\"265\" y=\"165\" fill=\"#222\" font-size=\"12\">h = −g, k = −f</text></svg>",
+       "say": "Every point P of the circle is at the distance r from the centre C. Squaring this distance gives the equation."
       }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Standard and centre-radius form",
+     "items": [
+      "Centre (h, k), radius r: **(x − h)² + (y − k)² = r²**. With the centre at the origin: x² + y² = r².",
+      "You need three facts to fix a circle: h, k and r.",
+      "Example: centre (−3, 1), through (5, 2). r² = 8² + 1² = 65, so (x + 3)² + (y − 1)² = 65.",
+      "Two diameters meet at the centre. Example: 2x + y = 6 and 3x + 2y = 4 meet at (8, −10). With r = 9: (x − 8)² + (y + 10)² = 81."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Diameter form",
+   "goal": "The angle in a semicircle is 90°",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Diameter form",
+     "items": [
+      "Let A(x₁, y₁) and B(x₂, y₂) be the ends of a diameter. For any point P of the circle, AP ⊥ BP.",
+      "The slopes have product −1, which gives **(x − x₁)(x − x₂) + (y − y₁)(y − y₂) = 0**.",
+      "Example: A(2, −3), B(−3, 5): (x − 2)(x + 3) + (y + 3)(y − 5) = 0.",
+      "Open the brackets: x² + y² + x − 2y − 21 = 0.",
+      "A circle through the origin with intercepts a and b has the ends (a, 0) and (0, b) of a diameter. So it is **x² + y² − ax − by = 0**.",
+      "Example: intercepts 4 and −5: x² + y² − 4x + 5y = 0."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Circles touching the axes",
+   "goal": "The radius is the distance to the axis",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Touching one axis or both",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"13\" y1=\"150\" x2=\"145\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"35\" y1=\"167.6\" x2=\"35\" y2=\"26.8\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><circle cx=\"96.6\" cy=\"112.6\" r=\"37.4\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"96.6\" cy=\"112.6\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"79\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">touches the X-axis</text><text x=\"79\" y=\"195\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">r = |k|</text><line x1=\"96.6\" y1=\"112.6\" x2=\"96.6\" y2=\"150\" stroke=\"#c0392b\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"163\" y1=\"150\" x2=\"295\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"185\" y1=\"167.6\" x2=\"185\" y2=\"26.8\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><circle cx=\"222.4\" cy=\"88.4\" r=\"37.4\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"222.4\" cy=\"88.4\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"229\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">touches the Y-axis</text><text x=\"229\" y=\"195\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">r = |h|</text><line x1=\"222.4\" y1=\"88.4\" x2=\"185\" y2=\"88.4\" stroke=\"#c0392b\" stroke-width=\"2\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"300\" y1=\"150\" x2=\"432\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"322\" y1=\"167.6\" x2=\"322\" y2=\"26.8\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><circle cx=\"366\" cy=\"106\" r=\"44\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"366\" cy=\"106\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"366\" y=\"178\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">touches both axes</text><text x=\"366\" y=\"195\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">r = |h| = |k|</text><line x1=\"366\" y1=\"106\" x2=\"322\" y2=\"106\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"366\" y1=\"106\" x2=\"366\" y2=\"150\" stroke=\"#c0392b\" stroke-width=\"2\"/></svg>",
+       "say": "When a circle touches a line, its radius equals the distance of the centre from that line."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Circles touching the axes",
+     "items": [
+      "Touching the X-axis: r = |k|. Touching the Y-axis: r = |h|.",
+      "Touching both axes: the centre is (±r, ±r). The quadrant fixes the signs.",
+      "Example: radius 4, both axes, third quadrant: (x + 4)² + (y + 4)² = 16.",
+      "Touching a line: r = distance of the centre from the line. Centre (3, 1) and 8x − 15y + 25 = 0: r = |24 − 15 + 25|/17 = 2.",
+      "In the general form: touches the X-axis if g² = c, and touches the Y-axis if f² = c."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "General equation",
+   "goal": "Read the centre and the radius",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "General equation",
+     "items": [
+      "x² + y² + 2gx + 2fy + c = 0 has **centre (−g, −f)** and **radius √(g² + f² − c)**.",
+      "Signs of a second degree equation of a circle: x² and y² have equal coefficients, and there is no xy term.",
+      "First divide so that x² and y² have coefficient 1.",
+      "Example: 3x² + 3y² − 6x + 4y − 1 = 0. Divide by 3: g = −1, f = 2/3, c = −1/3. Centre (1, −2/3), r = √(1 + 4/9 + 1/3) = 4/3.",
+      "If g² + f² − c = 0 we get a single point. If it is negative there is no real circle.",
+      "Circles with the same centre differ only in c."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Circle through three points",
+   "goal": "Two methods",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Circle through three points",
+     "items": [
+      "Method 1: put the three points in the general equation and solve for g, f, c.",
+      "Method 2: take the centre (h, k) and use CP² = CQ² = CR². Two linear equations give h and k.",
+      "Example: (5, −6), (1, 2), (3, −4). CP = CQ gives h − 2k = 7. CQ = CR gives h − 3k = 5. So k = 2, h = 11 and r = 10.",
+      "The circle is x² + y² − 22x − 4y + 25 = 0.",
+      "Always check for a right angle first. Then the hypotenuse is a diameter and the work is short.",
+      "Four points are concyclic if the fourth point satisfies the circle through the other three."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Centre on a given line",
+   "goal": "Two points and a line",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Centre on a given line",
+     "items": [
+      "The centre lies on the given line and is equally far from the two points.",
+      "Example: through (1, −4) and (5, 2), centre on x − 2y + 9 = 0.",
+      "Equal distances: (h − 1)² + (k + 4)² = (h − 5)² + (k − 2)² gives 8h + 12k = 12, that is 2h + 3k = 3.",
+      "With h − 2k = −9 we get h = −3, k = 3. r² = 16 + 49 = 65.",
+      "Circle: (x + 3)² + (y − 3)² = 65."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Parametric form",
+   "goal": "One angle for each point",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Parametric form",
+     "items": [
+      "x² + y² = r²: **x = r cos θ, y = r sin θ**.",
+      "(x − h)² + (y − k)² = r²: x = h + r cos θ, y = k + r sin θ.",
+      "Example: x² + y² − 6x + 4y − 3 = 0 is (x − 3)² + (y + 2)² = 16. So x = 3 + 4 cos θ, y = −2 + 4 sin θ.",
+      "Back again: from x = 2 + 3 cos θ, y = 1 + 3 sin θ, square and add. (x − 2)² + (y − 1)² = 9.",
+      "Ends of a diameter have parameters θ and θ + 180°."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Position of a point",
+   "goal": "Put the point in the equation",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Position of a point",
+     "items": [
+      "Let S₁ be the value of x² + y² + 2gx + 2fy + c at the point.",
+      "S₁ > 0: outside. S₁ = 0: on the circle. S₁ < 0: inside.",
+      "Nearest and farthest distance from an outside point P: CP − r and CP + r.",
+      "Example: P(7, 1) and x² + y² − 4x − 2y − 20 = 0. S₁ = 49 + 1 − 28 − 2 − 20 = 0, so P is on the circle."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Line and chord",
+   "goal": "Compare d with r",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Length of a chord",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"110\" cy=\"100\" r=\"83.2\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"39.8\" y1=\"144.7\" x2=\"180.2\" y2=\"144.7\" stroke=\"#1e8449\" stroke-width=\"3\"/><line x1=\"110\" y1=\"100\" x2=\"110\" y2=\"144.7\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"110\" y1=\"100\" x2=\"180.2\" y2=\"144.7\" stroke=\"#7d3c98\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"100\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"96\" y=\"96\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><text x=\"25.8\" y=\"152.7\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"186.2\" y=\"152.7\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"106\" y=\"161.7\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">M</text><text x=\"97\" y=\"126\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">d</text><text x=\"151\" y=\"118.2\" font-weight=\"bold\" fill=\"#7d3c98\" font-size=\"13\">r</text><text x=\"235\" y=\"60\" fill=\"#222\" font-size=\"13\">d = distance of C from the chord</text><text x=\"235\" y=\"88\" fill=\"#222\" font-size=\"13\">AM = √(r² − d²)</text><text x=\"235\" y=\"116\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"14\">AB = 2√(r² − d²)</text><text x=\"235\" y=\"146\" fill=\"#222\" font-size=\"12\">d < r cuts,  d = r touches,</text><text x=\"235\" y=\"163\" fill=\"#222\" font-size=\"12\">d > r misses the circle</text></svg>",
+       "say": "The perpendicular from the centre bisects the chord. The right triangle C M B connects the distance d, half the chord, and the radius."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Line and chord",
+     "items": [
+      "**Length of chord = 2√(r² − d²)**, where d is the distance of the centre from the line.",
+      "Example: centre (3, −4), and 3x − 4y − 5 = 0 cuts a chord of length 6. d = |9 + 16 − 5|/5 = 4, so r² = 16 + 9 = 25.",
+      "Cut from the axes: X-axis 2√(g² − c), Y-axis 2√(f² − c).",
+      "Chord with midpoint M: it is perpendicular to CM. Example: in x² + y² = 25 the chord with midpoint (1, 2) is x + 2y = 5.",
+      "Circle with a given chord as diameter: find the ends, or use the midpoint and half the length."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Tangent at a point of the circle",
+   "goal": "Replace half of each term",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Tangent at a point of the circle",
+     "items": [
+      "For x² + y² = r² at (x₁, y₁): **xx₁ + yy₁ = r²**.",
+      "For the general circle: **xx₁ + yy₁ + g(x + x₁) + f(y + y₁) + c = 0**.",
+      "Rule: x² → xx₁, y² → yy₁, 2x → x + x₁, 2y → y + y₁.",
+      "In parametric form at θ: x cos θ + y sin θ = r.",
+      "Example: x² + y² − 4x − 6y − 12 = 0 at (−1, −1): −x − y − 2(x − 1) − 3(y − 1) − 12 = 0. This is 3x + 4y + 7 = 0.",
+      "The normal is the line through the centre and the point of contact.",
+      "Tangent at the origin, when c = 0: gx + fy = 0."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Condition of tangency",
+   "goal": "d = r is all you need",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Condition of tangency",
+     "items": [
+      "A line touches a circle when the distance of the centre from the line equals the radius.",
+      "For y = mx + c and x² + y² = a²: **c² = a²(1 + m²)**. The point of contact is (−a²m/c, a²/c).",
+      "Two tangents with slope m: **y = mx ± a√(1 + m²)**.",
+      "Example: 3x − 4y + 15 = 0 and x² + y² = 9. d = 15/5 = 3 = r, so it touches. With m = 3/4 and c = 15/4 the point is (−9/5, 12/5).",
+      "For a line lx + my = n and x² + y² = a², the condition is n² = a²(l² + m²).",
+      "In c² = a²(1 + m²), c is the Y-intercept of the line. It is not the c of the general circle."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Tangents from an outside point",
+   "goal": "Length and slopes",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Two tangents from P",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"95\" cy=\"105\" r=\"65\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"105\" r=\"3\" fill=\"#222\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"95\" y1=\"105\" x2=\"126.3\" y2=\"48\" stroke=\"#7d3c98\" stroke-width=\"2\"/><line x1=\"95\" y1=\"105\" x2=\"126.3\" y2=\"162\" stroke=\"#7d3c98\" stroke-width=\"2\"/><line x1=\"230\" y1=\"105\" x2=\"108.6\" y2=\"38.3\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"230\" y1=\"105\" x2=\"108.6\" y2=\"171.7\" stroke=\"#c0392b\" stroke-width=\"3\"/><line x1=\"95\" y1=\"105\" x2=\"230\" y2=\"105\" stroke=\"#555\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"230\" cy=\"105\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"236\" y=\"109\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">P</text><text x=\"130.3\" y=\"41\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">T</text><text x=\"130.3\" y=\"180\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">T′</text><text x=\"80\" y=\"109\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><text x=\"94.5\" y=\"75\" font-weight=\"bold\" fill=\"#7d3c98\" font-size=\"13\">r</text><text x=\"262\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OT ⊥ PT</text><text x=\"262\" y=\"78\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">PT = PT′ = √(OP² − r²)</text><text x=\"262\" y=\"145\" fill=\"#222\" font-size=\"12\">If the angle at P is 90°,</text><text x=\"262\" y=\"162\" fill=\"#222\" font-size=\"12\">OP = r√2: P is on the</text><text x=\"262\" y=\"179\" fill=\"#222\" font-size=\"12\">director circle.</text></svg>",
+       "say": "The radius and the tangent make a right angle at T. So the length of the tangent comes from the theorem of Pythagoras."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Tangents from an outside point",
+     "items": [
+      "Length of the tangent from (x₁, y₁) = **√(x₁² + y₁² + 2gx₁ + 2fy₁ + c)**, that is √S₁.",
+      "Slopes from (x₁, y₁) to x² + y² = a²: (x₁² − a²)m² − 2x₁y₁m + (y₁² − a²) = 0.",
+      "So m₁ + m₂ = 2x₁y₁/(x₁² − a²) and m₁m₂ = (y₁² − a²)/(x₁² − a²).",
+      "Angle 2φ between the tangents: sin φ = r/OP.",
+      "If only one slope comes from the quadratic, the other tangent is vertical. Example: from (3, 5) to x² + y² = 9 one tangent is x = 3.",
+      "The chord joining the points of contact (chord of contact) has the equation xx₁ + yy₁ = a²."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Director circle",
+   "goal": "Perpendicular tangents",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Director circle",
+     "items": [
+      "Put m₁m₂ = −1: y₁² − a² = −(x₁² − a²). So the locus is **x² + y² = 2a²**.",
+      "It has the same centre and radius a√2.",
+      "For any circle with centre (h, k): (x − h)² + (y − k)² = 2r².",
+      "Example: x² + y² = 18: director circle x² + y² = 36.",
+      "Example: x² + y² − 2x + 4y − 4 = 0 has centre (1, −2) and r = 3. Its director circle is (x − 1)² + (y + 2)² = 18."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Two circles",
+   "goal": "Compare d with the radii",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Five positions of two circles",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"30\" cy=\"55\" r=\"22\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"55\" r=\"14\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"52\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">outside</text><text x=\"52\" y=\"125\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">d > r₁ + r₂</text><text x=\"52\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">4</text><circle cx=\"129\" cy=\"55\" r=\"24\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"169\" cy=\"55\" r=\"16\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"134\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">touch outside</text><text x=\"134\" y=\"125\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">d = r₁ + r₂</text><text x=\"134\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">3</text><circle cx=\"221\" cy=\"55\" r=\"24\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"249\" cy=\"55\" r=\"18\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"226\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">cut</text><text x=\"226\" y=\"125\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">between</text><text x=\"226\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">2</text><circle cx=\"308\" cy=\"55\" r=\"27\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"321\" cy=\"55\" r=\"14\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"313\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">touch inside</text><text x=\"313\" y=\"125\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">d = r₁ − r₂</text><text x=\"313\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">1</text><circle cx=\"390\" cy=\"55\" r=\"27\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"397\" cy=\"55\" r=\"12\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"395\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">inside</text><text x=\"395\" y=\"125\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">d < r₁ − r₂</text><text x=\"395\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">0</text><text x=\"215\" y=\"162\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">green number: common tangents; r₁ is the larger radius</text></svg>",
+       "say": "Let d be the distance between the centres. As the circles come closer, the number of common tangents falls from four to zero."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Two circles",
+     "items": [
+      "Touch outside: **d = r₁ + r₂**. Touch inside: **d = |r₁ − r₂|**.",
+      "Cut in two points: |r₁ − r₂| < d < r₁ + r₂.",
+      "Common chord: subtract the equations, S₁ − S₂ = 0. This line is perpendicular to the line of centres.",
+      "If the circles touch, S₁ − S₂ = 0 is the common tangent at the point of contact.",
+      "Two circles cut at right angles if d² = r₁² + r₂², that is 2g₁g₂ + 2f₁f₂ = c₁ + c₂."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Locus questions",
+   "goal": "Square, add, remove the parameter",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Locus questions",
+     "items": [
+      "Example: PA = 2PB with A(0, 0), B(3, 0). x² + y² = 4[(x − 3)² + y²] gives x² + y² − 8x + 12 = 0, a circle.",
+      "In general PA = kPB with k ≠ 1 is a circle. With k = 1 it is a line.",
+      "Example: midpoints of the chords of length 6 in x² + y² = 25. The distance from the centre is 4, so the locus is x² + y² = 16.",
+      "Example: x = a cos t + b sin t, y = a sin t − b cos t. Square and add: x² + y² = a² + b²."
+     ]
+    }
+   ],
+   "n": 17
   },
   {
    "t": "step",
@@ -107,34 +461,69 @@
      ],
      "rows": [
       [
-       "Standard",
+       "Centre-radius",
        "(x − h)² + (y − k)² = r²",
        ""
       ],
       [
-       "General centre",
-       "(−g, −f)",
+       "Diameter form",
+       "(x − x₁)(x − x₂) + (y − y₁)(y − y₂) = 0",
        ""
       ],
       [
-       "General radius",
-       "√(g² + f² − c)",
+       "General form",
+       "centre (−g, −f), r = √(g² + f² − c)",
+       ""
+      ],
+      [
+       "Parametric",
+       "x = h + r cos θ, y = k + r sin θ",
        ""
       ],
       [
        "Tangent at a point",
        "xx₁ + yy₁ = r²",
+       "x² + y² = r²"
+      ],
+      [
+       "Tangent, general",
+       "xx₁ + yy₁ + g(x + x₁) + f(y + y₁) + c = 0",
        ""
       ],
       [
        "Tangency",
-       "c² = r²(1 + m²)",
+       "c² = a²(1 + m²)",
+       "y = mx + c"
+      ],
+      [
+       "Point of contact",
+       "(−a²m/c, a²/c)",
+       ""
+      ],
+      [
+       "Length of tangent",
+       "√(x₁² + y₁² + 2gx₁ + 2fy₁ + c)",
+       ""
+      ],
+      [
+       "Length of chord",
+       "2√(r² − d²)",
+       ""
+      ],
+      [
+       "Director circle",
+       "x² + y² = 2a²",
+       "x² + y² = a²"
+      ],
+      [
+       "Intercepts",
+       "2√(g² − c) on the X-axis, 2√(f² − c) on the Y-axis",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 18
   },
   {
    "t": "step",
@@ -154,22 +543,52 @@
       [
        "Centre and radius",
        "general equation",
-       "(−g, −f), √(g² + f² − c)"
+       "make coefficients 1, then (−g, −f)"
       ],
       [
-       "Circle on a diameter",
-       "end points",
-       "diameter form"
+       "Equation from conditions",
+       "centre, touching line, diameter",
+       "find h, k, r"
       ],
       [
-       "Tangent",
-       "point on circle",
-       "xx₁ + yy₁ = r²"
+       "Three points",
+       "points on the circle",
+       "right angle check, then equal distances"
+      ],
+      [
+       "Tangent at a point",
+       "point on the circle",
+       "replacement rule"
+      ],
+      [
+       "Find the constant",
+       "line touches the circle",
+       "distance = radius"
+      ],
+      [
+       "Chord length",
+       "line cuts the circle",
+       "2√(r² − d²)"
+      ],
+      [
+       "Length of tangent",
+       "outside point",
+       "√S₁"
+      ],
+      [
+       "Perpendicular tangents",
+       "locus of the meeting point",
+       "radius r√2"
+      ],
+      [
+       "Two circles",
+       "touch or cut",
+       "d and r₁ ± r₂"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 19
   },
   {
    "t": "step",
@@ -186,21 +605,93 @@
      ],
      "rows": [
       [
-       "x² + y² − 4x + 6y − 3 = 0: centre, radius?",
-       "(2, −3), √(4 + 9 + 3) = 4."
+       "Find the centre and radius of 4x² + 4y² − 24x − 8y − 24 = 0.",
+       "Divide by 4: x² + y² − 6x − 2y − 6 = 0.\nCentre (3, 1), r = √(9 + 1 + 6) = 4."
       ],
       [
-       "Circle with ends (0, 0) and (4, 0) of a diameter?",
-       "x(x − 4) + y² = 0."
+       "Find the circle with centre (−2, 3) touching the X-axis.",
+       "r = 3: (x + 2)² + (y − 3)² = 9.\nx² + y² + 4x − 6y + 4 = 0."
       ],
       [
-       "Tangent to x² + y² = 25 at (3, 4)?",
-       "3x + 4y = 25."
+       "Find the circles with centre on the X-axis, radius 4, through the origin.",
+       "Centre (±4, 0): (x ∓ 4)² + y² = 16.\nx² + y² − 8x = 0 and x² + y² + 8x = 0."
+      ],
+      [
+       "y = 2x is a chord of x² + y² − 10x = 0. Find the circle on this chord as diameter.",
+       "5x² − 10x = 0: ends (0, 0) and (2, 4).\nx(x − 2) + y(y − 4) = 0: x² + y² − 2x − 4y = 0."
+      ],
+      [
+       "Does x² + y² + 7x − 5y + 15 = 0 represent a circle?",
+       "g² + f² − c = 49/4 + 25/4 − 15 = 7/2 > 0.\nYes: centre (−7/2, 5/2), r = √(7/2)."
+      ],
+      [
+       "Does x² + y² − 8x + 6y + 29 = 0 represent a circle?",
+       "16 + 9 − 29 = −4 < 0.\nNo real circle."
+      ],
+      [
+       "Show that (3, −2), (1, 0), (−1, −2), (1, −4) are concyclic.",
+       "All are at distance 2 from (1, −2).\nCircle: (x − 1)² + (y + 2)² = 4."
+      ],
+      [
+       "Find the circle through (5, 7), (6, 6), (2, −2).",
+       "Equal distances: h − k = −1 from the first two; h + 2k = 8 from the last two.\nk = 3, h = 2, r² = 9 + 16 = 25.\nx² + y² − 4x − 6y − 12 = 0."
+      ],
+      [
+       "Find the tangent to x² + y² − 4x + 3y + 2 = 0 at (4, −2).",
+       "4x − 2y − 2(x + 4) + (3/2)(y − 2) + 2 = 0.\n2x − ½y − 9 = 0: 4x − y − 18 = 0."
+      ],
+      [
+       "Find the tangent to x² + y² − 3x + 2y = 0 at the origin.",
+       "gx + fy = 0: −(3/2)x + y = 0.\n3x − 2y = 0."
+      ],
+      [
+       "Find the tangents to x² + y² = 25 parallel to 3x + 4y = 1.",
+       "3x + 4y = n with |n|/5 = 5.\n3x + 4y = 25 and 3x + 4y = −25."
+      ],
+      [
+       "Find k if 3x + 4y + k = 0 touches x² + y² − 2x − 4y − 4 = 0.",
+       "Centre (1, 2), r = 3. |3 + 8 + k|/5 = 3.\nk = 4 or −26."
+      ],
+      [
+       "Find the length of the tangent from (6, −5) to x² + y² − 4x + 2y − 4 = 0.",
+       "S₁ = 36 + 25 − 24 − 10 − 4 = 23.\nLength √23."
+      ],
+      [
+       "Find the chord cut by x² + y² = 25 on 3x + 4y = 15.",
+       "d = 3. Length = 2√(25 − 9) = 8."
+      ],
+      [
+       "Find the length cut on the X-axis by x² + y² − 6x + 4y + 5 = 0.",
+       "2√(g² − c) = 2√(9 − 5) = 4. (Roots of x² − 6x + 5 = 0 are 1 and 5.)"
+      ],
+      [
+       "Find the angle between the tangents from (0, 4) to x² + y² = 4.",
+       "sin φ = 2/4 = ½, φ = 30°.\nAngle 60°."
+      ],
+      [
+       "The sum of the slopes of the tangents from P to x² + y² = a² is zero. Find the locus of P.",
+       "m₁ + m₂ = 2x₁y₁/(x₁² − a²) = 0.\nxy = 0, the coordinate axes."
+      ],
+      [
+       "Show how x² + y² − 4x = 0 and x² + y² + 6x = 0 are placed.",
+       "Centres (2, 0) and (−3, 0), radii 2 and 3. d = 5 = 2 + 3.\nThey touch outside, at the origin. There are 3 common tangents."
+      ],
+      [
+       "Find the common chord of x² + y² = 16 and x² + y² − 8x = 0.",
+       "Subtract: 8x = 16, x = 2.\nLength = 2√(16 − 4) = 4√3."
+      ],
+      [
+       "Find the area of the circle with the same centre as x² + y² − 4x + 6y − 3 = 0 passing through (5, 1).",
+       "Centre (2, −3). r² = 9 + 16 = 25.\nArea = 25π."
+      ],
+      [
+       "The lines 3x − 4y + 4 = 0 and 6x − 8y − 7 = 0 touch the same circle. Find its radius.",
+       "They are parallel, so the distance between them is the diameter.\nSecond line: 3x − 4y − 7/2 = 0. Distance = 7.5/5 = 3/2.\nr = 3/4."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -230,7 +721,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -240,16 +731,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Radius of x² + y² = 49? [7]",
-      "Centre of x² + y² + 2x − 4y = 0? [(−1, 2)]",
-      "Is y = x + 2 a tangent to x² + y² = 2? [yes: 4 = 2 × 2]",
-      "Parametric point of x² + y² = 9? [(3cos θ, 3sin θ)]"
+      "Centre of x² + y² − 6x − 8y − 24 = 0? [(3, 4)]",
+      "Its radius? [7]",
+      "Circle on (0, 0), (2, 4) as diameter? [x² + y² − 2x − 4y = 0]",
+      "Radius of the circle with centre (3, −5) touching the Y-axis? [3]",
+      "x = 3 cos θ, y = 3 sin θ is which circle? [x² + y² = 9]",
+      "Tangent to x² + y² = 5 at (1, 2)? [x + 2y = 5]",
+      "Does y = x + 2 touch x² + y² = 2? [yes, 4 = 2 × 2]",
+      "Length of the tangent from (5, 0) to x² + y² = 9? [4]",
+      "Director circle of x² + y² = 8? [x² + y² = 16]",
+      "Is (1, 1) inside x² + y² = 4? [yes]",
+      "Tangents of slope 1 to x² + y² = 8? [y = x ± 4]",
+      "Circle through the origin with intercepts 6 and 8: radius? [5]",
+      "Chord of x² + y² = 169 at distance 5 from the centre? [24]",
+      "Circles with d = 7, radii 3 and 4? [touch outside]",
+      "c if x² + y² − 4x + 2y + c = 0 has radius 2? [1]",
+      "Normal to x² + y² = 25 at (3, 4)? [4x − 3y = 0]",
+      "Length cut on the Y-axis by x² + y² + 2x − 10y + 9 = 0? [8]"
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -261,13 +765,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Centre (−g, −f), radius √(g² + f² − c).",
-      "Tangent xx₁ + yy₁ = r².",
-      "c² = r²(1 + m²)."
+      "Centre (−g, −f), radius √(g² + f² − c), after making the coefficients 1.",
+      "Diameter form from the ends of a diameter.",
+      "Touches the X-axis: r = |k|. Touches the Y-axis: r = |h|.",
+      "Tangent: x² → xx₁, 2x → x + x₁.",
+      "Any tangency question: distance from the centre = radius.",
+      "Tangent length √S₁; chord length 2√(r² − d²).",
+      "Director circle: radius r√2.",
+      "Two circles: compare d with r₁ + r₂ and |r₁ − r₂|."
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -279,21 +788,42 @@
      "t": "trick",
      "items": [
       [
-       "General form",
-       "halve the x and y coefficients and change the sign for the centre."
+       "Centre from the equation",
+       "Halve the coefficients of x and y and change the signs."
+      ],
+      [
+       "Point of contact by eye",
+       "For x² + y² = r² write the line as xx₁ + yy₁ = r². Then (x₁, y₁) is the point."
+      ],
+      [
+       "Parallel tangents",
+       "The distance between them is the diameter."
+      ],
+      [
+       "Through the origin",
+       "c = 0. With intercepts a, b the circle is x² + y² − ax − by = 0."
+      ],
+      [
+       "Check the options",
+       "Put the given point in each option, then check the centre."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
     "Taking the centre as (g, f).",
-    "Forgetting −c inside the root."
+    "Forgetting to divide by the coefficient of x².",
+    "Writing √(g² + f² + c) for the radius.",
+    "Using xx₁ + yy₁ = r² for a point that is not on the circle and calling it a tangent.",
+    "Missing the vertical tangent x = constant.",
+    "Mixing the radius with the diameter when the ends of a diameter are given.",
+    "Taking the director circle radius as 2r. It is r√2."
    ]
   }
  ]

@@ -2,9 +2,9 @@
  "id": "cc12_dfb",
  "lesson": "Transition and Inner Transition Elements",
  "title": "Transition and Inner Transition Elements",
- "sub": "d-block properties, magnetic moment, colour, catalysis, KMnO₄ and K₂Cr₂O₇, lanthanoids and actinoids",
- "read_min": 20,
- "paper_q": "",
+ "sub": "position and configuration of d-block elements, oxidation states, atomic radii, ionisation enthalpy, metallic and magnetic character, colour, catalysis, interstitial compounds, alloys, potassium permanganate and dichromate, ores and metallurgy, blast furnace, forms of iron, lanthanoids, lanthanoid contraction, actinoids, postactinoids",
+ "read_min": 70,
+ "paper_q": "about 2 questions in the paper; spin-only magnetic moment, configuration of ions, colour, lanthanoid contraction, alloys and ores are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Electronic configuration (n − 1)d¹⁻¹⁰ ns¹⁻²"
+       "h": "8.2–8.3 Position and electronic configuration"
       },
       {
-       "h": "Variable oxidation states"
+       "h": "8.4 Oxidation states"
       },
       {
-       "h": "Colour and magnetic behaviour"
+       "h": "8.6 Radii, ionisation enthalpy, metallic character"
       },
       {
-       "h": "Catalytic property; interstitial compounds; alloys"
+       "h": "8.6.4 Magnetic moment; 8.6.5 colour"
       },
       {
-       "h": "Potassium permanganate and dichromate"
+       "h": "8.6.6 Catalysis, interstitial compounds, alloys"
       },
       {
-       "h": "Lanthanoids, lanthanoid contraction, actinoids"
+       "h": "8.7 KMnO₄ and K₂Cr₂O₇"
+      },
+      {
+       "h": "8.9 Metallurgy; iron from haematite"
+      },
+      {
+       "h": "8.10–8.13 Lanthanoids"
+      },
+      {
+       "h": "8.14–8.17 Actinoids and postactinoids"
       }
      ]
     }
@@ -64,12 +73,15 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Transition element**: has a partly filled d subshell in the atom or a common ion.",
-      "Ions with unpaired d electrons are coloured and paramagnetic.",
-      "**Spin-only moment** μ = √(n(n + 2)) BM.",
-      "Zn²⁺, Cd²⁺, Sc³⁺, Ti⁴⁺ (d⁰ or d¹⁰) are colourless.",
-      "**Lanthanoid contraction**: steady fall in size from La to Lu (poor shielding by 4f).",
-      "Common oxidation state of lanthanoids: +3."
+      "**Transition element**: its atom, or one of its common ions, has an incomplete d subshell.",
+      "**Inner transition elements**: f-block elements; the last electron enters the (n − 2)f subshell.",
+      "**Spin-only magnetic moment**: μ = √(n(n + 2)) BM, where n is the number of unpaired electrons.",
+      "**Interstitial compound**: small atoms such as H, C or N are trapped in the gaps of a metal lattice.",
+      "**Alloy**: atoms of one metal are spread randomly in the lattice of another.",
+      "**Mineral**: naturally occurring substance of the earth's crust. **Ore**: mineral from which the metal is extracted economically.",
+      "**Gangue**: earthy impurities of an ore. **Flux** joins with gangue to form **slag**.",
+      "**Lanthanoid contraction**: steady decrease in atomic and ionic radii from La to Lu.",
+      "**Transuranium elements**: elements with atomic number above 92."
      ]
     }
    ],
@@ -77,26 +89,223 @@
   },
   {
    "t": "step",
-   "title": "Counting unpaired electrons",
-   "goal": "understand, then use",
+   "title": "8.2 Position in the periodic table",
+   "goal": "groups 3 to 12",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Counting unpaired electrons",
+     "title": "8.2 Position in the periodic table",
      "items": [
-      "Remove the 4s electrons first when making an ion: Fe (3d⁶ 4s²) → Fe²⁺ is 3d⁶."
+      "**Zn, Cd, Hg** have full d subshells in the atom and in the +2 ion, so they are **not** true transition elements.",
+      "**Cu** is one, because Cu²⁺ is 3d⁹."
      ]
     },
     {
      "t": "table",
-     "title": "Spin-only moments",
+     "title": "Four series",
      "head": [
-      "Unpaired n",
-      "μ (BM)",
-      "Example ion"
+      "Series",
+      "From",
+      "To",
+      "Configuration"
      ],
      "rows": [
+      [
+       "3d",
+       "Sc (21)",
+       "Zn (30)",
+       "[Ar] 3d¹⁻¹⁰ 4s¹⁻²"
+      ],
+      [
+       "4d",
+       "Y (39)",
+       "Cd (48)",
+       "[Kr] 4d¹⁻¹⁰ 5s⁰⁻²"
+      ],
+      [
+       "5d",
+       "La (57), Hf (72)",
+       "Hg (80)",
+       "[Xe] 4f¹⁴ 5d¹⁻¹⁰ 6s¹⁻²"
+      ],
+      [
+       "6d",
+       "Ac (89), Rf (104)",
+       "Cn (112)",
+       "[Rn] 5f¹⁴ 6d¹⁻¹⁰ 7s²"
+      ]
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "8.3 Electronic configuration",
+   "goal": "Cr and Cu are different",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — boxes for 3d and 4s",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"115\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">3d</text><text x=\"200\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">4s</text><text x=\"30\" y=\"43\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Cr</text><rect x=\"60\" y=\"26\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"71\" y=\"43\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"82\" y=\"26\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"93\" y=\"43\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"104\" y=\"26\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"115\" y=\"43\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"126\" y=\"26\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"137\" y=\"43\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"148\" y=\"26\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"159\" y=\"43\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"189\" y=\"26\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"200\" y=\"43\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><text x=\"225\" y=\"43\" fill=\"#222\" font-size=\"12\">3d⁵ 4s¹: both half filled</text><text x=\"30\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Cu</text><rect x=\"60\" y=\"59\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"71\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑↓</text><rect x=\"82\" y=\"59\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"93\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑↓</text><rect x=\"104\" y=\"59\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"115\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑↓</text><rect x=\"126\" y=\"59\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"137\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑↓</text><rect x=\"148\" y=\"59\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"159\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑↓</text><rect x=\"189\" y=\"59\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"200\" y=\"76\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><text x=\"225\" y=\"76\" fill=\"#222\" font-size=\"12\">3d¹⁰ 4s¹: 3d is full</text><text x=\"30\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Mn²⁺</text><rect x=\"60\" y=\"92\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"71\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"82\" y=\"92\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"93\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"104\" y=\"92\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"115\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"126\" y=\"92\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"137\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"148\" y=\"92\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"159\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"189\" y=\"92\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"200\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\"></text><text x=\"225\" y=\"109\" fill=\"#222\" font-size=\"12\">3d⁵: 5 unpaired, 5.92 BM</text><text x=\"30\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Fe²⁺</text><rect x=\"60\" y=\"125\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"71\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑↓</text><rect x=\"82\" y=\"125\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"93\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"104\" y=\"125\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"115\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"126\" y=\"125\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"137\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"148\" y=\"125\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"159\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"189\" y=\"125\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"200\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\"></text><text x=\"225\" y=\"142\" fill=\"#222\" font-size=\"12\">3d⁶: 4 unpaired, 4.90 BM</text><text x=\"30\" y=\"175\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Cu²⁺</text><rect x=\"60\" y=\"158\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"71\" y=\"175\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑↓</text><rect x=\"82\" y=\"158\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"93\" y=\"175\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑↓</text><rect x=\"104\" y=\"158\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"115\" y=\"175\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑↓</text><rect x=\"126\" y=\"158\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"137\" y=\"175\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑↓</text><rect x=\"148\" y=\"158\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"159\" y=\"175\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">↑</text><rect x=\"189\" y=\"158\" width=\"22\" height=\"24\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"200\" y=\"175\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\"></text><text x=\"225\" y=\"175\" fill=\"#222\" font-size=\"12\">3d⁹: 1 unpaired, 1.73 BM</text></svg>",
+       "say": "Chromium keeps both subshells half filled. Copper keeps the three d subshell full. The number of single arrows gives the unpaired electrons."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "8.3 Electronic configuration",
+     "items": [
+      "**Cr: [Ar] 3d⁵ 4s¹. Cu: [Ar] 3d¹⁰ 4s¹.** Half-filled and full subshells are extra stable.",
+      "When an ion forms, **4s electrons leave first**.",
+      "Shortcut for M²⁺ of the 3d series: number of d electrons = **Z − 20**. For M³⁺ it is Z − 21."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "8.4 Oxidation states",
+   "goal": "Mn has the most",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.4 Oxidation states",
+     "items": [
+      "Reason: 3d and 4s electrons have **nearly equal energy**, so both can take part.",
+      "More unpaired d electrons → more oxidation states. The greatest number is near the **middle**.",
+      "Low states are ionic; high states are covalent.",
+      "Highest state: +7 in the 3d row (Mn), **+8** in heavier rows (RuO₄, OsO₄).",
+      "Fe³⁺ (3d⁵) is more stable than Fe²⁺ (3d⁶)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "3d series",
+     "head": [
+      "Element",
+      "States",
+      "Element",
+      "States"
+     ],
+     "rows": [
+      [
+       "Sc",
+       "+3 (also +1, +2)",
+       "Fe",
+       "+2 to +6"
+      ],
+      [
+       "Ti",
+       "+2, +3, +4",
+       "Co",
+       "+2 to +5"
+      ],
+      [
+       "V",
+       "+2 to +5",
+       "Ni",
+       "+2, +3, +4"
+      ],
+      [
+       "Cr",
+       "+2 to +6",
+       "Cu",
+       "+1, +2"
+      ],
+      [
+       "Mn",
+       "+2 to +7",
+       "Zn",
+       "+2"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "8.6 Atomic radii",
+   "goal": "slow decrease",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own graph from the book table — 3d radii",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"45\" y1=\"145\" x2=\"330\" y2=\"145\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"45\" y1=\"145\" x2=\"45\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M65 33.8 L93 72.9 L121 100.5 L149 114.3 L177 118.9 L205 121.2 L233 123.5 L261 123.5 L289 116.6 L317 95.9\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"33.8\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"65\" y=\"24.799999999999997\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">164</text><text x=\"65\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Sc</text><circle cx=\"93\" cy=\"72.9\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"93\" y=\"63.900000000000006\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">147</text><text x=\"93\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Ti</text><circle cx=\"121\" cy=\"100.5\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"121\" y=\"91.5\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">135</text><text x=\"121\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">V</text><circle cx=\"149\" cy=\"114.3\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"149\" y=\"105.3\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">129</text><text x=\"149\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cr</text><circle cx=\"177\" cy=\"118.9\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"177\" y=\"109.9\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">127</text><text x=\"177\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Mn</text><circle cx=\"205\" cy=\"121.2\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"205\" y=\"112.2\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">126</text><text x=\"205\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Fe</text><circle cx=\"233\" cy=\"123.5\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"233\" y=\"114.5\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">125</text><text x=\"233\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Co</text><circle cx=\"261\" cy=\"123.5\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"261\" y=\"114.5\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">125</text><text x=\"261\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Ni</text><circle cx=\"289\" cy=\"116.6\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"289\" y=\"107.6\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">128</text><text x=\"289\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Cu</text><circle cx=\"317\" cy=\"95.9\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><text x=\"317\" y=\"86.9\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">137</text><text x=\"317\" y=\"161\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Zn</text><text x=\"190\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">atomic radius in pm</text><text x=\"345\" y=\"80\" fill=\"#222\" font-size=\"11\">falls quickly,</text><text x=\"345\" y=\"96\" fill=\"#222\" font-size=\"11\">then almost flat,</text><text x=\"345\" y=\"112\" fill=\"#222\" font-size=\"11\">small rise at</text><text x=\"345\" y=\"128\" fill=\"#222\" font-size=\"11\">Cu and Zn</text></svg>",
+       "say": "The radius falls from scandium to chromium, stays almost the same, and rises a little at copper and zinc."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "8.6 Atomic radii",
+     "items": [
+      "Nuclear charge rises, but d electrons shield poorly, so the atom shrinks slowly.",
+      "For the same element, a higher charge gives a **smaller** ion: Fe²⁺ 77 pm, Fe³⁺ 65 pm.",
+      "**4d and 5d radii are nearly equal** (Zr and Hf) because of the lanthanoid contraction."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "8.6.2 Ionisation enthalpy and metallic character",
+   "goal": "between s and p",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.6.2 Ionisation enthalpy and metallic character",
+     "items": [
+      "Ionisation enthalpies lie between those of the s block and the p block. They increase slowly and irregularly.",
+      "**5d series has the highest values**: 4f electrons shield poorly.",
+      "Metals are hard, with high melting points, because unpaired d electrons also form covalent bonds.",
+      "Highest melting points in their rows: **Cr, Mo, W**. **Mn and Tc** are unusually low. Zn, Cd, Hg are soft and volatile."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "8.6.4 Magnetic moment",
+   "goal": "√(n(n + 2))",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.6.4 Magnetic moment",
+     "items": [
+      "Unpaired electrons → **paramagnetic**. None → **diamagnetic**. **Fe, Co, Ni** are ferromagnetic.",
+      "**Shortcut**: μ is a little less than n + 1.",
+      "The formula works for the 3d series, where the orbital part is quenched. It fails for 4d, 5d and lanthanoid ions."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Learn these",
+     "head": [
+      "n",
+      "μ in BM",
+      "Ions"
+     ],
+     "rows": [
+      [
+       "0",
+       "0",
+       "Sc³⁺, Ti⁴⁺, Zn²⁺, Cu⁺"
+      ],
       [
        "1",
        "1.73",
@@ -110,12 +319,12 @@
       [
        "3",
        "3.87",
-       "Cr³⁺, Co²⁺"
+       "Cr³⁺, V²⁺, Co²⁺"
       ],
       [
        "4",
        "4.90",
-       "Fe²⁺, Mn³⁺"
+       "Cr²⁺, Fe²⁺, Mn³⁺"
       ],
       [
        "5",
@@ -125,25 +334,426 @@
      ]
     }
    ],
-   "n": 3
+   "n": 8
   },
   {
    "t": "step",
-   "title": "Oxidising agents",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "8.6.5 Colour",
+   "goal": "d–d transition",
+   "min": 5,
    "blocks": [
     {
      "t": "points",
-     "title": "Oxidising agents",
+     "title": "8.6.5 Colour",
      "items": [
-      "KMnO₄: Mn is +7; in acid MnO₄⁻ → Mn²⁺ (5 electrons).",
-      "K₂Cr₂O₇: Cr is +6; in acid Cr₂O₇²⁻ → 2Cr³⁺ (orange to green).",
-      "Lanthanoid contraction makes Zr and Hf almost the same size."
+      "Ligands split the d orbitals. An electron jumps up by absorbing visible light. We see the **complementary** colour.",
+      "d⁰ and d¹⁰ ions are **colourless**.",
+      "[Co(H₂O)₆]²⁺ is pink and octahedral. With conc. HCl it becomes **[CoCl₄]²⁻**, blue and tetrahedral.",
+      "**MnO₄⁻, CrO₄²⁻, Cr₂O₇²⁻** have no d electrons; their colour is due to **charge transfer** from O to the metal."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Colours of ions in water",
+     "head": [
+      "Ion",
+      "Colour",
+      "Ion",
+      "Colour"
+     ],
+     "rows": [
+      [
+       "Ti³⁺",
+       "purple",
+       "Fe²⁺",
+       "pale green"
+      ],
+      [
+       "V³⁺",
+       "green",
+       "Fe³⁺",
+       "yellow"
+      ],
+      [
+       "Cr³⁺",
+       "violet",
+       "Co²⁺",
+       "pink"
+      ],
+      [
+       "Mn²⁺",
+       "light pink",
+       "Ni²⁺",
+       "green"
+      ],
+      [
+       "Sc³⁺, Ti⁴⁺, Cu⁺, Zn²⁺",
+       "colourless",
+       "Cu²⁺",
+       "blue"
+      ]
      ]
     }
    ],
-   "n": 4
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "8.6.6 Catalysts",
+   "goal": "match the process",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.6.6 Catalysts",
+     "items": [
+      "Reasons: **variable oxidation states** and a **surface** on which molecules can be held."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Catalyst and reaction",
+     "head": [
+      "Catalyst",
+      "Process"
+     ],
+     "rows": [
+      [
+       "Mo/Fe",
+       "Haber process for NH₃"
+      ],
+      [
+       "Finely divided Ni",
+       "hydrogenation of oils and ethene"
+      ],
+      [
+       "Platinised asbestos",
+       "SO₂ to SO₃"
+      ],
+      [
+       "Co–Th alloy",
+       "Fischer–Tropsch synthesis of gasoline"
+      ],
+      [
+       "Fe–Cr",
+       "CO + steam → CO₂ + H₂"
+      ],
+      [
+       "MnO₂",
+       "decomposition of KClO₃"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "8.6.7 Interstitial compounds and alloys",
+   "goal": "small atoms, mixed metals",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.6.7 Interstitial compounds and alloys",
+     "items": [
+      "**Interstitial compounds** (steel, WC, metal hydrides): harder, higher melting point, still conduct, density **less** than the metal, chemistry like the parent metal.",
+      "Tungsten carbide is used for cutting tools.",
+      "Alloys form easily because the metals have **similar radii**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Alloys",
+     "head": [
+      "Alloy",
+      "Metals",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Brass",
+       "Cu + Zn",
+       "utensils, fittings"
+      ],
+      [
+       "Bronze",
+       "Cu + Sn",
+       "statues, medals"
+      ],
+      [
+       "Cupra-nickel",
+       "Cu + Ni",
+       "marine condenser tubes"
+      ],
+      [
+       "Nichrome",
+       "Ni : Cr = 80 : 20",
+       "gas turbine engines"
+      ],
+      [
+       "Stainless steel",
+       "Fe with Cr, Ni",
+       "aircraft body"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "8.7 Potassium permanganate",
+   "goal": "from MnO₂",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — two oxidising ions",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"77.6\" y1=\"65\" x2=\"77.6\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"72.4\" y1=\"65\" x2=\"72.4\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"74\" y1=\"62.6\" x2=\"37\" y2=\"77.6\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"76\" y1=\"67.4\" x2=\"39\" y2=\"82.4\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"74\" y1=\"67.4\" x2=\"111\" y2=\"82.4\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"76\" y1=\"62.6\" x2=\"113\" y2=\"77.6\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"75\" y1=\"65\" x2=\"75\" y2=\"105\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"65\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"75\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"13\">Mn</text><circle cx=\"75\" cy=\"26\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"75\" y=\"31\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"36\" cy=\"81\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"36\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"114\" cy=\"81\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"114\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"75\" cy=\"107\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"75\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O⁻</text><text x=\"75\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">MnO₄⁻ (+7)</text><text x=\"75\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">purple, tetrahedral</text>\n<line x1=\"230\" y1=\"65\" x2=\"275\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"275\" y1=\"50\" x2=\"320\" y2=\"65\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"231.7\" y1=\"63.1\" x2=\"201.7\" y2=\"36.1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"228.3\" y1=\"66.9\" x2=\"198.3\" y2=\"39.9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"228.3\" y1=\"63.1\" x2=\"198.3\" y2=\"90.1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"231.7\" y1=\"66.9\" x2=\"201.7\" y2=\"93.9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"230\" y1=\"65\" x2=\"238\" y2=\"100\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"321.7\" y1=\"66.9\" x2=\"351.7\" y2=\"39.9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"318.3\" y1=\"63.1\" x2=\"348.3\" y2=\"36.1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"318.3\" y1=\"66.9\" x2=\"348.3\" y2=\"93.9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"321.7\" y1=\"63.1\" x2=\"351.7\" y2=\"90.1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"320\" y1=\"65\" x2=\"312\" y2=\"100\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"48\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"275\" y=\"53\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><circle cx=\"230\" cy=\"65\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"230\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#d35400\" font-size=\"13\">Cr</text><circle cx=\"320\" cy=\"65\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"320\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#d35400\" font-size=\"13\">Cr</text><circle cx=\"198\" cy=\"36\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"198\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"198\" cy=\"94\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"198\" y=\"99\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"240\" cy=\"103\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"240\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O⁻</text><circle cx=\"352\" cy=\"36\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"352\" y=\"41\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"352\" cy=\"94\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"352\" y=\"99\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"310\" cy=\"103\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"310\" y=\"108\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O⁻</text><text x=\"275\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Cr₂O₇²⁻ (+6)</text><text x=\"275\" y=\"155\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">orange; two tetrahedra share one O</text></svg>",
+       "say": "The permanganate ion is a tetrahedron. The dichromate ion is made of two tetrahedra sharing one oxygen."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "8.7 Potassium permanganate",
+     "items": [
+      "Step 1: 3MnO₂ + 6KOH + KClO₃ → **3K₂MnO₄** (green) + KCl + 3H₂O.",
+      "Step 2: 3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H₂O (disproportionation), or electrolytic oxidation.",
+      "**Acidic medium**: MnO₄⁻ + 8H⁺ + 5e⁻ → **Mn²⁺** + 4H₂O.",
+      "It oxidises I⁻ to I₂, Fe²⁺ to Fe³⁺, H₂S to S, oxalic acid to CO₂.",
+      "**Neutral or weakly alkaline**: MnO₄⁻ → **MnO₂**, gain of 3 electrons.",
+      "In neutral medium I⁻ goes to **IO₃⁻** and S₂O₃²⁻ goes to SO₄²⁻.",
+      "Uses: antiseptic, test for unsaturation, volumetric analysis."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "8.7.4 Potassium dichromate",
+   "goal": "from chromite",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.7.4 Potassium dichromate",
+     "items": [
+      "4FeO·Cr₂O₃ + 8Na₂CO₃ + 7O₂ → **8Na₂CrO₄** + 2Fe₂O₃ + 8CO₂.",
+      "With H₂SO₄ sodium chromate gives Na₂Cr₂O₇. Then KCl precipitates orange-red **K₂Cr₂O₇**.",
+      "**Acidic medium**: Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → **2Cr³⁺** + 7H₂O. Orange turns **green**.",
+      "K₂Cr₂O₇ + 6KI + 7H₂SO₄ → 4K₂SO₄ + Cr₂(SO₄)₃ + 7H₂O + 3I₂.",
+      "H₂S gives pale yellow sulfur.",
+      "Chromate (yellow) changes to dichromate (orange) in **acid**, and back in alkali."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "8.9 Metallurgy",
+   "goal": "ores and methods",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.9 Metallurgy",
+     "items": [
+      "**Pyrometallurgy**: reduction at high temperature. **Hydrometallurgy**: from an aqueous solution. **Electrometallurgy**: electrolysis of a molten compound.",
+      "Steps: crushing → concentration → oxidation (roasting) → reduction → refining.",
+      "Concentration: gravity separation, froth flotation (sulphide ores), magnetic separation, leaching."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Ores",
+     "head": [
+      "Metal",
+      "Ores"
+     ],
+     "rows": [
+      [
+       "Iron",
+       "haematite Fe₂O₃, magnetite Fe₃O₄, limonite 2Fe₂O₃·3H₂O, siderite FeCO₃, pyrites FeS₂"
+      ],
+      [
+       "Copper",
+       "chalcopyrite CuFeS₂, chalcocite Cu₂S, cuprite Cu₂O"
+      ],
+      [
+       "Zinc",
+       "zinc blende ZnS, zincite ZnO, calamine ZnCO₃"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "8.9.2 Iron in the blast furnace",
+   "goal": "three zones",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — blast furnace",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 265\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M120 40 L95 150 L110 195 L110 235 H190 L190 195 L205 150 L180 40 Z\" fill=\"#fdf2e9\" stroke=\"#5d4037\" stroke-width=\"3\"/><line x1=\"98\" y1=\"95\" x2=\"202\" y2=\"95\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"94\" y1=\"150\" x2=\"206\" y2=\"150\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"110\" y1=\"195\" x2=\"190\" y2=\"195\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"112\" y=\"206\" width=\"76\" height=\"12\" fill=\"#d5d8dc\" stroke=\"none\" stroke-width=\"2\"/><rect x=\"112\" y=\"219\" width=\"76\" height=\"14\" fill=\"#e59866\" stroke=\"none\" stroke-width=\"2\"/><line x1=\"150\" y1=\"8\" x2=\"150\" y2=\"36\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"160\" y=\"18\" fill=\"#222\" font-size=\"11\">ore + coke + limestone</text><line x1=\"60\" y1=\"188\" x2=\"106\" y2=\"188\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"50\" y=\"180\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">hot air</text><text x=\"150\" y=\"72\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">500 to 900 K</text><text x=\"150\" y=\"126\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">1200 to 1500 K</text><text x=\"150\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">2000 K</text><line x1=\"110\" y1=\"212\" x2=\"80\" y2=\"212\" stroke=\"#777\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"55\" y=\"216\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">slag</text><line x1=\"190\" y1=\"226\" x2=\"220\" y2=\"226\" stroke=\"#a04000\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"225\" y=\"230\" fill=\"#222\" font-size=\"11\">molten iron</text><text x=\"225\" y=\"60\" fill=\"#222\" font-size=\"12\">Fe₂O₃ + 3CO → 2Fe + 3CO₂</text><text x=\"225\" y=\"78\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">reduction</text><text x=\"225\" y=\"112\" fill=\"#222\" font-size=\"12\">CaCO₃ → CaO + CO₂</text><text x=\"225\" y=\"130\" fill=\"#222\" font-size=\"12\">CaO + SiO₂ → CaSiO₃</text><text x=\"225\" y=\"147\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">slag formation</text><text x=\"225\" y=\"178\" fill=\"#222\" font-size=\"12\">C + ½O₂ → CO</text><text x=\"225\" y=\"196\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">combustion</text></svg>",
+       "say": "The charge moves down and the hot gases move up. Iron collects at the bottom, and the lighter slag floats on it."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "8.9.2 Iron in the blast furnace",
+     "items": [
+      "Charge: haematite, coke and **limestone (flux)**. Hot air enters near the bottom.",
+      "**Combustion** (2000 K): coke burns to CO. CO is both the fuel and the **reducing agent**.",
+      "**Reduction** (900 K): Fe₂O₃ + 3CO → 2Fe + 3CO₂. Lower down carbon also reduces it.",
+      "**Slag** (1200 K and above): CaO + SiO₂ → CaSiO₃.",
+      "**Pig iron** has about 4% carbon."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Forms of iron",
+     "head": [
+      "Form",
+      "Carbon",
+      "Nature and use"
+     ],
+     "rows": [
+      [
+       "Cast iron",
+       "about 4%",
+       "hard, brittle; pipes, pans, automobile parts"
+      ],
+      [
+       "Steel",
+       "0.2 to 2%",
+       "medium; buildings, tools, ships"
+      ],
+      [
+       "Wrought iron",
+       "below 0.2%",
+       "very soft; bolts, rivets"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "8.11 Lanthanoids",
+   "goal": "4f series",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.11 Lanthanoids",
+     "items": [
+      "General configuration: **[Xe] 4f⁰⁻¹⁴ 5d⁰⁻² 6s²**. Gd is 4f⁷5d¹6s² and Lu is 4f¹⁴5d¹6s².",
+      "Common state **+3**. Other states appear when the ion gets f⁰, f⁷ or f¹⁴.",
+      "**Ce⁴⁺** is f⁰. **Eu²⁺** and **Tb⁴⁺** are f⁷. **Yb²⁺** is f¹⁴.",
+      "So Ce⁴⁺ and Tb⁴⁺ are **oxidising**, while Eu²⁺ and Yb²⁺ are **reducing**; all want to become +3.",
+      "Soft, silvery metals. Only **promethium** is radioactive.",
+      "Colour is due to **f–f** transitions. Ions with nf and (14 − n)f electrons have about the same colour.",
+      "Pr³⁺ and Tm³⁺ are green. Nd³⁺ and Er³⁺ are pink.",
+      "Uses: Nd in lasers and magnets, Eu for red colour in TV screens, Er in optical fibres."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "8.12.4 Lanthanoid contraction",
+   "goal": "cause and effects",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own graph from the book table — Ln³⁺ radii",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"45\" y1=\"145\" x2=\"340\" y2=\"145\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"45\" y1=\"145\" x2=\"45\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M60 36.2 L79 41.4 L98 57 L117 60.6 L136 67.4 L155 73.6 L174 79.4 L193 84 L212 91.8 L231 97.6 L250 103.3 L269 109 L288 114.2 L307 120.4 L326 124.1\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"36.2\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"79\" cy=\"41.4\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"98\" cy=\"57\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"117\" cy=\"60.6\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"136\" cy=\"67.4\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"73.6\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"174\" cy=\"79.4\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"193\" cy=\"84\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"212\" cy=\"91.8\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"231\" cy=\"97.6\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"103.3\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"269\" cy=\"109\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"288\" cy=\"114.2\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"307\" cy=\"120.4\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"326\" cy=\"124.1\" r=\"3.5\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"60\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">La</text><text x=\"193\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Gd</text><text x=\"326\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">Lu</text><text x=\"90\" y=\"34\" fill=\"#222\" font-size=\"11\">103 pm</text><text x=\"335\" y=\"118\" fill=\"#222\" font-size=\"11\">86.1 pm</text><text x=\"230\" y=\"45\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">radius of Ln³⁺</text><text x=\"230\" y=\"62\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">poor shielding by 4f electrons</text></svg>",
+       "say": "The radius of the plus three ion falls steadily from lanthanum to lutetium."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "8.12.4 Lanthanoid contraction",
+     "items": [
+      "**Cause**: nuclear charge rises by one each time, but 4f electrons **shield poorly**.",
+      "**Effects**: 5d atoms are about as large as 4d atoms (Zr–Hf, Nb–Ta), so they are hard to separate.",
+      "Basic strength of hydroxides falls: **La(OH)₃ is the strongest, Lu(OH)₃ the weakest**."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "8.14 Actinoids",
+   "goal": "5f series, radioactive",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "8.14 Actinoids",
+     "items": [
+      "More states, because **5f, 6d and 7s** have nearly equal energy.",
+      "They also show a contraction. **ThO₂** with 1% CeO₂ was used in gas lamps; uranium is a nuclear fuel.",
+      "**Postactinoids**: atomic numbers 104 to 118, made in nuclear reactions, very short half-lives."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compare",
+     "head": [
+      "Point",
+      "Lanthanoids",
+      "Actinoids"
+     ],
+     "rows": [
+      [
+       "Subshell",
+       "4f",
+       "5f"
+      ],
+      [
+       "Radioactive",
+       "only Pm",
+       "all"
+      ],
+      [
+       "Oxidation states",
+       "+3; also +2, +4",
+       "+3 to +7"
+      ],
+      [
+       "Complexes",
+       "few",
+       "more easily"
+      ],
+      [
+       "Oxocations",
+       "no",
+       "yes, such as UO₂²⁺"
+      ]
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -162,23 +772,43 @@
      "rows": [
       [
        "Magnetic moment",
-       "μ = √(n(n + 2)) BM",
+       "μ = √(n(n + 2))",
        "BM"
       ],
       [
-       "Permanganate (acid)",
-       "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O",
+       "d electrons in M²⁺ (3d row)",
+       "Z − 20",
        ""
       ],
       [
-       "Dichromate (acid)",
+       "d electrons in M³⁺ (3d row)",
+       "Z − 21",
+       ""
+      ],
+      [
+       "Permanganate, acidic",
+       "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O",
+       "M/5"
+      ],
+      [
+       "Permanganate, neutral",
+       "MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻",
+       "M/3"
+      ],
+      [
+       "Dichromate, acidic",
        "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O",
+       "M/6"
+      ],
+      [
+       "Slag",
+       "CaO + SiO₂ → CaSiO₃",
        ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 19
   },
   {
    "t": "step",
@@ -196,24 +826,44 @@
      ],
      "rows": [
       [
-       "Magnetic moment of an ion",
-       "Fe³⁺, Cr³⁺",
-       "count unpaired d electrons"
+       "Magnetic moment",
+       "ion or Z",
+       "find n, then the formula"
       ],
       [
-       "Colourless ion",
-       "list of ions",
+       "Number of unpaired electrons",
+       "μ is given",
+       "n is just below μ"
+      ],
+      [
+       "Colour",
+       "which ion is colourless",
        "d⁰ or d¹⁰"
       ],
       [
-       "Oxidation state in an oxoanion",
-       "KMnO₄, K₂Cr₂O₇",
-       "sum to zero"
+       "Oxidation state",
+       "KMnO₄, K₂Cr₂O₇, OsO₄",
+       "sum of charges"
+      ],
+      [
+       "Reaction with KMnO₄",
+       "medium",
+       "acid: Mn²⁺; neutral: MnO₂"
+      ],
+      [
+       "Ore, alloy, catalyst",
+       "match the pairs",
+       "recall tables"
+      ],
+      [
+       "Lanthanoid",
+       "+2 or +4 state",
+       "f⁰, f⁷, f¹⁴"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -230,21 +880,77 @@
      ],
      "rows": [
       [
-       "μ of Fe³⁺ (3d⁵)?",
-       "√35 ≈ 5.92 BM."
+       "Magnetic moment of M²⁺ with Z = 25?",
+       "25 − 20 = d⁵, n = 5; √35 = **5.92 BM**."
       ],
       [
-       "Oxidation state of Mn in MnO₄²⁻?",
-       "+6."
+       "Magnetic moment of M²⁺ with Z = 27?",
+       "d⁷, n = 3; √15 = **3.87 BM**."
       ],
       [
-       "Which is colourless: Cu²⁺ or Zn²⁺?",
-       "Zn²⁺ (3d¹⁰)."
+       "An ion has two unpaired electrons. μ?",
+       "√8 = **2.83 BM**."
+      ],
+      [
+       "μ = 5.9 BM. Unpaired electrons?",
+       "**5**."
+      ],
+      [
+       "Which is diamagnetic: Cr²⁺, Fe³⁺, Cu²⁺, Sc³⁺?",
+       "Sc³⁺ is d⁰ → **Sc³⁺**."
+      ],
+      [
+       "Pick the paramagnetic ions: Cu⁺, Fe³⁺, Ni²⁺, Zn²⁺, Cd²⁺.",
+       "d¹⁰ ions are out → **Fe³⁺ and Ni²⁺**."
+      ],
+      [
+       "Oxidation state of Mn in MnO₄²⁻ and MnO₄⁻?",
+       "**+6** and **+7**."
+      ],
+      [
+       "Why are Sc³⁺, Ti⁴⁺ and V⁵⁺ salts colourless?",
+       "All are **3d⁰**; no d–d transition is possible."
+      ],
+      [
+       "Configuration of Cu and Cu⁺?",
+       "**3d¹⁰4s¹** and **3d¹⁰**."
+      ],
+      [
+       "Which is more stable, Fe²⁺ or Fe³⁺?",
+       "**Fe³⁺**, with half-filled 3d⁵."
+      ],
+      [
+       "Moles of Fe²⁺ oxidised by 1 mol KMnO₄ in acid?",
+       "5 electrons per Mn → **5 mol**."
+      ],
+      [
+       "Moles of I₂ from 1 mol K₂Cr₂O₇ with excess acidified KI?",
+       "6 electrons, 2 per I₂ → **3 mol**."
+      ],
+      [
+       "Balance: KMnO₄ + H₂C₂O₄ + H₂SO₄ gives CO₂.",
+       "**2KMnO₄ + 5H₂C₂O₄ + 3H₂SO₄ → 2MnSO₄ + K₂SO₄ + 10CO₂ + 8H₂O**."
+      ],
+      [
+       "Iron from 160 g pure Fe₂O₃ (Fe = 56)?",
+       "1 mol gives 2 mol Fe → **112 g**."
+      ],
+      [
+       "f electrons in Eu²⁺ and Tb⁴⁺?",
+       "Both **4f⁷**."
+      ],
+      [
+       "Which has the same colour as Pr³⁺ (4f²)?",
+       "14 − 2 = 12 → **Tm³⁺ (4f¹²)**."
+      ],
+      [
+       "Why are Zr and Hf so alike?",
+       "Lanthanoid contraction cancels the expected increase in size."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -287,7 +993,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -297,16 +1003,30 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "18 questions — answers in brackets",
      "items": [
-      "μ of Ni²⁺? [2.83 BM]",
-      "Why are transition metals good catalysts? [variable oxidation states, surfaces]",
-      "Colour change of dichromate in acid reduction? [orange to green]",
-      "Steel is an example of? [interstitial compound]"
+      "Configuration of Cr? [[Ar] 3d⁵ 4s¹]",
+      "Is zinc a true transition element? [no]",
+      "Highest oxidation state of Mn? [+7]",
+      "μ for one unpaired electron? [1.73 BM]",
+      "Three ferromagnetic 3d metals? [Fe, Co, Ni]",
+      "Colour of Ni²⁺ in water? [green]",
+      "Reason for the colour of MnO₄⁻? [charge transfer]",
+      "Metals in nichrome? [Ni and Cr]",
+      "Colour of K₂MnO₄? [green]",
+      "Product of MnO₄⁻ in neutral medium? [MnO₂]",
+      "Colour change of acidified dichromate on reduction? [orange to green]",
+      "Flux in the blast furnace? [limestone]",
+      "Carbon in wrought iron? [below 0.2%]",
+      "Formula of siderite? [FeCO₃]",
+      "Radioactive lanthanoid? [promethium]",
+      "Most common state of lanthanoids? [+3]",
+      "Weakest base among Ln(OH)₃? [Lu(OH)₃]",
+      "Most abundant natural actinoid besides uranium? [thorium]"
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -318,14 +1038,25 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "μ = √(n(n+2)); n = 5 gives 5.92.",
-      "d⁰/d¹⁰ colourless.",
-      "KMnO₄ +7; K₂Cr₂O₇ +6.",
-      "Lanthanoids +3; size falls La → Lu."
+      "Zn, Cd, Hg: not true transition elements.",
+      "Cr 3d⁵4s¹; Cu 3d¹⁰4s¹.",
+      "4s leaves first.",
+      "Mn: +2 to +7.",
+      "μ = √(n(n + 2)): 1.73, 2.83, 3.87, 4.90, 5.92.",
+      "d⁰ and d¹⁰: colourless.",
+      "Charge transfer: MnO₄⁻, Cr₂O₇²⁻.",
+      "Interstitial: harder, higher m.p., lower density.",
+      "KMnO₄: 5 e⁻ in acid, 3 e⁻ in neutral.",
+      "K₂Cr₂O₇: 6 e⁻ in acid.",
+      "CO reduces Fe₂O₃; limestone makes slag.",
+      "Cast iron 4%, steel 0.2 to 2%, wrought below 0.2% C.",
+      "Ce⁴⁺, Tb⁴⁺ oxidise; Eu²⁺, Yb²⁺ reduce.",
+      "Contraction: poor shielding by 4f.",
+      "Actinoids: all radioactive, more states."
      ]
     }
    ],
-   "n": 10
+   "n": 24
   },
   {
    "t": "step",
@@ -337,21 +1068,45 @@
      "t": "trick",
      "items": [
       [
-       "Moments",
-       "1.73, 2.83, 3.87, 4.90, 5.92 for 1 to 5."
+       "Unpaired from d count",
+       "d¹ to d⁵: same number; d⁶ to d¹⁰: 10 − d."
+      ],
+      [
+       "μ without a root",
+       "n = 3 gives nearly 3.9, n = 4 gives 4.9, n = 5 gives 5.9."
+      ],
+      [
+       "Same μ",
+       "dˣ and d¹⁰⁻ˣ have equal spin-only moments."
+      ],
+      [
+       "Lanthanoid exceptions",
+       "Eu and Yb for +2, Ce and Tb for +4."
+      ],
+      [
+       "Copper ores",
+       "pyrite means iron and sulfur are there: CuFeS₂."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Keeping 4s electrons in the ion.",
-    "Calling Zn²⁺ coloured."
+    "Writing Cr as 3d⁴4s² or Cu as 3d⁹4s².",
+    "Removing 3d electrons before 4s.",
+    "Using n = Z − 20 as unpaired electrons without pairing.",
+    "Saying KMnO₄ is coloured due to d–d transition.",
+    "Calling Cu⁺ blue like Cu²⁺.",
+    "Taking 5 electrons for KMnO₄ in neutral medium.",
+    "Mixing the carbon content of cast and wrought iron.",
+    "Saying density rises in interstitial compounds.",
+    "Saying Lu(OH)₃ is the strongest base.",
+    "Confusing calamine (ZnCO₃) with zincite (ZnO)."
    ]
   }
  ]

@@ -2,9 +2,9 @@
  "id": "cc12_sol",
  "lesson": "Solid State",
  "title": "Solid State",
- "sub": "crystalline and amorphous solids, cubic unit cells, packing, density, defects, electrical and magnetic properties",
- "read_min": 20,
- "paper_q": "",
+ "sub": "crystalline and amorphous solids, isomorphism and polymorphism, ionic, covalent network, molecular and metallic solids, lattice and unit cell, Bravais lattices, particles per cubic cell, density from edge length, close packing in one, two and three dimensions, voids, coordination number, packing efficiency, formula of a compound, point defects, band theory, semiconductors and doping, magnetic properties",
+ "read_min": 65,
+ "paper_q": "about 2 questions in the paper; density or edge length of a cell, radius, number of unit cells, voids, defects and doping are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -40,22 +40,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Crystalline and amorphous solids"
+       "h": "1.2 Crystalline and amorphous solids; isomorphism, polymorphism"
       },
       {
-       "h": "Kinds of crystalline solids: ionic, molecular, covalent network, metallic"
+       "h": "1.3 Four kinds of crystalline solids"
       },
       {
-       "h": "Unit cell; sc, bcc, fcc; atoms per cell"
+       "h": "1.4 Lattice, unit cell, seven crystal systems"
       },
       {
-       "h": "Packing efficiency and coordination number"
+       "h": "1.5 Cubic cells; density"
       },
       {
-       "h": "Density from the unit cell"
+       "h": "1.6 Close packing; coordination number; voids"
       },
       {
-       "h": "Defects; band theory; magnetic properties"
+       "h": "1.7 Packing efficiency; atoms and cells in a given mass"
+      },
+      {
+       "h": "1.8 Point defects"
+      },
+      {
+       "h": "1.9 Band theory; semiconductors; doping"
+      },
+      {
+       "h": "1.10 Magnetic properties"
       }
      ]
     }
@@ -72,12 +81,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Crystalline solid**: long-range order, sharp melting point, anisotropic.",
-      "**Amorphous solid**: short-range order only, melts over a range, isotropic (glass).",
-      "**Unit cell**: the smallest repeating part of a crystal lattice.",
-      "**Coordination number**: nearest neighbours of a particle (sc 6, bcc 8, fcc 12).",
-      "**Schottky defect**: equal cation and anion vacancies — density falls.",
-      "**Frenkel defect**: an ion moves to an interstitial site — density unchanged."
+      "**Crystalline solid**: long-range regular order, sharp melting point, anisotropic.",
+      "**Amorphous solid**: only short-range order, melts over a range, isotropic.",
+      "**Unit cell**: the smallest repeating unit of a crystal lattice.",
+      "**Coordination number**: number of spheres touching a given sphere.",
+      "**Packing efficiency**: percentage of the total space filled by the particles.",
+      "**Schottky defect**: equal numbers of cations and anions are missing.",
+      "**Frenkel defect**: an ion has left its site and sits in an interstitial space.",
+      "**Doping**: adding a very small amount of impurity to a semiconductor to raise its conductivity."
      ]
     }
    ],
@@ -85,51 +96,46 @@
   },
   {
    "t": "step",
-   "title": "The three cubic cells",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "1.2 Crystalline and amorphous",
+   "goal": "order decides",
+   "min": 4,
    "blocks": [
     {
-     "t": "show",
-     "title": "",
-     "frames": [
-      {
-       "svg": "<svg viewBox=\"0 0 300 125\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"15\" y=\"40\" width=\"60\" height=\"60\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M15 40 l20 -20 h60 v60 l-20 20 M75 40 l20 -20\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"15\" cy=\"40\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"40\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"15\" cy=\"100\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"100\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"35\" cy=\"20\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"20\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"80\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"25\" y=\"120\" fill=\"#222\">sc: 1</text><rect x=\"115\" y=\"40\" width=\"60\" height=\"60\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M115 40 l20 -20 h60 v60 l-20 20 M175 40 l20 -20\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"115\" cy=\"40\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"175\" cy=\"40\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"115\" cy=\"100\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"175\" cy=\"100\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"135\" cy=\"20\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"20\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"80\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"60\" r=\"5\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"125\" y=\"120\" fill=\"#222\">bcc: 2</text><rect x=\"215\" y=\"40\" width=\"60\" height=\"60\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M215 40 l20 -20 h60 v60 l-20 20 M275 40 l20 -20\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"40\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"40\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"100\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"100\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"20\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"20\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"80\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"70\" r=\"5\" fill=\"#27ae60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"255\" cy=\"30\" r=\"5\" fill=\"#27ae60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"285\" cy=\"60\" r=\"5\" fill=\"#27ae60\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"225\" y=\"120\" fill=\"#222\">fcc: 4</text></svg>",
-       "say": "Corner atoms count one-eighth, a body-centre atom counts one, face atoms count half."
-      }
+     "t": "points",
+     "title": "1.2 Crystalline and amorphous",
+     "items": [
+      "Amorphous solids are called **supercooled liquids**.",
+      "Most solids are **polycrystalline**: many small crystals in different directions. Diamond can occur as a single crystal."
      ]
     },
     {
      "t": "table",
-     "title": "Cubic cells",
+     "title": "Compare",
      "head": [
-      "Cell",
-      "Atoms per cell",
-      "Radius and edge",
-      "Packing",
-      "C.N."
+      "Point",
+      "Crystalline",
+      "Amorphous"
      ],
      "rows": [
       [
-       "sc",
-       "1",
-       "a = 2r",
-       "52.4%",
-       "6"
+       "Order",
+       "long range",
+       "short range only"
       ],
       [
-       "bcc",
-       "2",
-       "√3 a = 4r",
-       "68%",
-       "8"
+       "Melting",
+       "sharp",
+       "softens over a range"
       ],
       [
-       "fcc (ccp)",
-       "4",
-       "√2 a = 4r",
-       "74%",
-       "12"
+       "Properties by direction",
+       "anisotropic (not for cubic)",
+       "isotropic"
+      ],
+      [
+       "Examples",
+       "NaCl, ice, diamond, metals",
+       "glass, plastic, rubber, tar, metallic glass"
       ]
      ]
     }
@@ -138,17 +144,17 @@
   },
   {
    "t": "step",
-   "title": "Density and voids",
-   "goal": "understand, then use",
+   "title": "1.2.3 Isomorphism and polymorphism",
+   "goal": "same shape, many shapes",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Density and voids",
+     "title": "1.2.3 Isomorphism and polymorphism",
      "items": [
-      "Density ρ = n M /(a³ Nₐ) — put a in cm (1 pm = 10⁻¹⁰ cm).",
-      "In ccp/hcp with N spheres: N octahedral voids and 2N tetrahedral voids.",
-      "Compound formula from positions: count each kind of atom per cell, then take the ratio."
+      "**Isomorphous**: different substances with the same crystal structure and atomic ratio. NaF and MgO (1 : 1); NaNO₃ and CaCO₃ (1 : 1 : 3).",
+      "**Polymorphous**: one substance with several crystal forms. CaCO₃: calcite and aragonite. SiO₂: α-quartz, β-quartz, cristobalite.",
+      "Polymorphism of an element is **allotropy**: diamond, graphite, fullerene."
      ]
     }
    ],
@@ -156,21 +162,681 @@
   },
   {
    "t": "step",
-   "title": "Electrical and magnetic properties",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "1.3 Four kinds of crystalline solids",
+   "goal": "one table",
+   "min": 5,
    "blocks": [
     {
      "t": "points",
-     "title": "Electrical and magnetic properties",
+     "title": "1.3 Four kinds of crystalline solids",
      "items": [
-      "Band theory: conductors have overlapping bands; insulators a large gap; semiconductors a small gap.",
-      "n-type: doped with group 15; p-type: doped with group 13.",
-      "Paramagnetic: unpaired electrons, weakly attracted; diamagnetic: all paired, weakly repelled; ferromagnetic: strongly attracted (Fe, Co, Ni)."
+      "**Graphite** is a covalent solid but soft and a **conductor**, because of its free electrons.",
+      "**Diamond** does not conduct electricity but conducts **heat** well.",
+      "Molecular solids: London forces (CH₄, H₂, Ar), dipole forces (HCl, SO₂), hydrogen bonds (H₂O, NH₃, HF).",
+      "Test: hard solid whose melt conducts → **ionic**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Properties",
+     "head": [
+      "Kind",
+      "Particles and force",
+      "Character",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Ionic",
+       "ions; electrostatic",
+       "hard, brittle, high m.p.; conducts when molten",
+       "NaCl, CaF₂, K₂SO₄"
+      ],
+      [
+       "Covalent network",
+       "atoms; covalent bonds",
+       "very hard, very high m.p., insulator",
+       "diamond, SiO₂, BN, SiC"
+      ],
+      [
+       "Molecular",
+       "molecules; weak forces or H bonds",
+       "soft, low m.p., insulator",
+       "ice, CO₂, Cl₂, benzoic acid"
+      ],
+      [
+       "Metallic",
+       "metal ions in a sea of electrons",
+       "malleable, ductile, good conductor",
+       "Na, Cu, Fe, Au"
+      ]
      ]
     }
    ],
    "n": 5
+  },
+  {
+   "t": "step",
+   "title": "1.4 Lattice and unit cell",
+   "goal": "words to know",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.4 Lattice and unit cell",
+     "items": [
+      "**Lattice + basis = crystal.** The lattice is the set of points; the basis is the particle put on each point.",
+      "A unit cell has edges a, b, c and angles α, β, γ.",
+      "Four types: **primitive** (corners only), **body-centred**, **face-centred**, **base-centred** (two opposite faces).",
+      "There are **7 crystal systems** and **14 Bravais lattices**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Bravais lattices",
+     "head": [
+      "System",
+      "Number",
+      "Types"
+     ],
+     "rows": [
+      [
+       "Cubic",
+       "3",
+       "primitive, body, face"
+      ],
+      [
+       "Orthorhombic",
+       "4",
+       "primitive, body, face, base"
+      ],
+      [
+       "Tetragonal",
+       "2",
+       "primitive, body"
+      ],
+      [
+       "Monoclinic",
+       "2",
+       "primitive, base"
+      ],
+      [
+       "Rhombohedral, triclinic, hexagonal",
+       "1 each",
+       "primitive"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "1.5.1 Particles in a cubic cell",
+   "goal": "share and add",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — the three cubic unit cells",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"20\" y=\"38\" width=\"72\" height=\"72\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M20 38 l24 -24 h72 v72 l-24 24 M92 38 l24 -24\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"38\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"92\" cy=\"38\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"110\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"92\" cy=\"110\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"44\" cy=\"14\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"116\" cy=\"14\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"116\" cy=\"86\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><text x=\"65\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">simple cubic</text><text x=\"65\" y=\"152\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">1 per cell</text><rect x=\"165\" y=\"38\" width=\"72\" height=\"72\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M165 38 l24 -24 h72 v72 l-24 24 M237 38 l24 -24\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"165\" cy=\"38\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"237\" cy=\"38\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"165\" cy=\"110\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"237\" cy=\"110\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"189\" cy=\"14\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"261\" cy=\"14\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"261\" cy=\"86\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"213\" cy=\"62\" r=\"6\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"210\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">body-centred</text><text x=\"210\" y=\"152\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">2 per cell</text><rect x=\"310\" y=\"38\" width=\"72\" height=\"72\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M310 38 l24 -24 h72 v72 l-24 24 M382 38 l24 -24\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"310\" cy=\"38\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"382\" cy=\"38\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"310\" cy=\"110\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"382\" cy=\"110\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"334\" cy=\"14\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"406\" cy=\"14\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"406\" cy=\"86\" r=\"5\" fill=\"#2e86de\" stroke=\"#2e86de\" stroke-width=\"2\"/><circle cx=\"346\" cy=\"74\" r=\"6\" fill=\"#27ae60\" stroke=\"#27ae60\" stroke-width=\"2\"/><circle cx=\"358\" cy=\"26\" r=\"6\" fill=\"#27ae60\" stroke=\"#27ae60\" stroke-width=\"2\"/><circle cx=\"394\" cy=\"62\" r=\"6\" fill=\"#27ae60\" stroke=\"#27ae60\" stroke-width=\"2\"/><text x=\"355\" y=\"135\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">face-centred</text><text x=\"355\" y=\"152\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">4 per cell</text></svg>",
+       "say": "Blue points are corners, the red point is the body centre and green points are face centres. Only three of the six face centres are shown."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "1.5.1 Particles in a cubic cell",
+     "items": [
+      "**sc**: 8 × 1/8 = **1**.",
+      "**bcc**: 1 + 1 = **2**.",
+      "**fcc**: 8 × 1/8 + 6 × 1/2 = **4**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Share of one particle",
+     "head": [
+      "Place",
+      "Cells sharing it",
+      "Share"
+     ],
+     "rows": [
+      [
+       "Corner",
+       "8",
+       "1/8"
+      ],
+      [
+       "Edge centre",
+       "4",
+       "1/4"
+      ],
+      [
+       "Face centre",
+       "2",
+       "1/2"
+      ],
+      [
+       "Body centre",
+       "1",
+       "1"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Formula from the positions",
+   "goal": "count, then ratio",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Formula from the positions",
+     "items": [
+      "C at corners (1) and D at face centres (3) → **CD₃**.",
+      "CsCl: Cl⁻ at corners (1), Cs⁺ at the body centre (1) → **one CsCl** per cell.",
+      "If an atom is **missing** from one corner, count 7 × 1/8 for the corners.",
+      "With voids: B in ccp (N), A in one-third of the tetrahedral voids (2N/3) → **A₂B₃**."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "1.5.2 Density of a unit cell",
+   "goal": "the main formula",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.5.2 Density of a unit cell",
+     "items": [
+      "Mass of a cell = n × M/N(A). Volume = a³. So **ρ = nM/(a³N(A))**.",
+      "Change a to **cm**: 1 pm = 10⁻¹⁰ cm; 1 Å = 10⁻⁸ cm. Then ρ comes in g cm⁻³.",
+      "Gold: fcc, a = 408 pm, M = 197. a³ = 6.79 × 10⁻²³ cm³, so ρ = **19.27 g cm⁻³**.",
+      "To find the **type of cell**, solve for n: 1 → sc, 2 → bcc, 4 → fcc.",
+      "**Shortcut**: write a as a multiple of 10⁻⁸ cm and use ρ = 1.66 × nM/a³. For gold: 1.66 × 788/67.9 = 19.27."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "1.6 Close packing in one and two dimensions",
+   "goal": "square or hexagonal",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.6 Close packing in one and two dimensions",
+     "items": [
+      "In a single row each sphere touches **2** others.",
+      "Hexagonal packing leaves less empty space, so it is more efficient."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two-dimensional packing",
+     "head": [
+      "Packing",
+      "Pattern",
+      "Touching neighbours"
+     ],
+     "rows": [
+      [
+       "Square",
+       "AAAA",
+       "4"
+      ],
+      [
+       "Hexagonal",
+       "ABAB",
+       "6"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Close packing in three dimensions",
+   "goal": "AAA, ABAB, ABCABC",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — order of the layers",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"50\" cy=\"125\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"78\" cy=\"125\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"106\" cy=\"125\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"134\" cy=\"125\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"101\" r=\"14\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"92\" cy=\"101\" r=\"14\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"101\" r=\"14\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"148\" cy=\"101\" r=\"14\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"77\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"78\" cy=\"77\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"106\" cy=\"77\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"134\" cy=\"77\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"53\" r=\"14\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"92\" cy=\"53\" r=\"14\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"53\" r=\"14\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"148\" cy=\"53\" r=\"14\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"20\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"20\" y=\"106\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"20\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"20\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"100\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ABAB: hcp (Mg, Zn)</text>\n<circle cx=\"265\" cy=\"125\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"293\" cy=\"125\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"321\" cy=\"125\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"349\" cy=\"125\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"279\" cy=\"101\" r=\"14\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"307\" cy=\"101\" r=\"14\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"335\" cy=\"101\" r=\"14\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"363\" cy=\"101\" r=\"14\" fill=\"#f9e79f\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"293\" cy=\"77\" r=\"14\" fill=\"#abebc6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"321\" cy=\"77\" r=\"14\" fill=\"#abebc6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"349\" cy=\"77\" r=\"14\" fill=\"#abebc6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"377\" cy=\"77\" r=\"14\" fill=\"#abebc6\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"265\" cy=\"53\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"293\" cy=\"53\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"321\" cy=\"53\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"349\" cy=\"53\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"235\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"235\" y=\"106\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B</text><text x=\"235\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">C</text><text x=\"235\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A</text><text x=\"320\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ABCABC: ccp = fcc (Cu, Ag)</text><text x=\"215\" y=\"22\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">side view of close-packed layers</text></svg>",
+       "say": "In h c p the third layer lies exactly above the first. In c c p the third layer is in a new position, and the fourth layer repeats the first."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Close packing in three dimensions",
+     "items": [
+      "In hcp and ccp: 6 neighbours in the same layer, 3 above and 3 below = **12**.",
+      "In sc: 4 in the layer, 1 above, 1 below = **6**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Structures",
+     "head": [
+      "Structure",
+      "Layers",
+      "Coordination number",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Simple cubic",
+       "square layers, AAAA",
+       "6",
+       "polonium"
+      ],
+      [
+       "hcp",
+       "hexagonal, ABAB",
+       "12",
+       "Mg, Zn"
+      ],
+      [
+       "ccp = fcc",
+       "hexagonal, ABCABC",
+       "12",
+       "Cu, Ag"
+      ],
+      [
+       "bcc",
+       "not close packed",
+       "8",
+       "Na, Fe"
+      ]
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "1.6.3 Voids",
+   "goal": "N and 2N",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.6.3 Voids",
+     "items": [
+      "**Tetrahedral void**: surrounded by **4** spheres. **Octahedral void**: surrounded by **6** spheres.",
+      "For N spheres: **N octahedral** and **2N tetrahedral** voids, together 3N.",
+      "In an fcc cell (4 atoms): 4 octahedral and 8 tetrahedral voids.",
+      "In hcp the third layer covers the tetrahedral voids; in ccp it covers the **octahedral** voids."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "1.7 Packing efficiency",
+   "goal": "which line touches",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — line of contact",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><rect x=\"35\" y=\"35\" width=\"70\" height=\"70\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"35\" cy=\"35\" r=\"35\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"35\" r=\"35\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"35\" cy=\"105\" r=\"35\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"105\" r=\"35\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"35\" y1=\"105\" x2=\"105\" y2=\"105\" stroke=\"#c0392b\" stroke-width=\"3\"/><text x=\"70\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">sc: a = 2r</text>\n<rect x=\"165\" y=\"45\" width=\"85\" height=\"60\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"165\" cy=\"45\" r=\"26\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"105\" r=\"26\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"207.5\" cy=\"75\" r=\"26\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"165\" y1=\"45\" x2=\"250\" y2=\"105\" stroke=\"#c0392b\" stroke-width=\"3\"/><text x=\"207\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">bcc: √3 a = 4r</text>\n<rect x=\"320\" y=\"35\" width=\"70\" height=\"70\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"320\" cy=\"35\" r=\"24.7\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"390\" cy=\"35\" r=\"24.7\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"320\" cy=\"105\" r=\"24.7\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"390\" cy=\"105\" r=\"24.7\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"355\" cy=\"70\" r=\"24.7\" fill=\"#d6eaf8\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"320\" y1=\"35\" x2=\"390\" y2=\"105\" stroke=\"#c0392b\" stroke-width=\"3\"/><text x=\"355\" y=\"158\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">fcc: √2 a = 4r</text></svg>",
+       "say": "Spheres touch along the edge in simple cubic, along the body diagonal in b c c and along the face diagonal in f c c. The red line joins the centres."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "1.7 Packing efficiency",
+     "items": [
+      "Efficiency = n × (4/3)πr³/a³ × 100.",
+      "Proof for sc: n = 1, r = a/2 → (4/3)π(a³/8)/a³ = π/6.",
+      "**Order**: fcc > bcc > sc."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Cubic cells in one table",
+     "head": [
+      "Cell",
+      "Radius",
+      "Filled space",
+      "Empty"
+     ],
+     "rows": [
+      [
+       "sc",
+       "r = a/2 = 0.5a",
+       "π/6 = 52.4%",
+       "47.6%"
+      ],
+      [
+       "bcc",
+       "r = √3a/4 = 0.433a",
+       "√3π/8 = 68%",
+       "32%"
+      ],
+      [
+       "fcc, ccp, hcp",
+       "r = √2a/4 = 0.3535a",
+       "π/(3√2) = 74%",
+       "26%"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "1.7.4 Atoms and cells in a given mass",
+   "goal": "three formulae",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.7.4 Atoms and cells in a given mass",
+     "items": [
+      "Unit cells in x g = **x/(ρa³)**. Atoms in x g = **xn/(ρa³)**.",
+      "Unit cells in volume V = **V/a³**.",
+      "If ρ is not given: atoms = xN(A)/M, and cells = atoms ÷ n.",
+      "Niobium (bcc, ρ = 8.55, a = 330.6 pm), 0.5 g: cells 1.62 × 10²¹, atoms 3.24 × 10²¹."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "1.8 Stoichiometric point defects",
+   "goal": "density up, down or same",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — three defects of ionic crystals",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"30\" cy=\"30\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"30\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"60\" cy=\"30\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"90\" cy=\"30\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"90\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"120\" cy=\"30\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"30\" cy=\"60\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"30\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><rect x=\"50\" y=\"50\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"60\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"90\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"120\" cy=\"60\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"30\" cy=\"90\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"30\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><rect x=\"50\" y=\"80\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"90\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"90\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"120\" cy=\"90\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"30\" cy=\"120\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"30\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"60\" cy=\"120\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"60\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"90\" cy=\"120\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"90\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"120\" cy=\"120\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"120\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><text x=\"75\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Schottky</text><text x=\"75\" y=\"166\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">pair missing: density falls</text><circle cx=\"175\" cy=\"30\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"175\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"205\" cy=\"30\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"205\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"235\" cy=\"30\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"235\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"265\" cy=\"30\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"265\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"175\" cy=\"60\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"175\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><rect x=\"195\" y=\"50\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"235\" cy=\"60\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"235\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"265\" cy=\"60\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"265\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"175\" cy=\"90\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"175\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"205\" cy=\"90\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"205\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"235\" cy=\"90\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"235\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"265\" cy=\"90\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"265\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"175\" cy=\"120\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"175\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"205\" cy=\"120\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"205\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"235\" cy=\"120\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"235\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"265\" cy=\"120\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"265\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"220\" cy=\"75\" r=\"7\" fill=\"#f5b7b1\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"220\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">Frenkel</text><text x=\"220\" y=\"166\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">cation moved: same density</text><circle cx=\"320\" cy=\"30\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"320\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"350\" cy=\"30\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"350\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"380\" cy=\"30\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"380\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"410\" cy=\"30\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"410\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"320\" cy=\"60\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"320\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"350\" cy=\"60\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"350\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"380\" cy=\"60\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"380\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"410\" cy=\"60\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"410\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"320\" cy=\"90\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"320\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><rect x=\"340\" y=\"80\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"380\" cy=\"90\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"380\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"410\" cy=\"90\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"410\" y=\"94\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"320\" cy=\"120\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"320\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"350\" cy=\"120\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"350\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><circle cx=\"380\" cy=\"120\" r=\"12\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"380\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">−</text><circle cx=\"410\" cy=\"120\" r=\"9\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"410\" y=\"124\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">+</text><text x=\"350\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">e⁻</text><text x=\"365\" y=\"150\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">F-centre</text><text x=\"365\" y=\"166\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">electron gives colour</text></svg>",
+       "say": "In a Schottky defect a cation and an anion are missing. In a Frenkel defect a cation has moved to a gap. In an F centre an electron sits in the place of an anion."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "1.8 Stoichiometric point defects",
+     "items": [
+      "Defects are fewer when crystals form **slowly**. A perfect crystal is possible only at 0 K.",
+      "The crystal stays **electrically neutral** in every defect."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Defects and density",
+     "head": [
+      "Defect",
+      "What happens",
+      "Density"
+     ],
+     "rows": [
+      [
+       "Vacancy",
+       "particle missing",
+       "falls"
+      ],
+      [
+       "Self-interstitial (extra particle)",
+       "extra particle in a gap",
+       "rises"
+      ],
+      [
+       "Schottky",
+       "equal cations and anions missing",
+       "falls"
+      ],
+      [
+       "Frenkel",
+       "ion shifted to a gap",
+       "same"
+      ]
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Schottky or Frenkel?",
+   "goal": "conditions",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Schottky or Frenkel?",
+     "items": [
+      "**AgBr shows both.**",
+      "Pure alkali halides do not show Frenkel defects: their cations are too large for the gaps."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Compare",
+     "head": [
+      "Point",
+      "Schottky",
+      "Frenkel"
+     ],
+     "rows": [
+      [
+       "Size of ions",
+       "nearly equal",
+       "very different"
+      ],
+      [
+       "Coordination number",
+       "high",
+       "low"
+      ],
+      [
+       "Bonding",
+       "highly ionic",
+       "small cation moves"
+      ],
+      [
+       "Examples",
+       "NaCl, KCl, AgBr",
+       "ZnS, AgCl, AgBr, AgI, CaF₂"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Impurity and non-stoichiometric defects",
+   "goal": "brass, steel, colour",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Impurity and non-stoichiometric defects",
+     "items": [
+      "**Substitutional impurity**: brass, Zn atoms in place of Cu atoms.",
+      "**Interstitial impurity**: steel, C atoms in the gaps of Fe.",
+      "**SrCl₂ in NaCl**: each Sr²⁺ replaces two Na⁺ → **one cation vacancy** per Sr²⁺.",
+      "**Metal deficiency**: Ni₀.₉₇O₁.₀. Each missing Ni²⁺ is balanced by two Ni³⁺. Needs a metal with variable oxidation state.",
+      "**Metal excess**: ZnO on heating loses O₂; extra Zn²⁺ and electrons stay in the gaps, so it turns **yellow**.",
+      "**F-centre**: an electron in an anion vacancy. NaCl heated in Na vapour becomes **yellow**."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "1.9 Band theory",
+   "goal": "look at the gap",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — bands in three kinds of solids",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"15\" y=\"30\" fill=\"#555\" font-size=\"11\">energy up</text><rect x=\"20\" y=\"115\" width=\"60\" height=\"34\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"20\" y=\"92\" width=\"60\" height=\"34\" fill=\"#d6eaf8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"50\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">metal</text><text x=\"50\" y=\"188\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">overlap</text><rect x=\"120\" y=\"120\" width=\"60\" height=\"34\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"120\" y=\"20\" width=\"60\" height=\"34\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"150\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">insulator</text><text x=\"150\" y=\"188\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">large gap</text><rect x=\"220\" y=\"115\" width=\"60\" height=\"34\" fill=\"#85c1e9\" stroke=\"#222\" stroke-width=\"2\"/><rect x=\"220\" y=\"58\" width=\"60\" height=\"34\" fill=\"#ffffff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"250\" y=\"172\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">semiconductor</text><text x=\"250\" y=\"188\" text-anchor=\"middle\" fill=\"#555\" font-size=\"11\">small gap</text><text x=\"150\" y=\"92\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"10\">forbidden zone</text><circle cx=\"237\" cy=\"80\" r=\"3\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"80\" r=\"3\" fill=\"#c0392b\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"237\" cy=\"125\" r=\"3\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"125\" r=\"3\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"310\" y=\"60\" fill=\"#222\" font-size=\"11\">top: conduction band</text><text x=\"310\" y=\"80\" fill=\"#222\" font-size=\"11\">bottom: valence band</text><text x=\"310\" y=\"112\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">red dots: electrons</text><text x=\"310\" y=\"130\" fill=\"#222\" font-size=\"11\">white dots: holes</text></svg>",
+       "say": "In a metal the bands overlap. In an insulator the gap is large. In a semiconductor the gap is small, so a few electrons jump up and leave holes behind."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "1.9 Band theory",
+     "items": [
+      "Electrons in the **conduction band** move freely; those in the **valence band** do not.",
+      "Band gap: diamond 5.47 eV, silicon 1.12 eV, germanium 0.67 eV, sodium 0.",
+      "Na: half-filled 3s band. Mg: the full 3s band **overlaps** the empty 3p band.",
+      "In a hot metal the ions vibrate more and disturb the flow of electrons."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Conductivity",
+     "head": [
+      "Kind",
+      "Range in Ω⁻¹ m⁻¹",
+      "When heated"
+     ],
+     "rows": [
+      [
+       "Conductor",
+       "10⁴ to 10⁷",
+       "metal: conductivity falls"
+      ],
+      [
+       "Semiconductor",
+       "10⁻⁶ to 10⁴",
+       "conductivity rises"
+      ],
+      [
+       "Insulator",
+       "10⁻²⁰ to 10⁻¹⁰",
+       "very little change"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "1.9.5 Doping",
+   "goal": "15 gives n, 13 gives p",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.9.5 Doping",
+     "items": [
+      "Pure Si or Ge is an **intrinsic** semiconductor.",
+      "A doped crystal is still **electrically neutral**.",
+      "Holes move opposite to the electrons."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two extrinsic semiconductors",
+     "head": [
+      "Point",
+      "n-type",
+      "p-type"
+     ],
+     "rows": [
+      [
+       "Dopant",
+       "group 15: P, As, Sb, Bi",
+       "group 13: B, Ga, In"
+      ],
+      [
+       "Extra",
+       "an electron",
+       "a hole"
+      ],
+      [
+       "Charge carrier",
+       "electrons",
+       "holes"
+      ],
+      [
+       "Example",
+       "Si with P",
+       "Si with B"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "1.10 Magnetic properties",
+   "goal": "count unpaired electrons",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "1.10 Magnetic properties",
+     "items": [
+      "Magnetism comes from the **spin of unpaired electrons**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three classes",
+     "head": [
+      "Class",
+      "Behaviour",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Diamagnetic",
+       "all paired; weakly repelled",
+       "N₂, F₂, NaCl, H₂O, benzene"
+      ],
+      [
+       "Paramagnetic",
+       "unpaired; weakly attracted, only in a field",
+       "O₂, Cu²⁺, Fe³⁺, Cr³⁺"
+      ],
+      [
+       "Ferromagnetic",
+       "strongly attracted; stays magnetic",
+       "Fe, Co, Ni, Gd, CrO₂"
+      ]
+     ]
+    }
+   ],
+   "n": 20
   },
   {
    "t": "step",
@@ -188,39 +854,49 @@
      ],
      "rows": [
       [
-       "Atoms per cell",
-       "corner 1/8, face 1/2, body 1, edge 1/4",
-       ""
-      ],
-      [
        "Density",
-       "ρ = nM/(a³Nₐ)",
-       "g cm⁻³"
+       "ρ = nM/(a³N(A))",
+       "g cm⁻³ with a in cm"
       ],
       [
-       "sc",
-       "a = 2r",
+       "Radius",
+       "sc a/2, bcc √3a/4, fcc √2a/4",
        ""
       ],
       [
-       "bcc",
-       "√3 a = 4r",
+       "Packing efficiency",
+       "n(4/3)πr³/a³ × 100",
+       "%"
+      ],
+      [
+       "Unit cells in x g",
+       "x/(ρa³)",
        ""
       ],
       [
-       "fcc",
-       "√2 a = 4r",
+       "Atoms in x g",
+       "xn/(ρa³) = xN(A)/M",
        ""
       ],
       [
-       "Voids (N spheres)",
+       "Unit cells in volume V",
+       "V/a³",
+       ""
+      ],
+      [
+       "Voids for N spheres",
        "N octahedral, 2N tetrahedral",
+       ""
+      ],
+      [
+       "Avogadro number",
+       "6.022 × 10²³ mol⁻¹",
        ""
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -238,29 +914,49 @@
      ],
      "rows": [
       [
-       "Density of a metal",
-       "edge length, cell type, M",
-       "ρ = nM/a³Nₐ"
+       "Density or edge length",
+       "type of cell, M, a",
+       "ρ = nM/(a³N(A))"
       ],
       [
-       "Radius from edge",
-       "fcc / bcc, edge in pm",
-       "use the touching line"
+       "Type of cell",
+       "ρ, M, a",
+       "solve for n"
       ],
       [
-       "Formula of a compound",
-       "A at corners, B at faces",
-       "count per cell"
+       "Radius of the atom",
+       "cell and a",
+       "line of contact"
       ],
       [
-       "Defect and density",
-       "Schottky or Frenkel",
-       "Schottky lowers density"
+       "Formula of the compound",
+       "positions or voids",
+       "share, then ratio"
+      ],
+      [
+       "Number of atoms or cells",
+       "mass or volume",
+       "x/(ρa³), V/a³"
+      ],
+      [
+       "Number of voids",
+       "moles of substance",
+       "N and 2N"
+      ],
+      [
+       "Defect",
+       "effect on density",
+       "Schottky falls, Frenkel same"
+      ],
+      [
+       "Type of semiconductor",
+       "dopant",
+       "group 15 n, group 13 p"
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -277,21 +973,69 @@
      ],
      "rows": [
       [
-       "Gold (fcc, M = 197) with a = 408 pm. ρ?",
-       "ρ = 4 × 197 /((4.08 × 10⁻⁸)³ × 6.022 × 10²³) ≈ 19.2 g cm⁻³."
+       "Silver is fcc with r = 144.4 pm. Find a.",
+       "a = r/0.3535 = 144.4/0.3535 = **408.5 pm**."
       ],
       [
-       "bcc metal with a = 400 pm. r?",
-       "r = √3 × 400/4 ≈ 173 pm."
+       "Lead is fcc with a = 495 pm. Radius?",
+       "0.3535 × 495 = **175 pm**."
       ],
       [
-       "A at corners, B at body centre. Formula?",
-       "A: 1, B: 1 → AB."
+       "Element with M = 27, a = 405 pm, ρ = 2.7 g cm⁻³. Type of cell?",
+       "a³ = 6.643 × 10⁻²³; n = 2.7 × 6.643 × 10⁻²³ × 6.022 × 10²³/27 = 4 → **fcc**."
+      ],
+      [
+       "Iridium: fcc, ρ = 22.4 g cm⁻³, M = 192.2. Radius?",
+       "a³ = 4 × 192.2/(22.4 × 6.022 × 10²³) = 5.70 × 10⁻²³ cm³; a = 384.8 pm; r = 0.3535a = **136 pm**."
+      ],
+      [
+       "Aluminium: ccp, a = 353.6 pm. Radius and unit cells in 1 cm³?",
+       "r = **125 pm**; 1/(3.536 × 10⁻⁸)³ = **2.26 × 10²²**."
+      ],
+      [
+       "bcc element, a = 288 pm, ρ = 7.2 g cm⁻³. Cells and atoms in 200 g?",
+       "a³ = 2.389 × 10⁻²³; cells = 200/(7.2 × 2.389 × 10⁻²³) = **1.16 × 10²⁴**; atoms = **2.32 × 10²⁴**."
+      ],
+      [
+       "bcc metal, a = 400 pm. Radius?",
+       "0.433 × 400 = **173 pm**."
+      ],
+      [
+       "0.4 mol of an hcp compound: total voids?",
+       "N = 2.409 × 10²³; 3N = **7.227 × 10²³**."
+      ],
+      [
+       "Voids in 0.5 mol of hcp solid?",
+       "octahedral **3.011 × 10²³**; tetrahedral **6.022 × 10²³**."
+      ],
+      [
+       "Y forms hcp; X fills one-third of the tetrahedral voids. Formula?",
+       "X : Y = 2/3 : 1 → **X₂Y₃**."
+      ],
+      [
+       "A at corners, B at face centres, one corner A is missing. Formula?",
+       "A = 7/8, B = 3 → 7 : 24 → **A₇B₂₄**."
+      ],
+      [
+       "Oxide ions in ccp; metal A in all octahedral voids, B in half of the tetrahedral voids. Formula?",
+       "O = 4, A = 4, B = 4 → **ABO**."
+      ],
+      [
+       "Distance between nearest atoms in fcc with a = 400 pm?",
+       "2r = a/√2 = **283 pm**."
+      ],
+      [
+       "0.001 mol SrCl₂ is added to 1 mol NaCl. Cation vacancies?",
+       "one per Sr²⁺ → 0.001 × 6.022 × 10²³ = **6.02 × 10²⁰**."
+      ],
+      [
+       "Ge doped with In: type?",
+       "In is in group 13 → **p-type**."
       ]
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -349,7 +1093,7 @@
      ]
     }
    ],
-   "n": 9
+   "n": 24
   },
   {
    "t": "step",
@@ -359,17 +1103,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Packing efficiency of bcc? [68%]",
-      "C.N. in fcc? [12]",
-      "Tetrahedral voids for 10 spheres in ccp? [20]",
-      "Defect that keeps density the same? [Frenkel]",
-      "Atoms in an fcc unit cell? [4]"
+      "Is glass isotropic? [yes]",
+      "Polymorphism of an element is called? [allotropy]",
+      "Solid CO₂ is what kind of solid? [molecular]",
+      "Number of Bravais lattices? [14]",
+      "Share of an edge-centre atom? [1/4]",
+      "Atoms in a bcc cell? [2]",
+      "Metal with simple cubic structure? [polonium]",
+      "Coordination number in hcp? [12]",
+      "Empty space in bcc? [32%]",
+      "Tetrahedral voids per atom? [2]",
+      "Defect that lowers density in NaCl? [Schottky]",
+      "Defect in ZnS? [Frenkel]",
+      "Impurity defect in steel? [interstitial]",
+      "Colour of NaCl with F-centres? [yellow]",
+      "Conductivity of silicon on heating? [rises]",
+      "Si doped with As is? [n-type]",
+      "CrO₂ is? [ferromagnetic]"
      ]
     }
    ],
-   "n": 10
+   "n": 25
   },
   {
    "t": "step",
@@ -381,13 +1137,23 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "sc 1/52.4%/6; bcc 2/68%/8; fcc 4/74%/12.",
-      "ρ = nM/a³Nₐ (a in cm).",
-      "Schottky: density falls; Frenkel: same."
+      "Crystalline: sharp m.p., anisotropic. Amorphous: isotropic.",
+      "Shares: corner 1/8, edge 1/4, face 1/2, body 1.",
+      "sc 1, bcc 2, fcc 4.",
+      "ρ = nM/(a³N(A)); a in cm.",
+      "r: 0.5a, 0.433a, 0.3535a.",
+      "Packing 52.4, 68, 74%.",
+      "Coordination number 6, 8, 12.",
+      "hcp ABAB; ccp ABCABC.",
+      "N octahedral, 2N tetrahedral voids.",
+      "Schottky: density falls; Frenkel: same; AgBr both.",
+      "F-centre: electron in an anion vacancy, colour.",
+      "Group 15 → n; group 13 → p.",
+      "Ferro: Fe, Co, Ni, Gd, CrO₂."
      ]
     }
    ],
-   "n": 11
+   "n": 26
   },
   {
    "t": "step",
@@ -399,22 +1165,44 @@
      "t": "trick",
      "items": [
       [
-       "Touching line",
-       "sc edge, bcc body diagonal, fcc face diagonal."
+       "Edge in Å",
+       "1/0.6022 = 1.66, so ρ = 1.66 × nM/a³ with a in Å."
+      ],
+      [
+       "Type of cell",
+       "n near 2 is bcc; n near 4 is fcc."
+      ],
+      [
+       "Cube quickly",
+       "4.08³ is about 68; check the size before choosing the option."
+      ],
+      [
+       "Radius",
+       "nearest distance is always 2r."
+      ],
+      [
+       "Free check",
+       "packing must be 52, 68 or 74; any other value is a mistake."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 12
+   "n": 27
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
     "Leaving a in pm in the density formula.",
-    "Giving fcc 2 atoms (that is bcc).",
-    "Saying Frenkel lowers density."
+    "Forgetting to cube 10⁻⁸ as well.",
+    "Taking fcc as 2 atoms per cell.",
+    "Saying a Frenkel defect lowers the density.",
+    "Mixing octahedral (N) and tetrahedral (2N) voids.",
+    "Thinking an n-type crystal is negatively charged.",
+    "Saying metals conduct better when hot.",
+    "Calling graphite an insulator like diamond.",
+    "Reporting atoms when the question asks for unit cells."
    ]
   }
  ]

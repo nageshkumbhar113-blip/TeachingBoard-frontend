@@ -2,9 +2,9 @@
  "id": "cm12_int",
  "lesson": "Indefinite Integration",
  "title": "Indefinite Integration",
- "sub": "standard integrals, substitution, by parts, partial fractions, special forms",
- "read_min": 20,
- "paper_q": "",
+ "sub": "meaning, standard integrals, trigonometric simplification, substitution, special integrals with quadratics, t = tan(x/2), integration by parts, eˣ forms, square root forms, partial fractions",
+ "read_min": 90,
+ "paper_q": "about 2 to 3 questions in the paper; substitution, eˣ[f(x) + f ′(x)], quadratics below the line, by parts and partial fractions are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -40,22 +40,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Integration as the reverse of differentiation"
+       "h": "3.1 Meaning and standard integrals"
       },
       {
-       "h": "Standard formulas"
+       "h": "Simplify first"
       },
       {
-       "h": "Substitution"
+       "h": "3.2 Substitution"
       },
       {
-       "h": "Integration by parts"
+       "h": "Trigonometric substitution"
       },
       {
-       "h": "Partial fractions"
+       "h": "Special integrals"
       },
       {
-       "h": "Special forms 1/(x² ± a²), 1/√(a² − x²)"
+       "h": "Quadratics below the line"
+      },
+      {
+       "h": "sin and cos below the line"
+      },
+      {
+       "h": "3.3 By parts"
+      },
+      {
+       "h": "eˣ forms, square root forms"
+      },
+      {
+       "h": "3.4 Partial fractions"
       }
      ]
     }
@@ -72,12 +84,13 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "∫xⁿ dx = xⁿ⁺¹/(n + 1) + c (n ≠ −1); ∫1/x dx = log|x| + c.",
-      "∫eˣ dx = eˣ + c; ∫sin x dx = −cos x + c; ∫cos x dx = sin x + c.",
-      "∫sec²x dx = tan x + c.",
-      "**By parts**: ∫u v dx = u∫v dx − ∫(u′∫v dx) dx (choose u by LIATE).",
-      "∫f′(x)/f(x) dx = log|f(x)| + c.",
-      "∫eˣ[f(x) + f′(x)] dx = eˣ f(x) + c."
+      "**Integral** (antiderivative): F(x) is an integral of f(x) if F′(x) = f(x).",
+      "**Indefinite integral**: ∫ f(x) dx = F(x) + c.",
+      "**Constant of integration c**: any fixed number. Its derivative is 0.",
+      "**Integrand**: the function f(x) to be integrated.",
+      "**Substitution**: change of variable that makes the integral a standard one.",
+      "**Proper fraction**: the degree above is less than the degree below.",
+      "**Partial fractions**: simple fractions whose sum is the given fraction."
      ]
     }
    ],
@@ -85,16 +98,286 @@
   },
   {
    "t": "step",
-   "title": "Special forms",
-   "goal": "understand, then use",
+   "title": "Meaning of an integral",
+   "goal": "Differentiation backwards",
    "min": 3,
    "blocks": [
     {
+     "t": "show",
+     "title": "One derivative, many curves",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"21\" y1=\"130\" x2=\"195\" y2=\"130\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"105\" y1=\"182.8\" x2=\"105\" y2=\"20\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"191\" y=\"145\" fill=\"#222\" font-size=\"12\">X</text><text x=\"112\" y=\"30\" fill=\"#222\" font-size=\"12\">Y</text><path d=\"M33 47.3 L34.8 53.5 L36.6 59.6 L38.4 65.6 L40.2 71.4 L42 77 L43.8 82.4 L45.6 87.8 L47.4 92.9 L49.2 97.9 L51 102.7 L52.8 107.4 L54.6 111.9 L56.4 116.3 L58.2 120.5 L60 124.5 L61.8 128.4 L63.6 132.1 L65.4 135.7 L67.2 139.1 L69 142.3 L70.8 145.4 L72.6 148.3 L74.4 151.1 L76.2 153.7 L78 156.2 L79.8 158.5 L81.6 160.6 L83.4 162.6 L85.2 164.4 L87 166.1 L88.8 167.6 L90.6 168.9 L92.4 170.1 L94.2 171.1 L96 172 L97.8 172.7 L99.6 173.3 L101.4 173.7 L103.2 173.9 L105 174 L106.8 173.9 L108.6 173.7 L110.4 173.3 L112.2 172.7 L114 172 L115.8 171.1 L117.6 170.1 L119.4 168.9 L121.2 167.6 L123 166.1 L124.8 164.4 L126.6 162.6 L128.4 160.6 L130.2 158.5 L132 156.2 L133.8 153.7 L135.6 151.1 L137.4 148.3 L139.2 145.4 L141 142.3 L142.8 139.1 L144.6 135.7 L146.4 132.1 L148.2 128.4 L150 124.5 L151.8 120.5 L153.6 116.3 L155.4 111.9 L157.2 107.4 L159 102.7 L160.8 97.9 L162.6 92.9 L164.4 87.8 L166.2 82.4 L168 77 L169.8 71.4 L171.6 65.6 L173.4 59.6 L175.2 53.5 L177 47.3\" fill=\"none\" stroke=\"#1e7e34\" stroke-width=\"2.5\"/><line x1=\"117\" y1=\"178.4\" x2=\"153\" y2=\"125.6\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"152\" r=\"3\" fill=\"#1e7e34\" stroke=\"#1e7e34\" stroke-width=\"2\"/><path d=\"M40.2 27.4 L42 33 L43.8 38.4 L45.6 43.8 L47.4 48.9 L49.2 53.9 L51 58.7 L52.8 63.4 L54.6 67.9 L56.4 72.3 L58.2 76.5 L60 80.5 L61.8 84.4 L63.6 88.1 L65.4 91.7 L67.2 95.1 L69 98.3 L70.8 101.4 L72.6 104.3 L74.4 107.1 L76.2 109.7 L78 112.2 L79.8 114.5 L81.6 116.6 L83.4 118.6 L85.2 120.4 L87 122.1 L88.8 123.6 L90.6 124.9 L92.4 126.1 L94.2 127.1 L96 128 L97.8 128.7 L99.6 129.3 L101.4 129.7 L103.2 129.9 L105 130 L106.8 129.9 L108.6 129.7 L110.4 129.3 L112.2 128.7 L114 128 L115.8 127.1 L117.6 126.1 L119.4 124.9 L121.2 123.6 L123 122.1 L124.8 120.4 L126.6 118.6 L128.4 116.6 L130.2 114.5 L132 112.2 L133.8 109.7 L135.6 107.1 L137.4 104.3 L139.2 101.4 L141 98.3 L142.8 95.1 L144.6 91.7 L146.4 88.1 L148.2 84.4 L150 80.5 L151.8 76.5 L153.6 72.3 L155.4 67.9 L157.2 63.4 L159 58.7 L160.8 53.9 L162.6 48.9 L164.4 43.8 L166.2 38.4 L168 33 L169.8 27.4\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/><line x1=\"117\" y1=\"134.4\" x2=\"153\" y2=\"81.6\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"108\" r=\"3\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M54.6 23.9 L56.4 28.3 L58.2 32.5 L60 36.5 L61.8 40.4 L63.6 44.1 L65.4 47.7 L67.2 51.1 L69 54.3 L70.8 57.4 L72.6 60.3 L74.4 63.1 L76.2 65.7 L78 68.2 L79.8 70.5 L81.6 72.6 L83.4 74.6 L85.2 76.4 L87 78.1 L88.8 79.6 L90.6 80.9 L92.4 82.1 L94.2 83.1 L96 84 L97.8 84.7 L99.6 85.3 L101.4 85.7 L103.2 85.9 L105 86 L106.8 85.9 L108.6 85.7 L110.4 85.3 L112.2 84.7 L114 84 L115.8 83.1 L117.6 82.1 L119.4 80.9 L121.2 79.6 L123 78.1 L124.8 76.4 L126.6 74.6 L128.4 72.6 L130.2 70.5 L132 68.2 L133.8 65.7 L135.6 63.1 L137.4 60.3 L139.2 57.4 L141 54.3 L142.8 51.1 L144.6 47.7 L146.4 44.1 L148.2 40.4 L150 36.5 L151.8 32.5 L153.6 28.3 L155.4 23.9\" fill=\"none\" stroke=\"#d35400\" stroke-width=\"2.5\"/><line x1=\"117\" y1=\"90.4\" x2=\"153\" y2=\"37.6\" stroke=\"#c0392b\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"64\" r=\"3\" fill=\"#d35400\" stroke=\"#d35400\" stroke-width=\"2\"/><text x=\"235\" y=\"40\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">y = x² + c</text><text x=\"235\" y=\"66\" font-weight=\"bold\" fill=\"#d35400\" font-size=\"12\">c = 2</text><text x=\"235\" y=\"84\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">c = 0</text><text x=\"235\" y=\"102\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"12\">c = −2</text><text x=\"235\" y=\"132\" fill=\"#222\" font-size=\"12\">at x = 1 all have slope 2,</text><text x=\"235\" y=\"149\" fill=\"#222\" font-size=\"12\">so all have the derivative 2x</text></svg>",
+       "say": "All these curves have the same slope at the same x. That is why we add the constant c."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Meaning of an integral",
+     "items": [
+      "∫ 2x dx = x² + c, because the derivative of x² + c is 2x.",
+      "∫ [f(x) ± g(x)] dx splits into two integrals. A constant can come out.",
+      "A product or a quotient does not split.",
+      "You can always check an answer by differentiating it.",
+      "If f ′(x) = 4x³ − 3 and f(1) = 2, then f(x) = x⁴ − 3x + 4."
+     ]
+    }
+   ],
+   "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Standard integrals",
+   "goal": "Learn in pairs",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Standard integrals",
+     "items": [
+      "1/√(1 − x²) gives sin⁻¹ x. 1/(1 + x²) gives tan⁻¹ x. 1/(x√(x² − 1)) gives sec⁻¹ x.",
+      "Linear inside: **∫ f(ax + b) dx = F(ax + b)/a**.",
+      "∫ (6x + 5)^(3/2) dx = (6x + 5)^(5/2)/15 + c."
+     ]
+    },
+    {
      "t": "table",
-     "title": "Standard results",
+     "title": "Add c to each",
+     "head": [
+      "f(x)",
+      "∫ f(x) dx",
+      "f(x)",
+      "∫ f(x) dx"
+     ],
+     "rows": [
+      [
+       "xⁿ, n ≠ −1",
+       "xⁿ⁺¹/(n + 1)",
+       "1/x",
+       "log|x|"
+      ],
+      [
+       "eˣ",
+       "eˣ",
+       "aˣ",
+       "aˣ/log a"
+      ],
+      [
+       "sin x",
+       "−cos x",
+       "cos x",
+       "sin x"
+      ],
+      [
+       "sec² x",
+       "tan x",
+       "cosec² x",
+       "−cot x"
+      ],
+      [
+       "sec x tan x",
+       "sec x",
+       "cosec x cot x",
+       "−cosec x"
+      ],
+      [
+       "tan x",
+       "log|sec x|",
+       "cot x",
+       "log|sin x|"
+      ],
+      [
+       "sec x",
+       "log|sec x + tan x|",
+       "cosec x",
+       "log|cosec x − cot x|"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Simplify first",
+   "goal": "Make it standard",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Simplify first",
+     "items": [
+      "sin² x = (1 − cos 2x)/2 and cos² x = (1 + cos 2x)/2.",
+      "sin³ x = (3 sin x − sin 3x)/4 and cos³ x = (3 cos x + cos 3x)/4.",
+      "Products: 2 sin A cos B = sin(A + B) + sin(A − B).",
+      "1/(1 + sin x): multiply above and below by 1 − sin x. Result sec² x − sec x tan x.",
+      "√(1 + sin 2x) = |sin x + cos x|. √(1 − cos 2x) = √2 |sin x|.",
+      "(sin⁶ x + cos⁶ x)/(sin² x cos² x) = sec² x + cosec² x − 3. Integral tan x − cot x − 3x.",
+      "(cos 2x − 1)/(cos 2x + 1) = −tan² x. Integral x − tan x.",
+      "Division: x⁴/(x² + 1) = x² − 1 + 1/(x² + 1)."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Plan of attack",
+   "goal": "Ask in this order",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Which method?",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"135\" y=\"6\" width=\"160\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">look at the integral</text><rect x=\"10\" y=\"46\" width=\"225\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"122\" y=\"64\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">standard form, or simplify?</text><line x1=\"235\" y1=\"60\" x2=\"278\" y2=\"60\" stroke=\"#1e7e34\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"255\" y=\"55\" text-anchor=\"middle\" fill=\"#1e7e34\" font-size=\"11\">yes</text><rect x=\"282\" y=\"46\" width=\"138\" height=\"28\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"351\" y=\"64\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">use the table</text><line x1=\"60\" y1=\"74\" x2=\"60\" y2=\"82\" stroke=\"#888\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"10\" y=\"83\" width=\"225\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"122\" y=\"101\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">is the derivative of a part there?</text><line x1=\"235\" y1=\"97\" x2=\"278\" y2=\"97\" stroke=\"#1e7e34\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"255\" y=\"92\" text-anchor=\"middle\" fill=\"#1e7e34\" font-size=\"11\">yes</text><rect x=\"282\" y=\"83\" width=\"138\" height=\"28\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"351\" y=\"101\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">substitute t</text><line x1=\"60\" y1=\"111\" x2=\"60\" y2=\"119\" stroke=\"#888\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"10\" y=\"120\" width=\"225\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"122\" y=\"138\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">ax² + bx + c below?</text><line x1=\"235\" y1=\"134\" x2=\"278\" y2=\"134\" stroke=\"#1e7e34\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"255\" y=\"129\" text-anchor=\"middle\" fill=\"#1e7e34\" font-size=\"11\">yes</text><rect x=\"282\" y=\"120\" width=\"138\" height=\"28\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"351\" y=\"138\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">complete the square</text><line x1=\"60\" y1=\"148\" x2=\"60\" y2=\"156\" stroke=\"#888\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"10\" y=\"157\" width=\"225\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"122\" y=\"175\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">fraction of polynomials?</text><line x1=\"235\" y1=\"171\" x2=\"278\" y2=\"171\" stroke=\"#1e7e34\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"255\" y=\"166\" text-anchor=\"middle\" fill=\"#1e7e34\" font-size=\"11\">yes</text><rect x=\"282\" y=\"157\" width=\"138\" height=\"28\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"351\" y=\"175\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">partial fractions</text><line x1=\"60\" y1=\"185\" x2=\"60\" y2=\"193\" stroke=\"#888\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"10\" y=\"194\" width=\"225\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"122\" y=\"212\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">product of two kinds?</text><line x1=\"235\" y1=\"208\" x2=\"278\" y2=\"208\" stroke=\"#1e7e34\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"255\" y=\"203\" text-anchor=\"middle\" fill=\"#1e7e34\" font-size=\"11\">yes</text><rect x=\"282\" y=\"194\" width=\"138\" height=\"28\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"351\" y=\"212\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">by parts</text></svg>",
+       "say": "Go down the list. Stop at the first yes."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Plan of attack",
+     "items": [
+      "Most examination integrals need only one good step and then a table form.",
+      "If two methods work, choose the one with less algebra."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Substitution",
+   "goal": "Look for a function and its derivative",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Substitution",
+     "items": [
+      "∫ (1 + log x)³/x dx = (1 + log x)⁴/4 + c.",
+      "∫ x²/√(1 − x⁶) dx: put t = x³. Answer (1/3) sin⁻¹(x³) + c.",
+      "∫ √x sec(x^(3/2)) tan(x^(3/2)) dx = (2/3) sec(x^(3/2)) + c.",
+      "∫ xˣ(1 + log x) dx = xˣ + c.",
+      "∫ dx/(1 + e⁻ˣ) = log(1 + eˣ) + c."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four patterns",
+     "head": [
+      "Integral",
+      "Result"
+     ],
+     "rows": [
+      [
+       "∫ [f(x)]ⁿ f ′(x) dx",
+       "[f(x)]ⁿ⁺¹/(n + 1)"
+      ],
+      [
+       "∫ f ′(x)/f(x) dx",
+       "log|f(x)|"
+      ],
+      [
+       "∫ f ′(x)/√f(x) dx",
+       "2√f(x)"
+      ],
+      [
+       "∫ e^f(x) f ′(x) dx",
+       "e^f(x)"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Powers of sin, cos, tan, sec",
+   "goal": "Save one factor for dt",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Powers of sin, cos, tan, sec",
+     "items": [
+      "Odd power of sin x: keep one sin x, put t = cos x. Odd power of cos x: put t = sin x.",
+      "∫ sin³ x cos² x dx = cos⁵ x/5 − cos³ x/3 + c.",
+      "Even power of sec x: keep sec² x, put t = tan x.",
+      "∫ sec⁴ x cosec² x dx = tan³ x/3 + 2 tan x − cot x + c.",
+      "If the powers of sin and cos add to a negative even number, bring in tan and sec².",
+      "∫ sinᵐ x/cosᵐ⁺² x dx = tanᵐ⁺¹ x/(m + 1) + c.",
+      "∫ √(tan x)/(sin x cos x) dx = 2√(tan x) + c.",
+      "∫ tan³ x sec³ x dx = sec⁵ x/5 − sec³ x/3 + c."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Compound angles below",
+   "goal": "Bring in the difference",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Compound angles below",
+     "items": [
+      "∫ sin(x − a)/sin x dx: open it. Answer x cos a − sin a log|sin x| + c.",
+      "∫ sin x/sin(x − a) dx: write x = (x − a) + a. Answer x cos a + sin a log|sin(x − a)| + c.",
+      "∫ dx/[cos(x − a) cos(x − b)]: multiply and divide by sin(a − b).",
+      "Answer (1/sin(a − b)) log|cos(x − a)/cos(x − b)| + c."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Trigonometric substitution",
+   "goal": "Remove the root",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Three roots, three triangles",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><path d=\"M8 105 L103 105 L103 35 Z\" fill=\"#eaf4fb\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"94\" y=\"96\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"28\" y=\"101\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">θ</text><text x=\"38\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">a</text><text x=\"108\" y=\"74\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">x</text><text x=\"58\" y=\"121\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">√(a² − x²)</text><text x=\"58\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">x = a sin θ</text><path d=\"M145 105 L240 105 L240 35 Z\" fill=\"#eaf4fb\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"231\" y=\"96\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"165\" y=\"101\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">θ</text><text x=\"175\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">√(a² + x²)</text><text x=\"245\" y=\"74\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">x</text><text x=\"195\" y=\"121\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">a</text><text x=\"195\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">x = a tan θ</text><path d=\"M272 105 L367 105 L367 35 Z\" fill=\"#eaf4fb\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><rect x=\"358\" y=\"96\" width=\"9\" height=\"9\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"292\" y=\"101\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">θ</text><text x=\"302\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">x</text><text x=\"372\" y=\"74\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">√(x² − a²)</text><text x=\"322\" y=\"121\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">a</text><text x=\"322\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">x = a sec θ</text></svg>",
+       "say": "Each root is one side of a right triangle. Choose the angle so that the root becomes a single function."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Trigonometric substitution",
+     "items": [
+      "√(a² − x²): x = a sin θ. √(a² + x²): x = a tan θ. √(x² − a²): x = a sec θ.",
+      "√((a − x)/(a + x)): x = a cos 2θ.",
+      "∫ dx/(x³√(x² − 1)): x = sec θ gives ∫ cos² θ dθ.",
+      "Answer ½ sec⁻¹ x + √(x² − 1)/(2x²) + c, for x > 1.",
+      "∫ dx/(1 + x²)^(3/2) = x/√(1 + x²) + c."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Nine special integrals",
+   "goal": "Learn by heart",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "Add c to each",
      "head": [
       "Integrand",
-      "Result"
+      "Integral"
      ],
      "rows": [
       [
@@ -116,11 +399,250 @@
       [
        "1/√(x² + a²)",
        "log|x + √(x² + a²)|"
+      ],
+      [
+       "1/√(x² − a²)",
+       "log|x + √(x² − a²)|"
+      ],
+      [
+       "√(a² − x²)",
+       "(x/2)√(a² − x²) + (a²/2) sin⁻¹(x/a)"
+      ],
+      [
+       "√(x² + a²)",
+       "(x/2)√(x² + a²) + (a²/2) log|x + √(x² + a²)|"
+      ],
+      [
+       "√(x² − a²)",
+       "(x/2)√(x² − a²) − (a²/2) log|x + √(x² − a²)|"
       ]
      ]
     }
    ],
-   "n": 3
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Quadratics below the line",
+   "goal": "Complete the square",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Quadratics below the line",
+     "items": [
+      "1/(ax² + bx + c) or 1/√(ax² + bx + c): take a out, complete the square, use the table.",
+      "∫ dx/(x² + 4x + 13) = (1/3) tan⁻¹((x + 2)/3) + c.",
+      "∫ dx/√(3 + 2x − x²) = sin⁻¹((x − 1)/2) + c.",
+      "For (px + q) above, write **px + q = A (derivative of the quadratic) + B**.",
+      "∫ (2x + 3)/(x² + 4x + 13) dx: 2x + 3 = (2x + 4) − 1.",
+      "Answer log(x² + 4x + 13) − (1/3) tan⁻¹((x + 2)/3) + c.",
+      "∫ (3x + 1)/√(−2x² + x + 3) dx: 3x + 1 = −¾(1 − 4x) + 7/4.",
+      "Answer −(3/2)√(−2x² + x + 3) + (7/(4√2)) sin⁻¹((4x − 1)/5) + c."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "sin and cos below the line",
+   "goal": "t = tan(x/2) or divide by cos²",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "sin and cos below the line",
+     "items": [
+      "**1/(a + b sin x), 1/(a + b cos x)**: put t = tan(x/2).",
+      "Then dx = 2dt/(1 + t²), sin x = 2t/(1 + t²), cos x = (1 − t²)/(1 + t²).",
+      "∫ dx/(5 + 4 cos x) = (2/3) tan⁻¹((1/3) tan(x/2)) + c.",
+      "**1/(a + b sin² x)** and similar: divide by cos² x, put t = tan x.",
+      "∫ dx/(1 + 3 sin² x) = ½ tan⁻¹(2 tan x) + c.",
+      "**1/(a sin x + b cos x)**: write the bottom as √(a² + b²) sin(x + α).",
+      "∫ dx/(sin x + cos x) = (1/√2) log|tan(x/2 + π/8)| + c."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "(a sin x + b cos x)/(c sin x + d cos x)",
+   "goal": "Above = A(below) + B(below)′",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "(a sin x + b cos x)/(c sin x + d cos x)",
+     "items": [
+      "Find A and B by comparing. The answer is **Ax + B log|below| + c**.",
+      "∫ (3 sin x + 2 cos x)/(sin x + 4 cos x) dx.",
+      "3 = A − 4B and 2 = 4A + B. So A = 11/17, B = −10/17.",
+      "Answer (11x − 10 log|sin x + 4 cos x|)/17 + c.",
+      "The same idea works for eˣ: (4eˣ − 25)/(2eˣ − 5) = 5 − 3 · 2eˣ/(2eˣ − 5).",
+      "Its integral is 5x − 3 log|2eˣ − 5| + c.",
+      "∫ dx/(1 + tan x) = ½[x + log|sin x + cos x|] + c."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Integration by parts",
+   "goal": "LIATE",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Which one is u?",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"15\" y=\"30\" width=\"72\" height=\"58\" fill=\"#fadbd8\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"51\" y=\"55\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">L</text><text x=\"51\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">log x</text><rect x=\"97\" y=\"30\" width=\"72\" height=\"58\" fill=\"#fdebd0\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"133\" y=\"55\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">I</text><text x=\"133\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">tan⁻¹ x</text><rect x=\"179\" y=\"30\" width=\"72\" height=\"58\" fill=\"#fcf3cf\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"215\" y=\"55\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">A</text><text x=\"215\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">x, x²</text><rect x=\"261\" y=\"30\" width=\"72\" height=\"58\" fill=\"#d5f5e3\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"297\" y=\"55\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">T</text><text x=\"297\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">sin x</text><rect x=\"343\" y=\"30\" width=\"72\" height=\"58\" fill=\"#d6eaf8\" stroke=\"#777\" stroke-width=\"2\"/><text x=\"379\" y=\"55\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"18\">E</text><text x=\"379\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">eˣ</text><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"15\" y=\"22\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">take this as u</text><text x=\"330\" y=\"22\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">take this as v</text><text x=\"215\" y=\"128\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">∫ u v dx = u ∫v dx − ∫ (u′ ∫v dx) dx</text></svg>",
+       "say": "The function that comes first in the row is u. It gets simpler when you differentiate it."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Integration by parts",
+     "items": [
+      "∫ x cos x dx = x sin x + cos x + c.",
+      "∫ log x dx = x log x − x + c. Take v = 1.",
+      "∫ tan⁻¹ x dx = x tan⁻¹ x − ½ log(1 + x²) + c.",
+      "∫ x² eˣ dx = eˣ(x² − 2x + 2) + c.",
+      "∫ log(x² + 1) dx = x log(x² + 1) − 2x + 2 tan⁻¹ x + c.",
+      "∫ x sin⁻¹ x/√(1 − x²) dx = x − √(1 − x²) sin⁻¹ x + c."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Integrals that come back",
+   "goal": "e with sin or cos",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Integrals that come back",
+     "items": [
+      "**∫ eᵃˣ sin bx dx = eᵃˣ (a sin bx − b cos bx)/(a² + b²) + c**.",
+      "**∫ eᵃˣ cos bx dx = eᵃˣ (a cos bx + b sin bx)/(a² + b²) + c**.",
+      "∫ e²ˣ sin x cos x dx: write ½ sin 2x for the product. Answer e²ˣ(sin 2x − cos 2x)/8 + c.",
+      "∫ sin(log x) dx = (x/2)[sin(log x) − cos(log x)] + c. Put x = eᵗ.",
+      "∫ sec³ x dx = ½[sec x tan x + log|sec x + tan x|] + c."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "eˣ[f(x) + f ′(x)]",
+   "goal": "Find f and stop",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "eˣ[f(x) + f ′(x)]",
+     "items": [
+      "**∫ eˣ[f(x) + f ′(x)] dx = eˣ f(x) + c**.",
+      "eˣ(x − 1)/x² = eˣ(1/x − 1/x²): answer eˣ/x + c.",
+      "eˣ(1 + sin x)/(1 + cos x): the bracket is tan(x/2) + ½ sec²(x/2). Answer eˣ tan(x/2) + c.",
+      "eˣ x/(1 + x)²: answer eˣ/(1 + x) + c.",
+      "With log: ∫ [f(log x) + f ′(log x)] dx = x f(log x) + c.",
+      "log x/(1 + log x)²: answer x/(1 + log x) + c.",
+      "**∫ [x f ′(x) + f(x)] dx = x f(x) + c**. So ∫ (x + sin x)/(1 + cos x) dx = x tan(x/2) + c."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Partial fractions",
+   "goal": "Break the fraction",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Partial fractions",
+     "items": [
+      "Degree above ≥ degree below: divide first.",
+      "**Cover-up**: to get A, cover x − a and put x = a in the rest.",
+      "(3x − 2)/((x − 1)(x − 2)) = −1/(x − 1) + 4/(x − 2).",
+      "If only x² occurs, put x² = m only for splitting: x²/((x² + 1)(x² + 4)).",
+      "m/((m + 1)(m + 4)) = −(1/3)/(m + 1) + (4/3)/(m + 4).",
+      "Answer −(1/3) tan⁻¹ x + (2/3) tan⁻¹(x/2) + c."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Forms",
+     "head": [
+      "Below",
+      "Partial fractions"
+     ],
+     "rows": [
+      [
+       "(x − a)(x − b)",
+       "A/(x − a) + B/(x − b)"
+      ],
+      [
+       "(x − a)²(x − b)",
+       "A/(x − a) + B/(x − a)² + C/(x − b)"
+      ],
+      [
+       "(x − a)(x² + b)",
+       "A/(x − a) + (Bx + C)/(x² + b)"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Hidden partial fractions",
+   "goal": "A substitution first",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Hidden partial fractions",
+     "items": [
+      "**∫ dx/(x(xⁿ + 1)) = (1/n) log|xⁿ/(xⁿ + 1)| + c**. Multiply above and below by xⁿ⁻¹.",
+      "∫ dx/(sin x + sin 2x): multiply by sin x, put t = cos x.",
+      "Answer (1/6) log(1 − cos x) + ½ log(1 + cos x) − (2/3) log|1 + 2 cos x| + c.",
+      "∫ log(3x)/(x log(9x)) dx: put t = log x. Answer log x − log 3 · log|log 9x| + c.",
+      "∫ cos x dx/((1 + sin x)(2 + sin x)) = log|(1 + sin x)/(2 + sin x)| + c."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Forms with x² + 1 and x⁴",
+   "goal": "Divide by x²",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Forms with x² + 1 and x⁴",
+     "items": [
+      "∫ (x² + 1)/(x⁴ + 1) dx: divide by x², put t = x − 1/x. Below becomes t² + 2.",
+      "Answer (1/√2) tan⁻¹((x² − 1)/(√2 x)) + c.",
+      "With x² − 1 above, put t = x + 1/x. Below becomes t² − 2.",
+      "∫ (√tan x + √cot x) dx = √2 sin⁻¹(sin x − cos x) + c. Put t = sin x − cos x.",
+      "In general, with sin x + cos x above, put t = sin x − cos x, and sin 2x = 1 − t²."
+     ]
+    }
+   ],
+   "n": 20
   },
   {
    "t": "step",
@@ -139,28 +661,63 @@
      "rows": [
       [
        "Power",
-       "∫xⁿdx = xⁿ⁺¹/(n + 1)",
+       "∫ xⁿ dx = xⁿ⁺¹/(n + 1) + c",
+       "n ≠ −1"
+      ],
+      [
+       "Log form",
+       "∫ f ′/f dx = log|f| + c",
        ""
       ],
       [
-       "Log",
-       "∫f′/f dx = log|f|",
+       "sec x",
+       "∫ sec x dx = log|sec x + tan x| + c",
+       ""
+      ],
+      [
+       "x² + a²",
+       "∫ dx/(x² + a²) = (1/a) tan⁻¹(x/a) + c",
+       ""
+      ],
+      [
+       "x² − a²",
+       "∫ dx/(x² − a²) = (1/2a) log|(x − a)/(x + a)| + c",
+       ""
+      ],
+      [
+       "Root",
+       "∫ dx/√(a² − x²) = sin⁻¹(x/a) + c",
+       ""
+      ],
+      [
+       "Root with +",
+       "∫ dx/√(x² + a²) = log|x + √(x² + a²)| + c",
        ""
       ],
       [
        "By parts",
-       "∫uv = u∫v − ∫(u′∫v)",
+       "∫ uv dx = u∫v dx − ∫(u′∫v dx)dx",
        ""
       ],
       [
-       "eˣ rule",
-       "∫eˣ(f + f′) = eˣf",
+       "eˣ form",
+       "∫ eˣ(f + f ′) dx = eˣ f + c",
+       ""
+      ],
+      [
+       "eᵃˣ sin bx",
+       "eᵃˣ(a sin bx − b cos bx)/(a² + b²)",
+       ""
+      ],
+      [
+       "t = tan(x/2)",
+       "dx = 2dt/(1 + t²)",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 21
   },
   {
    "t": "step",
@@ -178,29 +735,54 @@
      ],
      "rows": [
       [
-       "Direct formula",
-       "polynomial, trig, exponential",
-       "standard table"
+       "Direct",
+       "trigonometric identity",
+       "simplify, use the table"
       ],
       [
-       "Numerator = derivative of denominator",
-       "f′/f form",
-       "log"
+       "Function with its derivative",
+       "log, power, root",
+       "substitute t"
       ],
       [
-       "Product of two kinds",
-       "x eˣ, x sin x",
-       "by parts"
+       "Quadratic below",
+       "with or without a root",
+       "complete the square"
       ],
       [
-       "Rational function",
-       "factorable denominator",
-       "partial fractions"
+       "Linear above",
+       "(px + q)",
+       "A (derivative) + B"
+      ],
+      [
+       "a + b sin x below",
+       "also cos x",
+       "t = tan(x/2)"
+      ],
+      [
+       "By parts",
+       "log x, tan⁻¹ x, x eˣ",
+       "LIATE"
+      ],
+      [
+       "eˣ times a bracket",
+       "eˣ(f + f ′)",
+       "find f"
+      ],
+      [
+       "Partial fractions",
+       "factors below",
+       "cover-up"
+      ],
+      [
+       "Find A, B, k",
+       "answer given with letters",
+       "differentiate or compare"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 22
   },
   {
    "t": "step",
@@ -217,21 +799,97 @@
      ],
      "rows": [
       [
-       "∫ 2x/(x² + 1) dx?",
-       "log(x² + 1) + c."
+       "Find ∫ (x − 2)²/√x dx.",
+       "Open it: x^(3/2) − 4√x + 4/√x.\nAnswer (2/5)x^(5/2) − (8/3)x^(3/2) + 8√x + c."
       ],
       [
-       "∫ x eˣ dx?",
-       "eˣ(x − 1) + c."
+       "Find ∫ (3 − 2 sin x)/cos² x dx.",
+       "3 tan x − 2 sec x + c."
       ],
       [
-       "∫ 1/(x² + 4) dx?",
-       "½ tan⁻¹(x/2) + c."
+       "Find ∫ cos 3x cos 2x cos x dx.",
+       "The product is ¼(1 + cos 2x + cos 4x + cos 6x).\nAnswer ¼[x + sin 2x/2 + sin 4x/4 + sin 6x/6] + c."
+      ],
+      [
+       "Find ∫ tan⁻¹[cos x/(1 + sin x)] dx, for small x.",
+       "Inside is π/4 − x/2.\nπx/4 − x²/4 + c."
+      ],
+      [
+       "Find ∫ dx/((1 − cos 4x)(3 − cot 2x)).",
+       "1 − cos 4x = 2 sin² 2x. t = 3 − cot 2x, dt = 2 cosec² 2x dx.\n¼ log|3 − cot 2x| + c."
+      ],
+      [
+       "Find ∫ dx/(x sin²(log x)).",
+       "t = log x: −cot(log x) + c."
+      ],
+      [
+       "Find ∫ dx/(eˣ + e⁻ˣ).",
+       "= ∫ eˣ/(e²ˣ + 1) dx = tan⁻¹(eˣ) + c."
+      ],
+      [
+       "Find ∫ cos^(−3/7) x sin^(−11/7) x dx.",
+       "The powers add to −2: ∫ tan^(−11/7) x sec² x dx.\n−(7/4) tan^(−4/7) x + c."
+      ],
+      [
+       "Find ∫ dx/(4x² + 12x + 5).",
+       "= ∫ dx/((2x + 3)² − 4)\n= (1/8) log|(2x + 1)/(2x + 5)| + c."
+      ],
+      [
+       "Find ∫ sec² x √(7 + 2 tan x − tan² x) dx.",
+       "Put t = tan x − 1. The integral is ∫ √(8 − t²) dt.\nAnswer (t/2)√(8 − t²) + 4 sin⁻¹(t/(2√2)) + c."
+      ],
+      [
+       "Find ∫ dx/(2 cos x + 3 sin x).",
+       "= (1/√13) ∫ cosec(x + α) dx, tan α = 2/3.\n(1/√13) log|cosec(x + α) − cot(x + α)| + c."
+      ],
+      [
+       "Find ∫ dx/(cos x √(sin² x − cos² x)).",
+       "= ∫ sec² x dx/√(tan² x − 1)\n= log|tan x + √(tan² x − 1)| + c."
+      ],
+      [
+       "Find ∫ (x − sin x)/(1 − cos x) dx.",
+       "= ∫ [(x/2) cosec²(x/2) − cot(x/2)] dx = −x cot(x/2) + c."
+      ],
+      [
+       "Find ∫ e^(sin⁻¹ x) sin⁻¹ x/√(1 − x²) dx.",
+       "t = sin⁻¹ x: ∫ t eᵗ dt.\ne^(sin⁻¹ x)(sin⁻¹ x − 1) + c."
+      ],
+      [
+       "Find ∫ [log(log x) + 1/(log x)²] dx.",
+       "t = log x: ∫ eᵗ[log t + 1/t²] dt.\n= eᵗ(log t − 1/t).\nx log(log x) − x/log x + c."
+      ],
+      [
+       "Find ∫ [log(1 + cos x) − x tan(x/2)] dx.",
+       "Form f + x f ′ with f = log(1 + cos x).\nx log(1 + cos x) + c."
+      ],
+      [
+       "Find ∫ (x + 5)/(x³ + 3x² − x − 3) dx.",
+       "Below (x − 1)(x + 1)(x + 3).\nCover-up: 6/8, 4/(−4), 2/8.\n¾ log|x − 1| − log|x + 1| + ¼ log|x + 3| + c."
+      ],
+      [
+       "Find ∫ x²/((x − 1)(3x − 1)(3x − 2)) dx.",
+       "Cover-up: A = 1/(2 × 1) = ½.\nx = ⅓: (1/9)/((−2/3)(−1)) = 1/6. x = ⅔: (4/9)/((−1/3)(1)) = −4/3.\n½ log|x − 1| + (1/18) log|3x − 1| − (4/9) log|3x − 2| + c."
+      ],
+      [
+       "Find ∫ (x² + 2)/((x − 1)(x + 2)²) dx.",
+       "A = 3/9 = ⅓. (x + 2)² term: 6/(−3) = −2. x² terms: ⅓ + B = 1, B = ⅔.\n⅓ log|x − 1| + ⅔ log|x + 2| + 2/(x + 2) + c."
+      ],
+      [
+       "If ∫ dx/(x + x⁵) = f(x) + c, find ∫ x⁴/(x + x⁵) dx.",
+       "Sum of the two = ∫ (1 + x⁴)/(x(1 + x⁴)) dx = log|x|.\nlog|x| − f(x) + c."
+      ],
+      [
+       "Find ∫ cot⁻¹(1 − x + x²) dx for 0 < x < 1.",
+       "It equals tan⁻¹ x + tan⁻¹(1 − x).\nFirst: x tan⁻¹ x − ½ log(1 + x²).\nSecond: −(1 − x) tan⁻¹(1 − x) + ½ log(2 − 2x + x²).\nAdd them and c."
+      ],
+      [
+       "Find ∫ (cos 7x − cos 8x)/(1 + 2 cos 5x) dx.",
+       "The fraction equals cos 2x − cos 3x. Check: (cos 2x − cos 3x)(1 + 2 cos 5x) opens to cos 7x − cos 8x.\n½ sin 2x − ⅓ sin 3x + c."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 23
   },
   {
    "t": "step",
@@ -261,7 +919,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 24
   },
   {
    "t": "step",
@@ -271,16 +929,30 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "18 questions — answers in brackets",
      "items": [
-      "∫ cos 3x dx? [sin 3x /3 + c]",
+      "∫ x⁵ dx? [x⁶/6 + c]",
+      "∫ dx/x²? [−1/x + c]",
+      "∫ sin 3x dx? [−cos 3x/3 + c]",
+      "∫ tan² x dx? [tan x − x + c]",
+      "∫ e^(2 log x) dx? [x³/3 + c]",
+      "∫ 2x/(x² + 1) dx? [log(x² + 1) + c]",
+      "∫ (log x)²/x dx? [(log x)³/3 + c]",
+      "∫ dx/(x² + 9)? [(1/3) tan⁻¹(x/3) + c]",
+      "∫ dx/√(16 − x²)? [sin⁻¹(x/4) + c]",
+      "∫ dx/(x² − 4)? [¼ log|(x − 2)/(x + 2)| + c]",
+      "∫ x eˣ dx? [eˣ(x − 1) + c]",
       "∫ eˣ(sin x + cos x) dx? [eˣ sin x + c]",
-      "∫ 1/√(9 − x²) dx? [sin⁻¹(x/3) + c]",
-      "∫ tan x dx? [log|sec x| + c]"
+      "∫ eˣ(tan x + sec² x) dx? [eˣ tan x + c]",
+      "∫ dx/((x + 1)(x + 2))? [log|(x + 1)/(x + 2)| + c]",
+      "∫ cos x/(1 + sin² x) dx? [tan⁻¹(sin x) + c]",
+      "∫ [sin(log x) + cos(log x)] dx? [x sin(log x) + c]",
+      "∫ √x dx? [(2/3)x^(3/2) + c]",
+      "∫ sec x (sec x + tan x) dx? [tan x + sec x + c]"
      ]
     }
    ],
-   "n": 8
+   "n": 25
   },
   {
    "t": "step",
@@ -292,14 +964,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Reverse of differentiation; add c.",
-      "f′/f → log.",
-      "By parts with LIATE.",
-      "eˣ(f + f′) → eˣ f."
+      "Always + c.",
+      "Linear inside: divide by a.",
+      "f ′ over f: log. f ′ over √f: 2√f.",
+      "Quadratic below: complete the square.",
+      "px + q above: A times the derivative, plus B.",
+      "a + b sin x or a + b cos x below: t = tan(x/2). Only squares: divide by cos² x.",
+      "By parts: LIATE. eˣ(f + f ′): answer eˣ f.",
+      "Improper fraction: divide first, then split."
      ]
     }
    ],
-   "n": 9
+   "n": 26
   },
   {
    "t": "step",
@@ -311,21 +987,43 @@
      "t": "trick",
      "items": [
       [
-       "LIATE",
-       "Log, Inverse trig, Algebraic, Trig, Exponential — choose u from the left."
+       "Differentiate the options",
+       "Often faster than integrating. Test at one easy value of x."
+      ],
+      [
+       "Cover-up",
+       "Works for every simple linear factor."
+      ],
+      [
+       "Powers add to −2",
+       "sin and cos powers: change to tan and sec² x."
+      ],
+      [
+       "x(xⁿ + 1)",
+       "Answer (1/n) log|xⁿ/(xⁿ + 1)|."
+      ],
+      [
+       "eˣ and a fraction",
+       "Split the fraction till one part is the derivative of the other."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 27
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Forgetting + c.",
-    "Using n + 1 when n = −1."
+    "Forgetting 1/a for f(ax + b).",
+    "Using ∫ 1/x² dx = log x².",
+    "Writing ∫ uv dx = ∫u dx × ∫v dx.",
+    "Leaving the answer in t.",
+    "Mixing the forms for x² − a² and a² − x².",
+    "Splitting an improper fraction without division.",
+    "Missing the A/(x − a) term for a repeated factor.",
+    "Wrong sign in ∫ sin x dx = −cos x."
    ]
   }
  ]

@@ -2,9 +2,9 @@
  "id": "cc11_atom",
  "lesson": "Structure of Atom (Std XI)",
  "title": "Structure of Atom (Std XI)",
- "sub": "subatomic particles, Bohr model, quantum numbers, orbitals, electronic configuration",
- "read_min": 20,
- "paper_q": "",
+ "sub": "electron, proton and neutron, atomic number and mass number, isotopes, isobars and isotones, Rutherford model and its drawbacks, electromagnetic radiation, Planck quantum theory, hydrogen spectrum and Rydberg equation, Bohr postulates, radius and energy of orbits, hydrogen-like species, limitations of Bohr model, de Broglie relation, Heisenberg uncertainty principle, Schrodinger equation, four quantum numbers, shapes of s, p and d orbitals, nodes, n + l rule, aufbau principle, Pauli exclusion principle, Hund rule, electronic configuration, chromium and copper, isoelectronic species",
+ "read_min": 55,
+ "paper_q": "about 1–2 questions in the paper; wavenumber or wavelength of a hydrogen line, Bohr radius and energy, quantum numbers and electronic configuration are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Electron, proton, neutron; atomic number and mass number"
+       "h": "4.1 Subatomic particles and their discovery"
       },
       {
-       "h": "Bohr model of hydrogen"
+       "h": "4.2 Atomic number and mass number"
       },
       {
-       "h": "Dual nature: de Broglie; Heisenberg uncertainty"
+       "h": "4.3 Isotopes, isobars, isotones"
       },
       {
-       "h": "Quantum numbers n, l, m, s"
+       "h": "4.4 Drawbacks of the Rutherford model"
       },
       {
-       "h": "Shapes of s, p, d orbitals"
+       "h": "4.5 Radiation: wave and particle nature; hydrogen spectrum"
       },
       {
-       "h": "Aufbau, Pauli, Hund; electronic configuration"
+       "h": "4.6 Bohr model: postulates, results, line spectrum, limitations"
+      },
+      {
+       "h": "4.6.5 de Broglie relation; Heisenberg uncertainty principle"
+      },
+      {
+       "h": "4.7.1–4.7.2 Schrodinger equation; orbitals and quantum numbers"
+      },
+      {
+       "h": "4.7.3 Shapes of orbitals"
+      },
+      {
+       "h": "4.7.4–4.7.5 Energies of orbitals; aufbau, Pauli, Hund"
+      },
+      {
+       "h": "4.7.6 Electronic configuration; Cr and Cu; isoelectronic species"
       }
      ]
     }
@@ -64,12 +79,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Bohr**: Eₙ = −2.18 × 10⁻¹⁸/n² J; rₙ = 52.9 n² pm (hydrogen).",
-      "**n** (shell), **l** = 0 … n − 1 (s, p, d, f), **m** = −l … +l, **s** = +½ or −½.",
-      "A shell holds n² orbitals and 2n² electrons.",
-      "**Pauli**: no two electrons have the same four quantum numbers.",
-      "**Hund**: fill degenerate orbitals singly first, with parallel spins.",
-      "**Aufbau**: fill in order of (n + l): 1s 2s 2p 3s 3p 4s 3d 4p …"
+      "**Atomic number Z** = number of protons (= electrons in a neutral atom). **Mass number A** = protons + neutrons.",
+      "**Isotopes**: same Z, different A. **Isobars**: same A, different Z. **Isotones**: same number of neutrons.",
+      "**Quantum**: the smallest packet of radiant energy, E = hν. For light it is called a **photon**.",
+      "**Orbit** (Bohr): a definite circular path. **Orbital**: a region of space, described by a wave function ψ, where the electron is likely to be found.",
+      "**Node**: a region where the probability density ψ² is almost zero.",
+      "**Degenerate orbitals**: orbitals of equal energy, like the three 2p orbitals.",
+      "**Ground state**: the lowest-energy, most stable state of an atom. Higher states are **excited**.",
+      "**Isoelectronic species**: atoms and ions with the same number of electrons."
      ]
     }
    ],
@@ -77,56 +94,753 @@
   },
   {
    "t": "step",
-   "title": "Energy levels and orbitals",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "4.1 Subatomic particles",
+   "goal": "three particles, three discoverers",
+   "min": 5,
    "blocks": [
     {
      "t": "points",
-     "title": "Energy levels and orbitals",
+     "title": "4.1 Subatomic particles",
      "items": [
-      "Exceptions: Cr = [Ar] 3d⁵ 4s¹, Cu = [Ar] 3d¹⁰ 4s¹ (half-filled and filled d are extra stable).",
-      "de Broglie λ = h/mv."
+      "Dalton’s solid atom could not explain why rubbed glass or ebonite becomes electrically charged.",
+      "**Electron**: J. J. Thomson, 1897. Cathode rays are streams of negative particles, about **1837 times lighter** than a hydrogen atom, present in all atoms.",
+      "**Nucleus**: Rutherford, 1911. A few α-particles bounced back from thin gold foil, so the atom has a tiny, massive, positive nucleus.",
+      "**Proton**: Rutherford, 1919. α-particles changed nitrogen into oxygen and set hydrogen nuclei free: ¹⁴N + ⁴He → ¹⁷O + ¹H.",
+      "**Neutron**: Chadwick, 1932. Neutral radiation from beryllium knocked protons out of paraffin; its particles have nearly the mass of a proton. Rutherford had predicted it in 1920.",
+      "Protons and neutrons together are **nucleons**. Order of mass: neutron > proton > electron."
      ]
     },
     {
      "t": "table",
-     "title": "Subshells",
+     "title": "Subatomic particles",
      "head": [
-      "l",
-      "Name",
-      "Orbitals",
-      "Electrons"
+      "Particle",
+      "Charge (C)",
+      "Mass (kg)",
+      "Mass (u)"
      ],
      "rows": [
       [
+       "electron e",
+       "−1.6022 × 10⁻¹⁹",
+       "9.109 × 10⁻³¹",
+       "0.00054"
+      ],
+      [
+       "proton p",
+       "+1.6022 × 10⁻¹⁹",
+       "1.6726 × 10⁻²⁷",
+       "1.00727"
+      ],
+      [
+       "neutron n",
        "0",
-       "s",
-       "1",
-       "2"
-      ],
-      [
-       "1",
-       "p",
-       "3",
-       "6"
-      ],
-      [
-       "2",
-       "d",
-       "5",
-       "10"
-      ],
-      [
-       "3",
-       "f",
-       "7",
-       "14"
+       "1.6749 × 10⁻²⁷",
+       "1.00867"
       ]
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "4.2 Atomic number and mass number",
+   "goal": "count the particles",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.2 Atomic number and mass number",
+     "items": [
+      "**A = Z + N**, so **N = A − Z**. A nuclide is written with A at the top left and Z at the bottom left of the symbol.",
+      "Ion: electrons = Z − charge. Na⁺ has 11 − 1 = 10 electrons; O²⁻ has 8 + 2 = 10.",
+      "Argon-40 (Z = 18): 18 protons, 18 electrons, **22 neutrons**.",
+      "Mass number 11 with 6 neutrons: Z = 5, so it is **boron-11**.",
+      "29 electrons and 35 neutrons in a neutral atom: Z = 29, A = 64, so it is **copper-64**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Particles in some nuclides",
+     "head": [
+      "Nuclide",
+      "Protons",
+      "Neutrons",
+      "Electrons"
+     ],
+     "rows": [
+      [
+       "carbon-14",
+       "6",
+       "8",
+       "6"
+      ],
+      [
+       "oxygen-18",
+       "8",
+       "10",
+       "8"
+      ],
+      [
+       "chlorine-35",
+       "17",
+       "18",
+       "17"
+      ],
+      [
+       "lead-208",
+       "82",
+       "126",
+       "82"
+      ],
+      [
+       "radium-223",
+       "88",
+       "135",
+       "88"
+      ],
+      [
+       "uranium-238",
+       "92",
+       "146",
+       "92"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "4.3 Isotopes, isobars and isotones",
+   "goal": "what is the same?",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.3 Isotopes, isobars and isotones",
+     "items": [
+      "Isotopes have the same place in the periodic table and the same chemical properties. Isobars are different elements with different chemistry.",
+      "Carbon: ¹²C 98.9 % (stable), ¹³C 1.1 % (stable), ¹⁴C in traces (radioactive).",
+      "Some elements have a single natural nuclide, for example ¹⁹F.",
+      "Chlorine, ³⁵Cl : ³⁷Cl = 3 : 1, average mass = (3 × 35 + 37)/4 = **35.5 u**.",
+      "Mass number 40 with 22, 21 and 20 neutrons gives Z = 18, 19 and 20: Ar, K and Ca. They are isobars."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Three relations",
+     "head": [
+      "Relation",
+      "Same",
+      "Different",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Isotopes",
+       "Z (protons)",
+       "A and N",
+       "¹²C, ¹³C, ¹⁴C"
+      ],
+      [
+       "Isobars",
+       "A",
+       "Z and N",
+       "¹⁴C and ¹⁴N"
+      ],
+      [
+       "Isotones",
+       "N",
+       "Z and A",
+       "¹¹B and ¹²C (N = 6)"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "4.4 Drawbacks of the Rutherford model",
+   "goal": "why it failed",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.4 Drawbacks of the Rutherford model",
+     "items": [
+      "Rutherford pictured a small solar system: electrons moving round a heavy positive nucleus.",
+      "**Stability problem**: an electron on a circular path is accelerated. By Maxwell’s theory it must radiate energy, spiral inwards and fall into the nucleus. Real atoms are stable.",
+      "**Structure problem**: the model says nothing about how electrons are arranged or what energies they have.",
+      "Bohr solved both by using the quantum theory and the line spectrum of hydrogen."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "4.5.1 Light as a wave",
+   "goal": "c = νλ",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.5.1 Light as a wave",
+     "items": [
+      "**Wavelength λ**: distance between two neighbouring crests (m). **Frequency ν**: waves passing a point in one second (Hz = s⁻¹).",
+      "**Wavenumber** = 1/λ: number of waves in unit length (cm⁻¹ or m⁻¹). **Amplitude**: height of the crest; intensity is proportional to its square.",
+      "**c = νλ** with c = 3.0 × 10⁸ m s⁻¹ for all radiation in vacuum.",
+      "Visible light: 400 nm (violet) = 7.50 × 10¹⁴ Hz; 750 nm (red) = 4.00 × 10¹⁴ Hz.",
+      "Typical frequencies: radio 10⁶, microwave 10¹⁰, infrared 10¹³, ultraviolet 10¹⁶ Hz.",
+      "Interference and diffraction show the wave nature."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "4.5.1 Light as particles",
+   "goal": "E = hν",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.5.1 Light as particles",
+     "items": [
+      "**Planck (1900)**: energy is emitted or absorbed in packets called quanta. **E = hν = hc/λ**, with h = 6.626 × 10⁻³⁴ J s.",
+      "The energy of a quantum depends on frequency, not on amplitude.",
+      "**Einstein (1905)** used this for the photoelectric effect: light is a stream of photons, each with energy hν and zero rest mass.",
+      "Black-body radiation and the photoelectric effect need the particle picture. Light therefore has a **dual nature**: it travels as a wave and interacts with matter as particles.",
+      "Shorter wavelength means higher energy: a 400 nm photon has 4.97 × 10⁻¹⁹ J, more than a 750 nm photon (2.65 × 10⁻¹⁹ J)."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "4.5.2 The hydrogen spectrum",
+   "goal": "five series",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — transitions in the hydrogen atom",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 420 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"45\" y1=\"205\" x2=\"375\" y2=\"205\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"8\" y=\"209\" fill=\"#222\" font-size=\"11\">n = 1</text><line x1=\"45\" y1=\"135\" x2=\"375\" y2=\"135\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"8\" y=\"139\" fill=\"#222\" font-size=\"11\">n = 2</text><line x1=\"45\" y1=\"97\" x2=\"375\" y2=\"97\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"8\" y=\"101\" fill=\"#222\" font-size=\"11\">n = 3</text><line x1=\"45\" y1=\"73\" x2=\"375\" y2=\"73\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"8\" y=\"77\" fill=\"#222\" font-size=\"11\">n = 4</text><line x1=\"45\" y1=\"56\" x2=\"375\" y2=\"56\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"8\" y=\"60\" fill=\"#222\" font-size=\"11\">n = 5</text><line x1=\"45\" y1=\"43\" x2=\"375\" y2=\"43\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"8\" y=\"47\" fill=\"#222\" font-size=\"11\">n = 6</text>\n<line x1=\"60\" y1=\"135\" x2=\"60\" y2=\"203\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"78\" y1=\"97\" x2=\"78\" y2=\"203\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"96\" y1=\"73\" x2=\"96\" y2=\"203\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"114\" y1=\"56\" x2=\"114\" y2=\"203\" stroke=\"#8e44ad\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"160\" y1=\"97\" x2=\"160\" y2=\"133\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"178\" y1=\"73\" x2=\"178\" y2=\"133\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"196\" y1=\"56\" x2=\"196\" y2=\"133\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<line x1=\"238\" y1=\"73\" x2=\"238\" y2=\"95\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"256\" y1=\"56\" x2=\"256\" y2=\"95\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"300\" y1=\"56\" x2=\"300\" y2=\"71\" stroke=\"#b9770e\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"345\" y1=\"43\" x2=\"345\" y2=\"54\" stroke=\"#1e7d32\" stroke-width=\"2\" marker-end=\"url(#ar)\"/>\n<text x=\"52\" y=\"222\" fill=\"#8e44ad\" font-size=\"11\">Lyman (UV)</text><text x=\"150\" y=\"152\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">Balmer (visible)</text><text x=\"222\" y=\"114\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">Paschen (IR)</text><text x=\"290\" y=\"90\" font-weight=\"bold\" fill=\"#b9770e\" font-size=\"11\">Brackett (IR)</text><text x=\"330\" y=\"71\" fill=\"#1e7d32\" font-size=\"11\">Pfund (IR)</text>\n<text x=\"45\" y=\"28\" fill=\"#555\" font-size=\"11\">n = ∞, E = 0 (electron free)</text><line x1=\"45\" y1=\"33\" x2=\"375\" y2=\"33\" stroke=\"#999\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"45\" y=\"243\" fill=\"#555\" font-size=\"11\">Levels crowd together as n increases</text></svg>",
+       "say": "An electron falling to the first level gives the Lyman series. Falling to the second level gives the Balmer series. The third, fourth and fifth levels give the Paschen, Brackett and Pfund series."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.5.2 The hydrogen spectrum",
+     "items": [
+      "Atoms excited by heat, light or electric discharge give out the absorbed energy as an **emission spectrum**. Atoms give **lines**, not a continuous band.",
+      "**Rydberg equation**: wavenumber = R(1/n₁² − 1/n₂²), with R = **109677 cm⁻¹** and n₂ > n₁.",
+      "In each series the lines come closer together and end at the **series limit** (n₂ = ∞)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Spectral series of hydrogen",
+     "head": [
+      "Series",
+      "n₁",
+      "n₂",
+      "Region"
+     ],
+     "rows": [
+      [
+       "Lyman",
+       "1",
+       "2, 3, …",
+       "ultraviolet"
+      ],
+      [
+       "Balmer",
+       "2",
+       "3, 4, …",
+       "visible"
+      ],
+      [
+       "Paschen",
+       "3",
+       "4, 5, …",
+       "infrared"
+      ],
+      [
+       "Brackett",
+       "4",
+       "5, 6, …",
+       "infrared"
+      ],
+      [
+       "Pfund",
+       "5",
+       "6, 7, …",
+       "infrared"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Working with the Rydberg equation",
+   "goal": "first line and series limit",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Working with the Rydberg equation",
+     "items": [
+      "**Longest wavelength** (first line): smallest jump, n₂ = n₁ + 1. **Shortest wavelength** (limit): n₂ = ∞, λ = n₁²/R.",
+      "5 → 2: wavenumber = 109677 × 21/100 = **23032 cm⁻¹**, λ = 4.34 × 10⁻⁵ cm = **434 nm**.",
+      "Lyman: first line λ = 4/(3R) = **121.6 nm**; limit 1/R = **91.2 nm**.",
+      "Balmer: first line λ = 36/(5R) ≈ **656 nm** (red); limit 4/R ≈ **365 nm**.",
+      "Ratio of the first Lyman to the first Balmer wavelength = (4/3) ÷ (36/5) = **5 : 27**.",
+      "Many atoms falling from level n to the ground state can give at most **n(n − 1)/2** different lines: 6 lines from n = 4."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "4.6.1 Postulates of Bohr",
+   "goal": "four statements",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.6.1 Postulates of Bohr",
+     "items": [
+      "**1. Stationary states**: the electron moves round the nucleus in certain circular orbits of fixed radius and energy.",
+      "**2. Energy change**: energy does not change while the electron stays in one orbit. It is absorbed to go up and emitted on coming down, never continuously.",
+      "**3. Frequency rule**: ν = ΔE/h = (E₂ − E₁)/h.",
+      "**4. Angular momentum is quantised**: **mvr = nh/2π**, with n = 1, 2, 3, …",
+      "In the third orbit mvr = 3h/2π = 3.16 × 10⁻³⁴ J s."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "4.6.2 Radius, energy and velocity",
+   "goal": "results for hydrogen",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.6.2 Radius, energy and velocity",
+     "items": [
+      "**Radius**: r(n) = 52.9 n² pm. The first orbit, 52.9 pm, is the **Bohr radius**. For n = 2 it is 211.6 pm; for n = 3 it is 476.1 pm.",
+      "**Energy**: E(n) = −2.18 × 10⁻¹⁸/n² J. E₁ = −2.18 × 10⁻¹⁸ J, E₂ = −0.545 × 10⁻¹⁸ J, E₃ = −0.242 × 10⁻¹⁸ J.",
+      "**Negative sign**: a free electron at rest (n = ∞) has zero energy. A bound electron has less, because the nucleus attracts it.",
+      "As n increases, energy rises towards zero and the gap between neighbouring levels **decreases**.",
+      "**Ionisation enthalpy of hydrogen**: 2.18 × 10⁻¹⁸ J per atom × 6.022 × 10²³ ≈ **1312 kJ mol⁻¹**.",
+      "**Velocity** increases with Z and decreases with n (v ∝ Z/n)."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "4.6.2 Hydrogen-like species",
+   "goal": "one electron, bigger Z",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.6.2 Hydrogen-like species",
+     "items": [
+      "Bohr’s theory works for species with **one electron**: H, ²H, He⁺, Li²⁺, Be³⁺.",
+      "**E(n) = −2.18 × 10⁻¹⁸ Z²/n² J** and **r(n) = 52.9 n²/Z pm**.",
+      "Larger Z gives a smaller orbit and a lower (more negative) energy.",
+      "He⁺, n = 1: r = 52.9/2 = **26.45 pm**; E = −2.18 × 10⁻¹⁸ × 4 = **−8.72 × 10⁻¹⁸ J**.",
+      "Li²⁺, n = 2: r = 52.9 × 4/3 = **70.5 pm**; E = −2.18 × 10⁻¹⁸ × 9/4 = **−4.905 × 10⁻¹⁸ J**.",
+      "The second orbit of He⁺ has the same energy as the first orbit of H, since Z/n is the same.",
+      "For these species the Rydberg equation is multiplied by Z²."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "4.6.4 Limitations of the Bohr model",
+   "goal": "four failures",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.6.4 Limitations of the Bohr model",
+     "items": [
+      "It could not explain the fine details of the hydrogen spectrum seen with better instruments.",
+      "It failed for atoms with more than one electron.",
+      "It could not explain the splitting of lines in a **magnetic field (Zeeman effect)** or an **electric field (Stark effect)**.",
+      "It could not explain how atoms form molecules by chemical bonds.",
+      "Deeper reason: it treats the electron only as a particle and fixes its position and momentum together."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "4.6.5 de Broglie and Heisenberg",
+   "goal": "matter waves and uncertainty",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.6.5 de Broglie and Heisenberg",
+     "items": [
+      "**de Broglie (1924)**: every moving particle has a wavelength **λ = h/p = h/mv**. Electron diffraction confirmed it.",
+      "In terms of kinetic energy K: λ = h/√(2mK).",
+      "Electron moving at 2.2 × 10⁶ m s⁻¹: λ ≈ **3.31 × 10⁻¹⁰ m**, about the size of an atom. A 0.1 kg ball at 10 m s⁻¹ has λ = 6.6 × 10⁻³⁴ m, far too small to notice.",
+      "A Bohr orbit holds a whole number of waves: 2πr = nλ.",
+      "**Heisenberg (1927)**: the exact position and exact momentum of an electron cannot be found at the same time. **Δx × Δp ≥ h/4π**.",
+      "h/4π = 5.27 × 10⁻³⁵ J s.",
+      "Example: an electron with Δx = 10⁻¹⁰ m has Δv of at least **5.8 × 10⁵ m s⁻¹**.",
+      "So a definite orbit has no meaning; we can only give the probability of finding the electron."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "4.7.1 Quantum mechanical model",
+   "goal": "ψ and ψ²",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.7.1 Quantum mechanical model",
+     "items": [
+      "Quantum mechanics (1926) was developed by Heisenberg and Schrodinger. The Schrodinger equation, in short **Hψ = Eψ**, includes the wave and particle nature of matter.",
+      "H is an operator called the Hamiltonian, E is the total energy and ψ is the wave function.",
+      "**ψ has no physical meaning by itself; ψ² gives the probability density** of the electron at a point (Max Born).",
+      "Solving it for hydrogen gives three quantum numbers: n, l and m(l).",
+      "The fourth, spin m(s), was proposed by Uhlenbeck and Goudsmit (1925) to explain the splitting of lines."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "4.7.2 The four quantum numbers",
+   "goal": "the address of an electron",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.7.2 The four quantum numbers",
+     "items": [
+      "Shells K, L, M, N have n = 1, 2, 3, 4. Subshells s, p, d, f have l = 0, 1, 2, 3.",
+      "Three numbers (n, l, m(l)) fix an **orbital**; all four fix an **electron**.",
+      "The two electrons of 4s²: (4, 0, 0, +½) and (4, 0, 0, −½).",
+      "For n = 3: l = 0, 1, 2. For l = 2, m(l) = −2, −1, 0, +1, +2.",
+      "**Not allowed**: n = 2 with l = 2 (l must be below n); l = 1 with m(l) = +2; m(s) = 0.",
+      "n = 2, l = 1 is 2p; n = 4, l = 2 is 4d; n = 3, l = 2 is 3d."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Quantum numbers",
+     "head": [
+      "Number",
+      "Allowed values",
+      "Tells us"
+     ],
+     "rows": [
+      [
+       "principal n",
+       "1, 2, 3, …",
+       "shell: size and energy"
+      ],
+      [
+       "azimuthal l",
+       "0 to n − 1",
+       "subshell: shape"
+      ],
+      [
+       "magnetic m(l)",
+       "−l to +l",
+       "orientation in space"
+      ],
+      [
+       "spin m(s)",
+       "+½ or −½",
+       "spin state"
+      ]
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Counting orbitals and electrons",
+   "goal": "n², 2n², 2l + 1",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Counting orbitals and electrons",
+     "items": [
+      "A shell has **n subshells**, **n² orbitals** and room for **2n² electrons**.",
+      "A subshell has **2l + 1 orbitals** and holds **2(2l + 1) electrons**: s 2, p 6, d 10, f 14.",
+      "M shell: 2 + 6 + 10 = **18 electrons**. N shell: 1 + 3 + 5 + 7 = **16 orbitals**."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "The first four shells",
+     "head": [
+      "Shell",
+      "Subshells",
+      "Orbitals n²",
+      "Electrons 2n²"
+     ],
+     "rows": [
+      [
+       "K (1)",
+       "1s",
+       "1",
+       "2"
+      ],
+      [
+       "L (2)",
+       "2s 2p",
+       "4",
+       "8"
+      ],
+      [
+       "M (3)",
+       "3s 3p 3d",
+       "9",
+       "18"
+      ],
+      [
+       "N (4)",
+       "4s 4p 4d 4f",
+       "16",
+       "32"
+      ]
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "4.7.3 Shapes of orbitals",
+   "goal": "s, p and d",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — s, p and d orbitals (colour shows the sign of ψ)",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><circle cx=\"45\" cy=\"60\" r=\"14\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"33\" y=\"115\" fill=\"#222\" font-size=\"12\">1s</text>\n<circle cx=\"125\" cy=\"60\" r=\"32\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"125\" cy=\"60\" r=\"17\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"125\" cy=\"60\" r=\"10\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"98\" y=\"115\" fill=\"#222\" font-size=\"12\">2s: one node</text>\n<ellipse cx=\"230\" cy=\"40\" rx=\"9\" ry=\"19\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(90 230 60)\"/><ellipse cx=\"230\" cy=\"40\" rx=\"9\" ry=\"19\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(270 230 60)\"/><text x=\"210\" y=\"115\" fill=\"#222\" font-size=\"12\">2p(x)</text><ellipse cx=\"310\" cy=\"40\" rx=\"9\" ry=\"19\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(0 310 60)\"/><ellipse cx=\"310\" cy=\"40\" rx=\"9\" ry=\"19\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(180 310 60)\"/><text x=\"292\" y=\"115\" fill=\"#222\" font-size=\"12\">2p(z)</text>\n<text x=\"350\" y=\"55\" fill=\"#222\" font-size=\"11\">p: dumb-bell,</text><text x=\"350\" y=\"70\" fill=\"#222\" font-size=\"11\">nodal plane</text>\n<ellipse cx=\"70\" cy=\"160\" rx=\"9\" ry=\"19\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(45 70 180)\"/><ellipse cx=\"70\" cy=\"160\" rx=\"9\" ry=\"19\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(135 70 180)\"/><ellipse cx=\"70\" cy=\"160\" rx=\"9\" ry=\"19\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(225 70 180)\"/><ellipse cx=\"70\" cy=\"160\" rx=\"9\" ry=\"19\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(315 70 180)\"/><text x=\"30\" y=\"240\" fill=\"#222\" font-size=\"11\">d(xy): between axes</text>\n<ellipse cx=\"200\" cy=\"160\" rx=\"9\" ry=\"19\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(0 200 180)\"/><ellipse cx=\"200\" cy=\"160\" rx=\"9\" ry=\"19\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(90 200 180)\"/><ellipse cx=\"200\" cy=\"160\" rx=\"9\" ry=\"19\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(180 200 180)\"/><ellipse cx=\"200\" cy=\"160\" rx=\"9\" ry=\"19\" fill=\"#f5b7b1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(270 200 180)\"/><text x=\"158\" y=\"240\" fill=\"#222\" font-size=\"11\">d(x²−y²): on axes</text>\n<ellipse cx=\"330\" cy=\"160\" rx=\"9\" ry=\"19\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(0 330 180)\"/><ellipse cx=\"330\" cy=\"160\" rx=\"9\" ry=\"19\" fill=\"#aed6f1\" stroke=\"#222\" stroke-width=\"1.5\" transform=\"rotate(180 330 180)\"/><ellipse cx=\"330\" cy=\"180\" rx=\"26\" ry=\"8\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"5\"/><text x=\"275\" y=\"240\" fill=\"#222\" font-size=\"11\">d(z²): two lobes + ring</text></svg>",
+       "say": "An s orbital is a sphere. The 2s orbital has one node inside. A p orbital is a dumb-bell with two lobes. Most d orbitals have four lobes. The d z squared orbital has two lobes and a ring."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.7.3 Shapes of orbitals",
+     "items": [
+      "A **boundary surface** encloses the region where the chance of finding the electron is more than 90 %. A 100 % surface cannot be drawn, because ψ² is never zero at a finite distance.",
+      "**s**: spherical; size grows with n. **p**: dumb-bell, along the x, y or z axis, with a nodal plane through the nucleus.",
+      "**d**: five orbitals. d(xy), d(yz) and d(xz) lie between the axes; d(x²−y²) and d(z²) lie along the axes. All five have equal energy.",
+      "Nodes: total = **n − 1**; planar or angular = **l**; radial = **n − l − 1**. Examples: 2s has 1 radial node, 3p has 1 radial and 1 angular."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "4.7.4 Energies of orbitals",
+   "goal": "the (n + l) rule",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — order of filling",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 330 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"116\" y1=\"9\" x2=\"60\" y2=\"36\" stroke=\"#e59866\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"8\" y=\"40\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">n+l=1</text><line x1=\"116\" y1=\"39\" x2=\"60\" y2=\"66\" stroke=\"#e59866\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"8\" y=\"70\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">n+l=2</text><line x1=\"178\" y1=\"39\" x2=\"60\" y2=\"96\" stroke=\"#e59866\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"8\" y=\"100\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">n+l=3</text><line x1=\"178\" y1=\"69\" x2=\"60\" y2=\"126\" stroke=\"#e59866\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"8\" y=\"130\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">n+l=4</text><line x1=\"240\" y1=\"69\" x2=\"60\" y2=\"156\" stroke=\"#e59866\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"8\" y=\"160\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">n+l=5</text><line x1=\"240\" y1=\"99\" x2=\"60\" y2=\"186\" stroke=\"#e59866\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"8\" y=\"190\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">n+l=6</text><line x1=\"302\" y1=\"99\" x2=\"60\" y2=\"216\" stroke=\"#e59866\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"8\" y=\"220\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">n+l=7</text><rect x=\"77\" y=\"11\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"90\" y=\"26\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">1s</text><rect x=\"77\" y=\"41\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"90\" y=\"56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2s</text><rect x=\"139\" y=\"41\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"152\" y=\"56\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">2p</text><rect x=\"77\" y=\"71\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"90\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">3s</text><rect x=\"139\" y=\"71\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"152\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">3p</text><rect x=\"201\" y=\"71\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"214\" y=\"86\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">3d</text><rect x=\"77\" y=\"101\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"90\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">4s</text><rect x=\"139\" y=\"101\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"152\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">4p</text><rect x=\"201\" y=\"101\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"214\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">4d</text><rect x=\"263\" y=\"101\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"276\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">4f</text><rect x=\"77\" y=\"131\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"90\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">5s</text><rect x=\"139\" y=\"131\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"152\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">5p</text><rect x=\"201\" y=\"131\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"214\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">5d</text><rect x=\"77\" y=\"161\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"90\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">6s</text><rect x=\"139\" y=\"161\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"152\" y=\"176\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">6p</text><rect x=\"77\" y=\"191\" width=\"26\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#1e6bd6\"/><text x=\"90\" y=\"206\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">7s</text></svg>",
+       "say": "Follow the arrows from top to bottom. The order is one s, two s, two p, three s, three p, four s, three d, four p, five s, four d, five p, six s, four f, five d, six p, seven s."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.7.4 Energies of orbitals",
+     "items": [
+      "**One-electron species**: energy depends only on n. So 2s = 2p and 3s = 3p = 3d in hydrogen.",
+      "**Many-electron atoms**: electrons repel each other, so energy depends on n and l.",
+      "**(n + l) rule**: the orbital with the lower n + l has the lower energy. If two are equal, the one with the **lower n** is lower.",
+      "4s (4 + 0 = 4) fills before 3d (3 + 2 = 5). 3d and 4p both have 5, so 3d fills first.",
+      "Order: **1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s**."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "4.7.5 Aufbau, Pauli and Hund",
+   "goal": "three filling rules",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — Hund’s rule, chromium and copper",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><text x=\"10\" y=\"28\" fill=\"#1e7d32\" font-size=\"12\">p⁴ correct</text><rect x=\"95\" y=\"10\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"101\" y=\"30\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><text x=\"110\" y=\"30\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">↓</text><rect x=\"123\" y=\"10\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"129\" y=\"30\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><rect x=\"151\" y=\"10\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"157\" y=\"30\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><text x=\"205\" y=\"28\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">p⁴ wrong</text><rect x=\"290\" y=\"10\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"296\" y=\"30\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><text x=\"305\" y=\"30\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">↓</text><rect x=\"318\" y=\"10\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"324\" y=\"30\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><text x=\"333\" y=\"30\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">↓</text><rect x=\"346\" y=\"10\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"10\" y=\"88\" fill=\"#222\" font-size=\"12\">Cr (24)</text><text x=\"80\" y=\"66\" fill=\"#222\" font-size=\"11\">3d⁵</text><rect x=\"80\" y=\"70\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"86\" y=\"90\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><rect x=\"108\" y=\"70\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"114\" y=\"90\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><rect x=\"136\" y=\"70\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"142\" y=\"90\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><rect x=\"164\" y=\"70\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"170\" y=\"90\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><rect x=\"192\" y=\"70\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"198\" y=\"90\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><text x=\"250\" y=\"66\" fill=\"#222\" font-size=\"11\">4s¹</text><rect x=\"250\" y=\"70\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"256\" y=\"90\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><text x=\"290\" y=\"88\" fill=\"#222\" font-size=\"11\">6 unpaired</text>\n<text x=\"10\" y=\"148\" fill=\"#222\" font-size=\"12\">Cu (29)</text><text x=\"80\" y=\"126\" fill=\"#222\" font-size=\"11\">3d¹⁰</text><rect x=\"80\" y=\"130\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"86\" y=\"150\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><text x=\"95\" y=\"150\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">↓</text><rect x=\"108\" y=\"130\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"114\" y=\"150\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><text x=\"123\" y=\"150\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">↓</text><rect x=\"136\" y=\"130\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"142\" y=\"150\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><text x=\"151\" y=\"150\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">↓</text><rect x=\"164\" y=\"130\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"170\" y=\"150\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><text x=\"179\" y=\"150\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">↓</text><rect x=\"192\" y=\"130\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"198\" y=\"150\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><text x=\"207\" y=\"150\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"16\">↓</text><text x=\"250\" y=\"126\" fill=\"#222\" font-size=\"11\">4s¹</text><rect x=\"250\" y=\"130\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"256\" y=\"150\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"16\">↑</text><text x=\"290\" y=\"148\" fill=\"#222\" font-size=\"11\">1 unpaired</text></svg>",
+       "say": "In p four, each orbital first gets one electron, then one pair forms. Chromium has six unpaired electrons. Copper has a full three d subshell and one unpaired electron."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "4.7.5 Aufbau, Pauli and Hund",
+     "items": [
+      "**Aufbau** (“building up”): in the ground state, orbitals fill in increasing order of energy.",
+      "**Pauli exclusion principle**: no two electrons in an atom have the same set of four quantum numbers. So an orbital holds at most **two electrons with opposite spins**.",
+      "Helium 1s²: (1, 0, 0, +½) and (1, 0, 0, −½).",
+      "**Hund’s rule of maximum multiplicity**: pairing in a subshell starts only after every orbital of it has one electron.",
+      "Pairing starts with the 4th electron in p, the 6th in d and the 8th in f.",
+      "Oxygen is therefore 2p(x)² 2p(y)¹ 2p(z)¹ with **2 unpaired electrons**, not 2p(x)² 2p(y)²."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "4.7.6 Writing electronic configurations",
+   "goal": "full and condensed",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "4.7.6 Writing electronic configurations",
+     "items": [
+      "**Orbital notation**: 1s² 2s² 2p⁶ … **Orbital diagram**: a box for each orbital and an arrow for each electron.",
+      "**Condensed form**: the previous noble gas in brackets, then the outer electrons.",
+      "Half-filled and completely filled subshells have **extra stability**.",
+      "**Cr** is 3d⁵ 4s¹, not 3d⁴ 4s². **Cu** is 3d¹⁰ 4s¹, not 3d⁹ 4s²."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Condensed configurations",
+     "head": [
+      "Element (Z)",
+      "Configuration",
+      "Unpaired"
+     ],
+     "rows": [
+      [
+       "N (7)",
+       "[He] 2s² 2p³",
+       "3"
+      ],
+      [
+       "O (8)",
+       "[He] 2s² 2p⁴",
+       "2"
+      ],
+      [
+       "Si (14)",
+       "[Ne] 3s² 3p²",
+       "2"
+      ],
+      [
+       "Cl (17)",
+       "[Ne] 3s² 3p⁵",
+       "1"
+      ],
+      [
+       "K (19)",
+       "[Ar] 4s¹",
+       "1"
+      ],
+      [
+       "Sc (21)",
+       "[Ar] 3d¹ 4s²",
+       "1"
+      ],
+      [
+       "Cr (24)",
+       "[Ar] 3d⁵ 4s¹",
+       "6"
+      ],
+      [
+       "Mn (25)",
+       "[Ar] 3d⁵ 4s²",
+       "5"
+      ],
+      [
+       "Fe (26)",
+       "[Ar] 3d⁶ 4s²",
+       "4"
+      ],
+      [
+       "Cu (29)",
+       "[Ar] 3d¹⁰ 4s¹",
+       "1"
+      ],
+      [
+       "Zn (30)",
+       "[Ar] 3d¹⁰ 4s²",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "Ions and isoelectronic species",
+   "goal": "count electrons again",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Ions and isoelectronic species",
+     "items": [
+      "When a transition metal forms a cation, the **4s electrons leave first**, then 3d.",
+      "Fe = [Ar] 3d⁶ 4s²; **Fe²⁺ = [Ar] 3d⁶** (4 unpaired); **Fe³⁺ = [Ar] 3d⁵** (5 unpaired).",
+      "**10 electrons**: O²⁻, F⁻, Ne, Na⁺, Mg²⁺.",
+      "N³⁻ and Al³⁺ also have 10.",
+      "They all have the neon configuration, 1s² 2s² 2p⁶.",
+      "**18 electrons**: S²⁻, Cl⁻, Ar, K⁺, Ca²⁺.",
+      "They all have the argon configuration, [Ne] 3s² 3p⁶.",
+      "In an isoelectronic set, the larger the nuclear charge, the smaller the species."
+     ]
+    }
+   ],
+   "n": 23
   },
   {
    "t": "step",
@@ -144,34 +858,74 @@
      ],
      "rows": [
       [
-       "Bohr energy",
-       "Eₙ = −2.18 × 10⁻¹⁸/n² J",
-       "J"
-      ],
-      [
-       "Bohr radius",
-       "rₙ = 52.9 n² pm",
-       "pm"
-      ],
-      [
-       "de Broglie",
-       "λ = h/mv",
-       "m"
-      ],
-      [
-       "Orbitals in shell",
-       "n²",
+       "Mass number",
+       "A = Z + N",
        ""
       ],
       [
-       "Electrons in shell",
-       "2n²",
+       "Wave relation",
+       "c = νλ; wavenumber = 1/λ",
+       "c = 3 × 10⁸ m s⁻¹"
+      ],
+      [
+       "Photon energy",
+       "E = hν = hc/λ",
+       "h = 6.626 × 10⁻³⁴ J s"
+      ],
+      [
+       "Rydberg equation",
+       "1/λ = R Z²(1/n₁² − 1/n₂²)",
+       "R = 109677 cm⁻¹"
+      ],
+      [
+       "Series limit",
+       "λ = n₁²/R",
+       "n₂ = ∞"
+      ],
+      [
+       "Angular momentum",
+       "mvr = nh/2π",
+       "J s"
+      ],
+      [
+       "Orbit radius",
+       "r = 52.9 n²/Z",
+       "pm"
+      ],
+      [
+       "Orbit energy",
+       "E = −2.18 × 10⁻¹⁸ Z²/n²",
+       "J"
+      ],
+      [
+       "de Broglie",
+       "λ = h/mv = h/√(2mK)",
+       "m"
+      ],
+      [
+       "Heisenberg",
+       "Δx × Δp ≥ h/4π",
+       "J s"
+      ],
+      [
+       "Shell",
+       "n² orbitals, 2n² electrons",
+       ""
+      ],
+      [
+       "Subshell",
+       "2l + 1 orbitals, 2(2l + 1) electrons",
+       ""
+      ],
+      [
+       "Nodes",
+       "total n − 1; angular l; radial n − l − 1",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 24
   },
   {
    "t": "step",
@@ -189,29 +943,49 @@
      ],
      "rows": [
       [
-       "Energy / radius of an orbit",
-       "n given",
-       "formulas"
+       "Particles in a nuclide or ion",
+       "A, Z, charge given",
+       "N = A − Z; electrons = Z − charge"
       ],
       [
-       "Allowed quantum numbers",
-       "n = 3, l = ?",
-       "l up to n − 1"
+       "Line of hydrogen",
+       "n₁ → n₂ or series name",
+       "Rydberg equation"
       ],
       [
-       "Number of orbitals / electrons",
+       "Longest or shortest wavelength",
+       "“first line”, “limit”",
+       "n₂ = n₁ + 1 or ∞"
+      ],
+      [
+       "Radius and energy of an orbit",
+       "n and Z given",
+       "n²/Z and Z²/n²"
+      ],
+      [
+       "Matter wave and uncertainty",
+       "m, v or Δx given",
+       "h/mv; h/4π"
+      ],
+      [
+       "Allowed set of quantum numbers",
+       "four numbers listed",
+       "l < n; |m(l)| ≤ l; spin ±½"
+      ],
+      [
+       "Number of orbitals or electrons",
        "shell or subshell",
        "n², 2n², 2l + 1"
       ],
       [
-       "Configuration",
-       "Cr, Cu, ions",
-       "Aufbau + exceptions"
+       "Configuration and unpaired electrons",
+       "Z or an ion",
+       "aufbau, Hund; Cr and Cu"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 25
   },
   {
    "t": "step",
@@ -228,21 +1002,73 @@
      ],
      "rows": [
       [
-       "Orbitals in n = 3?",
-       "9."
+       "Particles in ⁴⁰Ar (Z = 18)?",
+       "18 p, 18 e, N = 40 − 18 = **22 n**."
       ],
       [
-       "Configuration of Cu?",
-       "[Ar] 3d¹⁰ 4s¹."
+       "Frequency of violet light, 400 nm?",
+       "3 × 10⁸/(400 × 10⁻⁹) = **7.5 × 10¹⁴ Hz**."
       ],
       [
-       "Radius of n = 2 orbit of H?",
-       "52.9 × 4 = 211.6 pm."
+       "Energy of one 400 nm photon?",
+       "hν = 6.626 × 10⁻³⁴ × 7.5 × 10¹⁴ = **4.97 × 10⁻¹⁹ J**."
+      ],
+      [
+       "Wavelength for 5 → 2 in hydrogen?",
+       "109677(1/4 − 1/25) = 23032 cm⁻¹ → **434 nm**."
+      ],
+      [
+       "Shortest wavelength of the Balmer series?",
+       "4/R = 4/109677 cm = 3.647 × 10⁻⁵ cm = **364.7 nm**."
+      ],
+      [
+       "Radius of the third orbit of hydrogen?",
+       "52.9 × 9 = **476.1 pm**."
+      ],
+      [
+       "Radius and energy, first orbit of He⁺?",
+       "52.9/2 = **26.45 pm**; −2.18 × 10⁻¹⁸ × 4 = **−8.72 × 10⁻¹⁸ J**."
+      ],
+      [
+       "Energy to take H from n = 1 to n = 2?",
+       "−0.545 − (−2.18) = **1.635 × 10⁻¹⁸ J**."
+      ],
+      [
+       "Maximum lines when electrons fall from n = 5 to n = 1?",
+       "5 × 4/2 = **10**."
+      ],
+      [
+       "λ of an electron at 2.2 × 10⁶ m s⁻¹?",
+       "6.626 × 10⁻³⁴/(9.109 × 10⁻³¹ × 2.2 × 10⁶) = **3.31 × 10⁻¹⁰ m**."
+      ],
+      [
+       "Δv of an electron if Δx = 10⁻¹⁰ m?",
+       "Δv = (h/4π)/(m Δx). This gives about **5.8 × 10⁵ m s⁻¹**."
+      ],
+      [
+       "Is (3, 2, −3, +½) allowed?",
+       "l = 2 allows m(l) from −2 to +2 → **not allowed**."
+      ],
+      [
+       "Which fills first: 4f, 5d or 6s?",
+       "n + l = 7, 7, 6 → **6s**, then 4f, then 5d."
+      ],
+      [
+       "Unpaired electrons in Si and Cr?",
+       "Si 3p²: **2**; Cr 3d⁵ 4s¹: **6**."
+      ],
+      [
+       "Configuration of Fe³⁺?",
+       "Fe is [Ar] 3d⁶ 4s²; remove two 4s and one 3d → **[Ar] 3d⁵**."
+      ],
+      [
+       "One 2− anion and one 1+ cation isoelectronic with Ne?",
+       "8 + 2 = 10 and 11 − 1 = 10 → **O²⁻ and Na⁺**."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 26
   },
   {
    "t": "step",
@@ -285,7 +1111,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 27
   },
   {
    "t": "step",
@@ -295,16 +1121,28 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "16 questions — answers in brackets",
      "items": [
-      "Values of l for n = 2? [0, 1]",
-      "Electrons in a d subshell? [10]",
-      "Configuration of Cr? [[Ar] 3d⁵ 4s¹]",
-      "Rule for single filling first? [Hund]"
+      "Who discovered the neutron? [Chadwick]",
+      "Neutrons in uranium-238? [146]",
+      "What are ¹⁴C and ¹⁴N to each other? [isobars]",
+      "Which series of hydrogen is in the ultraviolet? [Lyman]",
+      "Longest wavelength of the Lyman series? [121.6 nm]",
+      "Radius of the second orbit of hydrogen? [211.6 pm]",
+      "Energy gap between shells away from the nucleus? [decreases]",
+      "Splitting of lines in a magnetic field? [Zeeman effect]",
+      "What does the principal quantum number describe? [size and energy]",
+      "Orbitals in the N shell? [16]",
+      "Values of m(l) for a p subshell? [−1, 0, +1]",
+      "Shape of a p orbital? [dumb-bell]",
+      "Radial nodes in 3s? [2]",
+      "Rule against four equal quantum numbers? [Pauli]",
+      "Configuration of Cu? [[Ar] 3d¹⁰ 4s¹]",
+      "Is Ca²⁺ isoelectronic with Ar? [yes, 18 electrons]"
      ]
     }
    ],
-   "n": 8
+   "n": 28
   },
   {
    "t": "step",
@@ -316,13 +1154,21 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "E ∝ −1/n²; r ∝ n².",
-      "l = 0 … n − 1; 2l + 1 orbitals.",
-      "Pauli, Hund, Aufbau; Cr and Cu exceptions."
+      "Electron: Thomson; nucleus and proton: Rutherford; neutron: Chadwick.",
+      "A = Z + N; isotopes same Z, isobars same A, isotones same N.",
+      "c = νλ; E = hν = hc/λ.",
+      "Lyman UV, Balmer visible, the other three infrared; R = 109677 cm⁻¹.",
+      "Bohr: r = 52.9 n²/Z pm; E = −2.18 × 10⁻¹⁸ Z²/n² J; mvr = nh/2π.",
+      "Bohr fails: many electrons, Zeeman, Stark, bonding.",
+      "λ = h/mv; Δx Δp ≥ h/4π; ψ² = probability density.",
+      "n size, l shape, m(l) orientation, m(s) spin.",
+      "n² orbitals, 2n² electrons, 2l + 1 orbitals in a subshell.",
+      "Filling: n + l rule, Pauli, Hund.",
+      "Cr 3d⁵ 4s¹; Cu 3d¹⁰ 4s¹; 4s electrons leave first."
      ]
     }
    ],
-   "n": 9
+   "n": 29
   },
   {
    "t": "step",
@@ -334,21 +1180,44 @@
      "t": "trick",
      "items": [
       [
-       "(n + l) rule",
-       "lower n + l fills first; tie → lower n first."
+       "First line of a series",
+       "Lyman 4/(3R), Balmer 36/(5R), Paschen 144/(7R)."
+      ],
+      [
+       "Series limit",
+       "λ = 91.2 × n₁² nm: 91, 365, 821 nm."
+      ],
+      [
+       "Radius and energy",
+       "compare n²/Z for radius and Z²/n² for energy; no constants needed."
+      ],
+      [
+       "Unpaired d electrons",
+       "up to d⁵ all are unpaired; after that, 10 − number of d electrons."
+      ],
+      [
+       "Quantum number check",
+       "first l < n, then m(l) between −l and +l, then spin ±½."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 30
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Letting l equal n.",
-    "Writing Cr as 3d⁴ 4s²."
+    "Taking the largest jump for the longest wavelength; it is the smallest jump.",
+    "Forgetting to square n in the radius or energy formula.",
+    "Leaving out the minus sign of the energy of an orbit.",
+    "Letting l equal n, as in 2d or 1p.",
+    "Saying 2s and 2p have different energy in hydrogen; they are equal there.",
+    "Writing Cr as 3d⁴ 4s² or Cu as 3d⁹ 4s².",
+    "Removing 3d electrons before 4s when making Fe²⁺.",
+    "Mixing orbit (a path) and orbital (a region of probability).",
+    "Using the Bohr formulas for He or Li atoms; they work only for one electron."
    ]
   }
  ]

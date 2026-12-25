@@ -2,9 +2,9 @@
  "id": "cc12_p",
  "lesson": "Elements of Groups 16, 17 and 18",
  "title": "Elements of Groups 16, 17 and 18",
- "sub": "oxygen family, halogens, noble gases: trends, hydrides, oxoacids, interhalogens, xenon compounds",
- "read_min": 20,
- "paper_q": "",
+ "sub": "occurrence, electronic configuration, trends in atomic properties, anomalous behaviour of oxygen and fluorine, oxidation states, hydrides, oxides, halides, allotropes of sulfur, oxoacids, dioxygen, ozone, sulfur dioxide, sulfuric acid, chlorine, hydrogen chloride, interhalogen compounds, xenon compounds, uses of noble gases",
+ "read_min": 75,
+ "paper_q": "about 2 questions in the paper; oxoacids, shapes of interhalogen and xenon compounds, acidity of hydrides, ozone and chlorine reactions are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,37 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Electronic configuration ns² np⁴, ns² np⁵, ns² np⁶"
+       "h": "7.2–7.3 Occurrence and configuration"
       },
       {
-       "h": "Trends: size, ionisation enthalpy, electronegativity, oxidation states"
+       "h": "7.4 Trends in atomic and physical properties"
       },
       {
-       "h": "Hydrides: acidity and stability"
+       "h": "7.5 Anomalous oxygen and fluorine"
       },
       {
-       "h": "Oxides and oxoacids; sulfuric acid (contact process)"
+       "h": "7.6 Oxidation states; hydrides, oxides, halides"
       },
       {
-       "h": "Halogens: oxidising power, interhalogens"
+       "h": "7.7 Allotropy of sulfur"
       },
       {
-       "h": "Noble gases and xenon compounds"
+       "h": "7.8 Oxoacids of sulfur and halogens"
+      },
+      {
+       "h": "7.9 Dioxygen, oxides, ozone"
+      },
+      {
+       "h": "7.10 SO₂ and H₂SO₄"
+      },
+      {
+       "h": "7.11 Cl₂ and HCl"
+      },
+      {
+       "h": "7.12 Interhalogen compounds"
+      },
+      {
+       "h": "7.13 Xenon compounds; uses of noble gases"
       }
      ]
     }
@@ -64,12 +79,15 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "Group 16 shows −2, +2, +4, +6; oxygen mostly −2.",
-      "Fluorine is the most electronegative element and always −1.",
-      "Acid strength of HX: HF < HCl < HBr < HI; stability the other way.",
-      "From H₂O to H₂Te: acidity rises, thermal stability falls.",
-      "Contact process: 2SO₂ + O₂ → 2SO₃ over V₂O₅.",
-      "Xenon fluorides: XeF₂ linear, XeF₄ square planar, XeF₆ distorted octahedral."
+      "**Chalcogens**: elements of group 16; the word means ore-forming.",
+      "**Halogens**: elements of group 17; the word means salt-producing.",
+      "**Noble gases**: elements of group 18, with completely filled valence shells.",
+      "**Allotropy**: existence of an element in more than one form.",
+      "**Oxoacid**: acid with H, O and another element; the ionisable H is on an O atom.",
+      "**Amphoteric oxide**: reacts with acids as well as with bases, for example Al₂O₃.",
+      "**Oleum**: H₂S₂O₇, made by dissolving SO₃ in concentrated H₂SO₄.",
+      "**Interhalogen compound**: compound of two different halogens.",
+      "**Aqua regia**: 3 parts concentrated HCl + 1 part concentrated HNO₃."
      ]
     }
    ],
@@ -77,43 +95,47 @@
   },
   {
    "t": "step",
-   "title": "Shapes of xenon compounds",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "7.2 Occurrence and configuration",
+   "goal": "names and ores",
+   "min": 4,
    "blocks": [
     {
+     "t": "points",
+     "title": "7.2 Occurrence and configuration",
+     "items": [
+      "**Oxygen** is the most abundant element on earth: 46.6% of the crust by mass, 20.95% of air by volume.",
+      "Sulfur ores: gypsum CaSO₄·2H₂O, baryte BaSO₄, galena PbS, zinc blende ZnS, copper pyrites CuFeS₂.",
+      "Fluorine: fluorspar CaF₂, cryolite Na₃AlF₆. Chlorine: sea water, carnallite KCl·MgCl₂·6H₂O. Iodine: sea weed.",
+      "Argon is the main noble gas of air. Helium comes from **natural gas**."
+     ]
+    },
+    {
      "t": "table",
-     "title": "Xenon compounds",
+     "title": "Three groups",
      "head": [
-      "Compound",
-      "Oxidation state",
-      "Shape"
+      "Group",
+      "Elements",
+      "Outer shell",
+      "Radioactive member"
      ],
      "rows": [
       [
-       "XeF₂",
-       "+2",
-       "linear"
+       "16",
+       "O, S, Se, Te, Po",
+       "ns²np⁴",
+       "Po"
       ],
       [
-       "XeF₄",
-       "+4",
-       "square planar"
+       "17",
+       "F, Cl, Br, I, At",
+       "ns²np⁵",
+       "At"
       ],
       [
-       "XeF₆",
-       "+6",
-       "distorted octahedral"
-      ],
-      [
-       "XeO₃",
-       "+6",
-       "trigonal pyramidal"
-      ],
-      [
-       "XeOF₄",
-       "+6",
-       "square pyramidal"
+       "18",
+       "He, Ne, Ar, Kr, Xe, Rn",
+       "ns²np⁶ (He 1s²)",
+       "Rn"
       ]
      ]
     }
@@ -122,21 +144,690 @@
   },
   {
    "t": "step",
-   "title": "Why the trends",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "7.4 Trends down a group",
+   "goal": "size decides",
+   "min": 5,
    "blocks": [
     {
      "t": "points",
-     "title": "Why the trends",
+     "title": "7.4 Trends down a group",
      "items": [
-      "Bond enthalpy of F₂ is lower than Cl₂ because the small F atoms' lone pairs repel strongly.",
-      "Oxygen is a gas (small O₂ molecules) while sulfur is a solid (large S₈ rings).",
-      "More O atoms on the central atom make an oxoacid stronger: HClO < HClO₂ < HClO₃ < HClO₄."
+      "**Group 15 > group 16** in ionisation enthalpy, because np³ is half filled and stable.",
+      "**Cl has the most negative electron gain enthalpy** (−349 kJ mol⁻¹); F has −333. In the small F atom the electrons repel the new electron.",
+      "Noble gases have large **positive** electron gain enthalpy."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Down groups 16, 17, 18",
+     "head": [
+      "Property",
+      "Trend",
+      "Special point"
+     ],
+     "rows": [
+      [
+       "Atomic and ionic radius",
+       "increases",
+       "halogens are the smallest in their periods"
+      ],
+      [
+       "Ionisation enthalpy",
+       "decreases",
+       "group 16 is lower than group 15"
+      ],
+      [
+       "Electronegativity",
+       "decreases",
+       "F highest, O second"
+      ],
+      [
+       "Electron gain enthalpy",
+       "less negative",
+       "S beats O; Cl beats F"
+      ],
+      [
+       "Melting and boiling points",
+       "increase",
+       "He boils at 4.2 K, the lowest"
+      ]
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Physical state and bond strength",
+   "goal": "colours and the odd F–F",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Physical state and bond strength",
+     "items": [
+      "O₂ is a gas, S₈ a solid: larger molecules have stronger van der Waals forces.",
+      "Se and Te are **metalloids**; Po is a metal.",
+      "**Halogens**: F₂ yellow gas, Cl₂ greenish yellow gas, Br₂ red liquid, I₂ violet solid.",
+      "Bond enthalpy: **Cl–Cl > Br–Br > F–F > I–I**. F–F is weak because the lone pairs are very close and repel."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "7.5 Anomalous oxygen and fluorine",
+   "goal": "first members differ",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.5 Anomalous oxygen and fluorine",
+     "items": [
+      "Three reasons: **small size, high electronegativity, no d orbitals** in the valence shell.",
+      "**Oxygen**: diatomic, paramagnetic, usual covalency 2, water is a liquid. It forms only OF₂, but sulfur forms SF₆.",
+      "**Fluorine**: weak F–F bond, only one oxoacid (HOF), mostly −1 state, HF is a liquid (b.p. 293 K)."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "7.6.1 Oxidation states",
+   "goal": "what is possible",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.6.1 Oxidation states",
+     "items": [
+      "Down group 16, +6 becomes **less** stable and +4 **more** stable: **inert pair effect**.",
+      "Xenon reacts because its atom is large and its ionisation enthalpy is lower."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Oxidation states",
+     "head": [
+      "Element",
+      "States",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "O",
+       "−2, −1, +2",
+       "H₂O, H₂O₂, OF₂"
+      ],
+      [
+       "S, Se, Te",
+       "−2, +2, +4, +6",
+       "H₂S, SO₂, SF₆"
+      ],
+      [
+       "F",
+       "mostly −1",
+       "HF"
+      ],
+      [
+       "Cl, Br, I",
+       "−1, +1, +3, +5, +7",
+       "HCl, HOCl, HClO₂, HClO₃, HClO₄"
+      ],
+      [
+       "Xe",
+       "+2, +4, +6",
+       "XeF₂, XeF₄, XeO₃"
+      ]
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "7.6.2 Hydrides",
+   "goal": "acid strength rises",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own graph from the book table — boiling points of hydrides",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"50\" y1=\"150\" x2=\"290\" y2=\"150\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"50\" y1=\"150\" x2=\"50\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"32\" y=\"137\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">200</text><text x=\"32\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">300</text><text x=\"32\" y=\"33.2\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">373</text><path d=\"M80 29.2 L140 125.2 L200 113.8 L260 91.6\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"29.2\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"125.2\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"113.8\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"260\" cy=\"91.6\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><path d=\"M80 77.2 L140 139.6 L200 129.4 L260 110.2\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"77.2\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"139.6\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"129.4\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"260\" cy=\"110.2\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"80\" y=\"166\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">period 2</text><text x=\"140\" y=\"166\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">3</text><text x=\"200\" y=\"166\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">4</text><text x=\"260\" y=\"166\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">5</text><text x=\"102\" y=\"32\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">H₂O</text><text x=\"62\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">HF</text><text x=\"142\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">H₂S</text><text x=\"200\" y=\"106\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">H₂Se</text><text x=\"268\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">H₂Te</text><text x=\"116\" y=\"145\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">HCl</text><text x=\"205\" y=\"142\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">HBr</text><text x=\"268\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">HI</text><text x=\"300\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">boiling point in K</text><text x=\"300\" y=\"75\" fill=\"#222\" font-size=\"11\">H₂O and HF are high</text><text x=\"300\" y=\"91\" fill=\"#222\" font-size=\"11\">because of hydrogen</text><text x=\"300\" y=\"107\" fill=\"#222\" font-size=\"11\">bonding.</text></svg>",
+       "say": "Water and hydrogen fluoride boil much higher than the others in their groups, because of hydrogen bonding."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "7.6.2 Hydrides",
+     "items": [
+      "One reason for all: the **H–E bond becomes longer and weaker** down the group.",
+      "A smaller pKa means a stronger acid: HI (−10) is stronger than HCl (−7)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Orders",
+     "head": [
+      "Property",
+      "Group 16",
+      "Group 17"
+     ],
+     "rows": [
+      [
+       "Acid strength",
+       "H₂O < H₂S < H₂Se < H₂Te",
+       "HF < HCl < HBr < HI"
+      ],
+      [
+       "Thermal stability",
+       "H₂O > H₂S > H₂Se > H₂Te",
+       "HF > HCl > HBr > HI"
+      ],
+      [
+       "Reducing power",
+       "H₂S < H₂Se < H₂Te",
+       "HCl < HBr < HI"
+      ],
+      [
+       "Bond angle",
+       "104°, 92°, 91°, 90°",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "7.6.3 Oxides and halides",
+   "goal": "main facts",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.6.3 Oxides and halides",
+     "items": [
+      "Group 16 forms EO₂ and EO₃, all acidic. SO₂ is reducing; **TeO₂ is oxidising**.",
+      "OF₂ is thermally stable at 298 K. **O₂F₂** changes Pu into PuF₆.",
+      "**ClO₂** bleaches paper pulp and treats water. **I₂O₅** is used to estimate CO.",
+      "**SF₆**: sp³d², octahedral, very stable because six F atoms protect the S atom. **SF₄**: sp³d, one lone pair (see-saw).",
+      "Monohalides such as S₂Cl₂ and Se₂Cl₂ are dimers: 2Se₂Cl₂ → SeCl₄ + 3Se.",
+      "Ionic character: **MF > MCl > MBr > MI**. A higher oxidation state is more covalent: SnCl₄ more than SnCl₂."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "7.7 Allotropes of sulfur",
+   "goal": "369 K",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.7 Allotropes of sulfur",
+     "items": [
+      "Both contain **S₈ puckered rings** and dissolve in CS₂.",
+      "369 K is the **transition temperature**.",
+      "S₂ vapour at about 1000 K is **paramagnetic**, like O₂.",
+      "Grey selenium is a photoconductor, used in photocells and photocopiers."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two main forms",
+     "head": [
+      "Point",
+      "Rhombic (α)",
+      "Monoclinic (β)"
+     ],
+     "rows": [
+      [
+       "Colour and shape",
+       "pale yellow, orthorhombic",
+       "bright yellow, needles"
+      ],
+      [
+       "Melting point",
+       "385.8 K",
+       "393 K"
+      ],
+      [
+       "Density",
+       "2.069 g cm⁻³",
+       "1.989 g cm⁻³"
+      ],
+      [
+       "Stable",
+       "below 369 K",
+       "above 369 K"
+      ],
+      [
+       "Prepared",
+       "evaporating CS₂ solution",
+       "melting, cooling to a crust, pouring out"
+      ]
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "7.8.1 Oxoacids of sulfur",
+   "goal": "find the link",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — oxoacids of sulfur",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"60\" y1=\"60\" x2=\"30\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"28\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">HO</text><line x1=\"60\" y1=\"60\" x2=\"90\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"92\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"92\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OH</text><line x1=\"62.6\" y1=\"60\" x2=\"62.6\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"57.4\" y1=\"60\" x2=\"57.4\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"28\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"60\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"60\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#b7950b\" font-size=\"13\">S</text><circle cx=\"56\" cy=\"80\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"80\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"60\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">H₂SO₃ (+4)</text><line x1=\"205\" y1=\"60\" x2=\"175\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"173\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"173\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">HO</text><line x1=\"205\" y1=\"60\" x2=\"235\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"237\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"237\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OH</text><line x1=\"207.6\" y1=\"60\" x2=\"207.6\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"202.4\" y1=\"60\" x2=\"202.4\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"205\" cy=\"28\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"205\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><line x1=\"202.4\" y1=\"60\" x2=\"202.4\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"207.6\" y1=\"60\" x2=\"207.6\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"205\" cy=\"92\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"205\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"205\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"205\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#b7950b\" font-size=\"13\">S</text><text x=\"205\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">H₂SO₄ (+6)</text><line x1=\"350\" y1=\"60\" x2=\"320\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"318\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"318\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">HO</text><line x1=\"350\" y1=\"60\" x2=\"380\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"382\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"382\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OH</text><line x1=\"352.6\" y1=\"60\" x2=\"352.6\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"347.4\" y1=\"60\" x2=\"347.4\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"350\" cy=\"28\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"350\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><line x1=\"347.4\" y1=\"60\" x2=\"347.4\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"352.6\" y1=\"60\" x2=\"352.6\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"350\" cy=\"92\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"350\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#b7950b\" font-size=\"13\">S</text><circle cx=\"350\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"350\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#b7950b\" font-size=\"13\">S</text><text x=\"350\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">H₂S₂O₃ thiosulfuric</text>\n<g transform=\"translate(0,120)\"><line x1=\"60\" y1=\"60\" x2=\"145\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60\" y1=\"60\" x2=\"30\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"28\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">HO</text><line x1=\"145\" y1=\"60\" x2=\"175\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"177\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"177\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OH</text><line x1=\"62.6\" y1=\"60\" x2=\"62.6\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"57.4\" y1=\"60\" x2=\"57.4\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"28\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"60\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><line x1=\"57.4\" y1=\"60\" x2=\"57.4\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"62.6\" y1=\"60\" x2=\"62.6\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"92\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"60\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><line x1=\"147.6\" y1=\"60\" x2=\"147.6\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"142.4\" y1=\"60\" x2=\"142.4\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"145\" cy=\"28\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"145\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><line x1=\"142.4\" y1=\"60\" x2=\"142.4\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"147.6\" y1=\"60\" x2=\"147.6\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"145\" cy=\"92\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"145\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"102\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"102\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><circle cx=\"60\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#b7950b\" font-size=\"13\">S</text><circle cx=\"145\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"145\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#b7950b\" font-size=\"13\">S</text><text x=\"102\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">H₂S₂O₇: S–O–S link</text><line x1=\"270\" y1=\"60\" x2=\"375\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"270\" y1=\"60\" x2=\"240\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"238\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"238\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">HO</text><line x1=\"375\" y1=\"60\" x2=\"405\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"407\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"407\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">OH</text><line x1=\"272.6\" y1=\"60\" x2=\"272.6\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"267.4\" y1=\"60\" x2=\"267.4\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"28\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"270\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><line x1=\"267.4\" y1=\"60\" x2=\"267.4\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"272.6\" y1=\"60\" x2=\"272.6\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"92\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"270\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><line x1=\"377.6\" y1=\"60\" x2=\"377.6\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"372.4\" y1=\"60\" x2=\"372.4\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"375\" cy=\"28\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"375\" y=\"33\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><line x1=\"372.4\" y1=\"60\" x2=\"372.4\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"377.6\" y1=\"60\" x2=\"377.6\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"375\" cy=\"92\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"375\" y=\"97\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"307\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"307\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><circle cx=\"338\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"338\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">O</text><circle cx=\"270\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"270\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#b7950b\" font-size=\"13\">S</text><circle cx=\"375\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"375\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#b7950b\" font-size=\"13\">S</text><text x=\"322\" y=\"118\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">H₂S₂O₈: O–O (peroxy) link</text></g></svg>",
+       "say": "Look at the link between two sulfur atoms. In pyrosulfuric acid there is one oxygen. In peroxydisulfuric acid there are two oxygens."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "7.8.1 Oxoacids of sulfur",
+     "items": [
+      "Peroxymonosulfuric acid **H₂SO₅** has one O–O–H group (Caro's acid).",
+      "In all peroxy acids sulfur is **+6**; the peroxide O atoms are −1.",
+      "H₂S₂O₃ has an S=S bond: average oxidation state of S is **+2**.",
+      "All these acids have two ionisable H atoms."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "7.8.2 Oxoacids of halogens",
+   "goal": "more O, stronger acid",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.8.2 Oxoacids of halogens",
+     "items": [
+      "Acid strength: **HOCl < HClO₂ < HClO₃ < HClO₄**.",
+      "Only chlorine gives a +3 oxoacid. Fluorine gives only HOF.",
+      "In every one the H is joined to **O**, not to Cl."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four kinds",
+     "head": [
+      "State",
+      "General name",
+      "Chlorine acid",
+      "Salt"
+     ],
+     "rows": [
+      [
+       "+1",
+       "hypohalous",
+       "HOCl",
+       "hypochlorite"
+      ],
+      [
+       "+3",
+       "halous",
+       "HClO₂",
+       "chlorite"
+      ],
+      [
+       "+5",
+       "halic",
+       "HClO₃",
+       "chlorate"
+      ],
+      [
+       "+7",
+       "perhalic",
+       "HClO₄",
+       "perchlorate"
+      ]
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "7.9 Dioxygen and oxides",
+   "goal": "preparation and kinds",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.9 Dioxygen and oxides",
+     "items": [
+      "**Laboratory**: 2KClO₃ → 2KCl + 3O₂ with MnO₂; also from HgO, Ag₂O, PbO₂ and H₂O₂.",
+      "**Industry**: fractional distillation of liquid air. O₂ boils at 90 K.",
+      "It is **paramagnetic**: two unpaired electrons in π* orbitals.",
+      "4HCl + O₂ → 2Cl₂ + 2H₂O with CuCl₂. 2SO₂ + O₂ → 2SO₃ with V₂O₅.",
+      "It does not react directly with Au and Pt."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four kinds of oxides",
+     "head": [
+      "Kind",
+      "Examples"
+     ],
+     "rows": [
+      [
+       "Acidic",
+       "SO₂, SO₃, CO₂, N₂O₅, Cl₂O₇"
+      ],
+      [
+       "Basic",
+       "Na₂O, CaO, BaO"
+      ],
+      [
+       "Amphoteric",
+       "Al₂O₃"
+      ],
+      [
+       "Neutral",
+       "CO, NO, N₂O"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "7.9.3 Ozone",
+   "goal": "strong oxidiser",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — three molecules",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"70\" y1=\"45\" x2=\"35\" y2=\"95\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"67.9\" y1=\"46.5\" x2=\"102.9\" y2=\"96.5\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"72.1\" y1=\"43.5\" x2=\"107.1\" y2=\"93.5\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"45\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"70\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"35\" cy=\"95\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"35\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"105\" cy=\"95\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"105\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"66\" cy=\"27\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"27\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"70\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">117°</text><text x=\"70\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ozone, O–O 128 pm</text><line x1=\"212.9\" y1=\"43.5\" x2=\"177.9\" y2=\"93.5\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"217.1\" y1=\"46.5\" x2=\"182.1\" y2=\"96.5\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"212.9\" y1=\"46.5\" x2=\"247.9\" y2=\"96.5\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"217.1\" y1=\"43.5\" x2=\"252.1\" y2=\"93.5\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"45\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"215\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">S</text><circle cx=\"180\" cy=\"95\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"180\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"250\" cy=\"95\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"250\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"211\" cy=\"27\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"219\" cy=\"27\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"215\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">119.5°</text><text x=\"215\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">sulfur dioxide</text><path d=\"M310 55 L328 80 L346 55 L364 80 L382 55 L394 78 L372 98 L336 98 L310 55\" fill=\"none\" stroke=\"#b7950b\" stroke-width=\"2\"/><circle cx=\"310\" cy=\"55\" r=\"8\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><text x=\"310\" y=\"59\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">S</text><circle cx=\"328\" cy=\"80\" r=\"8\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><text x=\"328\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">S</text><circle cx=\"346\" cy=\"55\" r=\"8\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><text x=\"346\" y=\"59\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">S</text><circle cx=\"364\" cy=\"80\" r=\"8\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><text x=\"364\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">S</text><circle cx=\"382\" cy=\"55\" r=\"8\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><text x=\"382\" y=\"59\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">S</text><circle cx=\"394\" cy=\"78\" r=\"8\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><text x=\"394\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">S</text><circle cx=\"372\" cy=\"98\" r=\"8\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><text x=\"372\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">S</text><circle cx=\"336\" cy=\"98\" r=\"8\" fill=\"#f9e79f\" stroke=\"#b7950b\" stroke-width=\"2\"/><text x=\"336\" y=\"102\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"10\">S</text><text x=\"352\" y=\"125\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">S₈: puckered ring</text><text x=\"142\" y=\"146\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">red dots: lone pair</text></svg>",
+       "say": "Ozone and sulfur dioxide are both bent molecules. The sulfur molecule is a puckered ring of eight atoms."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "7.9.3 Ozone",
+     "items": [
+      "Made by a **silent electric discharge** through dry O₂; only about 10% changes. 3O₂ → 2O₃, ΔH = +142 kJ mol⁻¹.",
+      "Pale blue gas, dark blue liquid, violet-black solid; **diamagnetic**.",
+      "**Oxidises**: PbS + 4O₃ → PbSO₄ + 4O₂; 2KI + H₂O + O₃ → 2KOH + I₂ + O₂; NO + O₃ → NO₂ + O₂.",
+      "**Dry bleach**: it bleaches without moisture.",
+      "**Reduces** peroxides: H₂O₂ + O₃ → H₂O + 2O₂; BaO₂ + O₃ → BaO + 2O₂.",
+      "Ozone layer is damaged by **NO** from jets and by **CFCs** (freons), most of all over Antarctica."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "7.10.1 Sulfur dioxide",
+   "goal": "reducing agent",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.10.1 Sulfur dioxide",
+     "items": [
+      "Na₂SO₃ + H₂SO₄ → Na₂SO₄ + H₂O + SO₂. Industry: 4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂.",
+      "SO₂ + Cl₂ → **SO₂Cl₂** (charcoal). With NaOH it gives Na₂SO₃, and then NaHSO₃ with more SO₂.",
+      "**Moist SO₂ reduces**: Fe³⁺ to Fe²⁺, purple KMnO₄ to colourless, I₂ to HI.",
+      "Uses: bleaching wool and silk, anti-chlor, disinfectant, preservative, refining sugar."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "7.10.2 Sulfuric acid",
+   "goal": "contact process",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — steps of manufacture",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 135\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"5\" y=\"40\" width=\"92\" height=\"46\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"51\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">S or FeS₂</text><text x=\"51\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">burn or roast</text><line x1=\"98\" y1=\"63\" x2=\"112\" y2=\"63\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"116\" y=\"40\" width=\"92\" height=\"46\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"162\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">SO₂ → SO₃</text><text x=\"162\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">V₂O₅ catalyst</text><line x1=\"209\" y1=\"63\" x2=\"223\" y2=\"63\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"227\" y=\"40\" width=\"92\" height=\"46\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"273\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H₂S₂O₇</text><text x=\"273\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">oleum</text><line x1=\"320\" y1=\"63\" x2=\"334\" y2=\"63\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"337\" y=\"40\" width=\"92\" height=\"46\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"383\" y=\"60\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">H₂SO₄</text><text x=\"383\" y=\"77\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">96 to 98%</text><text x=\"162\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">720 K, 2 bar</text><text x=\"273\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">SO₃ into conc. H₂SO₄</text><text x=\"385\" y=\"105\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">add water</text><text x=\"215\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Contact process</text></svg>",
+       "say": "Sulfur dioxide is made first, then sulfur trioxide, then oleum, and at last sulfuric acid."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "7.10.2 Sulfuric acid",
+     "items": [
+      "2SO₂ + O₂ ⇌ 2SO₃ is exothermic with fewer gas moles, so **low temperature and high pressure** help.",
+      "SO₃ is not passed into water directly; it goes into concentrated H₂SO₄.",
+      "Add **acid to water**, slowly, with stirring.",
+      "**Oxidising (hot, conc.)**: Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O. C gives CO₂ + 2SO₂. 2HBr gives Br₂; 2HI gives I₂.",
+      "**Dehydrating**: sugar → 12C + 11H₂O (charring).",
+      "**Less volatile**: it drives out HCl from NaCl, HNO₃ from KNO₃ and HF from CaF₂."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "7.11 Chlorine",
+   "goal": "cold or hot alkali?",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.11 Chlorine",
+     "items": [
+      "MnO₂ + 4HCl → MnCl₂ + Cl₂ + 2H₂O. 2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 5Cl₂ + 8H₂O.",
+      "**Deacon's process**: 4HCl + O₂ → 2Cl₂ + 2H₂O, CuCl₂, 723 K. Also by electrolysis of brine.",
+      "**Cold dilute NaOH**: NaCl + **NaOCl**. **Hot conc. NaOH**: 5NaCl + **NaClO₃**.",
+      "**Excess NH₃**: 8NH₃ + 3Cl₂ → 6NH₄Cl + N₂. **Excess Cl₂**: NH₃ + 3Cl₂ → NCl₃ + 3HCl (NCl₃ is explosive).",
+      "Dry slaked lime gives bleaching powder.",
+      "Bleaches only with **moisture**: Cl₂ + H₂O → HCl + HOCl; HOCl gives nascent oxygen. The bleaching is permanent.",
+      "I₂ + 6H₂O + 5Cl₂ → 2HIO₃ + 10HCl. Poison gases from it: phosgene COCl₂, tear gas CCl₃NO₂, mustard gas."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "7.11.2 Hydrogen chloride",
+   "goal": "aqua regia",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.11.2 Hydrogen chloride",
+     "items": [
+      "NaCl + H₂SO₄ → NaHSO₄ + HCl (420 K). It is dried with concentrated H₂SO₄.",
+      "With NH₃ it gives white fumes of **NH₄Cl**.",
+      "**Aqua regia** (3 HCl : 1 HNO₃) dissolves gold as **AuCl₄⁻** and platinum as **PtCl₆²⁻**."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "7.12 Interhalogen compounds",
+   "goal": "count lone pairs",
+   "min": 7,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — shapes",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"25\" y1=\"65\" x2=\"75\" y2=\"65\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"25\" cy=\"65\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"25\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">Cl</text><circle cx=\"75\" cy=\"65\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"75\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">I</text><text x=\"50\" y=\"120\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ICl</text><text x=\"50\" y=\"137\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">linear</text><line x1=\"155\" y1=\"65\" x2=\"155\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"155\" y1=\"65\" x2=\"155\" y2=\"102\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"155\" y1=\"65\" x2=\"195\" y2=\"65\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"65\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"155\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e8449\" font-size=\"13\">Cl</text><circle cx=\"155\" cy=\"26\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"155\" y=\"31\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"155\" cy=\"104\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"155\" y=\"109\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"196\" cy=\"65\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"196\" y=\"70\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"133\" cy=\"51\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"133\" cy=\"59\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"133\" cy=\"73\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"133\" cy=\"81\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"165\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">ClF₃</text><text x=\"165\" y=\"149\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">bent T</text><line x1=\"275\" y1=\"70\" x2=\"275\" y2=\"28\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"275\" y1=\"70\" x2=\"238\" y2=\"58\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"275\" y1=\"70\" x2=\"312\" y2=\"58\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"275\" y1=\"70\" x2=\"248\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"275\" y1=\"70\" x2=\"302\" y2=\"92\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M238 58 L312 58 L302 92 L248 92 Z\" fill=\"none\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"275\" cy=\"70\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"275\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"13\">Br</text><circle cx=\"275\" cy=\"26\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"275\" y=\"31\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"236\" cy=\"57\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"236\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"314\" cy=\"57\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"314\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"247\" cy=\"93\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"247\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"303\" cy=\"93\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"303\" y=\"98\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"271\" cy=\"95\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"279\" cy=\"95\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"275\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">BrF₅</text><text x=\"275\" y=\"149\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">square pyramid</text><line x1=\"380\" y1=\"70\" x2=\"380\" y2=\"26\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"380\" y1=\"70\" x2=\"380\" y2=\"114\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"380\" y1=\"70\" x2=\"418\" y2=\"70\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"418\" cy=\"70\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"418\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><line x1=\"380\" y1=\"70\" x2=\"391.7\" y2=\"86.2\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"391.7\" cy=\"86.2\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"391.7\" y=\"91.2\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><line x1=\"380\" y1=\"70\" x2=\"349.3\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"349.3\" cy=\"80\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"349.3\" y=\"85\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><line x1=\"380\" y1=\"70\" x2=\"349.3\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"349.3\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"349.3\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><line x1=\"380\" y1=\"70\" x2=\"391.7\" y2=\"53.8\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"391.7\" cy=\"53.8\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"391.7\" y=\"58.8\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"380\" cy=\"70\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"380\" y=\"75\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#6c3483\" font-size=\"13\">I</text><circle cx=\"380\" cy=\"24\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"380\" y=\"29\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"380\" cy=\"116\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"380\" y=\"121\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><text x=\"380\" y=\"145\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">IF₇</text><text x=\"372\" y=\"161\" text-anchor=\"middle\" fill=\"#222\" font-size=\"10\">pentagonal bipyramid</text></svg>",
+       "say": "The larger halogen is always at the centre. The shape depends on the number of lone pairs on it."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "7.12 Interhalogen compounds",
+     "items": [
+      "X is larger and less electronegative. **F is never the central atom.**",
+      "The number of X′ atoms is odd; the total number of atoms is even. All are **diamagnetic**.",
+      "Bigger ratio of radii → more X′ atoms. So **only iodine** gives XX′₇.",
+      "XX′ is more **reactive** than X₂ (except F₂), because the X–X′ bond is weaker.",
+      "Thermal stability: **ClF > ICl > IBr > BrCl > BrF**.",
+      "Hydrolysis: the central halogen goes to the oxoacid. BrCl + H₂O → **HOBr + HCl**.",
+      "Uses: ICl in glacial acetic acid is **Wijs solution** for iodine value; ClF₃ makes UF₆ from uranium.",
+      "State: ClF gas, BrF₃ yellow-green liquid, ICl₃ orange solid (dimer I₂Cl₆)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Four types",
+     "head": [
+      "Type",
+      "Examples",
+      "State; lone pairs",
+      "Shape"
+     ],
+     "rows": [
+      [
+       "XX′",
+       "ClF, BrF, BrCl, ICl, IBr",
+       "+1; 3",
+       "linear"
+      ],
+      [
+       "XX′₃",
+       "ClF₃, BrF₃, IF₃, ICl₃",
+       "+3; 2",
+       "bent T"
+      ],
+      [
+       "XX′₅",
+       "ClF₅, BrF₅, IF₅",
+       "+5; 1",
+       "square pyramidal"
+      ],
+      [
+       "XX′₇",
+       "IF₇",
+       "+7; 0",
+       "pentagonal bipyramidal"
+      ]
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "7.13 Compounds of xenon",
+   "goal": "ratio, water, shape",
+   "min": 7,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — xenon compounds",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"20\" y1=\"60\" x2=\"90\" y2=\"60\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"20\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"55\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"55\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Xe</text><circle cx=\"90\" cy=\"60\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"90\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><text x=\"55\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">XeF₂</text><text x=\"55\" y=\"129\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">linear</text><line x1=\"125\" y1=\"78\" x2=\"195\" y2=\"42\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"125\" y1=\"42\" x2=\"195\" y2=\"78\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"125\" cy=\"42\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"125\" y=\"47\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"195\" cy=\"42\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"195\" y=\"47\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"125\" cy=\"78\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"125\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"195\" cy=\"78\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"195\" y=\"83\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"160\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"160\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Xe</text><circle cx=\"156\" cy=\"38\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"164\" cy=\"38\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"156\" cy=\"83\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"164\" cy=\"83\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"160\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">XeF₄</text><text x=\"160\" y=\"129\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">square planar</text><line x1=\"263\" y1=\"43.3\" x2=\"233\" y2=\"78.3\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"267\" y1=\"46.7\" x2=\"237\" y2=\"81.7\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"263\" y1=\"46.7\" x2=\"293\" y2=\"81.7\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"267\" y1=\"43.3\" x2=\"297\" y2=\"78.3\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"262.4\" y1=\"45\" x2=\"262.4\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"267.6\" y1=\"45\" x2=\"267.6\" y2=\"88\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"265\" cy=\"45\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"265\" y=\"50\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Xe</text><circle cx=\"235\" cy=\"82\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"235\" y=\"87\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"295\" cy=\"82\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"295\" y=\"87\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"265\" cy=\"90\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"265\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"261\" cy=\"27\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"269\" cy=\"27\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"265\" y=\"115\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">XeO₃</text><text x=\"265\" y=\"132\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">pyramidal</text><line x1=\"372.6\" y1=\"60\" x2=\"372.6\" y2=\"22\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"367.4\" y1=\"60\" x2=\"367.4\" y2=\"22\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"370\" y1=\"60\" x2=\"333\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"370\" y1=\"60\" x2=\"407\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"370\" y1=\"60\" x2=\"343\" y2=\"84\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"370\" y1=\"60\" x2=\"397\" y2=\"84\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"60\" r=\"11.9\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"370\" y=\"65\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"13\">Xe</text><circle cx=\"370\" cy=\"20\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"370\" y=\"25\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><circle cx=\"332\" cy=\"50\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"332\" y=\"55\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"408\" cy=\"50\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"408\" y=\"55\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"342\" cy=\"85\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"342\" y=\"90\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"398\" cy=\"85\" r=\"7.7\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"398\" y=\"90\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">F</text><circle cx=\"366\" cy=\"84\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"374\" cy=\"84\" r=\"1.8\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"370\" y=\"115\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">XeOF₄</text><text x=\"370\" y=\"132\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">square pyramid</text></svg>",
+       "say": "Xenon difluoride is linear, xenon tetrafluoride is square planar, xenon trioxide is pyramidal and xenon oxytetrafluoride is a square pyramid."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "7.13 Compounds of xenon",
+     "items": [
+      "First noble gas compound: 1962, Neil Bartlett, with PtF₆.",
+      "Xe + F₂ in a nickel tube at 400 °C → XeF₂. With Xe : F₂ = 1 : 5 at 5 to 6 atm → XeF₄. Xe + 3F₂ by electric discharge at low temperature → XeF₆.",
+      "2XeF₂ + 2H₂O → 2Xe + 4HF + O₂.",
+      "**XeF₆ + H₂O → XeOF₄ + 2HF**. **XeF₆ + 3H₂O → XeO₃ + 6HF**.",
+      "XeOF₄ + H₂O → XeO₂F₂ + 2HF."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Structure",
+     "head": [
+      "Compound",
+      "State of Xe",
+      "Lone pairs",
+      "Shape"
+     ],
+     "rows": [
+      [
+       "XeF₂",
+       "+2",
+       "3",
+       "linear"
+      ],
+      [
+       "XeF₄",
+       "+4",
+       "2",
+       "square planar"
+      ],
+      [
+       "XeF₆",
+       "+6",
+       "1",
+       "distorted octahedral"
+      ],
+      [
+       "XeO₃",
+       "+6",
+       "1",
+       "trigonal pyramidal"
+      ],
+      [
+       "XeOF₄",
+       "+6",
+       "1",
+       "square pyramidal"
+      ]
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Uses of noble gases",
+   "goal": "three gases",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Uses of noble gases",
+     "items": [
+      "**Helium**: with O₂ for divers and asthma patients; balloons; liquid He for very low temperatures; MRI; welding.",
+      "**Neon**: signs visible in fog, voltage stabilisers, lasers.",
+      "**Argon**: 85% Ar + 15% N₂ in electric bulbs; inert atmosphere in welding."
+     ]
+    }
+   ],
+   "n": 21
   },
   {
    "t": "step",
@@ -154,24 +845,44 @@
      ],
      "rows": [
       [
+       "Lone pairs on the centre",
+       "(valence electrons − electrons used in bonds)/2",
+       ""
+      ],
+      [
+       "Oxidation state",
+       "sum in a neutral molecule = 0",
+       ""
+      ],
+      [
+       "Dioxygen, laboratory",
+       "2KClO₃ → 2KCl + 3O₂",
+       "MnO₂"
+      ],
+      [
        "Contact process",
-       "2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅)",
+       "2SO₂ + O₂ ⇌ 2SO₃",
+       "V₂O₅, 720 K, 2 bar"
+      ],
+      [
+       "Cold dilute alkali",
+       "2NaOH + Cl₂ → NaCl + NaOCl + H₂O",
        ""
       ],
       [
-       "SO₂ in water",
-       "SO₂ + H₂O → H₂SO₃",
+       "Hot conc. alkali",
+       "6NaOH + 3Cl₂ → 5NaCl + NaClO₃ + 3H₂O",
        ""
       ],
       [
-       "Hydrolysis of XeF₂",
-       "2XeF₂ + 2H₂O → 2Xe + 4HF + O₂",
+       "Xenon trioxide",
+       "XeF₆ + 3H₂O → XeO₃ + 6HF",
        ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 22
   },
   {
    "t": "step",
@@ -190,23 +901,43 @@
      "rows": [
       [
        "Order of a property",
-       "acid strength, stability, bond enthalpy",
-       "bond strength decides"
-      ],
-      [
-       "Shape of a xenon compound",
-       "XeF₄, XeO₃",
-       "use the table"
+       "acidity, stability, bond enthalpy",
+       "think of the H–E bond length"
       ],
       [
        "Oxidation state",
-       "S in H₂SO₄, Xe in XeF₆",
-       "sum of oxidation numbers = charge"
+       "formula",
+       "O −2, F −1, H +1"
+      ],
+      [
+       "Shape",
+       "interhalogen or Xe compound",
+       "bond pairs + lone pairs"
+      ],
+      [
+       "Structure of an oxoacid",
+       "S–O–S, O–O or S–S",
+       "draw and count"
+      ],
+      [
+       "Product of a reaction",
+       "Cl₂ with alkali or NH₃",
+       "cold or hot; which is in excess"
+      ],
+      [
+       "Reason",
+       "anomalous behaviour",
+       "size, electronegativity, d orbitals"
+      ],
+      [
+       "Name or use",
+       "Wijs solution, oleum, aqua regia",
+       "recall"
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 23
   },
   {
    "t": "step",
@@ -223,21 +954,77 @@
      ],
      "rows": [
       [
-       "Strongest acid: HF, HCl, HBr, HI?",
-       "HI — weakest H–X bond."
+       "Oxidation state of S in H₂SO₄, H₂S₂O₇ and H₂S₂O₃?",
+       "**+6, +6, +2** (average)."
       ],
       [
-       "Shape of XeF₄?",
-       "square planar (+4)."
+       "Oxidation state of Te in TeO₃ and Xe in XeOF₄?",
+       "**+6** and x − 2 − 4 = 0 → **+6**."
       ],
       [
-       "Catalyst for SO₂ → SO₃?",
-       "V₂O₅."
+       "Lone pairs on Cl in ClF₃?",
+       "7 valence electrons − 3 used = 4 → **2 lone pairs**, bent T shape."
+      ],
+      [
+       "Which has one lone pair on the central atom: IF₃, ICl, IF₅, ClF₃?",
+       "IF₅: 7 − 5 = 2 electrons → **IF₅**."
+      ],
+      [
+       "Lone pairs on Xe in XeF₂, XeF₄, XeF₆?",
+       "(8 − 2)/2, (8 − 4)/2, (8 − 6)/2 = **3, 2, 1**."
+      ],
+      [
+       "Shape of BrF₄⁻?",
+       "7 + 1 − 4 = 4 electrons → 2 lone pairs, 4 bonds → **square planar**."
+      ],
+      [
+       "Why is H₂Te more acidic than H₂O?",
+       "H–Te bond is long and weak (238 against 463 kJ mol⁻¹), so H⁺ leaves easily."
+      ],
+      [
+       "pKa of HCl is −7 and of HI is −10. Stronger acid?",
+       "**HI**."
+      ],
+      [
+       "Why does fluorine have less negative electron gain enthalpy than chlorine?",
+       "The small 2p orbitals are crowded, so the added electron is repelled."
+      ],
+      [
+       "Moles of O₂ from 2 mol KClO₃?",
+       "2KClO₃ → 2KCl + 3O₂ → **3 mol**."
+      ],
+      [
+       "Products of HI with hot concentrated H₂SO₄?",
+       "2HI + H₂SO₄ → **I₂ + SO₂ + 2H₂O**."
+      ],
+      [
+       "Cl₂ is passed into hot concentrated NaOH. Oxidation states of Cl in the products?",
+       "−1 in NaCl and +5 in NaClO₃: **disproportionation**."
+      ],
+      [
+       "Cl₂ with excess fluorine gives?",
+       "Cl₂ + 3F₂ → **2ClF₃**."
+      ],
+      [
+       "Complete: 5ICl + 3H₂O → ?",
+       "**HIO₃ + 5HCl + 2I₂**."
+      ],
+      [
+       "Number of S=O double bonds in H₂S₂O₇ and in H₂SO₃?",
+       "**4** and **1**."
+      ],
+      [
+       "Why does SF₆ exist but not OF₆?",
+       "S has empty 3d orbitals and can expand its octet; O has no d orbitals."
+      ],
+      [
+       "Paramagnetic form of sulfur?",
+       "**S₂** in the vapour, with two unpaired electrons in π* orbitals."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 24
   },
   {
    "t": "step",
@@ -294,7 +1081,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 25
   },
   {
    "t": "step",
@@ -304,16 +1091,30 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "18 questions — answers in brackets",
      "items": [
-      "Most stable hydrogen halide? [HF]",
-      "Oxidation state of Xe in XeO₃? [+6]",
-      "Strongest oxoacid of chlorine? [HClO₄]",
-      "Why is HF a weak acid? [strong H–F bond]"
+      "General name of group 16 elements? [chalcogens]",
+      "Most abundant element on earth? [oxygen]",
+      "Most negative electron gain enthalpy? [chlorine]",
+      "Halogen that is liquid at room temperature? [bromine]",
+      "Weakest halogen hydride acid? [HF]",
+      "Hydride of group 16 with the lowest thermal stability among O to Te? [H₂Te]",
+      "Transition temperature of sulfur? [369 K]",
+      "Oxoacid of sulfur with S–O–S link? [H₂S₂O₇]",
+      "Oxidation state of Cl in HClO₄? [+7]",
+      "Bond angle in ozone? [about 117°]",
+      "Is ozone paramagnetic? [no]",
+      "Catalyst in the contact process? [V₂O₅]",
+      "Catalyst in Deacon's process? [CuCl₂]",
+      "Explosive product of NH₃ with excess Cl₂? [NCl₃]",
+      "Shape of ClF₃? [bent T]",
+      "Halogen that is never the central atom? [fluorine]",
+      "Shape of XeF₄? [square planar]",
+      "Gas mixed with O₂ for deep-sea divers? [helium]"
      ]
     }
    ],
-   "n": 9
+   "n": 26
   },
   {
    "t": "step",
@@ -325,13 +1126,24 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "HX acidity HF < HCl < HBr < HI.",
-      "XeF₂ line, XeF₄ square, XeF₆ distorted octahedron.",
-      "V₂O₅ in the contact process."
+      "16: ns²np⁴; 17: ns²np⁵; 18: ns²np⁶.",
+      "Cl beats F and S beats O in electron gain enthalpy.",
+      "Cl–Cl > Br–Br > F–F > I–I.",
+      "Acid: HI and H₂Te strongest in their groups.",
+      "Rhombic below 369 K, monoclinic above.",
+      "H₂S₂O₇: S–O–S; H₂S₂O₈: O–O.",
+      "HOCl < HClO₂ < HClO₃ < HClO₄.",
+      "Neutral oxides: CO, NO, N₂O.",
+      "Ozone: dry bleach, diamagnetic, 117°.",
+      "SO₂ reduces; hot conc. H₂SO₄ oxidises.",
+      "Cold: hypochlorite; hot: chlorate.",
+      "Interhalogen lone pairs 3, 2, 1, 0.",
+      "XeF₂ linear, XeF₄ square planar, XeO₃ pyramidal.",
+      "XeF₆ + 3H₂O → XeO₃."
      ]
     }
    ],
-   "n": 10
+   "n": 27
   },
   {
    "t": "step",
@@ -343,21 +1155,45 @@
      "t": "trick",
      "items": [
       [
-       "Xenon",
-       "oxidation state = number of F atoms (for fluorides)."
+       "Lone pairs in halogen compounds",
+       "(7 − n)/2 for XX′ₙ: 3, 2, 1, 0."
+      ],
+      [
+       "Lone pairs in xenon compounds",
+       "8 minus electrons shared, then half; =O uses 2."
+      ],
+      [
+       "Peroxy acids",
+       "the name \"peroxy\" means an O–O bond; S stays +6."
+      ],
+      [
+       "Acid strength of oxoacids",
+       "more O atoms without H, stronger acid."
+      ],
+      [
+       "Stability of interhalogens",
+       "ClF first, BrF last."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 28
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Calling HF the strongest acid.",
-    "Giving F₂ the highest bond enthalpy among halogens (Cl₂ is higher)."
+    "Choosing F for the most negative electron gain enthalpy.",
+    "Saying F–F is the strongest halogen bond.",
+    "Writing HF as the strongest acid because F is most electronegative.",
+    "Calling ozone paramagnetic like O₂.",
+    "Forgetting that chlorine needs moisture to bleach.",
+    "Mixing hypochlorite (cold) and chlorate (hot).",
+    "Giving ClF₃ a trigonal planar shape.",
+    "Giving XeF₄ a tetrahedral shape.",
+    "Giving S the state +7 in H₂S₂O₈.",
+    "Adding water to concentrated H₂SO₄."
    ]
   }
  ]

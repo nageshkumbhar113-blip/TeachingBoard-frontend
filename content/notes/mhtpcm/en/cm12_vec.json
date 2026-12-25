@@ -2,9 +2,9 @@
  "id": "cm12_vec",
  "lesson": "Vectors",
  "title": "Vectors",
- "sub": "position vectors, section formula, scalar and vector products, scalar triple product, applications",
- "read_min": 20,
- "paper_q": "",
+ "sub": "kinds of vectors, addition, components in space, collinear and coplanar vectors, section formula, centroid and incentre, dot product, projection, direction cosines, cross product, areas, scalar triple product, volumes, vector triple product",
+ "read_min": 80,
+ "paper_q": "about 2 to 3 questions in the paper; angle between vectors, projection, section formula, area, coplanar vectors, volume, and a + b + c = 0 questions are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Position vector; collinear and coplanar vectors"
+       "h": "5.1 Vectors and their addition"
       },
       {
-       "h": "Section formula"
+       "h": "Components in space"
       },
       {
-       "h": "Scalar (dot) product; angle; projection"
+       "h": "Collinear and coplanar vectors"
       },
       {
-       "h": "Vector (cross) product; area"
+       "h": "5.2 Section formula, centroid"
       },
       {
-       "h": "Scalar triple product; volume; coplanarity"
+       "h": "5.3 Dot product, projection"
       },
       {
        "h": "Direction cosines and ratios"
+      },
+      {
+       "h": "5.4 Cross product and areas"
+      },
+      {
+       "h": "5.5 Scalar triple product, volume"
+      },
+      {
+       "h": "Vector triple product"
       }
      ]
     }
@@ -64,12 +73,16 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Section formula** (internal, m : n): r = (m b + n a)/(m + n).",
-      "a · b = |a||b| cos θ = a₁b₁ + a₂b₂ + a₃b₃.",
-      "|a × b| = |a||b| sin θ; area of parallelogram = |a × b|, of triangle = ½|a × b|.",
-      "**Scalar triple product** [a b c] = a · (b × c) = volume of the parallelepiped.",
-      "Three vectors are coplanar ⇔ [a b c] = 0.",
-      "Direction cosines: l² + m² + n² = 1."
+      "**Vector**: a quantity with magnitude and direction. In these notes the letters a, b, c stand for vectors.",
+      "**Unit vector** along a: a divided by |a|.",
+      "**Position vector** of P: the vector from the origin O to P.",
+      "**Collinear vectors**: parallel to one line. One is a number times the other.",
+      "**Coplanar vectors**: parallel to one plane.",
+      "**Direction angles** α, β, γ: the angles with the positive X, Y, Z axes.",
+      "**Direction cosines** l, m, n: cos α, cos β, cos γ.",
+      "**Direction ratios**: any three numbers proportional to the direction cosines.",
+      "**Projection** of a on b: the length of the shadow of a on the line of b.",
+      "**Scalar triple product** [a b c]: a · (b × c)."
      ]
     }
    ],
@@ -77,31 +90,470 @@
   },
   {
    "t": "step",
-   "title": "Area and volume",
-   "goal": "understand, then use",
+   "title": "Addition of vectors",
+   "goal": "Join end to start",
    "min": 3,
    "blocks": [
     {
      "t": "show",
-     "title": "",
+     "title": "Sum and difference",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 260 140\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"120\" x2=\"170\" y2=\"120\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"120\" x2=\"90\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"90\" y1=\"40\" x2=\"230\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"170\" y1=\"120\" x2=\"230\" y2=\"40\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"100\" y=\"136\" fill=\"#222\">a</text><text x=\"45\" y=\"75\" fill=\"#222\">b</text><text x=\"120\" y=\"90\" fill=\"#222\">area = |a × b|</text></svg>",
-       "say": "The size of the cross product is the area of the parallelogram made by the two vectors."
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"130\" x2=\"130\" y2=\"130\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"130\" y1=\"130\" x2=\"175\" y2=\"50\" stroke=\"#1e7e34\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"20\" y1=\"130\" x2=\"172\" y2=\"50\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"75\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">a</text><text x=\"160\" y=\"98\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"14\">b</text><text x=\"70\" y=\"82\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">a + b</text><text x=\"95\" y=\"172\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">triangle law</text><path d=\"M235 130 L345 130 L395 50 L285 50 Z\" fill=\"#f4f6f7\" stroke=\"#f4f6f7\" stroke-width=\"2\"/><line x1=\"235\" y1=\"130\" x2=\"345\" y2=\"130\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"235\" y1=\"130\" x2=\"283\" y2=\"53\" stroke=\"#1e7e34\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"285\" y1=\"50\" x2=\"395\" y2=\"50\" stroke=\"#aaa\" stroke-width=\"2\"/><line x1=\"345\" y1=\"130\" x2=\"395\" y2=\"50\" stroke=\"#aaa\" stroke-width=\"2\"/><line x1=\"235\" y1=\"130\" x2=\"392\" y2=\"52\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"345\" y1=\"130\" x2=\"287\" y2=\"54\" stroke=\"#8e44ad\" stroke-width=\"2\" stroke-dasharray=\"5 4\" marker-end=\"url(#ar)\"/><text x=\"290\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">a</text><text x=\"243\" y=\"88\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"14\">b</text><text x=\"352\" y=\"92\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">a + b</text><text x=\"292\" y=\"118\" font-weight=\"bold\" fill=\"#8e44ad\" font-size=\"12\">b − a</text><text x=\"315\" y=\"172\" text-anchor=\"middle\" fill=\"#555\" font-size=\"12\">the two diagonals</text></svg>",
+       "say": "Place b at the end of a. The closing side is a plus b. In the parallelogram one diagonal is the sum and the other is the difference."
       }
      ]
     },
     {
      "t": "points",
-     "title": "Area and volume",
+     "title": "Addition of vectors",
      "items": [
-      "Projection of a on b = (a · b)/|b|.",
-      "Perpendicular ⇔ a · b = 0; parallel ⇔ a × b = 0.",
-      "Volume of a tetrahedron = (1/6)[a b c]."
+      "**AB = b − a**: end point minus starting point.",
+      "AB + BC = AC, and going round a triangle the sum is zero.",
+      "|a + b| ≤ |a| + |b|. This is the triangle inequality.",
+      "a due north of size 24 and b due west of size 7: |a + b| = √(576 + 49) = 25.",
+      "With diagonals d₁ and d₂ of a parallelogram: AB = ½(d₁ − d₂), AD = ½(d₁ + d₂). Here d₁ = AC and d₂ = BD."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Components in space",
+   "goal": "Use î, ĵ, k̂",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Components in space",
+     "items": [
+      "P(x, y, z) has position vector xî + yĵ + zk̂ and length √(x² + y² + z²).",
+      "Unit vector along î − 2ĵ is (î − 2ĵ)/√5. For length 7 multiply it by 7.",
+      "Distance of (x, y, z) from the XY plane is |z|. From the X-axis it is √(y² + z²).",
+      "(3, 4, 5) is at distance √(9 + 25) = √34 from the Y-axis.",
+      "AB = 2î − 4ĵ + 7k̂ and A(1, 5, 0): B is (3, 1, 7).",
+      "Sides: A(2, −1, 0), B(4, 1, 1), C(4, −5, 4). AB = 3, CA = 6, BC = 3√5. So it is right angled at A."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Collinear points and vectors",
+   "goal": "Proportional components",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Collinear points and vectors",
+     "items": [
+      "a and b are collinear if a = kb, or a × b = 0.",
+      "2î − qĵ + 3k̂ and 4î − 5ĵ + 6k̂: ratio ½, so q = 5/2.",
+      "Points A, B, C are collinear if AB and AC are proportional.",
+      "P(4, 5, 2), Q(3, 2, 4), R(5, 8, 0): PQ = (−1, −3, 2), PR = (1, 3, −2). Collinear.",
+      "If a and b are not collinear and xa + yb = 0, then x = 0 and y = 0."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Coplanar vectors",
+   "goal": "One is made from the other two",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Coplanar vectors",
+     "items": [
+      "c is coplanar with a and b if c = xa + yb. This is a **linear combination**.",
+      "Three vectors are coplanar if and only if **[a b c] = 0**.",
+      "Any vector in space is one and only one combination of three non-coplanar vectors.",
+      "Example: write (1, 4, −4) with (2, −1, 3), (1, −2, 4) and (−1, 3, −5).",
+      "Compare components and solve. The multipliers are 1, 2, 3."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Section formula",
+   "goal": "Cross multiply the ratio",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Division of a segment",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"60\" y1=\"155\" x2=\"60\" y2=\"155\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"155\" r=\"4\" fill=\"#333\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"52\" y=\"162\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">O</text><line x1=\"30\" y1=\"50\" x2=\"330\" y2=\"50\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"50\" r=\"4\" fill=\"#1e6bd6\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"210\" cy=\"50\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"50\" r=\"4\" fill=\"#1e7e34\" stroke=\"#1e7e34\" stroke-width=\"2\"/><line x1=\"70\" y1=\"155\" x2=\"32\" y2=\"55\" stroke=\"#1e6bd6\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"70\" y1=\"155\" x2=\"206\" y2=\"54\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"70\" y1=\"155\" x2=\"325\" y2=\"53\" stroke=\"#1e7e34\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"22\" y=\"38\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">A(a)</text><text x=\"192\" y=\"38\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">R(r)</text><text x=\"315\" y=\"38\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">B(b)</text><text x=\"115\" y=\"44\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">m = 3</text><text x=\"272\" y=\"44\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">n = 2</text><text x=\"235\" y=\"130\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">r = (mb + na)/(m + n)</text><text x=\"235\" y=\"152\" fill=\"#222\" font-size=\"12\">here r = (3b + 2a)/5</text><text x=\"235\" y=\"170\" fill=\"#555\" font-size=\"12\">m goes with the far end B</text></svg>",
+       "say": "R divides A B in the ratio m to n. The number m multiplies the far point B."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Section formula",
+     "items": [
+      "Internal: **r = (mb + na)/(m + n)**. External: **r = (mb − na)/(m − n)**.",
+      "Mid-point: (a + b)/2.",
+      "P(2, −1, 3), Q(−5, 2, −5), ratio 3 : 2 internally: (−11/5, 4/5, −9/5). Externally: (−19, 8, −21).",
+      "To find a ratio, take k : 1 and compare one coordinate. A negative k means external division.",
+      "A point r = 3a − 2b lies on line AB, because the multipliers add up to 1."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Centroid, incentre, orthocentre",
+   "goal": "Averages of vertices",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Centroid, incentre, orthocentre",
+     "items": [
+      "The centroid G divides each median in 2 : 1 from the vertex.",
+      "O circumcentre, G centroid, H orthocentre: OH = 3 OG. So G divides OH in 1 : 2.",
+      "GA + GB + GC = 0. The three medians as vectors also add up to 0.",
+      "A(3, 1, 4), B(−4, 5, −3), G(−1, 2, 1): C = 3G − A − B = (−2, 0, 2)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Position vectors",
+     "head": [
+      "Point",
+      "Vector"
+     ],
+     "rows": [
+      [
+       "centroid of a triangle",
+       "(a + b + c)/3"
+      ],
+      [
+       "centroid of a tetrahedron",
+       "(a + b + c + d)/4"
+      ],
+      [
+       "incentre",
+       "(|BC| a + |CA| b + |AB| c)/perimeter"
+      ],
+      [
+       "fourth vertex of parallelogram ABCD",
+       "d = a + c − b"
+      ]
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Meeting point of two lines in a triangle",
+   "goal": "Two forms of the same point",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Meeting point of two lines in a triangle",
+     "items": [
+      "In triangle OAB, E is the mid-point of OB and AD : DB = 2 : 1 on AB. OD and AE meet at P.",
+      "d = (a + 2b)/3. P on OD: t(a + 2b)/3. P on AE: (1 − s)a + s b/2.",
+      "Compare: t/3 = 1 − s and 2t/3 = s/2. So t = 3/5.",
+      "Therefore OP : PD = 3 : 2.",
+      "The method rests on one fact: a and b are not collinear, so their multipliers must match."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Dot product",
+   "goal": "Gives angles",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Dot product",
+     "items": [
+      "**a · b = |a||b| cos θ = a₁b₁ + a₂b₂ + a₃b₃**. It is a number.",
+      "a · a = |a|². Perpendicular vectors: a · b = 0.",
+      "î · î = 1, î · ĵ = 0.",
+      "**|a ± b|² = |a|² + |b|² ± 2a · b**.",
+      "a · b < 0 means an obtuse angle.",
+      "P(0, −1, −2), Q(3, 1, 4), R(5, 7, 1): PQ · PR = 15 + 16 + 18 = 49. Lengths 7 and 7√2. So angle P = 45°.",
+      "a · b = a · c does not give b = c. It only says that a is perpendicular to b − c."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Projection and resolving",
+   "goal": "Shadow of a on b",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Projection of a on b",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"30\" y1=\"130\" x2=\"250\" y2=\"130\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"30\" y1=\"130\" x2=\"160\" y2=\"35\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"163\" y1=\"36\" x2=\"163\" y2=\"130\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"153\" y=\"120\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"30\" y1=\"136\" x2=\"163\" y2=\"136\" stroke=\"#1e7e34\" stroke-width=\"5\"/><text x=\"240\" y=\"122\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">b</text><text x=\"88\" y=\"72\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">a</text><text x=\"62\" y=\"125\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">θ</text><text x=\"95\" y=\"157\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"12\">|a| cos θ</text><text x=\"275\" y=\"45\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">a · b = |a||b| cos θ</text><text x=\"275\" y=\"75\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"12\">projection of a on b</text><text x=\"275\" y=\"93\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"13\">= a · b/|b|</text><text x=\"275\" y=\"150\" fill=\"#555\" font-size=\"12\">it is a number</text></svg>",
+       "say": "Drop a perpendicular from the tip of a. The green part is the projection."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Projection and resolving",
+     "items": [
+      "Projection of a on b = **a · b/|b|**. As a vector it is (a · b/|b|²) b.",
+      "Split a = 5î − 2ĵ + 5k̂ along and across b = 3î + k̂.",
+      "a · b = 20, |b|² = 10. The part along b is 6î + 2k̂.",
+      "The rest −î − 2ĵ + 3k̂ is perpendicular to b."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "a + b + c = 0 and unit vectors",
+   "goal": "Square both sides",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "a + b + c = 0 and unit vectors",
+     "items": [
+      "Unit vectors with a + b + c = 0: 3 + 2(a·b + b·c + c·a) = 0. So the sum of the three dot products is −3/2.",
+      "|a| = 3, |b| = 5, |c| = 7, a + b + c = 0: 49 = 34 + 2a · b, so a · b = 15/2 and the angle is 60°.",
+      "If a, b and a + b are unit vectors, then a · b = −½ and |a − b| = √3.",
+      "If a + λb is perpendicular to a − λb, then λ = |a|/|b|, up to sign.",
+      "For unit vectors with angle θ: |a + b| = 2 cos (θ/2), |a − b| = 2 sin (θ/2)."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Direction cosines",
+   "goal": "l² + m² + n² = 1",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Direction cosines",
+     "items": [
+      "**cos² α + cos² β + cos² γ = 1**, so sin² α + sin² β + sin² γ = 2.",
+      "α = 45°, β = 60°: cos² γ = ¼. So γ = 60° or 120°.",
+      "No line makes 30° with X and 45° with Y, because ¾ + ½ > 1.",
+      "Direction ratios 4, −12, 18: length 22, so the cosines are 2/11, −6/11, 9/11.",
+      "A line equally inclined to the axes has l = m = n = ±1/√3.",
+      "Angle between two lines: cos θ = l₁l₂ + m₁m₂ + n₁n₂."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Lines given by two relations",
+   "goal": "Remove one letter",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Lines given by two relations",
+     "items": [
+      "5l + m + 3n = 0 and 5mn − 2nl + 6lm = 0. Put m = −5l − 3n.",
+      "It becomes 30l² + 45ln + 15n² = 0, that is (2l + n)(l + n) = 0.",
+      "Direction ratios: (1, −2, −1) and (1, 1, −2).",
+      "cos θ = (1 − 2 + 2)/(√6 √6) = 1/6."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Cross product",
+   "goal": "Gives a perpendicular vector and an area",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "a × b",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M50 150 L170 165 L225 115 L105 100 Z\" fill=\"#fdebd0\" stroke=\"#d68910\" stroke-width=\"2\"/><line x1=\"50\" y1=\"150\" x2=\"170\" y2=\"165\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"50\" y1=\"150\" x2=\"103\" y2=\"102\" stroke=\"#1e7e34\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"50\" y1=\"150\" x2=\"50\" y2=\"30\" stroke=\"#c0392b\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><text x=\"115\" y=\"178\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">a</text><text x=\"75\" y=\"108\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"14\">b</text><text x=\"60\" y=\"40\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">a × b</text><text x=\"138\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">area</text><text x=\"250\" y=\"45\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">|a × b| = |a||b| sin θ</text><text x=\"250\" y=\"65\" fill=\"#222\" font-size=\"12\">= area of the parallelogram</text><text x=\"250\" y=\"95\" fill=\"#222\" font-size=\"12\">it stands at 90° to both</text><text x=\"250\" y=\"125\" fill=\"#222\" font-size=\"12\">b × a points the other way</text><text x=\"250\" y=\"155\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">triangle: half of it</text></svg>",
+       "say": "The cross product stands at right angles to both vectors. Its length is the area of the parallelogram."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Cross product",
+     "items": [
+      "**|a × b| = |a||b| sin θ**. The direction is given by the right hand.",
+      "Work it out as a determinant with rows î ĵ k̂, then a, then b.",
+      "b × a = −(a × b), and a × a = 0.",
+      "î × ĵ = k̂, ĵ × k̂ = î, k̂ × î = ĵ.",
+      "**|a × b|² + (a · b)² = |a|²|b|²** (Lagrange).",
+      "**tan θ = |a × b|/(a · b)**.",
+      "(a + b) × (a − b) = −2(a × b)."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Areas and perpendicular vectors",
+   "goal": "Half for a triangle or for diagonals",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Areas and perpendicular vectors",
+     "items": [
+      "Sides 2î − 2ĵ + k̂ and î − 3ĵ − 3k̂: cross product (9, 7, −4). Area √146.",
+      "Diagonals 3î − ĵ − 2k̂ and −î + 3ĵ − 3k̂: area ½√266.",
+      "Triangle (1, 1, 0), (1, 0, 1), (0, 1, 1): area √3/2.",
+      "Vectors of length 5 perpendicular to (2, 1, −3) and (1, −2, 1): ±(5/√3)(î + ĵ + k̂)."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Areas",
+     "head": [
+      "Figure",
+      "Area"
+     ],
+     "rows": [
+      [
+       "parallelogram, sides a, b",
+       "|a × b|"
+      ],
+      [
+       "parallelogram, diagonals d₁, d₂",
+       "½|d₁ × d₂|"
+      ],
+      [
+       "triangle ABC",
+       "½|AB × AC|"
+      ],
+      [
+       "triangle, vertices a, b, c",
+       "½|a × b + b × c + c × a|"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Find a vector from its products",
+   "goal": "Take b = xî + yĵ + zk̂",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Find a vector from its products",
+     "items": [
+      "a = î + ĵ + k̂, c = ĵ − k̂, a × b = c, a · b = 3. Find b.",
+      "z − y = 0, x − z = 1, y − x = −1, x + y + z = 3.",
+      "So y = z = 2/3 and x = 5/3.",
+      "The dot products of r with (3, 0, −5), (2, 7, 0) and (1, 1, 1) are −1, 6, 5. Then r = (3, 0, 2).",
+      "If a · b = a · c and a × b = a × c with a ≠ 0, then b = c."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Scalar triple product",
+   "goal": "A three by three determinant",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Volume of a parallelepiped",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><path d=\"M40 165 L160 165 L215 125 L95 125 Z\" fill=\"#fdebd0\" stroke=\"#d68910\" stroke-width=\"2\"/><path d=\"M40 165 L70 70 L190 70 L160 165 Z\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><path d=\"M70 70 L125 30 L245 30 L190 70 Z\" fill=\"#f4f6f7\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"160\" y1=\"165\" x2=\"215\" y2=\"125\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"215\" y1=\"125\" x2=\"245\" y2=\"30\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"95\" y1=\"125\" x2=\"125\" y2=\"30\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"40\" y1=\"165\" x2=\"160\" y2=\"165\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"40\" y1=\"165\" x2=\"93\" y2=\"127\" stroke=\"#1e7e34\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"40\" y1=\"165\" x2=\"69\" y2=\"73\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><text x=\"100\" y=\"182\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">b</text><text x=\"75\" y=\"150\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"14\">c</text><text x=\"36\" y=\"110\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">a</text><text x=\"265\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">[a b c] = a · (b × c)</text><text x=\"265\" y=\"80\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">box volume = |[a b c]|</text><text x=\"265\" y=\"105\" fill=\"#222\" font-size=\"12\">tetrahedron = 1/6 of it</text><text x=\"265\" y=\"135\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">flat box: volume 0,</text><text x=\"265\" y=\"152\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">the vectors are coplanar</text></svg>",
+       "say": "The triple product is the volume of the slanting box. If the box is flat, the three vectors are coplanar."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Scalar triple product",
+     "items": [
+      "**[a b c] = a · (b × c) = (a × b) · c**. Rows of the determinant are a, b, c.",
+      "Turning round keeps the value: [a b c] = [b c a] = [c a b].",
+      "Exchanging two changes the sign. Two equal vectors give 0.",
+      "**Volume of the box = |[a b c]|**. **Tetrahedron = one sixth of it**.",
+      "Edges 3î + 5k̂, 4î + 2ĵ − 3k̂, 3î + ĵ + 4k̂: volume 23.",
+      "−3î + 4ĵ − 2k̂, î + 2k̂ and î − pĵ are coplanar if p = 2."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "Useful triple product results",
+   "goal": "Short answers",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Useful triple product results",
+     "items": [
+      "[a + b, b + c, c + a] = 2[a b c].",
+      "[a − b, b − c, c − a] = 0.",
+      "[a × b, b × c, c × a] = [a b c]².",
+      "[a, b + c, a + b + c] = 0.",
+      "If c = 3a − 2b then [a b c] = 0.",
+      "Points A, B, C, D are coplanar if [AB AC AD] = 0.",
+      "î · (ĵ × k̂) + ĵ · (î × k̂) + k̂ · (î × ĵ) = 1 − 1 + 1 = 1."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "Vector triple product",
+   "goal": "Middle vector first",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Vector triple product",
+     "items": [
+      "**a × (b × c) = (a · c) b − (a · b) c**.",
+      "(a × b) × c = (a · c) b − (b · c) a. It is a different vector.",
+      "a × (b × c) lies in the plane of b and c.",
+      "a = (1, −2, 1), b = (2, 1, 1), c = (1, 1, −2): a · c = −3, a · b = 1. Value −3b − c = (−7, −4, −1).",
+      "Unit vectors with a × (b × c) = (b + c)/√2: compare. a · b = −1/√2, so the angle between a and b is 135°."
+     ]
+    }
+   ],
+   "n": 20
   },
   {
    "t": "step",
@@ -119,34 +571,69 @@
      ],
      "rows": [
       [
-       "Dot",
-       "a · b = a₁b₁ + a₂b₂ + a₃b₃",
+       "Joining vector",
+       "AB = b − a",
        ""
       ],
       [
-       "Angle",
-       "cos θ = a · b /(|a||b|)",
+       "Section formula",
+       "r = (mb + na)/(m + n)",
+       "internal"
+      ],
+      [
+       "Dot product",
+       "a · b = |a||b| cos θ",
+       ""
+      ],
+      [
+       "Projection of a on b",
+       "a · b/|b|",
+       ""
+      ],
+      [
+       "Square of a sum",
+       "|a + b|² = |a|² + |b|² + 2a · b",
+       ""
+      ],
+      [
+       "Direction cosines",
+       "l² + m² + n² = 1",
+       ""
+      ],
+      [
+       "Cross product",
+       "|a × b| = |a||b| sin θ",
+       ""
+      ],
+      [
+       "Lagrange",
+       "|a × b|² + (a · b)² = |a|²|b|²",
        ""
       ],
       [
        "Triangle area",
-       "½|a × b|",
+       "½|AB × AC|",
        ""
       ],
       [
-       "Triple product",
-       "[a b c] = determinant of components",
+       "Box volume",
+       "|[a b c]|",
        ""
       ],
       [
-       "Section",
-       "r = (mb + na)/(m + n)",
+       "Tetrahedron",
+       "(1/6)|[a b c]|",
+       ""
+      ],
+      [
+       "Vector triple product",
+       "a × (b × c) = (a · c)b − (a · b)c",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 21
   },
   {
    "t": "step",
@@ -164,29 +651,54 @@
      ],
      "rows": [
       [
-       "Angle or projection",
-       "two vectors",
+       "Point of division",
+       "two points and a ratio",
+       "section formula"
+      ],
+      [
+       "Collinear points",
+       "find an unknown",
+       "proportional AB and AC"
+      ],
+      [
+       "Angle",
+       "two vectors or three points",
        "dot product"
       ],
       [
-       "Area of triangle",
-       "vertices or sides",
-       "½|cross product|"
+       "Sum is zero",
+       "lengths given",
+       "square and expand"
       ],
       [
-       "Coplanar / volume",
-       "three vectors",
-       "triple product (determinant)"
+       "Projection",
+       "a on b",
+       "a · b/|b|"
       ],
       [
-       "Dividing point",
-       "ratio m : n",
-       "section formula"
+       "Direction cosines",
+       "two angles given",
+       "squares add up to 1"
+      ],
+      [
+       "Area",
+       "sides, diagonals or points",
+       "cross product"
+      ],
+      [
+       "Coplanar, volume",
+       "determinant with λ",
+       "[a b c] = 0 or given"
+      ],
+      [
+       "Identity in triple products",
+       "letters only",
+       "expand, drop equal pairs"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 22
   },
   {
    "t": "step",
@@ -203,21 +715,97 @@
      ],
      "rows": [
       [
-       "a = î + ĵ, b = î − ĵ. a · b?",
-       "1 − 1 = 0 → perpendicular."
+       "Find the vector of length 7 in the direction of 2î − 3ĵ + 6k̂.",
+       "Length √(4 + 9 + 36) = 7.\nThe vector itself."
       ],
       [
-       "Area of triangle with sides a = 2î, b = 3ĵ?",
-       "½ × 6 = 3."
+       "A(3, 0, p), B(−1, q, 3), C(−3, 3, 0) are collinear. Find p, q and the ratio in which C divides AB.",
+       "x: AB = −4, AC = −6. So AC = (3/2) AB.\ny: 3 = 3q/2, q = 2. z: −p = (3/2)(3 − p), p = 9.\nAC : CB = 3 : 1 externally."
       ],
       [
-       "[î ĵ k̂]?",
-       "1."
+       "Three vertices of a parallelogram in order are (1, 1, 1), (1, 3, 5), (7, 9, 11). Find the fourth.",
+       "d = a + c − b = (7, 7, 7)."
+      ],
+      [
+       "D and E divide BC and CA in the ratio 2 : 3. AD and BE meet at P. Find AP : PD.",
+       "D = (3b + 2c)/5, E = (3c + 2a)/5.\nCompare the two forms of P: t = 15/19 on AD.\nAP : PD = 15 : 4 (and BP : PE = 10 : 9)."
+      ],
+      [
+       "|a| = 2, |b| = 5 and |a × b| = 8, angle acute. Find a · b.",
+       "100 = 64 + (a · b)².\na · b = 6."
+      ],
+      [
+       "a · b = √3 and a × b = 2î + ĵ + 2k̂. Find the angle.",
+       "|a × b| = 3. tan θ = 3/√3 = √3.\nθ = 60°."
+      ],
+      [
+       "a and b are unit vectors and √3 a − b is also a unit vector. Find the angle.",
+       "3 + 1 − 2√3 cos θ = 1.\ncos θ = √3/2, θ = 30°."
+      ],
+      [
+       "Find c so that xcî − 6ĵ + 3k̂ and xî + 2ĵ + 2cxk̂ make an obtuse angle for all real x.",
+       "cx² − 12 + 6cx < 0 for all x.\nc = 0 works. Otherwise c < 0 and 36c² + 48c < 0.\nSo −4/3 < c ≤ 0."
+      ],
+      [
+       "A line makes 90°, 135°, 45° with the axes. Find its direction cosines.",
+       "0, −1/√2, 1/√2."
+      ],
+      [
+       "AB has direction ratios −2, 2, 1. A is (4, 1, 5) and AB = 6. Find B.",
+       "Length of (−2, 2, 1) is 3, so AB = ±2(−2, 2, 1).\nB is (0, 5, 7) or (8, −3, 3)."
+      ],
+      [
+       "Find the angle between lines with 3l + m + 5n = 0 and 6mn − 2nl + 5lm = 0.",
+       "Direction ratios (−2, 1, 1) and (−1, −2, 1).\ncos θ = (2 − 2 + 1)/6 = 1/6."
+      ],
+      [
+       "Find the foot of the perpendicular from P(2, 4, 3) to the line joining A(1, 2, 4) and B(3, 4, 5).",
+       "AB = (2, 2, 1), AP = (1, 2, −1). t = 5/9.\nFoot: (19/9, 28/9, 41/9)."
+      ],
+      [
+       "Find a unit vector perpendicular to 2î + ĵ − 2k̂ and î + 2ĵ − 2k̂.",
+       "Cross product 2î + 2ĵ + 3k̂, length √17.\n±(2î + 2ĵ + 3k̂)/√17."
+      ],
+      [
+       "Show A(3, 2, −1), B(−2, 2, −3), C(3, 5, −2), D(−2, 5, −4) make a parallelogram and find its area.",
+       "AB = CD = (−5, 0, −2).\nAB × AC with AC = (0, 3, −1): (6, −5, −15).\nArea √286."
+      ],
+      [
+       "A(a, 0, 0), B(0, b, 0), C(0, 0, c). Find the area of the triangle.",
+       "AB × AC = (bc, ca, ab).\nArea = ½√(b²c² + c²a² + a²b²)."
+      ],
+      [
+       "Find the volume of the tetrahedron A(−1, 2, 3), B(3, −2, 1), C(2, 1, 3), D(−1, −2, 4).",
+       "AB = (4, −4, −2), AC = (3, −1, 0), AD = (0, −4, 1).\nDeterminant 32. Volume 32/6 = 16/3."
+      ],
+      [
+       "The tetrahedron (1, −6, 10), (−1, −3, 7), (5, −1, λ), (7, −4, 7) has volume 11. Find λ.",
+       "Determinant = 22(λ − 4) = ±66.\nλ = 7 or 1. The options usually contain 7."
+      ],
+      [
+       "For which a are aî + ĵ + k̂, î + aĵ + k̂, î + ĵ + ak̂ coplanar?",
+       "(a − 1)²(a + 2) = 0.\na = 1 or −2."
+      ],
+      [
+       "aî + aĵ + ck̂, î + k̂ and cî + cĵ + bk̂ are coplanar. Relate a, b, c.",
+       "Determinant: c² − ab = 0.\nc is the geometric mean of a and b."
+      ],
+      [
+       "|a| = 1, |b| = 2, and the angle is 120°. Find |(a + 3b) × (3a − b)|².",
+       "Product = −a × b − 9 a × b = −10 (a × b).\n100 × (1 × 2 × √3/2)² = 300."
+      ],
+      [
+       "Find the volume of the box whose edges are the diagonals of the three faces of a cube of side a at one vertex.",
+       "Edges a(1, 1, 0), a(1, 0, 1), a(0, 1, 1).\nDeterminant −2a³. Volume 2a³."
+      ],
+      [
+       "p, q, r are unit vectors, r is perpendicular to p and q, and the angle between p and q is 30°. Express r.",
+       "|p × q| = ½.\nr = ±2(p × q)."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 23
   },
   {
    "t": "step",
@@ -246,7 +834,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 24
   },
   {
    "t": "step",
@@ -256,16 +844,30 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "18 questions — answers in brackets",
      "items": [
-      "Condition for parallel vectors? [a × b = 0]",
-      "Volume of parallelepiped? [[a b c]]",
-      "l² + m² + n²? [1]",
-      "Midpoint of a and b? [(a + b)/2]"
+      "AB for A(1, 2, 3), B(4, 6, 3)? [3î + 4ĵ]",
+      "Distance of (4, −2, 6) from the YZ plane? [4]",
+      "Mid-point of (7, −6, 12) and (5, 4, −2)? [(6, −1, 5)]",
+      "(î + ĵ) · (î − ĵ)? [0]",
+      "Projection of î + ĵ on î? [1]",
+      "|a + b| if a ⊥ b, |a| = 3, |b| = 4? [5]",
+      "Third direction angle for 60° and 60°? [45° or 135°]",
+      "Direction cosines for ratios 2, 1, 2? [2/3, 1/3, 2/3]",
+      "ĵ × î? [−k̂]",
+      "Area with sides 2î and 3ĵ (triangle)? [3]",
+      "a × b = 0 for non-zero vectors means? [parallel]",
+      "[î ĵ k̂]? [1]",
+      "[î k̂ ĵ]? [−1]",
+      "[a b a]? [0]",
+      "[a + b, b + c, c + a] if [a b c] = 4? [8]",
+      "Tetrahedron volume if [a b c] = 12? [2]",
+      "Angle if |a · b| = |a × b|? [45° or 135°]",
+      "Sum of dot products if unit a + b + c = 0? [−3/2]"
      ]
     }
    ],
-   "n": 8
+   "n": 25
   },
   {
    "t": "step",
@@ -277,13 +879,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Dot → angle, projection; cross → area.",
-      "[a b c] → volume; 0 ⇒ coplanar.",
-      "Section formula (mb + na)/(m + n)."
+      "AB = b − a.",
+      "In r = (mb + na)/(m + n), m goes with the far point.",
+      "Dot: angle, projection, perpendicular test.",
+      "Cross: perpendicular vector, area, parallel test.",
+      "Triple: volume, coplanar test.",
+      "l² + m² + n² = 1.",
+      "Triangle ½|AB × AC|. Tetrahedron 1/6 of the triple product.",
+      "a × (b × c) = (a · c)b − (a · b)c."
      ]
     }
    ],
-   "n": 9
+   "n": 26
   },
   {
    "t": "step",
@@ -295,21 +902,43 @@
      "t": "trick",
      "items": [
       [
-       "Triple product",
-       "write the 3 × 3 determinant of the components."
+       "Square it",
+       "When only lengths are given, square a + b + c = 0."
+      ],
+      [
+       "Letter identities",
+       "Put a = î, b = ĵ, c = k̂ and compare with the options."
+      ],
+      [
+       "Perpendicular vector",
+       "Dot each option with both vectors. No cross product is needed."
+      ],
+      [
+       "Parallelogram",
+       "Opposite corners have equal sums: a + c = b + d."
+      ],
+      [
+       "Angle between equal signs",
+       "|a + b| = |a − b| means 90°."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 27
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Mixing the order m and n in the section formula.",
-    "Forgetting ½ for the triangle."
+    "Writing AB = a − b.",
+    "Taking m with the near point in the section formula.",
+    "Forgetting half in the area of a triangle.",
+    "Dividing by |a| in place of |b| in the projection of a on b.",
+    "Writing direction ratios as direction cosines.",
+    "Taking a × b = b × a.",
+    "Forgetting the negative value: |[a b c]| = 66 gives two answers.",
+    "Cancelling a from a · b = a · c."
    ]
   }
  ]

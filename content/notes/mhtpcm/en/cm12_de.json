@@ -2,9 +2,9 @@
  "id": "cm12_de",
  "lesson": "Differential Equations",
  "title": "Differential Equations",
- "sub": "order and degree, formation, variables separable, homogeneous, linear equations, applications",
- "read_min": 20,
- "paper_q": "",
+ "sub": "order and degree, formation by removing constants, general and particular solutions, variables separable, reducible forms, homogeneous equations, linear equations, growth, decay, cooling and geometry problems",
+ "read_min": 65,
+ "paper_q": "about 2 questions in the paper; order and degree, formation, integrating factor, particular solutions, and growth, decay and cooling are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -40,22 +40,34 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Order and degree"
+       "h": "6.1 What is a differential equation"
       },
       {
-       "h": "Formation by eliminating constants"
+       "h": "6.2 Order and degree"
       },
       {
-       "h": "Variables separable"
+       "h": "6.3 Formation"
       },
       {
-       "h": "Homogeneous equations (y = vx)"
+       "h": "General and particular solution"
       },
       {
-       "h": "Linear equations: integrating factor"
+       "h": "6.4 Variables separable"
       },
       {
-       "h": "Applications: growth and decay"
+       "h": "Reducible to separable"
+      },
+      {
+       "h": "Homogeneous equations"
+      },
+      {
+       "h": "Linear equations"
+      },
+      {
+       "h": "6.5 Growth and decay"
+      },
+      {
+       "h": "Cooling, geometry problems"
       }
      ]
     }
@@ -72,12 +84,15 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Order**: highest derivative present.",
-      "**Degree**: power of the highest derivative (after removing radicals and fractions).",
-      "An equation with n arbitrary constants gives a DE of order n.",
-      "Separable: dy/dx = f(x)g(y) → ∫dy/g(y) = ∫f(x)dx.",
-      "Linear: dy/dx + Py = Q → IF = e^(∫P dx), y·IF = ∫Q·IF dx + c.",
-      "Growth / decay: dN/dt = kN → N = N₀ e^(kt)."
+      "**Differential equation**: an equation that contains a derivative.",
+      "**Order**: the order of the highest derivative in it.",
+      "**Degree**: the power of the highest derivative, after the equation is made free of roots and fractions in the derivatives.",
+      "**General solution**: it has as many arbitrary constants as the order.",
+      "**Particular solution**: the constants have fixed values.",
+      "**Homogeneous equation**: dy/dx is a function of y/x only.",
+      "**Linear equation**: dy/dx + Py = Q, with P and Q functions of x only.",
+      "**Integrating factor (I.F.)**: e^(∫P dx). It makes the left side an exact derivative.",
+      "**Half life**: the time in which half of a substance decays."
      ]
     }
    ],
@@ -85,21 +100,468 @@
   },
   {
    "t": "step",
-   "title": "Choose the method",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "Order and degree",
+   "goal": "Clear the roots first",
+   "min": 5,
    "blocks": [
     {
      "t": "points",
-     "title": "Choose the method",
+     "title": "Order and degree",
      "items": [
-      "Can you split x and y? → separable.",
-      "Every term the same degree in x and y? → homogeneous (put y = vx).",
-      "Of the form dy/dx + Py = Q? → linear (integrating factor)."
+      "Order comes from the highest derivative, not from the highest power.",
+      "Square [1 + (y′)²]^(3/2) = 8y″: [1 + (y′)²]³ = 64(y″)². So the degree is 2.",
+      "If a derivative stays inside sin, log or e and cannot be freed, the degree is not defined.",
+      "log(y′) = 2x + 3y can be written y′ = e^(2x + 3y). So its degree is 1."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Examples",
+     "head": [
+      "Equation",
+      "Order",
+      "Degree"
+     ],
+     "rows": [
+      [
+       "y″ + x y′ + y = 2 sin x",
+       "2",
+       "1"
+      ],
+      [
+       "(y‴)² + 3y″ + 5y = 0",
+       "3",
+       "2"
+      ],
+      [
+       "[1 + (y′)²]^(3/2) = 8y″",
+       "2",
+       "2"
+      ],
+      [
+       "³√(1 + (y′)²) = y″",
+       "2",
+       "3"
+      ],
+      [
+       "y′ = 2 sin x + 3/y′",
+       "1",
+       "2"
+      ],
+      [
+       "(y″)² + cos y′ = 0",
+       "2",
+       "not defined"
+      ],
+      [
+       "√(y‴) = ³√(y′)",
+       "3",
+       "3"
+      ]
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Formation of an equation",
+   "goal": "Remove the constants",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "A family of circles",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"16.4\" y1=\"105\" x2=\"211.4\" y2=\"105\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"110\" y1=\"198.6\" x2=\"110\" y2=\"8.8\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"207.4\" y=\"120\" fill=\"#222\" font-size=\"12\">X</text><text x=\"117\" y=\"18.8\" fill=\"#222\" font-size=\"12\">Y</text><circle cx=\"110\" cy=\"105\" r=\"26\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"105\" r=\"52\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"105\" r=\"78\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"109\" y1=\"71.7\" x2=\"142.2\" y2=\"96.7\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"125.6\" cy=\"84.2\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"124.6\" y1=\"50.9\" x2=\"157.8\" y2=\"75.9\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"141.2\" cy=\"63.4\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"140.2\" y1=\"30.1\" x2=\"173.4\" y2=\"55.1\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"156.8\" cy=\"42.6\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"240\" y=\"40\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"14\">x² + y² = c</text><text x=\"240\" y=\"62\" fill=\"#222\" font-size=\"12\">one constant, many circles</text><text x=\"240\" y=\"92\" fill=\"#222\" font-size=\"12\">differentiate: 2x + 2y y′ = 0</text><text x=\"240\" y=\"118\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"14\">y′ = −x/y</text><text x=\"240\" y=\"142\" fill=\"#222\" font-size=\"12\">the constant is gone,</text><text x=\"240\" y=\"159\" fill=\"#222\" font-size=\"12\">one equation for all circles</text></svg>",
+       "say": "Differentiate and the constant disappears. One equation describes the whole family."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Formation of an equation",
+     "items": [
+      "Differentiate as many times as there are constants. Then eliminate them.",
+      "y = 4ax gives x y′ = y.",
+      "y = c² + c/x: y′ = −c/x². So c = −x²y′, and **x⁴(y′)² − x y′ = y**.",
+      "x³ + y³ = 4ax: 3x² + 3y²y′ = 4a. So 2x³ − y³ + 3xy² y′ = 0.",
+      "Ax² + By² = 1: x y y″ + x(y′)² − y y′ = 0.",
+      "The order of the equation equals the number of constants."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Shortcuts for common families",
+   "goal": "Read the result",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Shortcuts for common families",
+     "items": [
+      "c₁e²ˣ + c₂e⁵ˣ: y″ − 7y′ + 10y = 0.",
+      "e⁻²ˣ(A cos x + B sin x): y″ + 4y′ + 5y = 0."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Families",
+     "head": [
+      "Solution",
+      "Equation"
+     ],
+     "rows": [
+      [
+       "A eᵐˣ + B eⁿˣ",
+       "y″ − (m + n)y′ + mn y = 0"
+      ],
+      [
+       "(A + Bx) eᵐˣ",
+       "y″ − 2m y′ + m²y = 0"
+      ],
+      [
+       "A cos mx + B sin mx",
+       "y″ + m²y = 0"
+      ],
+      [
+       "eᵃˣ(A cos bx + B sin bx)",
+       "y″ − 2a y′ + (a² + b²)y = 0"
+      ],
+      [
+       "A cos(log x) + B sin(log x)",
+       "x²y″ + x y′ + y = 0"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Formation from geometry",
+   "goal": "Write the equation of the family",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Formation from geometry",
+     "items": [
+      "Lines parallel to 2x + 3y + 4 = 0: 3y′ + 2 = 0.",
+      "Lines with X-intercept a: y = (x − a)y′.",
+      "Parabolas with axis on the X-axis: y² = 4a(x − h). So y y″ + (y′)² = 0.",
+      "Parabolas with latus rectum 4a and axis parallel to the X-axis: 2a y″ + (y′)³ = 0.",
+      "Circles through the origin with centre on the X-axis: x² + y² = 2ax. So x² − y² + 2xy y′ = 0.",
+      "Circles touching the X-axis with centre on y = 5: (y − 5)²[1 + (y′)²] = 25.",
+      "All circles of radius r: [1 + (y′)²]³ = r²(y″)²."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Check a solution",
+   "goal": "Differentiate and put in",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Check a solution",
+     "items": [
+      "y = eᵃˣ: y′ = ay and log y = ax. So x y′ = y log y.",
+      "y = (sin⁻¹ x)² + c satisfies (1 − x²)y″ − x y′ = 2.",
+      "y = a + b/x satisfies x y″ + 2y′ = 0.",
+      "In the examination differentiate the options. It is often quicker than solving."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Which method?",
+   "goal": "Look at the form",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Choosing the method",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"115\" y=\"5\" width=\"200\" height=\"28\" fill=\"#eaf4fb\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"24\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">dy/dx = something</text><rect x=\"8\" y=\"45\" width=\"218\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"117\" y=\"63\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">x and y can be put on two sides?</text><line x1=\"226\" y1=\"59\" x2=\"266\" y2=\"59\" stroke=\"#1e7e34\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"245\" y=\"54\" text-anchor=\"middle\" fill=\"#1e7e34\" font-size=\"11\">yes</text><rect x=\"270\" y=\"45\" width=\"150\" height=\"28\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"345\" y=\"63\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">variables separable</text><line x1=\"60\" y1=\"73\" x2=\"60\" y2=\"81\" stroke=\"#888\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"8\" y=\"82\" width=\"218\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"117\" y=\"100\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">only ax + by + c appears?</text><line x1=\"226\" y1=\"96\" x2=\"266\" y2=\"96\" stroke=\"#1e7e34\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"245\" y=\"91\" text-anchor=\"middle\" fill=\"#1e7e34\" font-size=\"11\">yes</text><rect x=\"270\" y=\"82\" width=\"150\" height=\"28\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"345\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">put t = ax + by + c</text><line x1=\"60\" y1=\"110\" x2=\"60\" y2=\"118\" stroke=\"#888\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"8\" y=\"119\" width=\"218\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"117\" y=\"137\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">only y/x appears?</text><line x1=\"226\" y1=\"133\" x2=\"266\" y2=\"133\" stroke=\"#1e7e34\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"245\" y=\"128\" text-anchor=\"middle\" fill=\"#1e7e34\" font-size=\"11\">yes</text><rect x=\"270\" y=\"119\" width=\"150\" height=\"28\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"345\" y=\"137\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">put y = vx</text><line x1=\"60\" y1=\"147\" x2=\"60\" y2=\"155\" stroke=\"#888\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"8\" y=\"156\" width=\"218\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"117\" y=\"174\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">form dy/dx + Py = Q?</text><line x1=\"226\" y1=\"170\" x2=\"266\" y2=\"170\" stroke=\"#1e7e34\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"245\" y=\"165\" text-anchor=\"middle\" fill=\"#1e7e34\" font-size=\"11\">yes</text><rect x=\"270\" y=\"156\" width=\"150\" height=\"28\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"345\" y=\"174\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">factor e^(∫P dx)</text><line x1=\"60\" y1=\"184\" x2=\"60\" y2=\"192\" stroke=\"#888\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><rect x=\"8\" y=\"193\" width=\"218\" height=\"28\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"117\" y=\"211\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">dx/dy + Px = Q (in y)?</text><line x1=\"226\" y1=\"207\" x2=\"266\" y2=\"207\" stroke=\"#1e7e34\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"245\" y=\"202\" text-anchor=\"middle\" fill=\"#1e7e34\" font-size=\"11\">yes</text><rect x=\"270\" y=\"193\" width=\"150\" height=\"28\" fill=\"#e9f7ef\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"345\" y=\"211\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">factor e^(∫P dy)</text></svg>",
+       "say": "Ask these questions from the top. Stop at the first yes."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Which method?",
+     "items": [
+      "First make dy/dx alone on the left.",
+      "Some equations fit two types. Choose separable if possible."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Variables separable",
+   "goal": "All y with dy, all x with dx",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Variables separable",
+     "items": [
+      "f(y) dy = g(x) dx. Integrate both sides, one constant is enough.",
+      "y′ = (1 + y²)/(1 + x²): tan⁻¹ y = tan⁻¹ x + c.",
+      "log(y′) = 2x + 3y: e⁻³ʸ dy = e²ˣ dx. So 3e²ˣ + 2e⁻³ʸ = c.",
+      "y′ = e^(x + y) + x²eʸ: eˣ + x³/3 + e⁻ʸ = c.",
+      "sec² x tan y dx + sec² y tan x dy = 0: tan x tan y = c.",
+      "If all terms are logarithms, write the constant as log c."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Particular solution",
+   "goal": "Use the given point",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Particular solution",
+     "items": [
+      "(x − xy²)dx − (y + x²y)dy = 0 with y = 0 at x = 2.",
+      "x dx/(1 + x²) = y dy/(1 − y²). So (1 + x²)(1 − y²) = c = 5.",
+      "(x + 1)y′ = 2e⁻ʸ − 1 with y = 0 at x = 1: (x + 1)(2 − eʸ) = 2.",
+      "cos(y′) = a and y(0) = 2: y = x cos⁻¹ a + 2."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Reduce to separable",
+   "goal": "Put t for the linear expression",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Reduce to separable",
+     "items": [
+      "If only ax + by + c appears, put it equal to t. Then t′ = a + b y′.",
+      "y′ = cos(x + y): t′ = 1 + cos t. Answer tan((x + y)/2) = x + c.",
+      "(x + y)² y′ = 1: t′ = (t² + 1)/t². Answer y = tan⁻¹(x + y) + c.",
+      "y′ = (4x + y + 1)²: t′ = t² + 4. Answer tan⁻¹((4x + y + 1)/2) = 2x + c.",
+      "cos²(x − 2y) = 1 − 2y′: t = x − 2y, t′ = cos² t. Answer tan(x − 2y) = x + c."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Homogeneous equations",
+   "goal": "y = vx",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Homogeneous equations",
+     "items": [
+      "Test: every term has the same degree. Or y/x is the only combination.",
+      "Put **y = vx, y′ = v + x v′**. The variables v and x separate.",
+      "(x² − y²)dx + 2xy dy = 0: x² + y² = cx.",
+      "(x² − y²)dx − 2xy dy = 0: x³ − 3xy² = c.",
+      "x²y′ = x² + xy + y²: tan⁻¹(y/x) = log|x| + c.",
+      "x y′ − y = √(x² + y²): y + √(x² + y²) = cx².",
+      "If x/y appears in the powers of e, put x = vy instead."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Linear equations",
+   "goal": "Multiply by the integrating factor",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Linear equations",
+     "items": [
+      "**y′ + Py = Q. I.F. = e^(∫P dx). Solution y × I.F. = ∫ Q × I.F. dx + c**.",
+      "The coefficient of y′ must be 1 first.",
+      "x y′ + 2y = x² log x: P = 2/x, I.F. = x². Answer x²y = (x⁴/4) log x − x⁴/16 + c.",
+      "cos² x y′ + y = tan x: I.F. = e^(tan x). Answer y = tan x − 1 + c e^(−tan x).",
+      "y′ + y sec x = tan x: I.F. = sec x + tan x. Answer y(sec x + tan x) = sec x + tan x − x + c.",
+      "y′ + y tan x = sec x: I.F. = sec x. Answer y sec x = tan x + c."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Common integrating factors",
+   "goal": "Use e^(log f) = f",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "table",
+     "title": "I.F. at sight",
+     "head": [
+      "P",
+      "I.F.",
+      "P",
+      "I.F."
+     ],
+     "rows": [
+      [
+       "1",
+       "eˣ",
+       "n/x",
+       "xⁿ"
+      ],
+      [
+       "tan x",
+       "sec x",
+       "cot x",
+       "sin x"
+      ],
+      [
+       "sec x",
+       "sec x + tan x",
+       "−1/x",
+       "1/x"
+      ],
+      [
+       "2x/(1 + x²)",
+       "1 + x²",
+       "1/(x log x)",
+       "log x"
+      ],
+      [
+       "1/(1 + x²)",
+       "e^(tan⁻¹ x)",
+       "2 cot x",
+       "sin² x"
+      ]
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Linear in x",
+   "goal": "Turn the equation over",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Linear in x",
+     "items": [
+      "If y is mixed but x appears simply, write **dx/dy + Px = Q**, with P and Q in y.",
+      "(x + 2y³)y′ = y: dx/dy − x/y = 2y². I.F. = 1/y. Answer x = y³ + cy.",
+      "(x + y)y′ = 1: dx/dy − x = y. I.F. = e⁻ʸ. Answer x + y + 1 = c eʸ.",
+      "y dx + (x − y²)dy = 0: dx/dy + x/y = y. Answer xy = y³/3 + c."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "Growth and decay",
+   "goal": "Work with ratios",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Exponential growth and decay",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"27.4\" y1=\"150\" x2=\"194.6\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"35\" y1=\"155.6\" x2=\"35\" y2=\"21.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"190.6\" y=\"165\" fill=\"#222\" font-size=\"12\">t</text><text x=\"42\" y=\"31.2\" fill=\"#222\" font-size=\"12\">N</text><path d=\"M35 136 L36.5 135.6 L37.9 135.2 L39.4 134.8 L40.9 134.4 L42.4 134 L43.8 133.6 L45.3 133.1 L46.8 132.6 L48.3 132.2 L49.7 131.7 L51.2 131.2 L52.7 130.7 L54.1 130.1 L55.6 129.6 L57.1 129.1 L58.6 128.5 L60 127.9 L61.5 127.3 L63 126.7 L64.5 126 L65.9 125.4 L67.4 124.7 L68.9 124 L70.3 123.3 L71.8 122.6 L73.3 121.9 L74.8 121.1 L76.2 120.3 L77.7 119.5 L79.2 118.7 L80.6 117.8 L82.1 116.9 L83.6 116 L85.1 115.1 L86.5 114.2 L88 113.2 L89.5 112.2 L91 111.1 L92.4 110.1 L93.9 109 L95.4 107.9 L96.8 106.7 L98.3 105.6 L99.8 104.4 L101.3 103.1 L102.7 101.8 L104.2 100.5 L105.7 99.2 L107.2 97.8 L108.6 96.4 L110.1 94.9 L111.6 93.4 L113 91.9 L114.5 90.3 L116 88.7 L117.5 87 L118.9 85.3 L120.4 83.5 L121.9 81.7 L123.4 79.9 L124.8 77.9 L126.3 76 L127.8 74 L129.2 71.9 L130.7 69.8 L132.2 67.6 L133.7 65.3 L135.1 63 L136.6 60.7 L138.1 58.2 L139.5 55.7 L141 53.2 L142.5 50.5 L144 47.8 L145.4 45 L146.9 42.2 L148.4 39.3 L149.9 36.2 L151.3 33.1 L152.8 30\" fill=\"none\" stroke=\"#1e7e34\" stroke-width=\"2.5\"/><circle cx=\"35\" cy=\"136\" r=\"3\" fill=\"#1e7e34\" stroke=\"#1e7e34\" stroke-width=\"2\"/><circle cx=\"73\" cy=\"122\" r=\"3\" fill=\"#1e7e34\" stroke=\"#1e7e34\" stroke-width=\"2\"/><circle cx=\"111\" cy=\"94\" r=\"3\" fill=\"#1e7e34\" stroke=\"#1e7e34\" stroke-width=\"2\"/><circle cx=\"149\" cy=\"38\" r=\"3\" fill=\"#1e7e34\" stroke=\"#1e7e34\" stroke-width=\"2\"/><line x1=\"73\" y1=\"150\" x2=\"73\" y2=\"122\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"73\" y=\"164\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">4</text><line x1=\"111\" y1=\"150\" x2=\"111\" y2=\"94\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"111\" y=\"164\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">8</text><line x1=\"149\" y1=\"150\" x2=\"149\" y2=\"38\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"149\" y=\"164\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">12</text><text x=\"54.6\" y=\"54.8\" fill=\"#222\" font-size=\"11\">doubles every</text><text x=\"54.6\" y=\"66\" fill=\"#222\" font-size=\"11\">4 hours</text><text x=\"115\" y=\"184\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"13\">growth N = N₀eᵏᵗ</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"242.4\" y1=\"150\" x2=\"409.6\" y2=\"150\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"250\" y1=\"155.6\" x2=\"250\" y2=\"21.2\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"405.6\" y=\"165\" fill=\"#222\" font-size=\"12\">t</text><text x=\"257\" y=\"31.2\" fill=\"#222\" font-size=\"12\">N</text><path d=\"M250 38 L251.9 41.7 L253.7 45.3 L255.6 48.8 L257.4 52.2 L259.3 55.4 L261.1 58.6 L263 61.6 L264.8 64.5 L266.7 67.4 L268.5 70.1 L270.4 72.8 L272.2 75.3 L274.1 77.8 L275.9 80.2 L277.8 82.5 L279.6 84.8 L281.5 86.9 L283.3 89 L285.2 91.1 L287.1 93 L288.9 94.9 L290.8 96.7 L292.6 98.5 L294.5 100.2 L296.3 101.9 L298.2 103.5 L300 105 L301.9 106.5 L303.7 108 L305.6 109.4 L307.4 110.7 L309.3 112 L311.1 113.3 L313 114.5 L314.8 115.7 L316.7 116.8 L318.5 117.9 L320.4 119 L322.2 120 L324.1 121 L326 122 L327.8 122.9 L329.7 123.8 L331.5 124.7 L333.4 125.5 L335.2 126.3 L337.1 127.1 L338.9 127.9 L340.8 128.6 L342.6 129.3 L344.5 130 L346.3 130.7 L348.2 131.3 L350 131.9 L351.9 132.5 L353.7 133.1 L355.6 133.7 L357.4 134.2 L359.3 134.7 L361.2 135.3 L363 135.7 L364.9 136.2 L366.7 136.7 L368.6 137.1 L370.4 137.5 L372.3 138 L374.1 138.4 L376 138.7 L377.8 139.1 L379.7 139.5 L381.5 139.8 L383.4 140.2 L385.2 140.5 L387.1 140.8 L388.9 141.1 L390.8 141.4 L392.6 141.7 L394.5 142 L396.3 142.2 L398.2 142.5\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><circle cx=\"250\" cy=\"38\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"288\" cy=\"94\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"326\" cy=\"122\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"364\" cy=\"136\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"288\" y1=\"150\" x2=\"288\" y2=\"94\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"288\" y=\"164\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">1T</text><line x1=\"326\" y1=\"150\" x2=\"326\" y2=\"122\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"326\" y=\"164\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">2T</text><line x1=\"364\" y1=\"150\" x2=\"364\" y2=\"136\" stroke=\"#aaa\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"364\" y=\"164\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">3T</text><text x=\"310.8\" y=\"60.4\" fill=\"#222\" font-size=\"11\">half is left</text><text x=\"310.8\" y=\"73\" fill=\"#222\" font-size=\"11\">after each T</text><text x=\"330\" y=\"184\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">decay N = N₀e⁻ᵏᵗ</text></svg>",
+       "say": "In equal times the quantity is multiplied by the same number."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Growth and decay",
+     "items": [
+      "dN/dt = kN gives **N = N₀ eᵏᵗ**. For decay k is negative.",
+      "In equal time intervals the ratio is the same. So often no k is needed.",
+      "Bacteria double in 4 hours. In 12 hours they become 2³ = 8 times.",
+      "1000 bacteria double every hour. After 2½ hours: 1000 × 2^2.5 ≈ 5656.",
+      "A population doubles in 60 years. It triples in 60 × log 3/log 2 ≈ 95.4 years.",
+      "25 g becomes 9 g in 2 hours: ratio 3/5 for one hour. After one more hour 5.4 g.",
+      "Half life T = (log 2)/k."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Cooling",
+   "goal": "Use the difference from the room",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Newton law of cooling",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"37.8\" y1=\"155\" x2=\"214.2\" y2=\"155\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"45\" y1=\"159.4\" x2=\"45\" y2=\"21.6\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"210.2\" y=\"170\" fill=\"#222\" font-size=\"12\">t</text><text x=\"28\" y=\"20\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">θ</text><path d=\"M45 39 L46.9 42.2 L48.8 45.3 L50.7 48.3 L52.6 51.2 L54.5 53.9 L56.3 56.5 L58.2 59.1 L60.1 61.5 L62 63.8 L63.9 66 L65.8 68.2 L67.7 70.2 L69.6 72.2 L71.5 74.1 L73.4 75.9 L75.2 77.6 L77.1 79.3 L79 80.9 L80.9 82.4 L82.8 83.9 L84.7 85.3 L86.6 86.7 L88.5 88 L90.4 89.2 L92.3 90.4 L94.1 91.6 L96 92.7 L97.9 93.7 L99.8 94.7 L101.7 95.7 L103.6 96.6 L105.5 97.5 L107.4 98.4 L109.3 99.2 L111.2 100 L113 100.8 L114.9 101.5 L116.8 102.2 L118.7 102.9 L120.6 103.5 L122.5 104.1 L124.4 104.7 L126.3 105.3 L128.2 105.8 L130.1 106.4 L131.9 106.9 L133.8 107.4 L135.7 107.8 L137.6 108.3 L139.5 108.7 L141.4 109.1 L143.3 109.5 L145.2 109.9 L147.1 110.2 L149 110.6 L150.8 110.9 L152.7 111.2 L154.6 111.5 L156.5 111.8 L158.4 112.1 L160.3 112.4 L162.2 112.6 L164.1 112.9 L166 113.1 L167.9 113.3 L169.7 113.6 L171.6 113.8 L173.5 114 L175.4 114.2 L177.3 114.4 L179.2 114.5 L181.1 114.7 L183 114.9 L184.9 115 L186.8 115.2 L188.6 115.3 L190.5 115.5 L192.4 115.6 L194.3 115.7 L196.2 115.8\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2.5\"/><line x1=\"45\" y1=\"118.8\" x2=\"203.4\" y2=\"118.8\" stroke=\"#1e6bd6\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"45\" cy=\"39\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"81\" cy=\"82.5\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"117\" cy=\"102.2\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"54\" y=\"39\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">80°</text><text x=\"89\" y=\"78.5\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">50°</text><text x=\"121\" y=\"93.2\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">36.4°</text><text x=\"27\" y=\"122.8\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">25</text><text x=\"81\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">30 min</text><text x=\"125\" y=\"170\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">60</text><text x=\"245\" y=\"40\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">room at 25°</text><text x=\"245\" y=\"68\" fill=\"#222\" font-size=\"12\">difference: 55, 25, …</text><text x=\"245\" y=\"90\" fill=\"#222\" font-size=\"12\">each half hour it is</text><text x=\"245\" y=\"107\" fill=\"#222\" font-size=\"12\">multiplied by 5/11</text><text x=\"245\" y=\"137\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">after 1 hour: 25 + 11.4</text></svg>",
+       "say": "The difference from the room temperature falls in a fixed ratio."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Cooling",
+     "items": [
+      "dθ/dt = −k(θ − θ₀) gives **θ − θ₀ = (θ₁ − θ₀)e⁻ᵏᵗ**.",
+      "Room 25°. 80° to 50° in 30 minutes: difference 55 to 25.",
+      "After 1 hour: 25 × 25/55 = 11.36. Temperature 36.36°.",
+      "Room 20°. 80° to 70° in 5 minutes: ratio 5/6. After 15 minutes: 20 + 60 × (5/6)³ ≈ 54.7°."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "Curves from their slope",
+   "goal": "Translate, solve, use the point",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Curves from their slope",
+     "items": [
+      "Slope −4x/9y through (3√2, √2): 4x² + 9y² = 90.",
+      "Slope x + 3y − 1 through the origin: y′ − 3y = x − 1. Answer 3(x + 3y) = 2(1 − e³ˣ).",
+      "Slope x + xy through (0, 1): 1 + y = 2e^(x²/2).",
+      "x + y exceeds the slope by 5, through (0, 2): y = 4 − x − 2eˣ.",
+      "Tangent length facts: X-intercept of the tangent is x − y/y′. Y-intercept is y − x y′."
+     ]
+    }
+   ],
+   "n": 18
   },
   {
    "t": "step",
@@ -117,24 +579,59 @@
      ],
      "rows": [
       [
-       "Integrating factor",
-       "IF = e^(∫P dx)",
+       "Separable",
+       "∫ f(y) dy = ∫ g(x) dx + c",
        ""
+      ],
+      [
+       "Homogeneous",
+       "y = vx, y′ = v + x v′",
+       ""
+      ],
+      [
+       "Integrating factor",
+       "e^(∫P dx)",
+       "y′ + Py = Q"
       ],
       [
        "Linear solution",
-       "y·IF = ∫Q·IF dx + c",
+       "y × I.F. = ∫ Q × I.F. dx + c",
        ""
       ],
       [
-       "Growth / decay",
-       "N = N₀e^(kt)",
+       "Linear in x",
+       "x × I.F. = ∫ Q × I.F. dy + c",
+       "dx/dy + Px = Q"
+      ],
+      [
+       "Growth",
+       "N = N₀ eᵏᵗ",
+       ""
+      ],
+      [
+       "Half life",
+       "T = (log 2)/k",
+       ""
+      ],
+      [
+       "Cooling",
+       "θ − θ₀ = (θ₁ − θ₀)e⁻ᵏᵗ",
+       ""
+      ],
+      [
+       "Exact pairs",
+       "x dy + y dx = d(xy)",
+       ""
+      ],
+      [
+       "Exact quotient",
+       "(x dy − y dx)/x² = d(y/x)",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 19
   },
   {
    "t": "step",
@@ -153,28 +650,53 @@
      "rows": [
       [
        "Order and degree",
-       "DE given",
-       "highest derivative and its power"
+       "roots or powers",
+       "clear the roots"
       ],
       [
        "Formation",
-       "family of curves",
-       "differentiate, eliminate constants"
+       "family with constants",
+       "differentiate, eliminate"
       ],
       [
-       "Solve",
-       "separable / homogeneous / linear",
-       "choose the method"
+       "Separable",
+       "product form",
+       "separate and integrate"
       ],
       [
-       "Population / cooling",
-       "rate ∝ amount",
-       "N₀e^(kt)"
+       "Particular solution",
+       "a point is given",
+       "find c"
+      ],
+      [
+       "Put t",
+       "cos(x + y), (4x + y + 1)²",
+       "t = the linear part"
+      ],
+      [
+       "Homogeneous",
+       "same degree",
+       "y = vx"
+      ],
+      [
+       "Integrating factor",
+       "linear form",
+       "e^(∫P dx)"
+      ],
+      [
+       "Growth, decay",
+       "two readings",
+       "ratio in equal times"
+      ],
+      [
+       "Cooling",
+       "room temperature",
+       "ratio of differences"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 20
   },
   {
    "t": "step",
@@ -191,21 +713,97 @@
      ],
      "rows": [
       [
-       "Order and degree of (y″)² + y′ = 0?",
-       "order 2, degree 2."
+       "Find the order and degree of y″ + √(1 + y′) = 5.",
+       "1 + y′ = (5 − y″)².\nOrder 2, degree 2."
       ],
       [
-       "dy/dx = y. Solution?",
-       "y = ce^x."
+       "Find the order and degree of e^(y″) + y = x.",
+       "It is y″ = log(x − y).\nOrder 2, degree 1."
       ],
       [
-       "IF of dy/dx + y/x = x?",
-       "e^(log x) = x."
+       "Form the equation of y² = (x + c)³.",
+       "2y y′ = 3(x + c)², x + c = y^(2/3).\n8(y′)³ = 27y."
+      ],
+      [
+       "Form the equation of (y − a)² = 4(x − b).",
+       "(y − a)y′ = 2, so y − a = 2/y′.\n(y′)² + (y − a)y″ = 0 gives 2y″ + (y′)³ = 0."
+      ],
+      [
+       "Solve y − x y′ = 0.",
+       "dy/y = dx/x. y = cx."
+      ],
+      [
+       "Solve y³ − y′ = x² y′.",
+       "dy/y³ = dx/(1 + x²).\n−1/(2y²) = tan⁻¹ x + c."
+      ],
+      [
+       "Solve y′ = x eʸ⁻ˣ, y(0) = 0.",
+       "Separate: e⁻ʸ dy = x e⁻ˣ dx.\nSo e⁻ʸ = (x + 1)e⁻ˣ + c. The point gives c = 0.\neˣ⁻ʸ = x + 1."
+      ],
+      [
+       "Solve 3eˣ tan y dx + (1 + eˣ) sec² y dy = 0, y = π/4 at x = 0.",
+       "(1 + eˣ)³ tan y = c.\nc = 8."
+      ],
+      [
+       "Solve (eʸ + 1) cos x + eʸ sin x y′ = 0, y = 0 at x = π/6.",
+       "(eʸ + 1) sin x = c.\nc = 2 × ½ = 1."
+      ],
+      [
+       "Solve x y′ = y + x sin(y/x).",
+       "v + x v′ = v + sin v: ∫ cosec v dv = ∫ dx/x.\ntan(y/(2x)) = cx."
+      ],
+      [
+       "Solve xy y′ = x² + 2y², y(1) = 0.",
+       "v v′x = 1 + v²: ½ log(1 + v²) = log x + c, c = 0.\nx² + y² = x⁴."
+      ],
+      [
+       "Solve (x² + y²)dx − 2xy dy = 0.",
+       "x v′ = (1 − v²)/2v.\nx² − y² = cx."
+      ],
+      [
+       "Solve y′ + y/x = x³ − 3.",
+       "I.F. = x.\nxy = x⁵/5 − 3x²/2 + c."
+      ],
+      [
+       "Solve (1 + x²)y′ + y = e^(tan⁻¹ x).",
+       "I.F. = e^(tan⁻¹ x) = E.\nyE = ½E² + c."
+      ],
+      [
+       "Solve y′ + y cot x = x² cot x + 2x.",
+       "I.F. = sin x. Right side is d(x² sin x)/dx.\ny sin x = x² sin x + c."
+      ],
+      [
+       "Solve y′ + y = cos x − sin x.",
+       "I.F. = eˣ. eˣ(cos x − sin x) is the derivative of eˣ cos x.\ny = cos x + c e⁻ˣ."
+      ],
+      [
+       "Find the integrating factor of (1 − x²)y′ + 2xy = x√(1 − x²).",
+       "P = 2x/(1 − x²). ∫P dx = −log(1 − x²).\nI.F. = 1/(1 − x²)."
+      ],
+      [
+       "27 g of a substance becomes 8 g in 3 hours. How much is left after one more hour?",
+       "Ratio for one hour: ∛(8/27) = 2/3.\n16/3 g."
+      ],
+      [
+       "A population grows from 30,000 to 40,000 in 40 years. Find it at time t.",
+       "N = 30000 (4/3)^(t/40)."
+      ],
+      [
+       "A radioactive mass of 1.5 g becomes 0.5 g. Find the time if dm/dt = −km.",
+       "e⁻ᵏᵗ = ⅓.\nt = (log 3)/k."
+      ],
+      [
+       "A tank problem: water runs out so that dh/dt = −√h. The depth is 4 at t = 0. When is it empty?",
+       "2√h = 4 − t.\nt = 4."
+      ],
+      [
+       "The normal at every point of a curve passes through (2, 0). Which curve is it?",
+       "Slope of the normal: −1/y′ = y/(x − 2), so y y′ = −(x − 2).\n(x − 2)² + y² = c, a circle."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 21
   },
   {
    "t": "step",
@@ -248,7 +846,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 22
   },
   {
    "t": "step",
@@ -258,16 +856,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Order of y‴ + y = 0? [3]",
-      "Degree of √(1 + y′) = y″? [2]",
-      "Solve dy/dx = x? [y = x²/2 + c]",
-      "IF of dy/dx + 2y = e^x? [e^(2x)]"
+      "Order of (y′)⁵ + y″ = 0? [2]",
+      "Degree of (y′)⁵ + y″ = 0? [1]",
+      "Degree of sin(y′) = x? [y′ = sin⁻¹ x, so 1]",
+      "Constants in the general solution of an order 3 equation? [3]",
+      "Equation of y = A e³ˣ + B e⁻³ˣ? [y″ = 9y]",
+      "Equation of the lines y = mx? [x y′ = y]",
+      "Equation of all lines in a plane? [y″ = 0]",
+      "Solve y′ = 2x? [y = x² + c]",
+      "Solve y′ = y? [y = c eˣ]",
+      "Solve y y′ + x = 0? [x² + y² = c]",
+      "I.F. of y′ + y/x = x²? [x]",
+      "I.F. of y′ + y tan x = 1? [sec x]",
+      "I.F. of x y′ − y = x³? [1/x]",
+      "Substitution for a homogeneous equation? [y = vx]",
+      "Doubling every 3 hours; factor in 9 hours? [8]",
+      "Half life 5 days; part left after 15 days? [⅛]",
+      "Difference 40° falls to 20° in 10 min; after 20 min? [10°]"
      ]
     }
    ],
-   "n": 8
+   "n": 23
   },
   {
    "t": "step",
@@ -279,13 +890,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "Order = highest derivative; degree = its power.",
-      "Separable, homogeneous (y = vx), linear (IF).",
-      "N = N₀e^(kt)."
+      "Order: highest derivative. Degree: its power after clearing roots.",
+      "Number of constants = order.",
+      "Separate if you can.",
+      "ax + by + c alone: put t.",
+      "Same degree everywhere: y = vx.",
+      "Linear: I.F. = e^(∫P dx). Coefficient of y′ must be 1.",
+      "Growth and decay: equal times, equal ratios.",
+      "Cooling: use θ − room temperature."
      ]
     }
    ],
-   "n": 9
+   "n": 24
   },
   {
    "t": "step",
@@ -297,21 +913,42 @@
      "t": "trick",
      "items": [
       [
-       "IF",
-       "e^(∫P dx) — P is the coefficient of y."
+       "Differentiate the options",
+       "Best way for \"the solution is …\" questions."
+      ],
+      [
+       "Use the given point",
+       "Strike out the options that do not pass through it."
+      ],
+      [
+       "Roots of a quadratic",
+       "For y″ + py′ + qy = 0 use m² + pm + q = 0."
+      ],
+      [
+       "Ratio method",
+       "Growth, decay and cooling need no logarithm if the times are multiples."
+      ],
+      [
+       "Right side looks like a derivative",
+       "Check if Q × I.F. is the derivative of a product."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 25
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Finding degree before removing radicals.",
-    "Forgetting + c."
+    "Reading the degree before removing the roots.",
+    "Giving a degree when the derivative is inside sin or e.",
+    "Forgetting c, or adding it only at the end of the simplification.",
+    "Using the I.F. without making the coefficient of y′ equal to 1.",
+    "Forgetting to multiply Q by the I.F.",
+    "Using the ratio of temperatures in place of the ratio of differences.",
+    "Taking e^(−log x) as −x. It is 1/x."
    ]
   }
  ]

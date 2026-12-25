@@ -2,9 +2,9 @@
  "id": "cm12_bin",
  "lesson": "Binomial Distribution",
  "title": "Binomial Distribution",
- "sub": "Bernoulli trials, binomial probability, mean and variance",
- "read_min": 20,
- "paper_q": "",
+ "sub": "Bernoulli trials, binomial probability, at least and at most, mean, variance, finding n and p, most likely value, sampling problems",
+ "read_min": 45,
+ "paper_q": "about 1 to 2 questions in the paper; exactly or at least r successes, n and p from mean and variance, and relations between two probabilities are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,19 +32,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Bernoulli trial: success p, failure q = 1 − p"
+       "h": "8.1 Bernoulli trials"
       },
       {
-       "h": "Binomial distribution B(n, p)"
+       "h": "8.2 Binomial formula"
       },
       {
-       "h": "P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ"
+       "h": "Exactly, at least, at most"
       },
       {
-       "h": "Mean np and variance npq"
+       "h": "Find p from the story"
       },
       {
-       "h": "At least / at most problems"
+       "h": "8.3 Mean and variance"
+      },
+      {
+       "h": "Find n and p"
+      },
+      {
+       "h": "Ratio of neighbouring terms"
+      },
+      {
+       "h": "Most likely value"
+      },
+      {
+       "h": "How many trials?"
       }
      ]
     }
@@ -61,12 +73,12 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "n independent trials, each with the same p.",
-      "P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ, r = 0, 1, …, n.",
-      "Mean = np; variance = npq; SD = √(npq).",
-      "Variance is always less than the mean (q < 1).",
-      "P(at least one) = 1 − qⁿ.",
-      "Symmetric when p = q = ½."
+      "**Trial**: one performance of an experiment.",
+      "**Bernoulli trials**: only two results (success or failure), the same p each time, and the trials are independent.",
+      "**p**: the probability of success in one trial. **q = 1 − p**: the probability of failure.",
+      "**Binomial variable X ~ B(n, p)**: the number of successes in n Bernoulli trials.",
+      "**Parameters**: the two numbers n and p, which fix the whole distribution.",
+      "**Mode**: the most likely number of successes."
      ]
     }
    ],
@@ -74,21 +86,320 @@
   },
   {
    "t": "step",
-   "title": "\"At least\" questions",
-   "goal": "understand, then use",
+   "title": "Bernoulli trials",
+   "goal": "Test four conditions",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "\"At least\" questions",
+     "title": "Bernoulli trials",
      "items": [
-      "P(X ≥ 1) = 1 − P(X = 0) = 1 − qⁿ.",
-      "P(X ≤ 1) = qⁿ + n p qⁿ⁻¹.",
-      "From mean and variance: q = variance/mean, then p = 1 − q, n = mean/p."
+      "A fixed number n of trials.",
+      "Two results each time: success and failure.",
+      "p stays the same.",
+      "The trials are independent.",
+      "Balls drawn **with replacement**: yes. **Without replacement**: no, because p changes.",
+      "\"Success\" is only a name. It may be a defective bulb.",
+      "From a very large lot, drawing without replacement is treated as binomial."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Where the formula comes from",
+   "goal": "Count the paths",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Two trials",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"37\" y1=\"105\" x2=\"98\" y2=\"55\" stroke=\"#1e7e34\" stroke-width=\"2\"/><line x1=\"37\" y1=\"105\" x2=\"98\" y2=\"155\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"122\" y1=\"55\" x2=\"183\" y2=\"30\" stroke=\"#1e7e34\" stroke-width=\"2\"/><line x1=\"122\" y1=\"55\" x2=\"183\" y2=\"80\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"122\" y1=\"155\" x2=\"183\" y2=\"130\" stroke=\"#1e7e34\" stroke-width=\"2\"/><line x1=\"122\" y1=\"155\" x2=\"183\" y2=\"180\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"55\" r=\"11\" fill=\"#d5f5e3\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"110\" y=\"59\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">S</text><circle cx=\"110\" cy=\"155\" r=\"11\" fill=\"#fadbd8\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"110\" y=\"159\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">F</text><circle cx=\"195\" cy=\"30\" r=\"11\" fill=\"#d5f5e3\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"195\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">S</text><circle cx=\"195\" cy=\"80\" r=\"11\" fill=\"#fadbd8\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"195\" y=\"84\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">F</text><circle cx=\"195\" cy=\"130\" r=\"11\" fill=\"#d5f5e3\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"195\" y=\"134\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">S</text><circle cx=\"195\" cy=\"180\" r=\"11\" fill=\"#fadbd8\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"195\" y=\"184\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">F</text><circle cx=\"25\" cy=\"105\" r=\"5\" fill=\"#333\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"215\" y=\"35\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">SS: p²</text><text x=\"215\" y=\"85\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"13\">SF: pq</text><text x=\"215\" y=\"135\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"13\">FS: qp</text><text x=\"215\" y=\"185\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">FF: q²</text><text x=\"300\" y=\"35\" fill=\"#222\" font-size=\"12\">2 successes: p²</text><text x=\"300\" y=\"110\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"12\">1 success: 2pq</text><text x=\"300\" y=\"185\" fill=\"#222\" font-size=\"12\">0 successes: q²</text><text x=\"52\" y=\"62\" font-weight=\"bold\" fill=\"#1e7e34\" font-size=\"12\">p</text><text x=\"52\" y=\"158\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">q</text></svg>",
+       "say": "Exactly one success can come in two ways. Each way has probability p times q."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Where the formula comes from",
+     "items": [
+      "One path with r successes and n − r failures has probability pʳqⁿ⁻ʳ.",
+      "The places of the r successes can be chosen in ⁿCᵣ ways.",
+      "**P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ**, r = 0, 1, 2, …, n.",
+      "These are the terms of (q + p)ⁿ. So their sum is 1.",
+      "P(X = 0) = qⁿ and P(X = n) = pⁿ."
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Exactly, at least, at most",
+   "goal": "Choose the shorter side",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Five tosses",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 180\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"23.4\" y1=\"145\" x2=\"268.2\" y2=\"145\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"45\" y1=\"151.6\" x2=\"45\" y2=\"22.9\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"264.2\" y=\"160\" fill=\"#222\" font-size=\"12\">r</text><text x=\"52\" y=\"32.9\" fill=\"#222\" font-size=\"12\">P</text><rect x=\"33\" y=\"134.7\" width=\"24\" height=\"10.300000000000011\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"45\" y=\"129.7\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">1/32</text><text x=\"45\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">0</text><rect x=\"69\" y=\"93.4\" width=\"24\" height=\"51.599999999999994\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"81\" y=\"88.4\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">5/32</text><text x=\"81\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">1</text><rect x=\"105\" y=\"41.9\" width=\"24\" height=\"103.1\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"117\" y=\"36.9\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">10/32</text><text x=\"117\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">2</text><rect x=\"141\" y=\"41.9\" width=\"24\" height=\"103.1\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"153\" y=\"36.9\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">10/32</text><text x=\"153\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">3</text><rect x=\"177\" y=\"93.4\" width=\"24\" height=\"51.599999999999994\" fill=\"#f5b041\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"189\" y=\"88.4\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">5/32</text><text x=\"189\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">4</text><rect x=\"213\" y=\"134.7\" width=\"24\" height=\"10.300000000000011\" fill=\"#f5b041\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"225\" y=\"129.7\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">1/32</text><text x=\"225\" y=\"160\" text-anchor=\"middle\" fill=\"#222\" font-size=\"12\">5</text><text x=\"285\" y=\"45\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">5 tosses of a coin</text><text x=\"285\" y=\"75\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"12\">at least 4 heads:</text><text x=\"285\" y=\"94\" font-weight=\"bold\" fill=\"#a04000\" font-size=\"12\">5/32 + 1/32 = 3/16</text><text x=\"285\" y=\"124\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">at most 3 heads:</text><text x=\"285\" y=\"143\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"12\">1 − 3/16 = 13/16</text></svg>",
+       "say": "Add the orange bars for at least four. The rest is one minus that."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Exactly, at least, at most",
+     "items": [
+      "Die thrown 6 times, success = odd number: P(5) = 6/64 = 3/32, at least 5: 7/64, at most 5: 63/64.",
+      "If p = ½, then P(X = r) = ⁿCᵣ/2ⁿ. Only counting is needed."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Words",
+     "head": [
+      "Words",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "at least 1",
+       "1 − qⁿ"
+      ],
+      [
+       "at least r",
+       "P(X ≥ r)"
+      ],
+      [
+       "at most r",
+       "P(X ≤ r)"
+      ],
+      [
+       "more than r",
+       "P(X ≥ r + 1)"
+      ],
+      [
+       "not more than 1",
+       "qⁿ + n p qⁿ⁻¹"
+      ],
+      [
+       "none",
+       "qⁿ"
+      ]
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Find p from the story",
+   "goal": "Look at one trial only",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Find p from the story",
+     "items": [
+      "Doublet, 4 throws of a pair, exactly 2: 6 × (1/36)(25/36) = 25/216.",
+      "5 cards with replacement, exactly 3 spades: 10 × (1/64)(9/16) = 45/512.",
+      "10 items, 5% defective, at most one: (19/20)⁹ (19/20 + 10/20) = (29/20)(19/20)⁹.",
+      "5 questions, 3 choices, 4 or more right by guessing: (10 + 1)/243 = 11/243."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "One trial",
+     "head": [
+      "Story",
+      "p"
+     ],
+     "rows": [
+      [
+       "doublet with two dice",
+       "1/6"
+      ],
+      [
+       "spade from a pack",
+       "1/4"
+      ],
+      [
+       "5% defective",
+       "1/20"
+      ],
+      [
+       "guess with 3 choices",
+       "1/3"
+      ],
+      [
+       "guess in true or false",
+       "1/2"
+      ],
+      [
+       "sum 7 with two dice",
+       "1/6"
+      ],
+      [
+       "odds 3 : 2 in favour",
+       "3/5"
+      ]
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Mean and variance",
+   "goal": "np and npq",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Mean and variance",
+     "items": [
+      "**Mean E(X) = np. Variance = npq. Standard deviation = √(npq).**",
+      "**Variance is always less than the mean**, because q < 1.",
+      "Die thrown 100 times, success = even: mean 50, SD 5.",
+      "n = 10, p = 0.4: mean 4, variance 2.4.",
+      "E(X²) = npq + n²p².",
+      "For a fixed n the variance is largest at p = ½. It is n/4."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Find n and p",
+   "goal": "Divide variance by mean",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Find n and p",
+     "items": [
+      "**q = variance ÷ mean**. Then p = 1 − q and n = mean ÷ p.",
+      "Mean 18, variance 12: q = ⅔, p = ⅓, n = 54.",
+      "Mean 4, variance 2: q = ½, n = 8. P(X = 2) = 28/256 = 7/64.",
+      "n = 5, mean + variance = 1.8: 5p + 5p(1 − p) = 1.8. So p = 0.2.",
+      "Mean 6 and p = 0.6: n = 10, variance 2.4.",
+      "n = 25, mean 10: p = 0.4, SD = √6."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Shape of the distribution",
+   "goal": "Even or leaning",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Two binomial distributions",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 190\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"9.4\" y1=\"145\" x2=\"207\" y2=\"145\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"25\" y1=\"150.2\" x2=\"25\" y2=\"22.8\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><rect x=\"16\" y=\"140.9\" width=\"18\" height=\"4.099999999999994\" fill=\"#aed6f1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"25\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">0</text><rect x=\"42\" y=\"120.6\" width=\"18\" height=\"24.400000000000006\" fill=\"#aed6f1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"51\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">1</text><rect x=\"68\" y=\"84.1\" width=\"18\" height=\"60.900000000000006\" fill=\"#aed6f1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"77\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">2</text><rect x=\"94\" y=\"63.8\" width=\"18\" height=\"81.2\" fill=\"#aed6f1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"103\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">3</text><rect x=\"120\" y=\"84.1\" width=\"18\" height=\"60.900000000000006\" fill=\"#aed6f1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"129\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">4</text><rect x=\"146\" y=\"120.6\" width=\"18\" height=\"24.400000000000006\" fill=\"#aed6f1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"155\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">5</text><rect x=\"172\" y=\"140.9\" width=\"18\" height=\"4.099999999999994\" fill=\"#aed6f1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"181\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">6</text><text x=\"113\" y=\"180\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">n = 6, p = ½: even, mean 3</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"224.4\" y1=\"145\" x2=\"422\" y2=\"145\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"240\" y1=\"150.2\" x2=\"240\" y2=\"22.8\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><rect x=\"231\" y=\"76.8\" width=\"18\" height=\"68.2\" fill=\"#f5b7b1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"240\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">0</text><rect x=\"257\" y=\"42.8\" width=\"18\" height=\"102.2\" fill=\"#f5b7b1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"266\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">1</text><rect x=\"283\" y=\"81.1\" width=\"18\" height=\"63.900000000000006\" fill=\"#f5b7b1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"292\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">2</text><rect x=\"309\" y=\"123.7\" width=\"18\" height=\"21.299999999999997\" fill=\"#f5b7b1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"318\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">3</text><rect x=\"335\" y=\"141\" width=\"18\" height=\"4\" fill=\"#f5b7b1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"344\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">4</text><rect x=\"361\" y=\"144.6\" width=\"18\" height=\"0.4000000000000057\" fill=\"#f5b7b1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"370\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">5</text><rect x=\"387\" y=\"145\" width=\"18\" height=\"0\" fill=\"#f5b7b1\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"396\" y=\"159\" text-anchor=\"middle\" fill=\"#222\" font-size=\"11\">6</text><text x=\"328\" y=\"180\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">n = 6, p = 0.2: mean 1.2</text></svg>",
+       "say": "For p equal to one half the bars are symmetric. For small p they lean to the left side."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Shape of the distribution",
+     "items": [
+      "p = ½: symmetric, P(X = r) = P(X = n − r).",
+      "Small p: the bars are high on the left. Large p: high on the right.",
+      "If p = ½ and P(X = 4) = P(X = 6), then n = 10."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Neighbouring terms",
+   "goal": "One ratio does it",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Neighbouring terms",
+     "items": [
+      "**P(X = r + 1)/P(X = r) = ((n − r)/(r + 1)) (p/q)**.",
+      "n = 6 and 9P(X = 4) = P(X = 2): 9p² = q², so p = ¼.",
+      "n = 5, P(X = 1) = 0.4096, P(X = 2) = 0.2048: ratio 2 = q/(2p). So q = 4p and p = 1/5.",
+      "Use ⁿCᵣ = ⁿCₙ₋ᵣ to cancel quickly."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Most likely value",
+   "goal": "Look at (n + 1)p",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Most likely value",
+     "items": [
+      "If (n + 1)p is not whole: the mode is its whole part.",
+      "If (n + 1)p = m is whole: both m and m − 1 are modes.",
+      "n = 10, p = 0.4: 4.4, so the mode is 4.",
+      "n = 9, p = ½: 5, so 4 and 5 are equally likely.",
+      "If np is a whole number, the mode is np."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "How many trials?",
+   "goal": "Solve 1 − qⁿ ≥ given value",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "How many trials?",
+     "items": [
+      "At least one head with probability more than 90%: (½)ⁿ < 1/10, so n = 4.",
+      "Hitting a target with p = ¼, at least one hit with probability more than ⅔: (¾)ⁿ < ⅓, so n = 4.",
+      "Check: (¾)³ = 0.42 and (¾)⁴ = 0.316.",
+      "Try whole numbers. Logarithms are rarely needed."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Expected number of groups",
+   "goal": "Multiply by the number of repeats",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Expected number of groups",
+     "items": [
+      "N groups of n trials: the expected number of groups with r successes is N × P(X = r).",
+      "800 families with 4 children, boys and girls equally likely.",
+      "2 boys and 2 girls: 800 × 6/16 = 300 families.",
+      "At least one boy: 800 × 15/16 = 750 families."
+     ]
+    }
+   ],
+   "n": 13
   },
   {
    "t": "step",
@@ -106,9 +417,9 @@
      ],
      "rows": [
       [
-       "Probability",
+       "Binomial probability",
        "P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ",
-       ""
+       "q = 1 − p"
       ],
       [
        "Mean",
@@ -121,14 +432,39 @@
        ""
       ],
       [
+       "Standard deviation",
+       "√(npq)",
+       ""
+      ],
+      [
+       "q from mean and variance",
+       "q = variance/mean",
+       ""
+      ],
+      [
        "At least one",
        "1 − qⁿ",
+       ""
+      ],
+      [
+       "Next term",
+       "P(r + 1)/P(r) = ((n − r)/(r + 1))(p/q)",
+       ""
+      ],
+      [
+       "p = ½",
+       "P(X = r) = ⁿCᵣ/2ⁿ",
+       ""
+      ],
+      [
+       "Mode",
+       "whole part of (n + 1)p",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 14
   },
   {
    "t": "step",
@@ -146,24 +482,49 @@
      ],
      "rows": [
       [
-       "Exact r successes",
-       "n, p, r given",
-       "ⁿCᵣ pʳ qⁿ⁻ʳ"
+       "Exactly r",
+       "dice, cards, bulbs",
+       "find p, use the formula"
       ],
       [
-       "At least / at most",
-       "at least one",
-       "1 − qⁿ"
+       "At least, at most",
+       "small r or large r",
+       "1 − the other side"
       ],
       [
-       "n and p from mean, variance",
-       "mean 4, variance 3",
-       "q = 3/4"
+       "n and p",
+       "mean and variance",
+       "q = variance/mean"
+      ],
+      [
+       "Relation given",
+       "P(X = 4) and P(X = 2)",
+       "divide and cancel"
+      ],
+      [
+       "Another n",
+       "P(at least one) given",
+       "find q, then use it"
+      ],
+      [
+       "Number of trials",
+       "more than 90%",
+       "qⁿ < 0.1"
+      ],
+      [
+       "Mode",
+       "most likely number",
+       "(n + 1)p"
+      ],
+      [
+       "Many groups",
+       "800 families",
+       "N × P"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 15
   },
   {
    "t": "step",
@@ -180,21 +541,89 @@
      ],
      "rows": [
       [
-       "A coin tossed 4 times. P(exactly 2 heads)?",
-       "⁴C₂/16 = 6/16 = 3/8."
+       "A coin is tossed 10 times. Find P(exactly 6 heads).",
+       "210/1024 = 105/512."
       ],
       [
-       "Mean 4, variance 3. n, p?",
-       "q = ¾, p = ¼, n = 16."
+       "A coin is tossed 6 times. Find P(at least 4 heads).",
+       "(15 + 6 + 1)/64 = 11/32."
       ],
       [
-       "P(at least one six in 2 throws)?",
-       "1 − 25/36 = 11/36."
+       "Find P(at most 2 sixes) in 6 throws of a die.",
+       "P(0) + P(1) + P(2) = (5/6)⁴ (25 + 30 + 15)/36.\nThis is (35/18)(5/6)⁴. It is also equal to (7/3)(5/6)⁵."
+      ],
+      [
+       "4 balls are drawn with replacement from balls marked 0 to 9. Find P(no 0).",
+       "(9/10)⁴ = 0.6561."
+      ],
+      [
+       "50 lotteries, chance 1/100 in each. Find P(at least one prize), P(exactly one) and P(at least two).",
+       "1 − (0.99)⁵⁰.\n50 × 0.01 × (0.99)⁴⁹ = ½(0.99)⁴⁹.\n1 − 1.49(0.99)⁴⁹."
+      ],
+      [
+       "95% of discs work. 3 are tested. Find P(exactly 2 work).",
+       "3 × (0.95)² × 0.05 = 0.135375."
+      ],
+      [
+       "10% of articles are defective. In a sample of 12, find P(9 defective).",
+       "¹²C₉ = 220.\n220 (0.1)⁹ (0.9)³."
+      ],
+      [
+       "The mean of B(n, p) is 6 and the SD is √2. Find n and p.",
+       "q = 2/6 = ⅓, p = ⅔, n = 9."
+      ],
+      [
+       "Can a binomial variable have mean 4 and variance 5?",
+       "q = 5/4 > 1. No."
+      ],
+      [
+       "For B(2, p), P(X ≥ 1) = 5/9. For B(4, p) find P(Y ≥ 1).",
+       "q² = 4/9, q = ⅔.\n1 − 16/81 = 65/81."
+      ],
+      [
+       "n = 6 and 9P(X = 4) = P(X = 2). Find p.",
+       "9p² = q², q = 3p.\np = ¼."
+      ],
+      [
+       "The sum of the mean and variance is 15 and the sum of their squares is 117. Find the distribution.",
+       "Mean 9, variance 6. q = ⅔, p = ⅓, n = 27."
+      ],
+      [
+       "P(X = 2) = 3P(X = 3) for n = 5. Find p.",
+       "10p²q³ = 30p³q²: q = 3p.\np = ¼."
+      ],
+      [
+       "A die is thrown 5 times. Find P(a number greater than 4 comes at least once).",
+       "p = ⅓. 1 − (⅔)⁵ = 211/243."
+      ],
+      [
+       "A hits with 3/4. In 5 shots find P(at least 4 hits).",
+       "5(81/256)(¼) + 243/1024 = (405 + 243)/1024 = 81/128."
+      ],
+      [
+       "A pair of dice is thrown 7 times. Success is a total of 7. Find P(no success) and P(at least 6 successes).",
+       "p = 1/6. (5/6)⁷.\n(35 + 1)/6⁷ = 1/6⁵."
+      ],
+      [
+       "An unbiased coin is tossed n times. P(X = 4), P(X = 5), P(X = 6) are in A.P. Find n.",
+       "2 = 5/(n − 4) + (n − 5)/6.\nn² − 21n + 98 = 0: n = 7 or 14."
+      ],
+      [
+       "Ten coins are thrown 1024 times. In how many throws do you expect exactly 3 heads?",
+       "1024 × 120/1024 = 120."
+      ],
+      [
+       "A team wins each game with probability 2/3. In a best of 3 match, find P(it wins the match).",
+       "At least 2 of 3: 3 × (4/9)(1/3) + 8/27 = 20/27."
+      ],
+      [
+       "How many times must a die be thrown so that P(at least one six) is more than ½?",
+       "(5/6)ⁿ < ½. (5/6)³ = 0.579, (5/6)⁴ = 0.482.\nn = 4."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 16
   },
   {
    "t": "step",
@@ -238,7 +667,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 17
   },
   {
    "t": "step",
@@ -248,16 +677,29 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "17 questions — answers in brackets",
      "items": [
-      "Mean of B(10, 0.5)? [5]",
-      "Variance of B(10, 0.5)? [2.5]",
-      "Can variance exceed the mean? [no]",
-      "P(no head in 3 tosses)? [1/8]"
+      "P(2 heads in 4 tosses)? [3/8]",
+      "Mean of B(20, 0.3)? [6]",
+      "Variance of B(20, 0.3)? [4.2]",
+      "SD of B(100, ½)? [5]",
+      "q if mean 8, variance 6? [¾]",
+      "n in the same case? [32]",
+      "P(no six in 3 throws)? [125/216]",
+      "P(at least one six in 3 throws)? [91/216]",
+      "P(X = n)? [pⁿ]",
+      "Sum of all the probabilities? [1]",
+      "Most likely number of heads in 8 tosses? [4]",
+      "Are draws without replacement Bernoulli trials? [no]",
+      "P(all 5 true-false answers right by guess)? [1/32]",
+      "n if p = ½ and P(X = 3) = P(X = 5)? [8]",
+      "Largest variance for n = 12? [3]",
+      "Mean of the number of sixes in 30 throws? [5]",
+      "Variance of the number of sixes in 36 throws? [5]"
      ]
     }
    ],
-   "n": 8
+   "n": 18
   },
   {
    "t": "step",
@@ -269,13 +711,17 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "ⁿCᵣ pʳ qⁿ⁻ʳ.",
-      "Mean np, variance npq.",
-      "At least one = 1 − qⁿ."
+      "Fixed n, two results, same p, independent.",
+      "P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ.",
+      "At least one = 1 − qⁿ.",
+      "Mean np, variance npq, SD √(npq).",
+      "q = variance ÷ mean, always less than 1.",
+      "p = ½: symmetric, count over 2ⁿ.",
+      "Mode: whole part of (n + 1)p."
      ]
     }
    ],
-   "n": 9
+   "n": 19
   },
   {
    "t": "step",
@@ -287,21 +733,42 @@
      "t": "trick",
      "items": [
       [
-       "From mean and variance",
-       "q = variance ÷ mean."
+       "Mean and variance",
+       "Divide them. You get q in one step."
+      ],
+      [
+       "p = ½",
+       "Remember the rows 1 4 6 4 1, 1 5 10 10 5 1 and 1 6 15 20 15 6 1."
+      ],
+      [
+       "Common factor",
+       "Take the smaller power of q out before adding."
+      ],
+      [
+       "Impossible options",
+       "Strike out any option where the variance is not less than the mean."
+      ],
+      [
+       "Middle terms",
+       "For P(r) = P(s) with p = ½, n = r + s."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 20
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using p in place of q in qⁿ⁻ʳ.",
-    "Taking variance = np."
+    "Forgetting ⁿCᵣ.",
+    "Taking the variance as np.",
+    "Giving npq when the standard deviation is asked.",
+    "Reading \"more than 2\" as \"at least 2\".",
+    "Using the binomial formula for draws without replacement from a small box.",
+    "Taking q = mean ÷ variance.",
+    "Mixing up which result is called success."
    ]
   }
  ]

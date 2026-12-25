@@ -1,0 +1,86 @@
+{
+ "kind": "cb_biodiv",
+ "auto": 1,
+ "items": [
+  {
+   "title": "Biodiversity and environment: levels, hotspots, conservation, pollution, global warming, ozone",
+   "goal": "In situ = natural home (parks); ex situ = outside (zoos, seed banks). CFC → ozone hole; CO₂ → greenhouse; DDT → biomagnification.",
+   "demo": {
+    "title": "Solved example",
+    "q": "The \"evil quartet\" of biodiversity loss includes habitat loss, over-exploitation, alien species invasion and",
+    "opts": {
+     "A": "co-extinction",
+     "B": "captive breeding",
+     "C": "afforestation",
+     "D": "biofertilizers"
+    },
+    "steps": [
+     {
+      "h": "Understand first",
+      "board": [
+       "Biodiversity (genetic, species, ecosystem) is falling fast; we save it in situ and ex situ, and pollution, warming and ozone loss threaten it."
+      ],
+      "again": "In situ = natural home (parks); ex situ = outside (zoos, seed banks). CFC → ozone hole; CO₂ → greenhouse; DDT → biomagnification."
+     },
+     {
+      "h": "Solve",
+      "board": [
+       "When a host dies out, its parasites also die out."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, co-extinction.",
+    "trap": "Biomagnification (rising up the food chain) vs eutrophication (algal bloom).",
+    "tip": "Learn the years and names: Biological Diversity Act 2002, Montreal Protocol 1987, Dobson unit."
+   }
+  },
+  {
+   "title": "Solved example 2",
+   "goal": "In situ = natural home (parks); ex situ = outside (zoos, seed banks). CFC → ozone hole; CO₂ → greenhouse; DDT → biomagnification.",
+   "demo": {
+    "title": "Solved example 2",
+    "q": "DDT increasing in concentration along a food chain is called",
+    "opts": {
+     "A": "biomagnification",
+     "B": "eutrophication",
+     "C": "bioremediation",
+     "D": "biodegradation"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Birds at the top lay thin-shelled eggs."
+      ]
+     }
+    ],
+    "answer": "So the right answer is A, biomagnification.",
+    "trap": "Biomagnification (rising up the food chain) vs eutrophication (algal bloom)."
+   }
+  },
+  {
+   "title": "Solved example 3",
+   "goal": "In situ = natural home (parks); ex situ = outside (zoos, seed banks). CFC → ozone hole; CO₂ → greenhouse; DDT → biomagnification.",
+   "demo": {
+    "title": "Solved example 3",
+    "q": "The excess growth of algae in water rich in nutrients is called",
+    "opts": {
+     "A": "ozone depletion",
+     "B": "acid rain",
+     "C": "eutrophication",
+     "D": "biomagnification"
+    },
+    "steps": [
+     {
+      "h": "Solve",
+      "board": [
+       "Dissolved oxygen falls and fish die."
+      ]
+     }
+    ],
+    "answer": "So the right answer is C, eutrophication.",
+    "trap": "Biomagnification (rising up the food chain) vs eutrophication (algal bloom)."
+   }
+  }
+ ]
+}

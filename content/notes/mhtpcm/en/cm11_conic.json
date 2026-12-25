@@ -2,9 +2,9 @@
  "id": "cm11_conic",
  "lesson": "Conic Sections (Std XI)",
  "title": "Conic Sections (Std XI)",
- "sub": "parabola, ellipse, hyperbola: standard forms, focus, directrix, eccentricity, latus rectum",
- "read_min": 20,
- "paper_q": "",
+ "sub": "focus–directrix property, four standard parabolas, shifted parabola, ellipse, hyperbola, conjugate and rectangular hyperbola, parametric forms, tangents, condition of tangency, director circle, asymptotes",
+ "read_min": 70,
+ "paper_q": "about 1 question in the paper; focus, directrix, eccentricity, latus rectum, equation from conditions, and tangents with the condition of tangency are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -32,22 +32,31 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Conic as a section of a cone; eccentricity e"
+       "h": "7.1 Sections of a cone; eccentricity"
       },
       {
-       "h": "Parabola y² = 4ax"
+       "h": "Parabola: four standard forms"
       },
       {
-       "h": "Ellipse x²/a² + y²/b² = 1"
+       "h": "Shifted parabola"
       },
       {
-       "h": "Hyperbola x²/a² − y²/b² = 1"
+       "h": "Tangent to a parabola; focal chord"
       },
       {
-       "h": "Latus rectum, foci, directrices"
+       "h": "7.2 Ellipse"
       },
       {
-       "h": "Tangents (standard results)"
+       "h": "Tangent to an ellipse; director circle"
+      },
+      {
+       "h": "7.3 Hyperbola"
+      },
+      {
+       "h": "Conjugate and rectangular hyperbola"
+      },
+      {
+       "h": "Tangent to a hyperbola; asymptotes"
       }
      ]
     }
@@ -64,12 +73,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "Parabola: e = 1; ellipse: e < 1; hyperbola: e > 1.",
-      "y² = 4ax: focus (a, 0), directrix x = −a, latus rectum 4a.",
-      "Ellipse (a > b): b² = a²(1 − e²), foci (±ae, 0), latus rectum 2b²/a.",
-      "Hyperbola: b² = a²(e² − 1), foci (±ae, 0), latus rectum 2b²/a.",
-      "Rectangular hyperbola (a = b): e = √2.",
-      "Sum of focal distances on an ellipse = 2a; difference on a hyperbola = 2a."
+      "**Conic**: the locus of a point P for which SP/PM is constant. S is the focus and PM is the distance of P from the directrix.",
+      "**Eccentricity e**: this constant ratio SP/PM.",
+      "**Axis**: the line about which the conic is symmetric. **Vertex**: the point where the conic meets its axis.",
+      "**Focal distance**: distance of a point of the conic from a focus.",
+      "**Focal chord**: a chord through a focus.",
+      "**Latus rectum**: the focal chord perpendicular to the axis.",
+      "**Director circle**: the locus of the points from which the two tangents are perpendicular.",
+      "**Asymptote**: a line that the curve approaches but never meets."
      ]
     }
    ],
@@ -77,22 +88,506 @@
   },
   {
    "t": "step",
-   "title": "The parabola y² = 4ax",
-   "goal": "understand, then use",
+   "title": "Conics from a cone and from a focus",
+   "goal": "One definition for three curves",
    "min": 3,
    "blocks": [
     {
      "t": "show",
-     "title": "",
+     "title": "Focus and directrix",
      "frames": [
       {
-       "svg": "<svg viewBox=\"0 0 240 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"10\" y1=\"80\" x2=\"230\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"60\" y1=\"150\" x2=\"60\" y2=\"10\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><path d=\"M200 15 Q60 30 60 80 Q60 130 200 145\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"80\" r=\"4\" fill=\"#2e86de\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"95\" y=\"98\" fill=\"#222\">S(a, 0)</text><line x1=\"20\" y1=\"10\" x2=\"20\" y2=\"150\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"2\" y=\"20\" fill=\"#222\">x = −a</text><line x1=\"100\" y1=\"40\" x2=\"100\" y2=\"120\" stroke=\"#27ae60\" stroke-width=\"2\"/><text x=\"105\" y=\"48\" fill=\"#222\">LR = 4a</text></svg>",
-       "say": "Every point of a parabola is as far from the focus as from the directrix."
+       "svg": "<svg viewBox=\"0 0 430 200\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"58.6\" y1=\"188.4\" x2=\"58.6\" y2=\"11.6\" stroke=\"#1e8449\" stroke-width=\"3\"/><line x1=\"17\" y1=\"100\" x2=\"214.6\" y2=\"100\" stroke=\"#999\" stroke-width=\"1.5\"/><path d=\"M148.7 188.4 L146 186.2 L143.4 184 L140.9 181.8 L138.5 179.6 L136.1 177.4 L133.8 175.1 L131.5 172.9 L129.3 170.7 L127.2 168.5 L125.2 166.3 L123.2 164.1 L121.3 161.9 L119.5 159.7 L117.7 157.5 L116 155.3 L114.3 153 L112.7 150.8 L111.2 148.6 L109.8 146.4 L108.4 144.2 L107.1 142 L105.9 139.8 L104.7 137.6 L103.6 135.4 L102.5 133.2 L101.6 130.9 L100.7 128.7 L99.8 126.5 L99.1 124.3 L98.4 122.1 L97.7 119.9 L97.1 117.7 L96.6 115.5 L96.2 113.3 L95.8 111.1 L95.5 108.8 L95.3 106.6 L95.1 104.4 L95 102.2 L95 100 L95 97.8 L95.1 95.6 L95.3 93.4 L95.5 91.2 L95.8 88.9 L96.2 86.7 L96.6 84.5 L97.1 82.3 L97.7 80.1 L98.4 77.9 L99.1 75.7 L99.8 73.5 L100.7 71.3 L101.6 69.1 L102.5 66.9 L103.6 64.6 L104.7 62.4 L105.9 60.2 L107.1 58 L108.4 55.8 L109.8 53.6 L111.2 51.4 L112.7 49.2 L114.3 47 L116 44.7 L117.7 42.5 L119.5 40.3 L121.3 38.1 L123.2 35.9 L125.2 33.7 L127.2 31.5 L129.3 29.3 L131.5 27.1 L133.8 24.9 L136.1 22.6 L138.5 20.4 L140.9 18.2 L143.4 16 L146 13.8 L148.7 11.6\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"131.4\" cy=\"100\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"131.4\" cy=\"27.2\" r=\"4\" fill=\"#7d3c98\" stroke=\"#7d3c98\" stroke-width=\"2\"/><line x1=\"131.4\" y1=\"100\" x2=\"131.4\" y2=\"27.2\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"58.6\" y1=\"27.2\" x2=\"131.4\" y2=\"27.2\" stroke=\"#7d3c98\" stroke-width=\"2\"/><text x=\"136.4\" y=\"116\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">S</text><text x=\"137.4\" y=\"22.2\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">P</text><text x=\"41.6\" y=\"32.2\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">M</text><text x=\"58.6\" y=\"200.4\" text-anchor=\"middle\" fill=\"#1e8449\" font-size=\"11\">directrix</text><text x=\"250\" y=\"40\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"15\">SP = e · PM</text><text x=\"250\" y=\"72\" fill=\"#222\" font-size=\"13\">e = 1: parabola</text><text x=\"250\" y=\"94\" fill=\"#222\" font-size=\"13\">e < 1: ellipse</text><text x=\"250\" y=\"116\" fill=\"#222\" font-size=\"13\">e > 1: hyperbola</text><text x=\"250\" y=\"146\" fill=\"#222\" font-size=\"12\">S focus, PM the distance</text><text x=\"250\" y=\"163\" fill=\"#222\" font-size=\"12\">of P from the directrix</text></svg>",
+       "say": "Compare the distance of P from the focus with its distance from the directrix. The ratio decides the curve."
       }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Conics from a cone and from a focus",
+     "items": [
+      "Cut a double cone by a plane. Perpendicular to the axis: circle. Oblique: ellipse. Parallel to a generator: parabola. Parallel to the axis: hyperbola.",
+      "A plane through the vertex can give a point, a line or a pair of lines.",
+      "A circle is the limiting case e = 0 of an ellipse.",
+      "To write any conic from S, the directrix and e, use SP² = e² PM²."
      ]
     }
    ],
    "n": 3
+  },
+  {
+   "t": "step",
+   "title": "Four standard parabolas",
+   "goal": "The squared letter tells the direction",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Right, left, up, down",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 125\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"13\" y1=\"45\" x2=\"94\" y2=\"45\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"52\" y1=\"84\" x2=\"52\" y2=\"3\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><path d=\"M83.3 82.5 L81.7 81.6 L80.2 80.6 L78.7 79.7 L77.3 78.8 L75.9 77.8 L74.6 76.9 L73.3 75.9 L72 75 L70.8 74.1 L69.6 73.1 L68.4 72.2 L67.3 71.3 L66.2 70.3 L65.2 69.4 L64.2 68.4 L63.3 67.5 L62.3 66.6 L61.5 65.6 L60.6 64.7 L59.8 63.8 L59.1 62.8 L58.3 61.9 L57.6 60.9 L57 60 L56.4 59.1 L55.8 58.1 L55.3 57.2 L54.8 56.3 L54.4 55.3 L54 54.4 L53.6 53.4 L53.3 52.5 L53 51.6 L52.7 50.6 L52.5 49.7 L52.3 48.8 L52.2 47.8 L52.1 46.9 L52 45.9 L52 45 L52 44.1 L52.1 43.1 L52.2 42.2 L52.3 41.3 L52.5 40.3 L52.7 39.4 L53 38.4 L53.3 37.5 L53.6 36.6 L54 35.6 L54.4 34.7 L54.8 33.8 L55.3 32.8 L55.8 31.9 L56.4 30.9 L57 30 L57.6 29.1 L58.3 28.1 L59.1 27.2 L59.8 26.3 L60.6 25.3 L61.5 24.4 L62.3 23.4 L63.3 22.5 L64.2 21.6 L65.2 20.6 L66.2 19.7 L67.3 18.8 L68.4 17.8 L69.6 16.9 L70.8 15.9 L72 15 L73.3 14.1 L74.6 13.1 L75.9 12.2 L77.3 11.3 L78.7 10.3 L80.2 9.4 L81.7 8.4 L83.3 7.5\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"63.3\" cy=\"45\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"40.8\" y1=\"82.5\" x2=\"40.8\" y2=\"7.5\" stroke=\"#1e8449\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"52\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">y² = 4ax</text><text x=\"52\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">S(a, 0)</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"121\" y1=\"45\" x2=\"202\" y2=\"45\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"160\" y1=\"84\" x2=\"160\" y2=\"3\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><path d=\"M128.8 82.5 L130.3 81.6 L131.8 80.6 L133.3 79.7 L134.7 78.8 L136.1 77.8 L137.4 76.9 L138.7 75.9 L140 75 L141.2 74.1 L142.4 73.1 L143.6 72.2 L144.7 71.3 L145.8 70.3 L146.8 69.4 L147.8 68.4 L148.8 67.5 L149.7 66.6 L150.5 65.6 L151.4 64.7 L152.2 63.8 L152.9 62.8 L153.7 61.9 L154.4 60.9 L155 60 L155.6 59.1 L156.2 58.1 L156.7 57.2 L157.2 56.3 L157.6 55.3 L158 54.4 L158.4 53.4 L158.8 52.5 L159 51.6 L159.3 50.6 L159.5 49.7 L159.7 48.8 L159.8 47.8 L159.9 46.9 L160 45.9 L160 45 L160 44.1 L159.9 43.1 L159.8 42.2 L159.7 41.3 L159.5 40.3 L159.3 39.4 L159 38.4 L158.8 37.5 L158.4 36.6 L158 35.6 L157.6 34.7 L157.2 33.8 L156.7 32.8 L156.2 31.9 L155.6 30.9 L155 30 L154.4 29.1 L153.7 28.1 L152.9 27.2 L152.2 26.3 L151.4 25.3 L150.5 24.4 L149.7 23.4 L148.8 22.5 L147.8 21.6 L146.8 20.6 L145.8 19.7 L144.7 18.8 L143.6 17.8 L142.4 16.9 L141.2 15.9 L140 15 L138.7 14.1 L137.4 13.1 L136.1 12.2 L134.7 11.3 L133.3 10.3 L131.8 9.4 L130.3 8.4 L128.8 7.5\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"148.8\" cy=\"45\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"171.3\" y1=\"82.5\" x2=\"171.3\" y2=\"7.5\" stroke=\"#1e8449\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"160\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">y² = −4ax</text><text x=\"160\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">S(−a, 0)</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"229\" y1=\"45\" x2=\"310\" y2=\"45\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"268\" y1=\"84\" x2=\"268\" y2=\"3\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><path d=\"M230.5 13.7 L231.4 15.3 L232.4 16.8 L233.3 18.3 L234.3 19.7 L235.2 21.1 L236.1 22.4 L237.1 23.7 L238 25 L238.9 26.2 L239.9 27.4 L240.8 28.6 L241.8 29.7 L242.7 30.8 L243.6 31.8 L244.6 32.8 L245.5 33.8 L246.4 34.7 L247.4 35.5 L248.3 36.4 L249.3 37.2 L250.2 37.9 L251.1 38.7 L252.1 39.4 L253 40 L253.9 40.6 L254.9 41.2 L255.8 41.7 L256.8 42.2 L257.7 42.6 L258.6 43 L259.6 43.4 L260.5 43.8 L261.4 44 L262.4 44.3 L263.3 44.5 L264.3 44.7 L265.2 44.8 L266.1 44.9 L267.1 45 L268 45 L268.9 45 L269.9 44.9 L270.8 44.8 L271.8 44.7 L272.7 44.5 L273.6 44.3 L274.6 44 L275.5 43.8 L276.4 43.4 L277.4 43 L278.3 42.6 L279.3 42.2 L280.2 41.7 L281.1 41.2 L282.1 40.6 L283 40 L283.9 39.4 L284.9 38.7 L285.8 37.9 L286.8 37.2 L287.7 36.4 L288.6 35.5 L289.6 34.7 L290.5 33.8 L291.4 32.8 L292.4 31.8 L293.3 30.8 L294.3 29.7 L295.2 28.6 L296.1 27.4 L297.1 26.2 L298 25 L298.9 23.7 L299.9 22.4 L300.8 21.1 L301.8 19.7 L302.7 18.3 L303.6 16.8 L304.6 15.3 L305.5 13.7\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"268\" cy=\"33.8\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"230.5\" y1=\"56.3\" x2=\"305.5\" y2=\"56.3\" stroke=\"#1e8449\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"268\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">x² = 4by</text><text x=\"268\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">S(0, b)</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"337\" y1=\"45\" x2=\"418\" y2=\"45\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"376\" y1=\"84\" x2=\"376\" y2=\"3\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><path d=\"M338.5 76.3 L339.4 74.7 L340.4 73.2 L341.3 71.7 L342.3 70.3 L343.2 68.9 L344.1 67.6 L345.1 66.3 L346 65 L346.9 63.8 L347.9 62.6 L348.8 61.4 L349.8 60.3 L350.7 59.2 L351.6 58.2 L352.6 57.2 L353.5 56.3 L354.4 55.3 L355.4 54.5 L356.3 53.6 L357.3 52.8 L358.2 52.1 L359.1 51.3 L360.1 50.6 L361 50 L361.9 49.4 L362.9 48.8 L363.8 48.3 L364.8 47.8 L365.7 47.4 L366.6 47 L367.6 46.6 L368.5 46.3 L369.4 46 L370.4 45.7 L371.3 45.5 L372.3 45.3 L373.2 45.2 L374.1 45.1 L375.1 45 L376 45 L376.9 45 L377.9 45.1 L378.8 45.2 L379.8 45.3 L380.7 45.5 L381.6 45.7 L382.6 46 L383.5 46.3 L384.4 46.6 L385.4 47 L386.3 47.4 L387.3 47.8 L388.2 48.3 L389.1 48.8 L390.1 49.4 L391 50 L391.9 50.6 L392.9 51.3 L393.8 52.1 L394.8 52.8 L395.7 53.6 L396.6 54.5 L397.6 55.3 L398.5 56.3 L399.4 57.2 L400.4 58.2 L401.3 59.2 L402.3 60.3 L403.2 61.4 L404.1 62.6 L405.1 63.8 L406 65 L406.9 66.3 L407.9 67.6 L408.8 68.9 L409.8 70.3 L410.7 71.7 L411.6 73.2 L412.6 74.7 L413.5 76.3\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"376\" cy=\"56.3\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"338.5\" y1=\"33.8\" x2=\"413.5\" y2=\"33.8\" stroke=\"#1e8449\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"376\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">x² = −4by</text><text x=\"376\" y=\"116\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">S(0, −b)</text></svg>",
+       "say": "If y is squared, the parabola opens to the right or left. If x is squared, it opens up or down."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Four standard parabolas",
+     "items": [
+      "Length of the latus rectum = the coefficient: 4a or 4b.",
+      "The distance from the focus to the directrix is 2a, half the latus rectum.",
+      "Example: 3y² = 16x is y² = (16/3)x, so a = 4/3. Focus (4/3, 0), directrix x = −4/3, latus rectum 16/3."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Parabolas, a > 0 and b > 0",
+     "head": [
+      "Equation",
+      "Focus",
+      "Directrix",
+      "Ends of latus rectum"
+     ],
+     "rows": [
+      [
+       "y² = 4ax",
+       "(a, 0)",
+       "x = −a",
+       "(a, ±2a)"
+      ],
+      [
+       "y² = −4ax",
+       "(−a, 0)",
+       "x = a",
+       "(−a, ±2a)"
+      ],
+      [
+       "x² = 4by",
+       "(0, b)",
+       "y = −b",
+       "(±2b, b)"
+      ],
+      [
+       "x² = −4by",
+       "(0, −b)",
+       "y = b",
+       "(±2b, −b)"
+      ]
+     ]
+    }
+   ],
+   "n": 4
+  },
+  {
+   "t": "step",
+   "title": "Focal distance and parametric form",
+   "goal": "One letter t for each point",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Parts of y² = 4ax",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"18.4\" y1=\"105\" x2=\"190\" y2=\"105\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"60\" y1=\"203.8\" x2=\"60\" y2=\"3.6\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"186\" y=\"120\" fill=\"#222\" font-size=\"12\">X</text><text x=\"67\" y=\"13.6\" fill=\"#222\" font-size=\"12\">Y</text><path d=\"M153.9 203.8 L149.2 201.3 L144.7 198.9 L140.3 196.4 L136 193.9 L131.9 191.5 L127.8 189 L123.9 186.5 L120.1 184 L116.4 181.6 L112.8 179.1 L109.3 176.6 L106 174.2 L102.8 171.7 L99.7 169.2 L96.7 166.8 L93.8 164.3 L91 161.8 L88.4 159.3 L85.9 156.9 L83.5 154.4 L81.2 151.9 L79 149.5 L77 147 L75 144.5 L73.2 142.1 L71.5 139.6 L69.9 137.1 L68.4 134.6 L67.1 132.2 L65.9 129.7 L64.8 127.2 L63.8 124.8 L62.9 122.3 L62.1 119.8 L61.5 117.4 L60.9 114.9 L60.5 112.4 L60.2 109.9 L60.1 107.5 L60 105 L60.1 102.5 L60.2 100.1 L60.5 97.6 L60.9 95.1 L61.5 92.6 L62.1 90.2 L62.9 87.7 L63.8 85.2 L64.8 82.8 L65.9 80.3 L67.1 77.8 L68.4 75.4 L69.9 72.9 L71.5 70.4 L73.2 68 L75 65.5 L77 63 L79 60.5 L81.2 58.1 L83.5 55.6 L85.9 53.1 L88.4 50.7 L91 48.2 L93.8 45.7 L96.7 43.3 L99.7 40.8 L102.8 38.3 L106 35.8 L109.3 33.4 L112.8 30.9 L116.4 28.4 L120.1 26 L123.9 23.5 L127.8 21 L131.9 18.5 L136 16.1 L140.3 13.6 L144.7 11.1 L149.2 8.7 L153.9 6.2\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"86\" cy=\"105\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"86\" y1=\"157\" x2=\"86\" y2=\"53\" stroke=\"#c0392b\" stroke-width=\"3\"/><circle cx=\"86\" cy=\"53\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"86\" cy=\"157\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"34\" y1=\"198.6\" x2=\"34\" y2=\"11.4\" stroke=\"#1e8449\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"135.1\" cy=\"16.6\" r=\"4\" fill=\"#7d3c98\" stroke=\"#7d3c98\" stroke-width=\"2\"/><line x1=\"86\" y1=\"105\" x2=\"135.1\" y2=\"16.6\" stroke=\"#7d3c98\" stroke-width=\"2\"/><line x1=\"34\" y1=\"16.6\" x2=\"135.1\" y2=\"16.6\" stroke=\"#7d3c98\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"92\" y=\"120\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">S</text><text x=\"72\" y=\"51\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">L</text><text x=\"72\" y=\"169\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">L′</text><text x=\"142.1\" y=\"16.6\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">P</text><text x=\"235\" y=\"50\" font-weight=\"bold\" fill=\"#222\" font-size=\"14\">y² = 4ax</text><text x=\"235\" y=\"78\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">LL′ = 4a (latus rectum)</text><text x=\"235\" y=\"104\" fill=\"#7d3c98\" font-size=\"13\">SP = x₁ + a</text><text x=\"235\" y=\"130\" fill=\"#1e8449\" font-size=\"13\">directrix x = −a</text><text x=\"235\" y=\"156\" fill=\"#222\" font-size=\"13\">P(at², 2at)</text></svg>",
+       "say": "The distance of P from the focus equals its distance from the directrix, which is x one plus a."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Focal distance and parametric form",
+     "items": [
+      "**SP = x₁ + a**. Example: on y² = 16x the points with focal distance 13 have x = 9, y = ±12.",
+      "Parametric form: **(at², 2at)**. For y² = 12x: (3t², 6t).",
+      "Triangle with the vertex and the ends of the latus rectum: ½ × 4a × a = 2a².",
+      "Equilateral triangle in y² = 4ax with one corner at the vertex: side 8a√3."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "Shifted parabola",
+   "goal": "Complete the square",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Shifted parabola",
+     "items": [
+      "(y − k)² = 4a(x − h): vertex (h, k), focus (h + a, k), directrix x = h − a.",
+      "Example: x² − 4x − 8y + 12 = 0. (x − 2)² = 8(y − 1). Vertex (2, 1), 4b = 8, b = 2.",
+      "Focus (2, 3), directrix y = −1, latus rectum 8.",
+      "Example: y² − 8y − 8x + 24 = 0. (y − 4)² = 8(x − 1). Vertex (1, 4), focus (3, 4), directrix x = −1.",
+      "From focus and directrix: the vertex is halfway between them."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "Tangent to a parabola",
+   "goal": "Three forms",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Tangent to a parabola",
+     "items": [
+      "At (x₁, y₁) on y² = 4ax: **yy₁ = 2a(x + x₁)**.",
+      "At t: **yt = x + at²**. Its slope is 1/t.",
+      "With slope m: **y = mx + a/m**, point of contact (a/m², 2a/m).",
+      "Condition for y = mx + c: **c = a/m**.",
+      "Tangents at t₁ and t₂ meet at (at₁t₂, a(t₁ + t₂)).",
+      "Example: tangents to y² = 36x from (2, 9). 9 = 2m + 9/m gives 2m² − 9m + 9 = 0, m = 3 or 3/2. The lines are y = 3x + 3 and 3x − 2y + 12 = 0.",
+      "For x² = 4by the tangent with slope m is y = mx − bm²."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "Focal chord and perpendicular tangents",
+   "goal": "The product of the parameters is −1",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Tangents at the ends of a focal chord",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"31\" y1=\"201.4\" x2=\"31\" y2=\"23.8\" stroke=\"#1e8449\" stroke-width=\"2\"/><line x1=\"16.6\" y1=\"115\" x2=\"175\" y2=\"115\" stroke=\"#999\" stroke-width=\"1.5\"/><path d=\"M137.1 203.8 L133 201.5 L128.9 199.2 L125 197 L121.1 194.7 L117.4 192.4 L113.8 190.1 L110.3 187.8 L106.9 185.6 L103.6 183.3 L100.4 181 L97.3 178.7 L94.3 176.4 L91.5 174.2 L88.7 171.9 L86.1 169.6 L83.5 167.3 L81.1 165 L78.8 162.8 L76.5 160.5 L74.4 158.2 L72.4 155.9 L70.6 153.6 L68.8 151.4 L67.1 149.1 L65.5 146.8 L64.1 144.5 L62.7 142.2 L61.5 140 L60.4 137.7 L59.3 135.4 L58.4 133.1 L57.6 130.8 L56.9 128.6 L56.3 126.3 L55.8 124 L55.5 121.7 L55.2 119.4 L55 117.2 L55 114.9 L55.1 112.6 L55.2 110.3 L55.5 108 L55.9 105.8 L56.4 103.5 L57 101.2 L57.7 98.9 L58.5 96.6 L59.4 94.4 L60.5 92.1 L61.6 89.8 L62.9 87.5 L64.2 85.2 L65.7 83 L67.3 80.7 L69 78.4 L70.7 76.1 L72.6 73.8 L74.7 71.6 L76.8 69.3 L79 67 L81.3 64.7 L83.8 62.4 L86.3 60.2 L89 57.9 L91.8 55.6 L94.6 53.3 L97.6 51 L100.7 48.8 L103.9 46.5 L107.2 44.2 L110.6 41.9 L114.2 39.6 L117.8 37.4 L121.5 35.1 L125.4 32.8 L129.3 30.5 L133.4 28.2 L137.6 26 L141.9 23.7 L146.3 21.4\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"79\" cy=\"115\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"31\" y1=\"79\" x2=\"152.2\" y2=\"18.5\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"31\" y1=\"79\" x2=\"76.6\" y2=\"170.2\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"151\" y1=\"19\" x2=\"61\" y2=\"139\" stroke=\"#7d3c98\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"31\" cy=\"79\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"151\" cy=\"19\" r=\"4\" fill=\"#7d3c98\" stroke=\"#7d3c98\" stroke-width=\"2\"/><circle cx=\"61\" cy=\"139\" r=\"4\" fill=\"#7d3c98\" stroke=\"#7d3c98\" stroke-width=\"2\"/><text x=\"14\" y=\"83\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">T</text><text x=\"83\" y=\"131\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">S</text><text x=\"225\" y=\"55\" fill=\"#222\" font-size=\"12\">Tangents at the ends of a</text><text x=\"225\" y=\"72\" fill=\"#222\" font-size=\"12\">focal chord meet at T.</text><text x=\"225\" y=\"100\" fill=\"#222\" font-size=\"12\">T is on the directrix and</text><text x=\"225\" y=\"117\" fill=\"#222\" font-size=\"12\">the angle at T is 90°.</text><text x=\"225\" y=\"147\" font-weight=\"bold\" fill=\"#7d3c98\" font-size=\"14\">t₁t₂ = −1</text></svg>",
+       "say": "The tangents at the ends of a focal chord are perpendicular, and they meet on the directrix."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Focal chord and perpendicular tangents",
+     "items": [
+      "Ends of a focal chord: **t₁t₂ = −1**. Length of the chord: a(t + 1/t)².",
+      "Slopes of the tangents from (x₁, y₁): x₁m² − y₁m + a = 0. So m₁ + m₂ = y₁/x₁ and m₁m₂ = a/x₁.",
+      "Perpendicular tangents: x₁ = −a. The locus is the **directrix**.",
+      "Reflection property: rays parallel to the axis meet at the focus. Headlights and dish antennas use it."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "Ellipse",
+   "goal": "The sum of the focal distances is constant",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Ellipse with a > b",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"12\" y1=\"95\" x2=\"291\" y2=\"95\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"150\" y1=\"176\" x2=\"150\" y2=\"8\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"287\" y=\"110\" fill=\"#222\" font-size=\"12\">X</text><text x=\"157\" y=\"18\" fill=\"#222\" font-size=\"12\">Y</text><path d=\"M240 95 L239.7 90.3 L238.9 85.6 L237.5 81 L235.6 76.5 L233.1 72 L230.2 67.8 L226.7 63.7 L222.8 59.7 L218.4 56 L213.6 52.6 L208.5 49.4 L202.9 46.5 L197 43.8 L190.9 41.5 L184.4 39.6 L177.8 37.9 L171 36.7 L164.1 35.7 L157.1 35.2 L150 35 L142.9 35.2 L135.9 35.7 L129 36.7 L122.2 37.9 L115.6 39.6 L109.1 41.5 L103 43.8 L97.1 46.5 L91.5 49.4 L86.4 52.6 L81.6 56 L77.2 59.7 L73.3 63.7 L69.8 67.8 L66.9 72 L64.4 76.5 L62.5 81 L61.1 85.6 L60.3 90.3 L60 95 L60.3 99.7 L61.1 104.4 L62.5 109 L64.4 113.5 L66.9 118 L69.8 122.2 L73.3 126.4 L77.2 130.3 L81.6 134 L86.4 137.4 L91.6 140.6 L97.1 143.5 L103 146.2 L109.1 148.5 L115.6 150.4 L122.2 152.1 L129 153.3 L135.9 154.3 L142.9 154.8 L150 155 L157.1 154.8 L164.1 154.3 L171 153.3 L177.8 152.1 L184.4 150.4 L190.9 148.5 L197 146.2 L202.9 143.5 L208.5 140.6 L213.6 137.4 L218.4 134 L222.8 130.3 L226.7 126.3 L230.2 122.2 L233.1 118 L235.6 113.5 L237.5 109 L238.9 104.4 L239.7 99.7 L240 95\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><circle cx=\"217.1\" cy=\"95\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"82.9\" cy=\"95\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"270.7\" y1=\"167\" x2=\"270.7\" y2=\"23\" stroke=\"#1e8449\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"29.3\" y1=\"167\" x2=\"29.3\" y2=\"23\" stroke=\"#1e8449\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"186\" cy=\"40\" r=\"4\" fill=\"#7d3c98\" stroke=\"#7d3c98\" stroke-width=\"2\"/><line x1=\"217.1\" y1=\"95\" x2=\"186\" y2=\"40\" stroke=\"#7d3c98\" stroke-width=\"2\"/><line x1=\"82.9\" y1=\"95\" x2=\"186\" y2=\"40\" stroke=\"#7d3c98\" stroke-width=\"2\"/><text x=\"213.1\" y=\"112\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">S</text><text x=\"78.9\" y=\"112\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">S′</text><text x=\"244\" y=\"89\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><text x=\"43\" y=\"89\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A′</text><text x=\"136\" y=\"31\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">B</text><text x=\"190\" y=\"33\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">P</text><text x=\"305\" y=\"45\" font-weight=\"bold\" fill=\"#7d3c98\" font-size=\"13\">SP + S′P = 2a</text><text x=\"305\" y=\"70\" fill=\"#222\" font-size=\"12\">S(ae, 0)</text><text x=\"305\" y=\"90\" fill=\"#1e8449\" font-size=\"12\">x = ± a/e</text><text x=\"305\" y=\"130\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">b² = a²(1 − e²)</text><text x=\"150\" y=\"205\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">x²/a² + y²/b² = 1, a > b</text></svg>",
+       "say": "For every point of the ellipse the two focal distances add up to the length of the major axis."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Ellipse",
+     "items": [
+      "Distance between the foci: 2ae. Distance between the directrices: 2a/e.",
+      "Quick relation: (ae)² = a² − b².",
+      "Example: x²/25 + y²/9 = 1: ae = 4 and e = 4/5.",
+      "Its foci are (±4, 0), its directrices x = ±25/4, and its latus rectum is 18/5.",
+      "Example: 4x² + 3y² = 1: a² = ¼, b² = 1/3, b > a. e² = 1 − 3/4, e = ½. Foci on the Y-axis: (0, ±1/(2√3))."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Two standard positions of x²/a² + y²/b² = 1",
+     "head": [
+      "Item",
+      "a > b",
+      "b > a"
+     ],
+     "rows": [
+      [
+       "major axis",
+       "2a, on the X-axis",
+       "2b, on the Y-axis"
+      ],
+      [
+       "relation",
+       "b² = a²(1 − e²)",
+       "a² = b²(1 − e²)"
+      ],
+      [
+       "foci",
+       "(±ae, 0)",
+       "(0, ±be)"
+      ],
+      [
+       "directrices",
+       "x = ±a/e",
+       "y = ±b/e"
+      ],
+      [
+       "latus rectum",
+       "2b²/a",
+       "2a²/b"
+      ],
+      [
+       "SP + S′P",
+       "2a",
+       "2b"
+      ]
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "Finding an ellipse",
+   "goal": "Get a² and b²",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Finding an ellipse",
+     "items": [
+      "Foci 6 apart and directrices 50/3 apart: 2ae = 6, 2a/e = 50/3. Multiply: 4a² = 100, a² = 25, a²e² = 9, b² = 16.",
+      "Latus rectum = half the minor axis: 2b²/a = b, so b/a = ½ and e = √3/2.",
+      "The minor axis subtends 90° at a focus: b = ae, so e = 1/√2.",
+      "Through two points: put A = 1/a² and B = 1/b² and solve Ax² + By² = 1.",
+      "Example: through (−3, 1) and (2, −2): 9A + B = 1, 4A + 4B = 1. A = 3/32, B = 5/32. So 3x² + 5y² = 32."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "Parametric form and shifted ellipse",
+   "goal": "The eccentric angle",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Parametric form and shifted ellipse",
+     "items": [
+      "**(a cos θ, b sin θ)**. θ is the eccentric angle, measured on the auxiliary circle x² + y² = a².",
+      "Example: x²/9 + y²/4 = 1 at θ = π/3: (3/2, √3).",
+      "Shifted: 4x² + 9y² − 16x + 54y + 61 = 0. Complete squares: 4(x − 2)² + 9(y + 3)² = 36.",
+      "So (x − 2)²/9 + (y + 3)²/4 = 1. Centre (2, −3), e = √5/3, foci (2 ± √5, −3).",
+      "Area of an ellipse: πab."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "Tangent to an ellipse",
+   "goal": "c² = a²m² + b²",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Tangent to an ellipse",
+     "items": [
+      "At (x₁, y₁): **xx₁/a² + yy₁/b² = 1**. At θ: (x cos θ)/a + (y sin θ)/b = 1.",
+      "With slope m: **y = mx ± √(a²m² + b²)**. Point of contact (−a²m/c, b²/c).",
+      "Slopes from (x₁, y₁): (x₁² − a²)m² − 2x₁y₁m + (y₁² − b²) = 0.",
+      "Perpendicular tangents: the **director circle x² + y² = a² + b²**.",
+      "Product of the perpendiculars from the foci to any tangent = b².",
+      "Example: from (2, −2) to 4x² + 9y² = 36. −5m² + 8m = 0: m = 0 or 8/5. Tangents y = −2 and 8x − 5y = 26.",
+      "Example: 2x + 3y = 12 and x²/18 + y²/8 = 1. m = −2/3, c = 4: a²m² + b² = 8 + 8 = 16 = c². It touches."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "Hyperbola",
+   "goal": "The difference of the focal distances is constant",
+   "min": 5,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "x²/a² − y²/b² = 1",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 430 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"21.8\" y1=\"100\" x2=\"272.6\" y2=\"100\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><line x1=\"145\" y1=\"188\" x2=\"145\" y2=\"7.6\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#ar)\"/><text x=\"268.6\" y=\"115\" fill=\"#222\" font-size=\"12\">X</text><text x=\"152\" y=\"17.6\" fill=\"#222\" font-size=\"12\">Y</text><path d=\"M258.4 183.6 L254.3 180.1 L250.4 176.6 L246.7 173.3 L243.1 170.1 L239.6 167 L236.4 164.1 L233.2 161.2 L230.2 158.4 L227.4 155.7 L224.7 153.1 L222.1 150.6 L219.6 148.2 L217.3 145.8 L215 143.6 L212.9 141.4 L210.9 139.2 L209 137.1 L207.2 135.1 L205.5 133.2 L203.8 131.3 L202.3 129.4 L200.9 127.6 L199.6 125.8 L198.3 124.1 L197.2 122.4 L196.1 120.8 L195.1 119.1 L194.2 117.6 L193.3 116 L192.6 114.5 L191.9 112.9 L191.3 111.5 L190.7 110 L190.3 108.5 L189.9 107.1 L189.6 105.7 L189.3 104.2 L189.1 102.8 L189 101.4 L189 100 L189 98.6 L189.1 97.2 L189.3 95.8 L189.6 94.3 L189.9 92.9 L190.3 91.5 L190.7 90 L191.3 88.5 L191.9 87.1 L192.6 85.5 L193.3 84 L194.2 82.4 L195.1 80.9 L196.1 79.2 L197.2 77.6 L198.3 75.9 L199.6 74.2 L200.9 72.4 L202.3 70.6 L203.8 68.7 L205.5 66.8 L207.2 64.9 L209 62.9 L210.9 60.8 L212.9 58.6 L215 56.4 L217.3 54.2 L219.6 51.8 L222.1 49.4 L224.7 46.9 L227.4 44.3 L230.2 41.6 L233.2 38.8 L236.4 35.9 L239.6 33 L243.1 29.9 L246.7 26.7 L250.4 23.4 L254.3 19.9 L258.4 16.4\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><path d=\"M31.6 183.6 L35.7 180.1 L39.6 176.6 L43.3 173.3 L46.9 170.1 L50.4 167 L53.6 164.1 L56.8 161.2 L59.8 158.4 L62.6 155.7 L65.3 153.1 L67.9 150.6 L70.4 148.2 L72.7 145.8 L75 143.6 L77.1 141.4 L79.1 139.2 L81 137.1 L82.8 135.1 L84.5 133.2 L86.2 131.3 L87.7 129.4 L89.1 127.6 L90.4 125.8 L91.7 124.1 L92.8 122.4 L93.9 120.8 L94.9 119.1 L95.8 117.6 L96.7 116 L97.4 114.5 L98.1 112.9 L98.7 111.5 L99.3 110 L99.7 108.5 L100.1 107.1 L100.4 105.7 L100.7 104.2 L100.9 102.8 L101 101.4 L101 100 L101 98.6 L100.9 97.2 L100.7 95.8 L100.4 94.3 L100.1 92.9 L99.7 91.5 L99.3 90 L98.7 88.5 L98.1 87.1 L97.4 85.5 L96.7 84 L95.8 82.4 L94.9 80.9 L93.9 79.2 L92.8 77.6 L91.7 75.9 L90.4 74.2 L89.1 72.4 L87.7 70.6 L86.2 68.7 L84.5 66.8 L82.8 64.9 L81 62.9 L79.1 60.8 L77.1 58.6 L75 56.4 L72.7 54.2 L70.4 51.8 L67.9 49.4 L65.3 46.9 L62.6 44.3 L59.8 41.6 L56.8 38.8 L53.6 35.9 L50.4 33 L46.9 29.9 L43.3 26.7 L39.6 23.4 L35.7 19.9 L31.6 16.4\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"3\"/><line x1=\"41.6\" y1=\"182.7\" x2=\"248.4\" y2=\"17.3\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"41.6\" y1=\"17.3\" x2=\"248.4\" y2=\"182.7\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"201.3\" cy=\"100\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"88.7\" cy=\"100\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"203.3\" y=\"116\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">S</text><text x=\"78.7\" y=\"116\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">S′</text><text x=\"176\" y=\"95\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A</text><text x=\"105\" y=\"95\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">A′</text><text x=\"290\" y=\"45\" font-weight=\"bold\" fill=\"#7d3c98\" font-size=\"13\">|SP − S′P| = 2a</text><text x=\"290\" y=\"72\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">b² = a²(e² − 1)</text><text x=\"290\" y=\"122\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">asymptotes</text><text x=\"290\" y=\"139\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"13\">y = ± (b/a)x</text><text x=\"145\" y=\"212\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#222\" font-size=\"13\">x²/a² − y²/b² = 1</text></svg>",
+       "say": "The hyperbola has two branches. Far from the centre they come close to the two dashed lines, the asymptotes."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "Hyperbola",
+     "items": [
+      "Quick relation: (ae)² = a² + b². Here b may be larger than a.",
+      "Example: 16x² − 9y² = 144: a = 3, b = 4, ae = 5, e = 5/3. Foci (±5, 0), directrices x = ±9/5, latus rectum 32/3.",
+      "If e and e′ belong to a hyperbola and its conjugate, **1/e² + 1/e′² = 1**.",
+      "|SP − S′P| = 2a."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Hyperbola and its conjugate",
+     "head": [
+      "Item",
+      "x²/a² − y²/b² = 1",
+      "y²/b² − x²/a² = 1"
+     ],
+     "rows": [
+      [
+       "transverse axis",
+       "2a, on the X-axis",
+       "2b, on the Y-axis"
+      ],
+      [
+       "relation",
+       "b² = a²(e² − 1)",
+       "a² = b²(e² − 1)"
+      ],
+      [
+       "foci",
+       "(±ae, 0)",
+       "(0, ±be)"
+      ],
+      [
+       "directrices",
+       "x = ±a/e",
+       "y = ±b/e"
+      ],
+      [
+       "latus rectum",
+       "2b²/a",
+       "2a²/b"
+      ],
+      [
+       "parametric point",
+       "(a sec θ, b tan θ)",
+       "(a tan θ, b sec θ)"
+      ]
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "Rectangular hyperbola and asymptotes",
+   "goal": "a = b",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Rectangular hyperbola and asymptotes",
+     "items": [
+      "x² − y² = a² has **e = √2**. Its asymptotes y = ±x are perpendicular.",
+      "Asymptotes of x²/a² − y²/b² = 1: **y = ±(b/a)x**. Put 0 in place of 1 to get both together.",
+      "Angle between the asymptotes: 2 tan⁻¹(b/a), so sec of half the angle is e.",
+      "Example: angle 60° around the transverse axis: b/a = tan 30°, e = sec 30° = 2/√3.",
+      "Another form of the rectangular hyperbola is xy = c², with the coordinate axes as asymptotes."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "Tangent to a hyperbola",
+   "goal": "c² = a²m² − b²",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Tangent to a hyperbola",
+     "items": [
+      "At (x₁, y₁): **xx₁/a² − yy₁/b² = 1**. At θ: (x sec θ)/a − (y tan θ)/b = 1.",
+      "With slope m: **y = mx ± √(a²m² − b²)**, possible only if |m| ≥ b/a. Point of contact (−a²m/c, −b²/c).",
+      "Director circle: x² + y² = a² − b², for a > b.",
+      "Example: 4x − 3y = 16 and x²/25 − y²/16 = 1. m = 4/3, c = −16/3. a²m² − b² = 400/9 − 16 = 256/9 = c². It touches at (25/4, 3).",
+      "Example: y = x + 3 touches the hyperbola and a² + b² = 41. Then a² − b² = 9, so a² = 25, b² = 16."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "All tangency conditions together",
+   "goal": "One table to remember",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "All tangency conditions together",
+     "items": [
+      "Tangent at a point: x² → xx₁, y² → yy₁, 2x → x + x₁, 2y → y + y₁. This works for every conic.",
+      "From the circle, change the second a² to b² for the ellipse and to −b² for the hyperbola."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Line y = mx + c",
+     "head": [
+      "Curve",
+      "Condition",
+      "Director circle"
+     ],
+     "rows": [
+      [
+       "x² + y² = a²",
+       "c² = a²m² + a²",
+       "x² + y² = 2a²"
+      ],
+      [
+       "y² = 4ax",
+       "c = a/m",
+       "directrix x = −a"
+      ],
+      [
+       "x²/a² + y²/b² = 1",
+       "c² = a²m² + b²",
+       "x² + y² = a² + b²"
+      ],
+      [
+       "x²/a² − y²/b² = 1",
+       "c² = a²m² − b²",
+       "x² + y² = a² − b²"
+      ]
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "Which conic is it?",
+   "goal": "Look at the squares",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Which conic is it?",
+     "items": [
+      "Without an xy term: only one square: parabola. Equal coefficients of x² and y²: circle.",
+      "Different coefficients with the same sign: ellipse. Opposite signs: hyperbola.",
+      "x²/(k − 5) + y²/(9 − k) = 1 is an ellipse if both are positive and different: 5 < k < 9, k ≠ 7. It is a hyperbola if k < 5 or k > 9.",
+      "Check that the right side is positive after completing the squares. Otherwise there may be no curve."
+     ]
+    }
+   ],
+   "n": 17
   },
   {
    "t": "step",
@@ -110,29 +605,74 @@
      ],
      "rows": [
       [
-       "Parabola",
-       "y² = 4ax: S(a, 0), LR 4a",
+       "Focus–directrix",
+       "SP = e · PM",
        ""
+      ],
+      [
+       "Parabola y² = 4ax",
+       "S(a, 0), x = −a, latus rectum 4a",
+       "e = 1"
+      ],
+      [
+       "Parabola tangent",
+       "yy₁ = 2a(x + x₁); y = mx + a/m; yt = x + at²",
+       ""
+      ],
+      [
+       "Focal chord",
+       "t₁t₂ = −1",
+       "length a(t + 1/t)²"
       ],
       [
        "Ellipse",
-       "b² = a²(1 − e²)",
-       ""
+       "b² = a²(1 − e²); foci (±ae, 0)",
+       "a > b"
       ],
       [
        "Hyperbola",
-       "b² = a²(e² − 1)",
+       "b² = a²(e² − 1); foci (±ae, 0)",
        ""
       ],
       [
-       "Latus rectum (ellipse / hyperbola)",
+       "Latus rectum",
        "2b²/a",
+       "ellipse and hyperbola"
+      ],
+      [
+       "Directrices",
+       "x = ±a/e",
+       ""
+      ],
+      [
+       "Focal distances",
+       "ellipse: sum 2a; hyperbola: difference 2a",
+       ""
+      ],
+      [
+       "Tangency, ellipse",
+       "c² = a²m² + b²",
+       ""
+      ],
+      [
+       "Tangency, hyperbola",
+       "c² = a²m² − b²",
+       ""
+      ],
+      [
+       "Asymptotes",
+       "y = ±(b/a)x",
+       ""
+      ],
+      [
+       "Conjugate pair",
+       "1/e² + 1/e′² = 1",
        ""
       ]
      ]
     }
    ],
-   "n": 4
+   "n": 18
   },
   {
    "t": "step",
@@ -150,24 +690,54 @@
      ],
      "rows": [
       [
-       "Focus / directrix / LR of a parabola",
-       "y² = 12x",
-       "4a = 12"
+       "Parts of a conic",
+       "equation given",
+       "bring to standard form, read a and b"
+      ],
+      [
+       "Shifted conic",
+       "x and y terms present",
+       "complete the squares"
+      ],
+      [
+       "Equation from conditions",
+       "foci, e, latus rectum",
+       "solve for a², b²"
       ],
       [
        "Eccentricity",
-       "a and b given",
-       "use b² relation"
+       "relation between lengths",
+       "write b/a or e"
       ],
       [
-       "Identify the conic",
-       "equation given",
-       "signs of x² and y² terms"
+       "Focal distance",
+       "point on a parabola",
+       "x₁ + a"
+      ],
+      [
+       "Tangent at a point",
+       "point on the curve",
+       "replacement rule"
+      ],
+      [
+       "Line touches",
+       "find k or c",
+       "condition of tangency"
+      ],
+      [
+       "Tangents from a point",
+       "outside point",
+       "put the point in the slope form"
+      ],
+      [
+       "Perpendicular tangents",
+       "locus",
+       "director circle or directrix"
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 19
   },
   {
    "t": "step",
@@ -184,21 +754,97 @@
      ],
      "rows": [
       [
-       "Focus of y² = 8x?",
-       "a = 2 → (2, 0)."
+       "Find the parabola with vertex at the origin, axis along the X-axis, through (2, −6).",
+       "36 = 8a, 4a = 18.\ny² = 18x."
       ],
       [
-       "e of x²/25 + y²/16 = 1?",
-       "16 = 25(1 − e²) → e = 3/5."
+       "Find the parabola with focus (0, −3) and directrix y = 3.",
+       "x² = −12y."
       ],
       [
-       "LR of x²/9 − y²/16 = 1?",
-       "2 × 16/3 = 32/3."
+       "Find the area of the triangle made by the vertex and the ends of the latus rectum of y² = 12x.",
+       "a = 3: 2a² = 18."
+      ],
+      [
+       "Find the vertex and focus of y² + 4x + 4y − 3 = 0.",
+       "(y + 2)² = −4x + 7 = −4(x − 7/4).\nVertex (7/4, −2), focus (3/4, −2)."
+      ],
+      [
+       "Find k if 3x − 2y + k = 0 touches y² = 18x.",
+       "a = 9/2, m = 3/2, c = k/2. c = a/m = 3.\nk = 6."
+      ],
+      [
+       "One end of a focal chord of y² = 8x is (8, 8). Find the other end.",
+       "a = 2: 4t = 8, t = 2. Other t = −½.\n(½, −2)."
+      ],
+      [
+       "Find the common tangent of y² = 4x and x² = 32y.",
+       "y = mx + 1/m and y = mx − 8m²: 1/m = −8m², m = −½.\nx + 2y + 4 = 0."
+      ],
+      [
+       "Find e and the latus rectum of 9x² + 25y² = 225.",
+       "a² = 25, b² = 9: e = 4/5, latus rectum 18/5."
+      ],
+      [
+       "An ellipse has foci (±2, 0) and e = ½. Find it.",
+       "ae = 2, a = 4, b² = 16 − 4 = 12.\nx²/16 + y²/12 = 1."
+      ],
+      [
+       "The distance between the foci of an ellipse equals its latus rectum. Find e.",
+       "2ae = 2b²/a: e = 1 − e².\ne = (√5 − 1)/2."
+      ],
+      [
+       "P is on x²/36 + y²/16 = 1 and SP = 5. Find S′P.",
+       "12 − 5 = 7."
+      ],
+      [
+       "Find the tangent to x²/8 + y²/6 = 1 at (2, √3).",
+       "2x/8 + √3y/6 = 1.\n3x + 2√3 y = 12."
+      ],
+      [
+       "Find the tangents to x²/16 + y²/9 = 1 with equal intercepts.",
+       "m = −1: c² = 25.\nx + y = ±5."
+      ],
+      [
+       "The tangent with slope −½ to 3x² + 4y² = 12 meets the axes at A and B. Find the area of triangle OAB.",
+       "a² = 4, b² = 3: c² = 1 + 3 = 4, c = ±2. Intercepts 4 and 2 in size.\nArea 4."
+      ],
+      [
+       "Find k if 3x + 4y + k = 0 touches 9x² + 16y² = 144.",
+       "m = −3/4, c = −k/4. c² = 16 × 9/16 + 9 = 18.\nk² = 288, k = ±12√2."
+      ],
+      [
+       "Find the hyperbola with foci (±10, 0) and e = 5/3.",
+       "ae = 10, a = 6, b² = 100 − 36 = 64.\nx²/36 − y²/64 = 1."
+      ],
+      [
+       "A hyperbola has transverse axis 8 and distance between the foci 10. Find its latus rectum.",
+       "a = 4, ae = 5, b² = 9.\n2 × 9/4 = 9/2."
+      ],
+      [
+       "The eccentricity of a hyperbola is 5/4. Find that of its conjugate.",
+       "1/e′² = 1 − 16/25 = 9/25.\ne′ = 5/3."
+      ],
+      [
+       "Find the tangents to 5x² − 4y² = 20 parallel to 3x + 2y + 12 = 0.",
+       "a² = 4, b² = 5, m = −3/2: c² = 9 − 5 = 4.\n3x + 2y = ±4."
+      ],
+      [
+       "Find k if 3x − 4y = k touches x²/5 − 4y²/5 = 1.",
+       "a² = 5, b² = 5/4, m = 3/4, c = −k/4. c² = 45/16 − 20/16 = 25/16.\nk = ±5."
+      ],
+      [
+       "Find the locus of the point (3(t + 1/t), 2(t − 1/t)).",
+       "x/3 = t + 1/t, y/2 = t − 1/t. Squares differ by 4.\nx²/36 − y²/16 = 1, a hyperbola."
+      ],
+      [
+       "The foci of x²/16 + y²/b² = 1 and x²/144 − y²/81 = 1/25 are the same. Find b².",
+       "Hyperbola: a² = 144/25, b² = 81/25, (ae)² = 225/25 = 9.\nEllipse: 16 − b² = 9, b² = 7."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 20
   },
   {
    "t": "step",
@@ -242,7 +888,7 @@
      ]
     }
    ],
-   "n": 7
+   "n": 21
   },
   {
    "t": "step",
@@ -252,16 +898,30 @@
    "blocks": [
     {
      "t": "points",
-     "title": "4 questions — answers in brackets",
+     "title": "18 questions — answers in brackets",
      "items": [
-      "Directrix of y² = 4x? [x = −1]",
-      "e of a rectangular hyperbola? [√2]",
-      "LR of y² = 20x? [20]",
-      "Is x²/4 + y²/9 = 1 an ellipse? [yes]"
+      "Focus of y² = 20x? [(5, 0)]",
+      "Directrix of x² = 8y? [y = −2]",
+      "Latus rectum of 5y² = 24x? [24/5]",
+      "Parametric point of y² = 8x? [(2t², 4t)]",
+      "Focal distance of (4, 8) on y² = 16x? [8]",
+      "Vertex of (y − 2)² = 12(x + 1)? [(−1, 2)]",
+      "Tangent of slope 2 to y² = 8x? [y = 2x + 1]",
+      "e of x²/25 + y²/16 = 1? [3/5]",
+      "Foci of x²/9 + y²/25 = 1? [(0, ±4)]",
+      "Sum of focal distances on 4x² + 9y² = 36? [6]",
+      "Director circle of x²/9 + y²/4 = 1? [x² + y² = 13]",
+      "e of x² − y² = 9? [√2]",
+      "Asymptotes of x²/4 − y²/9 = 1? [y = ±3x/2]",
+      "Latus rectum of x²/16 − y²/9 = 1? [9/2]",
+      "Director circle of x²/25 − y²/9 = 1? [x² + y² = 16]",
+      "Area of x²/9 + y²/4 = 1? [6π]",
+      "e if b/a = ½ in an ellipse? [√3/2]",
+      "Product t₁t₂ for a focal chord? [−1]"
      ]
     }
    ],
-   "n": 8
+   "n": 22
   },
   {
    "t": "step",
@@ -273,13 +933,18 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "e: 1 parabola, < 1 ellipse, > 1 hyperbola.",
-      "y² = 4ax: focus (a, 0), LR 4a.",
-      "Ellipse b² = a²(1 − e²); hyperbola b² = a²(e² − 1)."
+      "e: 1 parabola, less than 1 ellipse, more than 1 hyperbola.",
+      "y² = 4ax: S(a, 0), x = −a, LR 4a, SP = x₁ + a.",
+      "Ellipse: (ae)² = a² − b². Hyperbola: (ae)² = a² + b².",
+      "LR = 2b²/a; directrices x = ±a/e.",
+      "Tangency: c = a/m; a²m² + b²; a²m² − b².",
+      "Director circle: a² + b² for the ellipse, a² − b² for the hyperbola.",
+      "Rectangular hyperbola: e = √2.",
+      "If b > a in an ellipse, the major axis is on the Y-axis."
      ]
     }
    ],
-   "n": 9
+   "n": 23
   },
   {
    "t": "step",
@@ -291,21 +956,42 @@
      "t": "trick",
      "items": [
       [
-       "Ellipse vs hyperbola",
-       "plus sign → ellipse; minus sign → hyperbola."
+       "3-4-5 pairs",
+       "Ellipse 25, 16: ae = 3. Ellipse 25, 9: ae = 4. Hyperbola 16, 9: ae = 5."
+      ],
+      [
+       "Foci and directrices",
+       "(distance of foci) × (distance of directrices) = 4a²."
+      ],
+      [
+       "Tangent in any conic",
+       "Replace x² by xx₁ and 2x by x + x₁."
+      ],
+      [
+       "e from b/a",
+       "e² = 1 − (b/a)² for an ellipse, 1 + (b/a)² for a hyperbola."
+      ],
+      [
+       "Parameter of a point",
+       "For y² = 4ax, y₁/(2a) = t gives the parameter at once."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 10
+   "n": 24
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using 1 − e² for a hyperbola.",
-    "Taking the LR of y² = 4ax as 2a."
+    "Mixing up a and the latus rectum. In y² = 16x, a is 4 and the latus rectum is 16.",
+    "Using b² = a²(1 − e²) for a hyperbola.",
+    "Forgetting to divide by the right side to get 1.",
+    "Taking a > b without looking when y² has the larger denominator.",
+    "Using c² = … for a parabola. Its condition is c = a/m.",
+    "Forgetting the shift when giving the focus of a shifted conic.",
+    "Leaving out that the asymptotes pass through the centre, not the origin, of a shifted hyperbola."
    ]
   }
  ]

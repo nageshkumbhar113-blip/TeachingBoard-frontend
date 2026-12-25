@@ -2,9 +2,9 @@
  "id": "cp12_wop",
  "lesson": "Wave Optics",
  "title": "Wave Optics",
- "sub": "Huygens principle, interference, Young's double slit, diffraction, polarisation, resolving power",
- "read_min": 20,
- "paper_q": "",
+ "sub": "corpuscular, wave and dual nature of light, light as an electromagnetic wave, primary and secondary sources, wavefronts, Huygens principle, reflection and refraction by wavefronts, change of wavelength in a medium, polarisation, Malus law, Brewster law, polarisation by scattering, interference and coherent sources, Young double slit experiment, fringe width, intensity, conditions for good fringes, Lloyd mirror and Fresnel biprism, optical path, thin films, diffraction, single slit, resolving power of microscope and telescope",
+ "read_min": 50,
+ "paper_q": "about 2–3 questions in the paper; fringe width and its changes, Malus and Brewster, single-slit central width and resolving power are favourites",
  "blocks": [
   {
    "t": "focus",
@@ -40,22 +40,43 @@
      "root": "This lesson",
      "kids": [
       {
-       "h": "Wavefronts and Huygens principle"
+       "h": "7.2 Nature of light: corpuscles, waves, dual nature"
       },
       {
-       "h": "Reflection and refraction by wavefronts"
+       "h": "7.3 Light as an electromagnetic wave"
       },
       {
-       "h": "Interference and Young's experiment"
+       "h": "7.4 Sources, wavefronts, Huygens principle"
       },
       {
-       "h": "Fringe width and the effect of a medium"
+       "h": "7.5 Reflection at a plane surface"
       },
       {
-       "h": "Diffraction at a single slit"
+       "h": "7.6 Refraction; wavelength in a medium"
       },
       {
-       "h": "Polarisation, Brewster's law, Malus' law, resolving power"
+       "h": "7.7 Polarisation; Malus law; Brewster law; scattering"
+      },
+      {
+       "h": "7.8 Interference; coherent sources; Young double slit"
+      },
+      {
+       "h": "7.8.3 Conditions for steady fringes"
+      },
+      {
+       "h": "7.8.4 Lloyd mirror and Fresnel biprism"
+      },
+      {
+       "h": "7.8.5 Optical path; thin film colours"
+      },
+      {
+       "h": "7.9 Diffraction: Fresnel and Fraunhofer; single slit"
+      },
+      {
+       "h": "7.9.4 Interference vs diffraction"
+      },
+      {
+       "h": "7.10 Resolving power: Rayleigh criterion, microscope, telescope"
       }
      ]
     }
@@ -72,12 +93,14 @@
      "t": "imp",
      "title": "Remember",
      "items": [
-      "**Wavefront**: the surface of points vibrating in the same phase.",
-      "**Coherent sources**: same frequency and a constant phase difference.",
-      "**Path difference** for a bright fringe = nλ; for a dark fringe = (2n − 1)λ/2.",
-      "**Fringe width** β = λD/d.",
-      "**Polarised light**: vibrations in one plane only.",
-      "**Brewster angle**: tan iB = n; the reflected and refracted rays are then at 90°."
+      "**Wavefront**: the locus of all points that vibrate in the same phase at a given instant. Rays are perpendicular to wavefronts.",
+      "**Huygens principle**: every point on a wavefront acts as a source of secondary wavelets; the forward envelope of the wavelets is the new wavefront.",
+      "**Coherent sources**: sources of the same frequency with a constant phase difference.",
+      "**Plane polarised light**: light whose electric field vibrates along one direction only.",
+      "**Brewster angle**: the angle of incidence at which the reflected light is completely plane polarised.",
+      "**Optical path**: n × d, the distance light would travel in vacuum in the time it takes to travel d in a medium of refractive index n.",
+      "**Diffraction**: spreading of light into the region of geometrical shadow at edges and small openings.",
+      "**Limit of resolution**: the smallest angle (or distance) between two objects that an instrument can show as separate; its reciprocal is the **resolving power**."
      ]
     }
    ],
@@ -85,27 +108,22 @@
   },
   {
    "t": "step",
-   "title": "Young's double slit",
-   "goal": "understand, then use",
-   "min": 3,
+   "title": "7.2 Nature of light",
+   "goal": "corpuscles, waves, photons",
+   "min": 4,
    "blocks": [
     {
-     "t": "show",
-     "title": "",
-     "frames": [
-      {
-       "svg": "<svg viewBox=\"0 0 280 170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"70\" stroke=\"#222\" stroke-width=\"4\"/><line x1=\"60\" y1=\"80\" x2=\"60\" y2=\"90\" stroke=\"#222\" stroke-width=\"4\"/><line x1=\"60\" y1=\"100\" x2=\"60\" y2=\"150\" stroke=\"#222\" stroke-width=\"4\"/><line x1=\"250\" y1=\"15\" x2=\"250\" y2=\"155\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"60\" y1=\"75\" x2=\"250\" y2=\"60\" stroke=\"#c0392b\" stroke-width=\"2\"/><line x1=\"60\" y1=\"95\" x2=\"250\" y2=\"60\" stroke=\"#2e86de\" stroke-width=\"2\"/><text x=\"30\" y=\"90\" fill=\"#222\">d</text><text x=\"150\" y=\"154\" text-anchor=\"middle\" fill=\"#222\">D</text><line x1=\"60\" y1=\"160\" x2=\"250\" y2=\"160\" stroke=\"#222\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"255\" y=\"60\" fill=\"#222\">P</text></svg>",
-       "say": "Light from two close slits meets on the screen; equal paths give a bright fringe."
-      }
-     ]
-    },
-    {
      "t": "points",
-     "title": "Young's double slit",
+     "title": "7.2 Nature of light",
      "items": [
-      "β = λD/d: wider fringes for longer λ, farther screen, closer slits.",
-      "In a medium of refractive index μ: β becomes β/μ.",
-      "Intensity: I = 4 I₀ cos²(φ/2)."
+      "**Corpuscular theory** (Descartes, then Newton): light is a stream of tiny, hard, elastic, massless particles.",
+      "It explained straight-line travel and reflection (elastic bounce), but predicted light is **faster** in a denser medium — experiments show it is slower.",
+      "**Wave theory** (Huygens, 1668): light is a wave; he imagined a medium called ether filling all space.",
+      "Interference, diffraction and polarisation, found later, need the wave theory; it also explains reflection, refraction and slower light in denser media.",
+      "Maxwell showed light is an electromagnetic wave; Hertz produced radio waves with the same speed.",
+      "Michelson–Morley found no ether, and Einstein’s relativity (1905) made it unnecessary.",
+      "**Dual nature**: light behaves as a wave in some experiments and as particles (photons) in others.",
+      "Ray optics works for shadows, mirrors and lenses because the wavelength is tiny compared with the objects."
      ]
     }
    ],
@@ -113,22 +131,570 @@
   },
   {
    "t": "step",
-   "title": "Diffraction, polarisation, resolving",
-   "goal": "understand, then use",
+   "title": "7.3 Light as an electromagnetic wave",
+   "goal": "transverse, needs no medium",
    "min": 3,
    "blocks": [
     {
      "t": "points",
-     "title": "Diffraction, polarisation, resolving",
+     "title": "7.3 Light as an electromagnetic wave",
      "items": [
-      "Single slit: first minimum at a sin θ = λ; the central maximum is twice as wide as the others.",
-      "Malus: I = I₀ cos² θ. Unpolarised light through one polaroid: I₀/2.",
-      "Brewster: tan iB = μ.",
-      "Resolving power of a telescope ∝ D/λ; of a microscope ∝ 2μ sin θ / λ."
+      "Oscillating electric and magnetic fields, perpendicular to each other and to the direction of travel: **transverse** waves.",
+      "They travel through vacuum at c = 3 × 10⁸ m/s; in a medium **v = c/n**.",
+      "Order of increasing wavelength: gamma rays, X-rays, ultraviolet, visible, infrared, microwaves, radio waves.",
+      "Visible light: about **400–700 nm**, violet shortest, red longest.",
+      "n depends on wavelength, so colours bend differently — this gives the spectrum from a prism and the rainbow."
      ]
     }
    ],
    "n": 4
+  },
+  {
+   "t": "step",
+   "title": "7.4 Sources and wavefronts",
+   "goal": "spherical, plane, cylindrical",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.4 Sources and wavefronts",
+     "items": [
+      "**Primary sources** make their own light: hot bodies (Sun, flame), current (tube light), chemical or nuclear reactions.",
+      "**Secondary sources** only reflect or scatter light: the Moon, planets, people, objects around us.",
+      "A point source gives **spherical** wavefronts; a line source gives **cylindrical** wavefronts.",
+      "Far from the source a small part of a sphere looks flat: a **plane** wavefront, with parallel rays.",
+      "Rays are always perpendicular to wavefronts; the speed of the wavefront is the speed of the wave.",
+      "Diverging beam: spherical wavefronts spreading out; a lens can make converging spherical wavefronts."
+     ]
+    }
+   ],
+   "n": 5
+  },
+  {
+   "t": "step",
+   "title": "7.4 Huygens principle",
+   "goal": "building the next wavefront",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.4 Huygens principle",
+     "items": [
+      "Each point of a wavefront is a source of **secondary wavelets** moving with the speed of light in the medium.",
+      "After time t each wavelet has radius vt; the **forward envelope** (common tangent) is the new wavefront.",
+      "Backward wavelets are taken as ineffective — an assumption accepted because the theory explains the results.",
+      "A plane wavefront stays plane; a spherical wavefront grows into a bigger sphere."
+     ]
+    }
+   ],
+   "n": 6
+  },
+  {
+   "t": "step",
+   "title": "7.5 Reflection by wavefronts",
+   "goal": "proving i = r",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.5 Reflection by wavefronts",
+     "items": [
+      "A plane wavefront AB meets a mirror: A touches first, B reaches the mirror at C after time t, so BC = vt.",
+      "In that time the wavelet from A grows to radius AE = vt. The tangent CE from C to this wavelet is the reflected wavefront.",
+      "Right triangles ABC and AEC share the hypotenuse AC and have BC = AE, so they are **congruent**.",
+      "Hence the angle of incidence equals the angle of reflection: **i = r**. All rays and the normal lie in the plane of the paper.",
+      "The reflected image is the same size as the object, and left and right are swapped: **lateral inversion**."
+     ]
+    }
+   ],
+   "n": 7
+  },
+  {
+   "t": "step",
+   "title": "7.6 Refraction by wavefronts",
+   "goal": "Snell law from Huygens",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.6 Refraction by wavefronts",
+     "items": [
+      "B travels BC = v₁t in medium 1 while the wavelet from A grows AE = v₂t in medium 2.",
+      "sin i = v₁t/AC and sin r = v₂t/AC, so **sin i / sin r = v₁/v₂ = n₂/n₁**, i.e. **n₁ sin i = n₂ sin r**.",
+      "If v₂ < v₁ (denser medium) then r < i: light bends **towards the normal**. Going into a rarer medium it bends away.",
+      "Refraction does not cause lateral inversion; at oblique incidence an object looks broken at the surface."
+     ]
+    }
+   ],
+   "n": 8
+  },
+  {
+   "t": "step",
+   "title": "7.6 Wavelength and frequency in a medium",
+   "goal": "λ = λ₀/n",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.6 Wavelength and frequency in a medium",
+     "items": [
+      "The **frequency does not change** from one medium to another; speed and wavelength do.",
+      "**λ₂ / λ₁ = v₂ / v₁ = n₁ / n₂**. From vacuum: **λ = λ₀ / n**.",
+      "White light 400–700 nm in glass of n = 1.55: 400/1.55 to 700/1.55 = **258.1–451.6 nm** (colour is still decided by frequency).",
+      "Fringe width or angular spacing in water also falls by n: 0.20° in air becomes 0.20/1.33 ≈ **0.15°** in water."
+     ]
+    }
+   ],
+   "n": 9
+  },
+  {
+   "t": "step",
+   "title": "7.7 Polarisation",
+   "goal": "proof that light is transverse",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.7 Polarisation",
+     "items": [
+      "Ordinary light (Sun, bulb) has electric fields in all directions perpendicular to the ray: **unpolarised**.",
+      "If the electric field is confined to one direction the light is **plane polarised**.",
+      "A **polariser** (e.g. a Polaroid sheet) passes only the component along its **polarising axis**.",
+      "**Plane of vibration** contains the electric field and the ray; **plane of polarisation** is perpendicular to it.",
+      "Two polarisers with axes at 90° (crossed) let **no light** through.",
+      "Only **transverse** waves can be polarised; sound in air (longitudinal) cannot. So polarisation proves light is transverse."
+     ]
+    }
+   ],
+   "n": 10
+  },
+  {
+   "t": "step",
+   "title": "7.7 Malus law",
+   "goal": "I = I₀ cos² θ",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.7 Malus law",
+     "items": [
+      "Unpolarised light of intensity I₀ through one polariser: the average of cos² over all angles is ½, so **I = I₀/2**, whatever the axis direction.",
+      "Polarised light of intensity I₁ through a second polariser at angle θ: amplitude E cos θ passes, so **I₂ = I₁ cos² θ** (Malus law).",
+      "θ = 0 (parallel): all passes. θ = 90° (crossed): nothing passes.",
+      "Three polarisers: I₃ = (I₀/2) cos² θ₁ cos² θ₂, where θ₁ is between P₁ and P₂, and θ₂ between P₂ and P₃.",
+      "Axes at 50° to the vertical and horizontal differ by 40°: I = (I₀/2) cos² 40° ≈ **0.29 I₀**.",
+      "A third polariser at 45° placed between two crossed polarisers lets I₀/8 through."
+     ]
+    }
+   ],
+   "n": 11
+  },
+  {
+   "t": "step",
+   "title": "7.7.1 Polarisation by reflection: Brewster law",
+   "goal": "tan θB = n",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — polarisation by reflection at the Brewster angle",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 360 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><rect x=\"20\" y=\"110\" width=\"320\" height=\"100\" fill=\"#e8f1fb\" stroke=\"#e8f1fb\" stroke-width=\"2\"/><line x1=\"20\" y1=\"110\" x2=\"340\" y2=\"110\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"180\" y1=\"30\" x2=\"180\" y2=\"205\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<line x1=\"97\" y1=\"54\" x2=\"180\" y2=\"110\" stroke=\"#1e6bd6\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"180\" y1=\"110\" x2=\"263\" y2=\"54\" stroke=\"#c0392b\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/><line x1=\"180\" y1=\"110\" x2=\"236\" y2=\"193\" stroke=\"#1e7d32\" stroke-width=\"2.5\" marker-end=\"url(#ar)\"/>\n<circle cx=\"208\" cy=\"91\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"76\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"63\" r=\"3\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<path d=\"M180 80 A30 30 0 0 0 155 93\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"150\" y=\"76\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">θB</text>\n<path d=\"M199 98 L211 106 L203 118\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.2\"/><text x=\"214\" y=\"126\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">90°</text>\n<text x=\"24\" y=\"48\" font-weight=\"bold\" fill=\"#1e6bd6\" font-size=\"11\">unpolarised light</text><text x=\"232\" y=\"44\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">reflected: fully polarised</text>\n<text x=\"240\" y=\"180\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">refracted: partly</text><text x=\"240\" y=\"194\" font-weight=\"bold\" fill=\"#1e7d32\" font-size=\"11\">polarised</text>\n<text x=\"28\" y=\"100\" fill=\"#222\" font-size=\"11\">air (n₁)</text><text x=\"28\" y=\"200\" fill=\"#222\" font-size=\"11\">glass / water (n₂)</text><text x=\"28\" y=\"160\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">tan θB = n₂ / n₁</text></svg>",
+       "say": "At the Brewster angle the reflected and refracted rays are at right angles. The reflected light is completely polarised with its vibration perpendicular to the plane of the page, shown as dots. The refracted light is only partly polarised."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "7.7.1 Polarisation by reflection: Brewster law",
+     "items": [
+      "Reflected and refracted light are generally **partly polarised**.",
+      "At one angle of incidence θB the reflected light is **completely plane polarised** (vibrations perpendicular to the plane of incidence).",
+      "At this angle reflected and refracted rays are perpendicular: θB + r = 90°.",
+      "n₁ sin θB = n₂ sin (90° − θB) = n₂ cos θB → **tan θB = n₂ / n₁** (Brewster law).",
+      "For water or a liquid of n = 1.5 from air: θB = tan⁻¹ 1.5 ≈ **56.3°**. Then r = 33.7°.",
+      "Polaroid sunglasses cut glare reflected from roads, water and glass. This works for non-metallic surfaces only."
+     ]
+    }
+   ],
+   "n": 12
+  },
+  {
+   "t": "step",
+   "title": "7.7.2 Polarisation by scattering",
+   "goal": "blue sky",
+   "min": 2,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.7.2 Polarisation by scattering",
+     "items": [
+      "Sunlight scattered by air molecules and dust changes direction; blue is scattered most, so the sky looks **blue**.",
+      "Without scattering the sky would look dark and stars would be visible in the day.",
+      "Scattered light is partly polarised; light scattered at **90°** to the incoming sunlight is plane polarised.",
+      "Looking at the sky through a rotating Polaroid, the brightness changes. Clouds have large drops that scatter all colours equally, so they look white."
+     ]
+    }
+   ],
+   "n": 13
+  },
+  {
+   "t": "step",
+   "title": "7.8 Interference and coherent sources",
+   "goal": "why we need one source",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.8 Interference and coherent sources",
+     "items": [
+      "Where crest meets crest the waves add (constructive, bright); where crest meets trough they cancel (destructive, dark).",
+      "Intensity ∝ amplitude²: with equal waves the bright places get 4 times one wave’s intensity and the dark places zero.",
+      "Light from two independent bulbs changes phase randomly millions of times a second, so no steady pattern is seen.",
+      "Steady interference needs **coherent** sources: same frequency and constant phase difference.",
+      "So two secondary sources are made from **one** primary source (two slits, a mirror image, a biprism).",
+      "Thomas Young first showed interference of light in 1801 — the first strong proof of its wave nature."
+     ]
+    }
+   ],
+   "n": 14
+  },
+  {
+   "t": "step",
+   "title": "7.8.2 Young double slit: fringe positions",
+   "goal": "W = λD/d",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — geometry of the double slit",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"74\" stroke=\"#222\" stroke-width=\"4\"/><line x1=\"60\" y1=\"86\" x2=\"60\" y2=\"134\" stroke=\"#222\" stroke-width=\"4\"/><line x1=\"60\" y1=\"146\" x2=\"60\" y2=\"200\" stroke=\"#222\" stroke-width=\"4\"/>\n<line x1=\"360\" y1=\"20\" x2=\"360\" y2=\"200\" stroke=\"#555\" stroke-width=\"3\"/><line x1=\"60\" y1=\"110\" x2=\"360\" y2=\"110\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"60\" y1=\"110\" x2=\"360\" y2=\"50\" stroke=\"#888\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<line x1=\"60\" y1=\"80\" x2=\"360\" y2=\"50\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"60\" y1=\"140\" x2=\"360\" y2=\"50\" stroke=\"#1e6bd6\" stroke-width=\"2\"/><line x1=\"60\" y1=\"80\" x2=\"76.5\" y2=\"135.1\" stroke=\"#c0392b\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/>\n<text x=\"30\" y=\"84\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">S₁</text><text x=\"30\" y=\"146\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">S₂</text><text x=\"40\" y=\"114\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"12\">d</text>\n<text x=\"366\" y=\"54\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">P</text><text x=\"366\" y=\"114\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">O′</text><circle cx=\"360\" cy=\"50\" r=\"4\" fill=\"#c0392b\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<line x1=\"372\" y1=\"106\" x2=\"372\" y2=\"56\" stroke=\"#555\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"376\" y=\"86\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">y</text><text x=\"200\" y=\"126\" font-weight=\"bold\" fill=\"#222\" font-size=\"12\">D</text>\n<path d=\"M120 110 A60 60 0 0 0 119 98\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"126\" y=\"104\" fill=\"#222\" font-size=\"12\">θ</text>\n<text x=\"66\" y=\"172\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">path difference S₂P − S₁P = d sin θ ≈ yd/D</text>\n<text x=\"66\" y=\"212\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">bright: yd/D = nλ; dark: (n − ½)λ; fringe width W = λD/d</text></svg>",
+       "say": "Light from the two slits reaches point P on the screen. The extra distance from the lower slit is d sine theta, which is about y d by D. Bright fringes form where this equals a whole number of wavelengths."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "7.8.2 Young double slit: fringe positions",
+     "items": [
+      "A plane wavefront falls on two narrow slits S₁ and S₂, distance d apart (a few mm); the screen is D away (about 1 m).",
+      "At the centre O′ the paths are equal: the central fringe is **bright**.",
+      "For a point P at height y: S₂P² − S₁P² = 2yd, and S₂P + S₁P ≈ 2D, so **path difference Δl = yd/D**.",
+      "**Bright** fringes: yd/D = nλ → **y(n) = nλD/d** (n = 0, ±1, ±2…).",
+      "**Dark** fringes: yd/D = (n − ½)λ → **y(n) = (n − ½)λD/d**.",
+      "**Fringe width W = λD/d** — the same for bright and dark fringes; the fringes are equally spaced.",
+      "Angular fringe width = λ/d. If d = 100λ: angle = **0.01 rad**, and on a screen 50 cm away W = **0.5 cm**.",
+      "In terms of phase: Δφ = (2π/λ) Δl; bright for Δφ = 2nπ, dark for Δφ = (2n − 1)π."
+     ]
+    }
+   ],
+   "n": 15
+  },
+  {
+   "t": "step",
+   "title": "7.8.2 Intensity in the double slit",
+   "goal": "I = 4I₀ cos² (φ/2)",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.8.2 Intensity in the double slit",
+     "items": [
+      "E₁ = E₀ sin ωt and E₂ = E₀ sin (ωt + φ) add to amplitude 2E₀ cos (φ/2).",
+      "So **I = 4I₀ cos² (φ/2)**: 4I₀ at bright centres, 0 at dark centres.",
+      "Unequal amplitudes: I(max) ∝ (E₁ + E₂)², I(min) ∝ (E₁ − E₂)², so dark fringes are not fully dark.",
+      "One slit gives twice the intensity of the other: amplitudes √2 : 1 → I(max) : I(min) = (√2 + 1)² : (√2 − 1)² ≈ **34 : 1**.",
+      "Reverse problem: I(max) : I(min) = 25 : 1 → amplitudes give (a₁ + a₂) : (a₁ − a₂) = 5 : 1 → a₁ : a₂ = 3 : 2 → intensities **9 : 4**.",
+      "Wider slits blur the fringes; white light gives a white centre with coloured fringes on each side."
+     ]
+    }
+   ],
+   "n": 16
+  },
+  {
+   "t": "step",
+   "title": "7.8.3 Conditions for good fringes",
+   "goal": "six rules and reasons",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.8.3 Conditions for good fringes",
+     "items": [
+      "Sources **coherent** — otherwise the pattern moves and vanishes.",
+      "**Monochromatic** light — fringe width depends on λ, so different colours overlap.",
+      "**Equal amplitudes** — only then the dark fringes are fully dark and contrast is best.",
+      "**d much smaller than D** — so W = λD/d is large enough to see.",
+      "**Narrow slits** — wide slits make each slit interfere with itself and blur the pattern.",
+      "Same **state of polarisation** when polarised light is used."
+     ]
+    }
+   ],
+   "n": 17
+  },
+  {
+   "t": "step",
+   "title": "7.8.4 Lloyd mirror and Fresnel biprism",
+   "goal": "other coherent pairs",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.8.4 Lloyd mirror and Fresnel biprism",
+     "items": [
+      "**Lloyd mirror**: light from a slit strikes a plane mirror at grazing angle; direct light and reflected light (from the virtual image) interfere.",
+      "Reflection at the mirror adds a phase change of π, so the fringe where the paths are equal is **dark**.",
+      "**Fresnel biprism**: two thin prisms joined base to base (angle nearly 180°, each refracting angle about 30′ to 1°). It forms two virtual images S₁ and S₂ of one slit.",
+      "Separation of the images: d = 2(n − 1)A x, where x is the slit-to-biprism distance and A the small angle in radians.",
+      "Worked case: A = 0.5°, n = 1.5, x = 10 cm → d ≈ 0.873 mm. With λ = 500 nm and D = 1 m, W ≈ 0.573 mm.",
+      "The 20th dark band is 19.5 W ≈ **1.12 cm** from the centre; path difference there = 19.5λ ≈ 9.75 × 10⁻⁶ m.",
+      "Measuring d by a convex lens: if the two magnified images are 0.9 cm apart with image distance 90 cm and object distance 30 cm, d = 0.9/3 = **0.3 cm**.",
+      "With 20 fringes in 0.4 cm (W = 0.02 cm) and D = 1.2 m: λ = Wd/D = **5000 Å**."
+     ]
+    }
+   ],
+   "n": 18
+  },
+  {
+   "t": "step",
+   "title": "7.8 Fringe-counting examples",
+   "goal": "using W",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.8 Fringe-counting examples",
+     "items": [
+      "λ = 5500 Å, D = 2 m and 10 fringes span 2 cm: W = 2 mm → d = λD/W = **0.055 cm**.",
+      "Path differences 0.0075 mm at A and 0.0015 mm at B on opposite sides, λ = 6000 Å.",
+      "A is 12.5λ and B 2.5λ from the centre, so the span is 15λ: **15 bright** (counting the central one) and **14 dark** between them.",
+      "Changing λ from 6000 Å to 4800 Å changes W = 0.32 mm to 0.256 mm — a decrease of **0.064 mm**.",
+      "Whole apparatus dipped in water: W becomes W/n. Moving the screen away increases W; bringing the slits closer increases W."
+     ]
+    }
+   ],
+   "n": 19
+  },
+  {
+   "t": "step",
+   "title": "7.8.5 Optical path and fringe shift",
+   "goal": "extra path (n − 1)t",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.8.5 Optical path and fringe shift",
+     "items": [
+      "A distance d in a medium changes the phase as much as a distance **nd in vacuum**: the optical path.",
+      "So a plate of thickness t adds an extra path **(n − 1)t** compared with the same distance in air.",
+      "Plate in front of S₁: the central bright fringe moves **towards S₁’s side** by **y = (n − 1)t D/d = (n − 1)t W/λ**. The fringe width does not change.",
+      "Shift 5 mm with W = 0.5 mm, λ = 5400 Å, n = 1.1: 0.1t = 0.005 × 5400 × 10⁻¹⁰ / 0.0005 → **t = 0.054 mm**.",
+      "Equal optical paths: 3 cm of glass (n = 1.6) = x cm of a medium with n = 1.25 → x = **3.84 cm**.",
+      "A plate in front of both slits shifts nothing (both paths grow equally)."
+     ]
+    }
+   ],
+   "n": 20
+  },
+  {
+   "t": "step",
+   "title": "Thin film colours",
+   "goal": "soap bubbles and oil films",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "Thin film colours",
+     "items": [
+      "Light reflected from the top and the bottom of a thin film travels different optical paths and interferes.",
+      "Reflection at the top surface (from a denser layer) adds an extra phase π (path λ/2).",
+      "Which colour is strengthened depends on thickness, refractive index and viewing angle, so the film shows changing colours.",
+      "Colours of soap bubbles, oil films on water, butterfly wings and peacock feathers come from interference, not pigments."
+     ]
+    }
+   ],
+   "n": 21
+  },
+  {
+   "t": "step",
+   "title": "7.9 Diffraction; Fresnel and Fraunhofer",
+   "goal": "bending into the shadow",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.9 Diffraction; Fresnel and Fraunhofer",
+     "items": [
+      "Light reaches the geometrical shadow near edges and small slits: **diffraction**. Secondary wavelets from the edge reach the shadow region.",
+      "It is noticeable only when the opening or obstacle is comparable to the **wavelength**. Sound (metres long) bends round walls easily; light (under 1 μm) rarely.",
+      "Diffraction is interference of **many** wavelets from one opening.",
+      "**Fraunhofer**: source and screen effectively at infinity; plane wavefronts, made with convex lenses.",
+      "**Fresnel**: source or screen at finite distance; spherical or cylindrical wavefronts; no lens needed."
+     ]
+    }
+   ],
+   "n": 22
+  },
+  {
+   "t": "step",
+   "title": "7.9.3 Single slit diffraction",
+   "goal": "a sin θ = nλ for dark",
+   "min": 6,
+   "blocks": [
+    {
+     "t": "show",
+     "title": "Own drawing — single-slit intensity pattern",
+     "frames": [
+      {
+       "svg": "<svg viewBox=\"0 0 400 215\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:100%;height:auto;background:#fff\" font-family=\"sans-serif\" font-size=\"13\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c0392b\"/></marker></defs><line x1=\"20\" y1=\"170\" x2=\"380\" y2=\"170\" stroke=\"#555\" stroke-width=\"2\"/><line x1=\"200\" y1=\"175\" x2=\"200\" y2=\"20\" stroke=\"#bbb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M20 169.3 L21 169.3 L22 169.3 L23 169.3 L24 169.3 L25 169.4 L26 169.4 L27 169.4 L28 169.5 L29 169.6 L30 169.6 L31 169.7 L32 169.7 L33 169.8 L34 169.8 L35 169.9 L36 169.9 L37 170.0 L38 170.0 L39 170.0 L40 170.0 L41 170.0 L42 170.0 L43 169.9 L44 169.9 L45 169.9 L46 169.8 L47 169.7 L48 169.7 L49 169.6 L50 169.5 L51 169.4 L52 169.3 L53 169.2 L54 169.2 L55 169.1 L56 169.0 L57 169.0 L58 168.9 L59 168.9 L60 168.8 L61 168.8 L62 168.8 L63 168.9 L64 168.9 L65 168.9 L66 169.0 L67 169.1 L68 169.1 L69 169.2 L70 169.3 L71 169.4 L72 169.5 L73 169.6 L74 169.7 L75 169.8 L76 169.9 L77 169.9 L78 170.0 L79 170.0 L80 170.0 L81 170.0 L82 170.0 L83 169.9 L84 169.8 L85 169.7 L86 169.6 L87 169.5 L88 169.4 L89 169.2 L90 169.1 L91 168.9 L92 168.7 L93 168.6 L94 168.4 L95 168.2 L96 168.1 L97 168.0 L98 167.9 L99 167.8 L100 167.7 L101 167.7 L102 167.7 L103 167.7 L104 167.8 L105 167.9 L106 168.0 L107 168.1 L108 168.2 L109 168.4 L110 168.6 L111 168.8 L112 169.0 L113 169.2 L114 169.4 L115 169.5 L116 169.7 L117 169.8 L118 169.9 L119 170.0 L120 170.0 L121 170.0 L122 169.9 L123 169.8 L124 169.6 L125 169.4 L126 169.1 L127 168.8 L128 168.5 L129 168.1 L130 167.7 L131 167.2 L132 166.8 L133 166.3 L134 165.9 L135 165.4 L136 165.0 L137 164.6 L138 164.2 L139 163.9 L140 163.7 L141 163.5 L142 163.4 L143 163.4 L144 163.5 L145 163.6 L146 163.8 L147 164.1 L148 164.5 L149 165.0 L150 165.5 L151 166.0 L152 166.6 L153 167.2 L154 167.8 L155 168.4 L156 168.9 L157 169.3 L158 169.7 L159 169.9 L160 170.0 L161 169.9 L162 169.6 L163 169.1 L164 168.3 L165 167.3 L166 166.0 L167 164.3 L168 162.3 L169 160.0 L170 157.4 L171 154.4 L172 151.1 L173 147.4 L174 143.3 L175 139.0 L176 134.4 L177 129.4 L178 124.3 L179 118.9 L180 113.3 L181 107.5 L182 101.7 L183 95.7 L184 89.8 L185 83.9 L186 78.1 L187 72.4 L188 66.8 L189 61.5 L190 56.5 L191 51.8 L192 47.5 L193 43.5 L194 40.1 L195 37.1 L196 34.5 L197 32.6 L198 31.1 L199 30.3 L200 30.0 L201 30.3 L202 31.1 L203 32.6 L204 34.5 L205 37.1 L206 40.1 L207 43.5 L208 47.5 L209 51.8 L210 56.5 L211 61.5 L212 66.8 L213 72.4 L214 78.1 L215 83.9 L216 89.8 L217 95.7 L218 101.7 L219 107.5 L220 113.3 L221 118.9 L222 124.3 L223 129.4 L224 134.4 L225 139.0 L226 143.3 L227 147.4 L228 151.1 L229 154.4 L230 157.4 L231 160.0 L232 162.3 L233 164.3 L234 166.0 L235 167.3 L236 168.3 L237 169.1 L238 169.6 L239 169.9 L240 170.0 L241 169.9 L242 169.7 L243 169.3 L244 168.9 L245 168.4 L246 167.8 L247 167.2 L248 166.6 L249 166.0 L250 165.5 L251 165.0 L252 164.5 L253 164.1 L254 163.8 L255 163.6 L256 163.5 L257 163.4 L258 163.4 L259 163.5 L260 163.7 L261 163.9 L262 164.2 L263 164.6 L264 165.0 L265 165.4 L266 165.9 L267 166.3 L268 166.8 L269 167.2 L270 167.7 L271 168.1 L272 168.5 L273 168.8 L274 169.1 L275 169.4 L276 169.6 L277 169.8 L278 169.9 L279 170.0 L280 170.0 L281 170.0 L282 169.9 L283 169.8 L284 169.7 L285 169.5 L286 169.4 L287 169.2 L288 169.0 L289 168.8 L290 168.6 L291 168.4 L292 168.2 L293 168.1 L294 168.0 L295 167.9 L296 167.8 L297 167.7 L298 167.7 L299 167.7 L300 167.7 L301 167.8 L302 167.9 L303 168.0 L304 168.1 L305 168.2 L306 168.4 L307 168.6 L308 168.7 L309 168.9 L310 169.1 L311 169.2 L312 169.4 L313 169.5 L314 169.6 L315 169.7 L316 169.8 L317 169.9 L318 170.0 L319 170.0 L320 170.0 L321 170.0 L322 170.0 L323 169.9 L324 169.9 L325 169.8 L326 169.7 L327 169.6 L328 169.5 L329 169.4 L330 169.3 L331 169.2 L332 169.1 L333 169.1 L334 169.0 L335 168.9 L336 168.9 L337 168.9 L338 168.8 L339 168.8 L340 168.8 L341 168.9 L342 168.9 L343 169.0 L344 169.0 L345 169.1 L346 169.2 L347 169.2 L348 169.3 L349 169.4 L350 169.5 L351 169.6 L352 169.7 L353 169.7 L354 169.8 L355 169.9 L356 169.9 L357 169.9 L358 170.0 L359 170.0 L360 170.0 L361 170.0 L362 170.0 L363 170.0 L364 169.9 L365 169.9 L366 169.8 L367 169.8 L368 169.7 L369 169.7 L370 169.6 L371 169.6 L372 169.5 L373 169.4 L374 169.4 L375 169.4 L376 169.3 L377 169.3 L378 169.3 L379 169.3 L380 169.3\" fill=\"none\" stroke=\"#1e6bd6\" stroke-width=\"2.5\"/>\n<text x=\"160\" y=\"186\" fill=\"#222\" font-size=\"10\">−λD/a</text><text x=\"228\" y=\"186\" fill=\"#222\" font-size=\"10\">+λD/a</text><text x=\"196\" y=\"186\" fill=\"#222\" font-size=\"10\">0</text>\n<line x1=\"160\" y1=\"196\" x2=\"240\" y2=\"196\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><line x1=\"240\" y1=\"196\" x2=\"160\" y2=\"196\" stroke=\"#c0392b\" stroke-width=\"2\" marker-end=\"url(#ar)\"/><text x=\"150\" y=\"210\" font-weight=\"bold\" fill=\"#c0392b\" font-size=\"11\">central width 2λD/a</text>\n<text x=\"250\" y=\"60\" font-weight=\"bold\" fill=\"#222\" font-size=\"11\">dark: a sin θ = nλ</text><text x=\"250\" y=\"78\" fill=\"#222\" font-size=\"11\">side maxima are</text><text x=\"250\" y=\"94\" fill=\"#222\" font-size=\"11\">much weaker</text></svg>",
+       "say": "This is the intensity on the screen behind a single slit. The central bright band is the widest and brightest, twice as wide as the others. Dark points come where a sine theta equals a whole number of wavelengths."
+      }
+     ]
+    },
+    {
+     "t": "points",
+     "title": "7.9.3 Single slit diffraction",
+     "items": [
+      "Slit of width a, lens of focal length D (screen in its focal plane). All rays parallel to the axis meet at the centre in phase: **central maximum**.",
+      "At angle θ the extreme rays differ by a sin θ. If this equals λ, split the slit into two halves.",
+      "Each point in the upper half pairs with a point a/2 lower with path difference λ/2, so all pairs cancel: **first minimum**.",
+      "**Minima: a sin θ = nλ** (n = 1, 2, 3…). Secondary maxima nearly midway: a sin θ = (n + ½)λ.",
+      "Small angles: **y(dark) = nλD/a** and y(bright) = (n + ½)λD/a.",
+      "**Central bright width = 2λD/a**; every other bright fringe has width λD/a — the central one is twice as wide.",
+      "Narrower slit → wider pattern. Longer wavelength → wider pattern.",
+      "D = 2 m, a = 0.2 mm, first minimum 5 mm from the centre: λ = ya/D = **5000 Å**.",
+      "λ = 550 nm, a = 0.4 mm, D = 40 cm: distance between the two first minima = 2λD/a = **1.1 mm**."
+     ]
+    }
+   ],
+   "n": 23
+  },
+  {
+   "t": "step",
+   "title": "7.9.4 Interference vs diffraction",
+   "goal": "side by side",
+   "min": 3,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.9.4 Interference vs diffraction",
+     "items": [
+      "The central fringe is the **zeroth** bright fringe (n = 0), not the first.",
+      "Two real slits give double-slit fringes whose brightness follows the single-slit envelope.",
+      "First minimum at 45°: a/λ = 1/sin 45° = **√2 ≈ 1.41**.",
+      "Central width 6 mm on a screen 2.5 m away: a = 2λD/w → 0.417 mm for 500 nm, 41.7 mm for 50 μm, 4.17 × 10⁻⁴ mm for 0.5 nm."
+     ]
+    },
+    {
+     "t": "table",
+     "title": "Double slit vs single slit",
+     "head": [
+      "Feature",
+      "Young double slit",
+      "Single slit"
+     ],
+     "rows": [
+      [
+       "Cause",
+       "two coherent sources",
+       "many wavelets from one slit"
+      ],
+      [
+       "Fringe width",
+       "all equal, λD/d",
+       "central 2λD/a, others λD/a"
+      ],
+      [
+       "Brightness",
+       "all bright fringes about equal",
+       "central brightest, others fall fast"
+      ],
+      [
+       "nth bright",
+       "y = nλD/d",
+       "y = (n + ½)λD/a"
+      ],
+      [
+       "nth dark",
+       "y = (n − ½)λD/d",
+       "y = nλD/a"
+      ],
+      [
+       "Number seen",
+       "about 30–40 fringes",
+       "about 20–30 fringes"
+      ]
+     ]
+    }
+   ],
+   "n": 24
+  },
+  {
+   "t": "step",
+   "title": "7.10 Resolving power; Rayleigh criterion",
+   "goal": "when two images look separate",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.10 Resolving power; Rayleigh criterion",
+     "items": [
+      "Two fingers are easy to tell apart at 10 m but not at 50 m: the eye has a limit of resolution.",
+      "Every image of a point is a small diffraction pattern (an **Airy disc** with rings), so close images overlap.",
+      "**Rayleigh criterion**: two objects are just resolved when the central maximum of one falls on the first minimum of the other.",
+      "Two line sources through a slit of width a: limit of resolution dθ = λ/a; linear separation at distance D is λD/a.",
+      "Resolving power = 1 / limit of resolution; it improves with a bigger aperture and a shorter wavelength."
+     ]
+    }
+   ],
+   "n": 25
+  },
+  {
+   "t": "step",
+   "title": "7.10.2 Microscope",
+   "goal": "smallest separation",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.10.2 Microscope",
+     "items": [
+      "Objects a apart, half-angle α of the cone of light entering the objective, medium of refractive index n.",
+      "Path difference of the extreme rays = 2a sin α.",
+      "Illuminated (non-luminous) objects: a = λ / (2n sin α). **n sin α = numerical aperture (N.A.)**; resolving power = 2 N.A./λ.",
+      "Self-luminous point objects (Airy rings): **a = 1.22λ / (2n sin α) = 0.61λ / N.A.**; resolving power = N.A./0.61λ.",
+      "An **oil-immersion** objective raises n and so the resolving power. Shorter wavelength also helps.",
+      "Example: λ = 500 nm, α = 30° in air: a(min) = 0.61 × 5 × 10⁻⁷ / 0.5 = **6.1 × 10⁻⁷ m**.",
+      "Electron microscopes use the tiny wavelength of electrons and resolve below 10 nm; optical microscopes manage about 10⁻³ mm."
+     ]
+    }
+   ],
+   "n": 26
+  },
+  {
+   "t": "step",
+   "title": "7.10.3 Telescope",
+   "goal": "θ = 1.22λ/D",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "points",
+     "title": "7.10.3 Telescope",
+     "items": [
+      "Stars are distant point sources; only their **angular** separation matters.",
+      "Just resolved when the angle equals the radius of the first dark Airy ring: **θ = 1.22λ / D**, D = diameter of the objective.",
+      "Resolving power = D / 1.22λ: a bigger objective gives a sharper view.",
+      "D = 2.5 m at 5500 Å: θ = 1.22 × 5.5 × 10⁻⁷ / 2.5 ≈ **2.68 × 10⁻⁷ rad ≈ 0.06 arcsec**.",
+      "200-inch (5.08 m) objective at 5000 Å: θ ≈ **1.2 × 10⁻⁷ rad**.",
+      "Large telescopes use parabolic mirrors (often in hexagonal segments) instead of huge lenses.",
+      "Radio waves are metres long, so radio telescopes use arrays: **GMRT** at Narayangaon near Pune has 30 dishes of 45 m spread over 25 km."
+     ]
+    }
+   ],
+   "n": 27
   },
   {
    "t": "step",
@@ -146,39 +712,69 @@
      ],
      "rows": [
       [
-       "Fringe width",
-       "β = λD/d",
-       "m"
-      ],
-      [
-       "Bright fringe position",
-       "y = nλD/d",
-       "m"
-      ],
-      [
-       "Dark fringe position",
-       "y = (2n − 1)λD/2d",
-       "m"
-      ],
-      [
-       "Single slit minimum",
-       "a sin θ = nλ",
+       "Refraction (Huygens)",
+       "n₁ sin i = n₂ sin r, sin i / sin r = v₁ / v₂",
        ""
       ],
       [
-       "Malus",
-       "I = I₀ cos²θ",
+       "Wavelength in medium",
+       "λ = λ₀ / n",
+       "frequency unchanged"
+      ],
+      [
+       "Malus law",
+       "I = I₀ cos² θ",
+       "unpolarised through one polariser: I₀/2"
+      ],
+      [
+       "Brewster law",
+       "tan θB = n₂ / n₁",
+       "θB + r = 90°"
+      ],
+      [
+       "Path / phase",
+       "Δφ = (2π/λ) Δl",
        ""
       ],
       [
-       "Brewster",
-       "tan iB = μ",
+       "Double slit",
+       "bright y = nλD/d; dark y = (n − ½)λD/d",
+       "W = λD/d"
+      ],
+      [
+       "Intensity",
+       "I = 4I₀ cos² (φ/2)",
+       "I(max)/I(min) = (a₁ + a₂)²/(a₁ − a₂)²"
+      ],
+      [
+       "Biprism",
+       "d = 2(n − 1)A x",
+       "lens method d = √(d₁d₂)"
+      ],
+      [
+       "Fringe shift by plate",
+       "y = (n − 1)t D/d",
+       "towards the covered slit"
+      ],
+      [
+       "Single slit",
+       "dark a sin θ = nλ; y = nλD/a",
+       "central width 2λD/a"
+      ],
+      [
+       "Microscope",
+       "a = 0.61λ / (n sin α)",
+       "illuminated: λ / (2n sin α)"
+      ],
+      [
+       "Telescope",
+       "θ = 1.22λ / D",
        ""
       ]
      ]
     }
    ],
-   "n": 5
+   "n": 28
   },
   {
    "t": "step",
@@ -196,29 +792,54 @@
      ],
      "rows": [
       [
-       "Fringe width / position",
-       "slit gap, screen distance, wavelength",
-       "β = λD/d"
+       "Wavelength in a medium",
+       "λ₀ and n",
+       "divide by n"
       ],
       [
-       "Experiment in water",
-       "whole apparatus in liquid",
-       "β/μ"
+       "Malus law chains",
+       "angles between axes",
+       "I₀/2 then cos² each step"
       ],
       [
-       "Polariser and analyser",
-       "angle between axes",
-       "I = I₀cos²θ"
+       "Brewster angle",
+       "n or angle of refraction",
+       "tan θB = n"
       ],
       [
-       "Polarising angle",
-       "refractive index given",
-       "tan iB = μ"
+       "Fringe width changes",
+       "λ, D, d, medium",
+       "W ∝ λD/d, W/n in a medium"
+      ],
+      [
+       "Fringe counting",
+       "path differences",
+       "divide by λ"
+      ],
+      [
+       "Intensity ratios",
+       "I(max)/I(min) or source intensities",
+       "go through amplitudes"
+      ],
+      [
+       "Plate in one slit",
+       "shift, t, n",
+       "(n − 1)t = shift × d/D"
+      ],
+      [
+       "Single slit",
+       "a, λ, D",
+       "central width 2λD/a"
+      ],
+      [
+       "Resolving power",
+       "aperture, λ, n sin α",
+       "1.22λ/D or 0.61λ/N.A."
       ]
      ]
     }
    ],
-   "n": 6
+   "n": 29
   },
   {
    "t": "step",
@@ -235,21 +856,65 @@
      ],
      "rows": [
       [
-       "λ = 600 nm, D = 1 m, d = 1 mm. β?",
-       "β = 6 × 10⁻⁷ × 1 / 10⁻³ = 0.6 mm."
+       "Liquid of n = 1.5. Angle of incidence for completely polarised reflected light?",
+       "θB = tan⁻¹ 1.5 ≈ **56.3°**."
       ],
       [
-       "Polariser and analyser at 60°. Intensity?",
-       "I = I₀ cos²60° = I₀/4."
+       "Unpolarised I₀ through polarisers at 50° to the vertical, then horizontal. Final intensity?",
+       "Angle between axes 40° → (I₀/2) cos² 40° ≈ **0.29 I₀**."
       ],
       [
-       "Brewster angle for μ = √3?",
-       "tan iB = √3 → 60°."
+       "λ = 5500 Å, D = 2 m, 10 fringes in 2 cm. Slit separation?",
+       "W = 2 mm → d = **0.055 cm**."
+      ],
+      [
+       "d = 100λ, screen 50 cm. Angle and distance from the centre to the next maximum?",
+       "**0.01 rad**, **0.5 cm**."
+      ],
+      [
+       "One slit gives twice the intensity of the other. I(max) : I(min)?",
+       "(√2 + 1)² / (√2 − 1)² ≈ **34**."
+      ],
+      [
+       "I(max) : I(min) = 25 : 1. Ratio of source intensities?",
+       "a₁ : a₂ = 3 : 2 → **9 : 4**."
+      ],
+      [
+       "Film n = 1.1 shifts the central fringe 5 mm; W = 0.5 mm, λ = 5400 Å. Thickness?",
+       "0.1t = 0.005 × 5400 × 10⁻¹⁰ / 0.0005 → **t = 0.054 mm**."
+      ],
+      [
+       "Fringes 0.20° apart in air with sodium light. In water (n = 1.33)?",
+       "**0.15°**."
+      ],
+      [
+       "3 cm of glass (n = 1.6) has the same optical path as x cm with n = 1.25. x?",
+       "**3.84 cm**."
+      ],
+      [
+       "Biprism: 20 fringes in 0.4 cm at D = 1.2 m; images 0.9 cm apart at magnification 3. λ?",
+       "d = 0.3 cm, W = 0.02 cm → **5000 Å**."
+      ],
+      [
+       "Single slit: a = 0.2 mm, D = 2 m, first minimum 5 mm from the centre. λ?",
+       "**5000 Å**."
+      ],
+      [
+       "λ = 550 nm, a = 0.4 mm, D = 40 cm. Gap between first minima?",
+       "2λD/a = **1.1 mm**."
+      ],
+      [
+       "Telescope of 2.5 m diameter at 5500 Å. Limit of resolution?",
+       "≈ **2.68 × 10⁻⁷ rad** (about 0.06 arcsec)."
+      ],
+      [
+       "Microscope, λ = 500 nm, α = 30°, air. Smallest separation?",
+       "0.61λ / sin 30° = **6.1 × 10⁻⁷ m**."
       ]
      ]
     }
    ],
-   "n": 7
+   "n": 30
   },
   {
    "t": "step",
@@ -278,7 +943,7 @@
      ]
     }
    ],
-   "n": 8
+   "n": 31
   },
   {
    "t": "step",
@@ -288,17 +953,24 @@
    "blocks": [
     {
      "t": "points",
-     "title": "5 questions — answers in brackets",
+     "title": "12 questions — answers in brackets",
      "items": [
-      "d is halved; β becomes? [double]",
-      "Apparatus in water (μ = 4/3); β = 0.6 mm becomes? [0.45 mm]",
-      "Unpolarised light through one polaroid? [I₀/2]",
-      "Path difference for the 2nd dark fringe? [3λ/2]",
-      "Angle between reflected and refracted rays at the Brewster angle? [90°]"
+      "Which phenomenon proves light is transverse? [polarisation]",
+      "Which property stays the same in a new medium? [frequency]",
+      "Intensity of unpolarised light after one polariser? [half]",
+      "Angle between reflected and refracted rays at the Brewster angle? [90°]",
+      "Fringe width formula? [λD/d]",
+      "Effect on W if the apparatus is put in water? [falls by n]",
+      "Effect of a thin glass sheet in front of one slit? [fringes shift, W same]",
+      "Why can two bulbs not give fringes? [not coherent]",
+      "Width of the central maximum of a single slit? [2λD/a]",
+      "Condition for the first minimum of a single slit? [a sin θ = λ]",
+      "Limit of resolution of a telescope? [1.22λ/D]",
+      "Why oil immersion? [raises n, better resolution]"
      ]
     }
    ],
-   "n": 9
+   "n": 32
   },
   {
    "t": "step",
@@ -310,13 +982,20 @@
      "t": "imp",
      "title": "Last look",
      "items": [
-      "β = λD/d; in a medium β/μ.",
-      "Bright nλ, dark (2n − 1)λ/2.",
-      "Malus I₀cos²θ; Brewster tan iB = μ."
+      "Huygens: wavelets, forward envelope; gives i = r and n₁ sin i = n₂ sin r.",
+      "In a medium: v = c/n, λ = λ₀/n, frequency same.",
+      "Polarisation only for transverse waves; I₀/2 then I cos² θ.",
+      "Brewster: tan θB = n; reflected and refracted at 90°.",
+      "Coherent sources from one source: slits, Lloyd mirror, biprism.",
+      "YDSE: Δl = yd/D; bright nλ; dark (n − ½)λ; W = λD/d.",
+      "I = 4I₀ cos²(φ/2); I(max)/I(min) = ((a₁ + a₂)/(a₁ − a₂))².",
+      "Plate: extra path (n − 1)t; pattern shifts, W same.",
+      "Single slit: dark a sin θ = nλ; central width 2λD/a.",
+      "Rayleigh: max on first min; telescope 1.22λ/D; microscope 0.61λ/N.A."
      ]
     }
    ],
-   "n": 10
+   "n": 33
   },
   {
    "t": "step",
@@ -328,26 +1007,39 @@
      "t": "trick",
      "items": [
       [
-       "Fringes in a liquid",
-       "divide by μ (λ shrinks)."
+       "Intensity ratio trick",
+       "square root of the intensity ratio gives the amplitude ratio; then (r + 1)/(r − 1)."
       ],
       [
-       "Two polaroids",
-       "first halves, second gives cos²θ of that."
+       "Fringe shift in fringes",
+       "number of fringes shifted = (n − 1)t / λ."
+      ],
+      [
+       "Same fringe positions",
+       "n₁λ₁ = n₂λ₂ tells which bright fringes of two colours coincide."
+      ],
+      [
+       "Single vs double",
+       "single-slit dark formula looks like double-slit bright formula — do not swap them."
       ]
      ]
     }
    ],
    "quick": 1,
-   "n": 11
+   "n": 34
   },
   {
    "t": "trap",
    "title": "Traps — where students lose marks",
    "items": [
-    "Using millimetres and nanometres without changing to metres.",
-    "Forgetting the first polaroid halves unpolarised light.",
-    "Using sin in Brewster's law."
+    "Saying frequency changes in glass — wavelength changes, frequency does not.",
+    "Forgetting the I₀/2 at the first polariser.",
+    "Using cos θ instead of cos² θ in Malus law.",
+    "Writing tan θB = 1/n for light going from air into glass.",
+    "Thinking a plate in front of one slit changes the fringe width.",
+    "Using the double-slit bright condition for single-slit minima.",
+    "Taking the central single-slit band as the same width as the others.",
+    "Thinking a bigger telescope lens improves resolution only by magnifying — it reduces diffraction."
    ]
   }
  ]

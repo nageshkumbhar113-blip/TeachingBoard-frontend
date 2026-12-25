@@ -1243,6 +1243,107 @@
   },
   {
    "t": "step",
+   "title": "Previous year questions",
+   "goal": "asked in the real paper — solved by us",
+   "min": 4,
+   "blocks": [
+    {
+     "t": "pyqlist",
+     "items": [
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "About what volume of plasma is there in 10 ml of healthy blood after centrifugation?",
+       "o": [
+        "7 ml",
+        "5 to 5.5 ml",
+        "4 to 4.3 ml",
+        "3 ml"
+       ],
+       "k": 1,
+       "steps": [
+        "Plasma is about 55% of blood. Cells are about 45%.",
+        "55% of 10 ml = 5.5 ml."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Match CO₂ in plasma, CO₂ as bicarbonate, CO₂ as carbaminohaemoglobin and O₂ as oxyhaemoglobin with (a) 23%, (b) 7%, (c) 70%, (d) 97%.",
+       "o": [
+        "b, c, d, a",
+        "b, a, c, d",
+        "c, d, a, b",
+        "b, c, a, d"
+       ],
+       "k": 3,
+       "steps": [
+        "CO₂: 7% dissolved + 70% bicarbonate + 23% with haemoglobin = 100%.",
+        "O₂: 97% by haemoglobin and 3% in plasma."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (9 April, shift 1)",
+       "q": "Which is the smallest white blood cell?",
+       "o": [
+        "neutrophil",
+        "basophil",
+        "monocyte",
+        "lymphocyte"
+       ],
+       "k": 3,
+       "steps": [
+        "Small lymphocytes are the smallest. The monocyte is the largest."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Chloride ions enter the red cells when bicarbonate goes out. This is called",
+       "o": [
+        "Bohr effect",
+        "Haldane effect",
+        "Hamburger's phenomenon",
+        "Sewall Wright effect"
+       ],
+       "k": 2,
+       "steps": [
+        "It keeps the electric charge balanced. It is also called the chloride shift."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "The air in the passages from the nose to the terminal bronchioles takes no part in gas exchange. Its volume is called",
+       "o": [
+        "residual volume",
+        "reserve volume",
+        "dead space",
+        "vital capacity"
+       ],
+       "k": 2,
+       "steps": [
+        "It is about 150 ml of the 500 ml tidal volume."
+       ]
+      },
+      {
+       "src": "MHT-CET 2025 (17 April, shift 2)",
+       "q": "Which is NOT a feature of open circulation?",
+       "o": [
+        "a haemocoel",
+        "blood at low pressure",
+        "no respiratory pigment in many insects",
+        "blood always inside vessels"
+       ],
+       "k": 3,
+       "steps": [
+        "In open circulation blood leaves the vessels and fills the body spaces.",
+        "Blood always inside vessels is closed circulation."
+       ]
+      }
+     ]
+    }
+   ],
+   "n": 32
+  },
+  {
+   "t": "step",
    "title": "Solve yourself",
    "goal": "cover the answers and solve",
    "min": 3,
@@ -1267,7 +1368,7 @@
      ]
     }
    ],
-   "n": 32
+   "n": 33
   },
   {
    "t": "step",
@@ -1291,7 +1392,7 @@
      ]
     }
    ],
-   "n": 33
+   "n": 34
   },
   {
    "t": "step",
@@ -1322,7 +1423,7 @@
     }
    ],
    "quick": 1,
-   "n": 34
+   "n": 35
   },
   {
    "t": "trap",
