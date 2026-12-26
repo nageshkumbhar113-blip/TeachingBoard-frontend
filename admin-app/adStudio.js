@@ -1159,9 +1159,9 @@ const AD_STUDIO = (() => {
   // 🎯 the same for every MAHATET course (owner 2026-12-15): the link opens Register on the exam tab (?sec=exam), the
   // candidate picks the paper; the registration is the ad's row, split per course (guest leadForAdRegistration)
   const SCHOOL_ALL = '__school__', TET_ALL = '__tet__', CET_ALL = '__cet__';
-  const ALL = { [SCHOOL_ALL]: { slug: 'school', sec: 'school', label: 'शालेय परीक्षा (4थी · 7वी · AISSEE)' }, [TET_ALL]: { slug: 'mahatet', sec: 'exam', label: 'MAHATET (पेपर 1 · पेपर 2)' },
+  const ALL = { [SCHOOL_ALL]: { slug: 'school', sec: 'school', label: 'शालेय परीक्षा (4थी · 7वी · AISSEE)', wa: '4थी · 7वी शिष्यवृत्ती · सैनिक स्कूल' }, [TET_ALL]: { slug: 'mahatet', sec: 'exam', label: 'MAHATET (पेपर 1 · पेपर 2)', wa: 'MAHATET' },
     // English medium only → &l=en, and &first=cet puts PCM / PCB on top of the picker
-    [CET_ALL]: { slug: 'mhtcet', sec: 'exam', label: 'MHT-CET (PCM · PCB)', more: '&l=en&first=cet' } };
+    [CET_ALL]: { slug: 'mhtcet', sec: 'exam', label: 'MHT-CET (PCM · PCB)', wa: 'MHT-CET', more: '&l=en&first=cet' } };
   const isAll = () => !!ALL[st.batch];
   const _bslug = () => (isAll() ? ALL[st.batch].slug : _slug(st.batch));
   const _slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'class';
@@ -1223,10 +1223,13 @@ const AD_STUDIO = (() => {
   const _geoOn = () => _isNmms() || _audOf(st.v) === 'school';
   const _geoKey = () => (_audOf(st.v) === 'school' ? '__teacher' : st.batch);
   const _geo = () => (_geoOn() ? (_geoPick[_geoKey()] || (_isNmms() ? 'gata' : 'all')) : 'all');
-  // 💬 a parent ad may open WhatsApp (the bot) instead of the website
-  // 💬 WhatsApp ads: parents, and (owner 2026-11-26) school teachers — the bot then runs the Teacher Guide
-  const _waOk = (v = st.v) => _audOf(v) === 'parent' || _audOf(v) === 'school';
-  const _dest = (v = st.v) => (_waOk(v) && $('ads-meta-dest')?.value === 'wa' ? 'wa' : 'web');
+  // 💬 the ad's button (owner 2026-12-26): the choice is there for every course and every audience — nothing to add for a new
+  // course. WhatsApp (the bot) is chosen first; only an ad to school children themselves (13–17) opens on the website.
+  const _destDef = (v = st.v) => (_audOf(v) !== 'student' || _tet() || _cetAll() || _senior() ? 'wa' : 'web');
+  const _destPick = {};   // the admin's own choice, per course + audience
+  const _destKey = (v = st.v) => `${st.batch}|${_audOf(v)}`;
+  const _dest = (v = st.v) => _destPick[_destKey(v)] || _destDef(v);
+  const _waName = () => (isAll() ? ALL[st.batch].wa || '' : '');   // an "all courses" ad: its name in the ready first message
   const adsetName = (v = st.v) => { const a = _audOf(v); return isTeacher(a) ? `t-${a}` : `${_bslug()}-${st.kind === 'reg' ? 'r' : 'c'}-${a}${_geo() !== 'all' ? '-' + _geo() : ''}`; };
 
   // ── "📤 Meta वर पाठवा": record the 9:16 video here, send it + a thumbnail through our server to
@@ -1260,7 +1263,7 @@ const AD_STUDIO = (() => {
         up = _sent[id] = { video_id: vid.video_id, image_hash: img.image_hash };
       }
       msg.textContent = '⏳ Meta मध्ये ad बनत आहे (video तयार व्हायला 1–2 मिनिटं लागू शकतात)…';
-      const out = await API.metaCreateAd({ name: id, adset: adsetName(v), audience: parts.aud, daily_budget: budget, age_min: ageMin, age_max: ageMax, geo: _geo(), dest: _dest(v), ...up, message: parts.message, headline: parts.headline, cta: parts.cta, link: parts.link });
+      const out = await API.metaCreateAd({ name: id, adset: adsetName(v), audience: parts.aud, daily_budget: budget, age_min: ageMin, age_max: ageMax, geo: _geo(), dest: _dest(v), wa_name: _waName(), ...up, message: parts.message, headline: parts.headline, cta: parts.cta, link: parts.link });
       if (out.exists) msg.innerHTML = `ℹ️ <b>${_esc(id)}</b> ही ad Meta मध्ये आधीच आहे — दुसरी बनवली नाही.`;
       else if (out.pending) msg.textContent = (out.note ? out.note + ' · ' : '') + '⏳ Meta अजून video तयार करत आहे. 2 मिनिटांनी पुन्हा "Meta वर पाठवा" दाबा (video पुन्हा जाणार नाही).';
       else {
@@ -1371,7 +1374,7 @@ const AD_STUDIO = (() => {
         try {
           if (_videoIsTeacher(v) && !isTeacher(_audOf(st.v))) throw new Error('हा शिक्षकांचा video आहे — वर आधी 🏫 School teacher निवडा (आत्ता ' + _libFor() + ')');
           show(`⏳ ${_esc(id)}: Meta मध्ये ad बनत आहे…`);
-          const out = await API.metaCreateAd({ name: id, adset: set, audience: parts.aud, daily_budget: budget, age_min: ageMin, age_max: ageMax, geo: _geo(), dest: _dest(st.v), video_id: v.id,
+          const out = await API.metaCreateAd({ name: id, adset: set, audience: parts.aud, daily_budget: budget, age_min: ageMin, age_max: ageMax, geo: _geo(), dest: _dest(st.v), wa_name: _waName(), video_id: v.id,
             message: parts.message, headline: parts.headline, cta: parts.cta, link: parts.link.split(from).join('ad=' + encodeURIComponent(id)) });
           const vid = ` · 🎞️ ${_esc(_libName(v))}`;
           lines.push(out.exists ? `ℹ️ <b>${_esc(id)}</b> आधीच Meta मध्ये आहे${vid}` : out.pending ? `⏳ <b>${_esc(id)}</b>: Meta video तयार करत आहे — 2 मिनिटांनी पुन्हा दाबा${vid}`
@@ -1393,12 +1396,11 @@ const AD_STUDIO = (() => {
     if (inp && !inp.dataset.touched) inp.value = Math.max(100, Math.round(total ? total * _share(st.aud) / 100 : 150));
     const n = $('ads-meta-name'); if (n) n.textContent = `Ad: ${adId()} · Ad set: ${adsetName()}`;
     if ($('ads-geo-row')) { $('ads-geo-row').hidden = !_geoOn(); $('ads-meta-geo').value = _geo(); }
-    if ($('ads-dest-row')) { const par = _waOk(st.v); $('ads-dest-row').hidden = !par;
-      // teacher ads: WhatsApp by default (owner 2026-11-26: their number must come to us), parents keep their choice
-      const dsel = $('ads-meta-dest'); if (dsel && !dsel.dataset.touched) dsel.value = _audOf(st.v) === 'school' ? 'wa' : 'web'; $('ads-dest-note').hidden = !par || _dest() !== 'wa'; }
+    if ($('ads-dest-row')) { $('ads-dest-row').hidden = false;
+      $('ads-meta-dest').value = _dest(); $('ads-dest-note').hidden = _dest() !== 'wa'; }
     // ages: the audience's, until the admin changes them (per audience)
     const [lo, hi] = _ages(st.aud), a1 = $('ads-meta-age-min'), a2 = $('ads-meta-age-max');
-    if (a1 && a1.dataset.aud !== st.aud) { a1.value = lo; a2.value = hi; a1.dataset.aud = st.aud; }
+    const ak = `${st.batch}|${st.aud}`; if (a1 && a1.dataset.aud !== ak) { a1.value = lo; a2.value = hi; a1.dataset.aud = ak; }   // also per course: MAHATET 21–40, MHT-CET 16–21
   }
 
   // ── sound: music + effects made in this browser (Web Audio), following the animation ──
@@ -1982,7 +1984,7 @@ const AD_STUDIO = (() => {
       const vid = await API.metaUpload('video', r.blob, btn.dataset.name), img = await API.metaUpload('image', await _thumb(v), btn.dataset.name);
       _sent[btn.dataset.name] = { video_id: vid.video_id, image_hash: img.image_hash };
       btn.textContent = '⏳ Meta video तयार करत आहे (1–2 मिनिटं)…';
-      const out = await API.metaAction({ action: 'replace_video', ad_id: btn.dataset.ad, ..._sent[btn.dataset.name], message: parts.message, headline: parts.headline, cta: parts.cta, link: parts.link });
+      const out = await API.metaAction({ action: 'replace_video', wa_name: _waName(), ad_id: btn.dataset.ad, ..._sent[btn.dataset.name], message: parts.message, headline: parts.headline, cta: parts.cta, link: parts.link });
       APP.toast(`✅ ${out.name}: नवीन video लावला. Meta तो पुन्हा तपासेल (review), मग ad परत चालू.`, 'success');
     }, 'पक्कं? नवीन video बनवून याच ad वर लावायचा (पुन्हा दाबा)')));
     // 🗑️ delete for good (two presses); an ad set takes its ads with it. Then the same ad can be sent again from above.
@@ -2648,7 +2650,7 @@ const AD_STUDIO = (() => {
       $('ads-lib-list').addEventListener('change', _paintLib);
       $('ads-lib-send').addEventListener('click', sendLibToMeta);
       _geoPick = (await DB.getSetting(GEO_KEY, null).catch(() => null)) || {};
-      $('ads-meta-dest').addEventListener('change', e => { e.target.dataset.touched = '1'; _paintMetaBox(); });
+      $('ads-meta-dest').addEventListener('change', e => { _destPick[_destKey()] = e.target.value; _paintMetaBox(); });
       $('ads-meta-geo').addEventListener('change', e => { _geoPick[_geoKey()] = e.target.value; DB.setSetting(GEO_KEY, { ..._geoPick }).catch(() => {}); _paintMetaBox(); });
       $('ads-meta-budget').addEventListener('input', e => { e.target.dataset.touched = '1'; });
       $('ads-refresh').addEventListener('click', () => _loadBoard(true));
