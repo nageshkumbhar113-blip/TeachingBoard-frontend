@@ -40,9 +40,12 @@ const AD_STUDIO = (() => {
   const _senior = () => (_content[st.batch]?.exam?.group === 'senior') || /\b(11|12)(th|वी)?\b|\bjee\b|neet|\bcet\b|cuet|\bnda\b/i.test(st.batch || '');
   // 🎯 MAHATET (owner 2026-12-15): the candidates themselves (D.Ed / B.Ed, about 21–40), not parents
   const TETAUD = { parent: { share: 0 }, student: { share: 100, ages: [21, 40] }, school: { share: 0 } };
+  // 🧪 one MHT-CET ad for PCM + PCB (owner 2026-12-26): 11th / 12th students choose for themselves
+  const CETAUD = { parent: { share: 0 }, student: { share: 100, ages: [16, 21] }, school: { share: 0 } };
+  const _cetAll = () => st.batch === '__cet__';
   const _tet = () => st.batch === '__tet__' || /mahatet|\btet\b/i.test(st.batch || '');
-  const _share = k => (_tet() ? TETAUD[k]?.share ?? AUD[k].share : (_senior() && SENIOR[k]?.share) || AUD[k].share);
-  const _ages = k => (_tet() && TETAUD[k]?.ages) || (_senior() && SENIOR[k]?.ages) || AUD[k].ages;
+  const _share = k => (_cetAll() ? CETAUD[k]?.share ?? AUD[k].share : _tet() ? TETAUD[k]?.share ?? AUD[k].share : (_senior() && SENIOR[k]?.share) || AUD[k].share);
+  const _ages = k => (_cetAll() && CETAUD[k]?.ages) || (_tet() && TETAUD[k]?.ages) || (_senior() && SENIOR[k]?.ages) || AUD[k].ages;
 
   let _batches = [], _exams = [], _events = [], _cfg = {}, _ready = false;
   // what a class is: 'comp' = स्पर्धा परीक्षा (MCQ ads), 'reg' = regular class (notes + exercise
@@ -180,6 +183,25 @@ const AD_STUDIO = (() => {
       let i = v.scenes.findIndex(k => k === 'trio' || k === 'question');
       if (i < 0) i = v.scenes.indexOf('exdemo'); if (i < 0) i = v.scenes.indexOf('notes');
       v.scenes.splice(i >= 0 ? i + 1 : v.scenes.length - 1, 0, 'penphone');
+    }
+    // 🧪 MHT-CET (PCM + PCB): one ad for the student; the link opens Register with the CET courses first
+    if (_cetAll()) {
+      for (const v of Object.values(V)) if (!isTeacher(v.aud) && !v.custom) { v.ok = false; v.why = 'MHT-CET साठी 🎓 विभागातला "🧪 MHT-CET विद्यार्थी" ad वापरा'; }
+      V.cet = {
+        aud: 'student', kind: 'comp', name: '🧪 MHT-CET विद्यार्थी', ok: true,
+        hook: ['MHT-CET ला बसणार आहात?', 'Taking the MHT-CET?'], hook2: ['PCM + PCB ची तयारी · फोनवर', 'PCM + PCB prep · on your phone'],
+        scenes: ['hook', 'features', 'offer'],
+        copy: [`🧪 Mock test दिली, पण मार्क कुठे गेले? MHT-CET (PCM + PCB) ची तयारी आता फोनवर.
+📖 प्रत्येक धड्याच्या notes · 🎓 Digital Teacher चुका शोधतो आणि तोच भाग पुन्हा शिकवतो · ⭐ जुन्या पेपरचे प्रश्न उकलीसह
+♾️ Unlimited Test Series · 📥 Internet शिवाय tests · 📊 आठवड्याची व महिन्याची प्रगती · 🏆 दर रविवारी महा-Test आणि क्रमांक
+🎁 पहिले 2 दिवस App पूर्ण मोफत · English medium`,
+          `🧪 Took a mock test but not sure where the marks went? Prepare for MHT-CET (PCM + PCB) on your phone.
+📖 Notes for every chapter · 🎓 The Digital Teacher finds your mistakes and teaches that part again · ⭐ past-paper questions with solutions
+♾️ Unlimited test series · 📥 Tests without internet · 📊 Weekly and monthly progress · 🏆 A Maha-Test with ranks every Sunday
+🎁 The first 2 days of the app are fully free · English medium`],
+        headline: ['MHT-CET तयारी · 2 दिवस मोफत', 'MHT-CET prep · 2 days free'],
+      };
+      return V;
     }
     // 🎯 MAHATET: one ad for the candidates; the parent / child texts do not fit an adult exam
     if (_tet()) {
@@ -1136,8 +1158,10 @@ const AD_STUDIO = (() => {
   // funnel then counts the ad per chosen course — /guest/admin/funnel by_ad_course)
   // 🎯 the same for every MAHATET course (owner 2026-12-15): the link opens Register on the exam tab (?sec=exam), the
   // candidate picks the paper; the registration is the ad's row, split per course (guest leadForAdRegistration)
-  const SCHOOL_ALL = '__school__', TET_ALL = '__tet__';
-  const ALL = { [SCHOOL_ALL]: { slug: 'school', sec: 'school', label: 'शालेय परीक्षा (4थी · 7वी · AISSEE)' }, [TET_ALL]: { slug: 'mahatet', sec: 'exam', label: 'MAHATET (पेपर 1 · पेपर 2)' } };
+  const SCHOOL_ALL = '__school__', TET_ALL = '__tet__', CET_ALL = '__cet__';
+  const ALL = { [SCHOOL_ALL]: { slug: 'school', sec: 'school', label: 'शालेय परीक्षा (4थी · 7वी · AISSEE)' }, [TET_ALL]: { slug: 'mahatet', sec: 'exam', label: 'MAHATET (पेपर 1 · पेपर 2)' },
+    // English medium only → &l=en, and &first=cet puts PCM / PCB on top of the picker
+    [CET_ALL]: { slug: 'mhtcet', sec: 'exam', label: 'MHT-CET (PCM · PCB)', more: '&l=en&first=cet' } };
   const isAll = () => !!ALL[st.batch];
   const _bslug = () => (isAll() ? ALL[st.batch].slug : _slug(st.batch));
   const _slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'class';
@@ -1151,7 +1175,7 @@ const AD_STUDIO = (() => {
   //    for the class chosen here (the ad's course)
   const adLink = (v = st.v) => isTeacher(_audOf(v))
     ? `${SITE}/book-demo?src=${_src()}&ad=${encodeURIComponent(adId(v))}${st.batch && !isAll() ? '&course=' + encodeURIComponent(st.batch) : ''}`
-    : isAll() ? `${SITE}/student-app/?free=1&sec=${ALL[st.batch].sec}&src=${_src()}&ad=${encodeURIComponent(adId(v))}`
+    : isAll() ? `${SITE}/student-app/?free=1&sec=${ALL[st.batch].sec}${ALL[st.batch].more || ''}&src=${_src()}&ad=${encodeURIComponent(adId(v))}`
     : `${SITE}/student-app/?free=1&batch=${encodeURIComponent(st.batch)}${_variants(_facts())[v]?.kind === 'reg' ? '&k=r' : ''}&src=${_src()}&ad=${encodeURIComponent(adId(v))}`;
   // the ad's parts (also what goes to Meta)
   function adParts(v = st.v) {
@@ -1807,7 +1831,7 @@ const AD_STUDIO = (() => {
         // one ad, several courses (owner 2026-12-15: the school video): the course each parent picked under the ad
         const courseSplit = id => {
           const c = f.by_ad_course?.[id] || {}, ks = Object.keys(c);
-          if (ks.length < 2 && !(ks.length === 1 && ks[0] === '—') && !/^(yt-)?(school|mahatet)-/.test(id)) return '';
+          if (ks.length < 2 && !(ks.length === 1 && ks[0] === '—') && !/^(yt-)?(school|mahatet|mhtcet)-/.test(id)) return '';
           return '<small class="ads-meta" style="display:block">' + ks.sort((p, q) => (c[q].tested || 0) - (c[p].tested || 0))
             .map(k => `📚 ${_esc(k === '—' ? 'course निवडला नाही' : k)}: उघडली ${c[k].opened || 0} · test ${c[k].tested || 0} · नंबर ${c[k].lead || 0} · pay ${c[k].paid || 0}`).join('<br>') + '</small>';
         };
@@ -2646,7 +2670,7 @@ const AD_STUDIO = (() => {
     ]);
     _batches = b; _exams = ex; _events = ev; _cfg = cfgRes || {};
     const sel = $('ads-batch');
-    sel.innerHTML = `<option value="${SCHOOL_ALL}">🎒 सगळे शालेय courses (एकच video) — पालक course निवडतात</option><option value="${TET_ALL}">🎯 सगळे MAHATET courses (एकच video) — उमेदवार पेपर निवडतात</option>` + _batches.map(x0 => `<option value="${_esc(x0.name)}">${_esc(x0.name)} (${Number(x0.free_tests) || 0} free tests)</option>`).join('');
+    sel.innerHTML = `<option value="${SCHOOL_ALL}">🎒 सगळे शालेय courses (एकच video) — पालक course निवडतात</option><option value="${TET_ALL}">🎯 सगळे MAHATET courses (एकच video) — उमेदवार पेपर निवडतात</option><option value="${CET_ALL}">🧪 सगळे MHT-CET courses (एकच video) — विद्यार्थी PCM / PCB निवडतात</option>` + _batches.map(x0 => `<option value="${_esc(x0.name)}">${_esc(x0.name)} (${Number(x0.free_tests) || 0} free tests)</option>`).join('');
     if (!isAll() && (!st.batch || !_batches.some(x0 => x0.name === st.batch))) st.batch = (_batches.find(x0 => /nmms/i.test(x0.name)) || _batches[0] || {}).name || '';
     sel.value = st.batch;
     if (!st.label) $('ads-label').value = _defaultLabel();
@@ -2661,6 +2685,8 @@ const AD_STUDIO = (() => {
   // the class's kind (guessed / chosen) and, for a regular class, its real content
   function _setBatchKind() {
     st.kind = isAll() ? 'comp' : _kindOf(st.batch);
+    // an option whose ads go to one audience only (MHT-CET / MAHATET: 🎓) opens on that audience, not on a 0% one
+    if (!isTeacher(st.aud) && (isAll() || !_share(st.aud))) st.aud = _share('parent') ? 'parent' : 'student';
     if (isAll()) _content[st.batch] = _content[st.batch] || { subjects: [] };
     st.t0 = performance.now();
     _paintSide();

@@ -152,6 +152,8 @@ const GUEST = (() => {
       pe: q.get('pe') === '1',
       // sec=exam: one ad for every exam course (Ads studio 🎯) — straight to Register on the exam tab
       sec: q.get('sec') === 'exam' ? 'exam' : '',
+      // l=en: that ad's courses are English medium only (MHT-CET); first=cet: those courses on top of the picker
+      l: q.get('l') === 'en' ? 'en' : '', first: (q.get('first') || '').replace(/[^a-z0-9]/gi, '').slice(0, 12),
     };
   }
   function wantsEntry() { return entryParams().free; }
@@ -188,7 +190,7 @@ const GUEST = (() => {
       return true;
     }
     if (p.sec === 'exam' && !p.batch && window.EXAM_SECTION?.openExamRegistration) {
-      EXAM_SECTION.openExamRegistration('', p.ad ? p.ad : '');
+      EXAM_SECTION.openExamRegistration(p.l, p.ad ? p.ad : '', p.first);
       return false;
     }
     const challenge = p.quiz && p.batch ? { quiz: p.quiz, batch: p.batch, from: p.from, fp: p.fp, ref: p.ref } : null;

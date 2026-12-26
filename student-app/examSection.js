@@ -243,7 +243,8 @@ const EXAM_SECTION = (() => {
           ${soonOf('school').length ? `<div class="xs-soon-g">${T('लवकरच', 'Coming soon')}</div>${soonOf('school').map(x => soonRow(x, 'school')).join('')}` : ''}</div>`;
       }
       if (st.sec === 'exam') {
-        const exam = ready.filter(b => grp(b) === 'exam');
+        const fx = ls.get('xs_reg_first').toLowerCase(), on = b => (fx && String(b.name).toLowerCase().includes(fx) ? 0 : 1);
+        const exam = ready.filter(b => grp(b) === 'exam').sort((a, b) => on(a) - on(b));
         panel = `<div class="xs-panel" id="xs-panel-exam">${exam.length ? `<div class="xs-hint">${T('तुमची परीक्षा निवडा', 'Choose your exam')}</div><div class="xs-courses">${exam.map(cBtn).join('')}</div>` : ''}
           ${soonGroups(soonOf('exam')).map(([g, items]) => `<div class="xs-soon-g">${esc(g)}</div>${items.map(x => soonRow(x, 'exam')).join('')}`).join('')}</div>`;
       }
@@ -302,8 +303,9 @@ const EXAM_SECTION = (() => {
   }
   // 🎯 one ad for every exam course (?free=1&sec=exam, owner 2026-12-15): Register opens on the exam tab, nothing chosen yet;
   // the ad id goes with the registration (selfRegister ad_id) so Ads studio counts it per course
-  const REGAD = 'xs_reg_ad';
-  function openExamRegistration(l, ad) { setSection('exam', l); ls.set(CHKEY, ''); if (ad) ls.set(REGAD, ad); ls.set(OPENREG, '1'); }
+  const REGAD = 'xs_reg_ad', FIRST = 'xs_reg_first';
+  // first ('cet'): the ad's own exam comes first in the list (owner 2026-12-26: one ad for MHT-CET PCM + PCB)
+  function openExamRegistration(l, ad, first) { setSection('exam', l); ls.set(CHKEY, ''); ls.set(FIRST, first || ''); if (ad) ls.set(REGAD, ad); ls.set(OPENREG, '1'); }
   function regAd() { return ls.get(REGAD).replace(/[^a-z0-9-]/gi, '').slice(0, 40); }
   function setRegAd(ad) { ls.set(REGAD, ad || ''); }
   function clearRegAd() { ls.set(REGAD, ''); }
