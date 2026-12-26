@@ -740,6 +740,38 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
     });
   }
 
+  // 🎯 the month's target and pay (wa-worker/src/teamPay.js): the rules, a target per member, sale and income
+  let _payMonth = '';
+  async function _teamPay(box, members) {
+    let d;
+    try { d = await _call('/crm/team-pay' + (_payMonth ? '?month=' + _payMonth : '')); } catch (e) { box.innerHTML = `<h4>🎯 Target आणि पगार</h4><p class="crm-meta">⚠️ ${esc(e.message)}</p>`; return; }
+    if (!box.isConnected) return;
+    const R = d.rules, rs = n => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+    const add = (m, n) => { const [y, k] = m.split('-').map(Number); return new Date(Date.UTC(y, k - 1 + n, 1)).toISOString().slice(0, 7); };
+    const name = m => new Date(m + '-15T00:00:00+05:30').toLocaleDateString('mr-IN-u-nu-latn', { month: 'long', year: 'numeric' });
+    const months = [1, 0, -1, -2, -3, -4, -5].map(n => add(d.current, n));
+    // members now in the team + anyone who sold that month and has left
+    const rows = [...members, ...Object.keys(d.people).filter(id => id !== 'admin' && d.people[id].n && !members.some(m => m.id === id)).map(id => ({ id, name: id + ' (काढलेला)' }))];
+    const off = d.canEdit ? '' : ' disabled';
+    const F = [['target', 'Target ₹ (सगळ्यांना)'], ['base', 'Base पगार ₹'], ['pct1', 'Target च्या वर %'], ['upto', 'हा % किती ₹ पर्यंत'], ['pct2', 'त्याच्या वर %'], ['days', 'कामाचे दिवस'], ['calls', 'रोज calls']];
+    box.innerHTML = `<h4>🎯 Target आणि पगार <select class="admin-input" id="tp-mon" aria-label="महिना" style="width:auto;max-width:100%">${months.map(m => `<option value="${m}"${m === d.month ? ' selected' : ''}>${esc(name(m))}</option>`).join('')}</select></h4>
+      <div class="crm-team-add">${F.map(([k, t]) => `<label class="crm-meta">${t}<input class="admin-input" type="number" min="0" inputmode="numeric" data-tp="${k}" value="${R[k]}"${off}></label>`).join('')}</div>
+      <div style="overflow-x:auto"><table class="crm-table"><thead><tr><th>Member</th><th>Target ₹</th><th>Sale</th><th>%</th><th>✅ pay</th><th>📅 दिवस</th><th>Incentive</th><th>💰 Income</th></tr></thead><tbody>
+        ${rows.map(m => { const p = d.people[m.id] || d.none; return `<tr><td>${esc(m.name)}</td><td><input class="admin-input" type="number" min="1" inputmode="numeric" data-tp-m="${esc(m.id)}" value="${d.members[m.id] || ''}" placeholder="${R.target}" aria-label="${esc(m.name)} target" style="width:7em"${off}></td><td><b>${rs(p.sale)}</b>${p.refund ? ` <small>↩️ ${rs(p.refund)}</small>` : ''}</td><td>${p.pct}%${p.sale >= p.target ? ' 🎉' : ''}</td><td>${p.n}</td><td>${p.days}/${R.days}</td><td>${rs(p.pay.incentive)}</td><td><b>${rs(p.pay.total)}</b></td></tr>`; }).join('') || '<tr><td colspan="8">Team मध्ये अजून कोणी नाही</td></tr>'}
+      </tbody></table></div>
+      <p class="crm-meta">एखाद्याचा target रिकामा = सगळ्यांचाच. Sale = member ने निकाल नोंदवल्यापासून 7 दिवसांत आलेलं payment, refund वजा. 📅 = ${R.calls}+ calls चे दिवस; दिवस कमी असले तरी base आपोआप कमी होत नाही.</p>
+      ${d.canEdit ? '<div class="crm-acts"><button type="button" class="admin-btn-primary" id="tp-save">💾 Target save करा</button></div>' : '<p class="crm-meta">🔒 झालेला महिना बदलता येत नाही.</p>'}`;
+    $('tp-mon').onchange = e => { _payMonth = e.target.value; _teamPay(box, members); };
+    $('tp-save')?.addEventListener('click', async e => {
+      const btn = e.currentTarget, rules = {}, tm = { ...d.members };
+      box.querySelectorAll('[data-tp]').forEach(i => { rules[i.dataset.tp] = i.value; });
+      box.querySelectorAll('[data-tp-m]').forEach(i => { tm[i.dataset.tpM] = i.value; });
+      btn.disabled = true;
+      try { await _call('/crm/team-pay', { month: d.month, rules, members: tm }); APP.toast(`🎯 ${name(d.month)} चा target save झाला. Team app मध्ये लगेच दिसेल`, 'success'); _teamPay(box, members); }
+      catch (err) { btn.disabled = false; APP.toast(err.message, 'error'); }
+    });
+  }
+
   // 👥 Team: the members of the NKs Team app (name, mobile, PIN, on / off) and what each did on a day
   async function _panelTeam(box) {
     const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
@@ -757,6 +789,7 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
         <p class="crm-meta">Team ला फक्त पालकांचं काम: call, WhatsApp / SMS, पुढची Step, free account चा Code + PIN, प्रश्नांची उत्तरं. पैसे, import, students, settings नाहीत. Login: mobile + PIN.</p>
         <div class="crm-team-add"><input class="admin-input" id="tm-name" maxlength="40" placeholder="नाव"><input class="admin-input" id="tm-mob" type="tel" inputmode="tel" maxlength="14" placeholder="Mobile"><input class="admin-input" id="tm-pin" inputmode="numeric" maxlength="4" placeholder="PIN (4 अंकी)"><button type="button" class="admin-btn-primary" id="tm-add">➕ जोडा</button></div>
         <p class="crm-meta" id="tm-msg" role="alert"></p>
+        <div id="tm-pay"></div>
         <div class="crm-team-list">${members.map(m => `<div class="crm-tm${m.active ? '' : ' off'}">
           <div class="crm-tm-h"><b>${esc(m.name)}</b> · 📱 ${esc(m.mobile)} · ${m.active ? '🟢 चालू' : '⛔ बंद'}${m.last_login_at ? ` · शेवटचं login ${new Date(m.last_login_at).toLocaleDateString('mr-IN-u-nu-latn')}` : ' · अजून login नाही'}</div>
           <div class="crm-tchips">${day === today ? 'आज: ' : day + ': '}${chips(workOf(m.id))}${workOf(m.id)?.last ? ` <span class="crm-meta">· शेवटचं काम ${fmt(workOf(m.id).last)}</span>` : ''}</div>
@@ -769,6 +802,7 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
         <h4>📋 ${by ? esc((members.find(m => m.id === by) || {}).name || by) + ' चं' : 'सगळ्यांचं'} काम <input type="date" class="admin-input" id="tm-day" value="${day}" max="${today}" aria-label="दिवस">${by ? ' <button type="button" class="admin-btn-secondary" id="tm-all">सगळे</button>' : ''}</h4>
         <div class="crm-acts-list">${(work.list || []).map(a => `<div class="crm-act"><small>${fmt(a.at)}</small> <b>${esc(a.by_name)}</b> · ${esc(N[a.action] || a.action)} · ${esc(a.name || a.mobile || '')}${a.detail ? ` — <i>${esc(a.detail)}</i>` : ''}</div>`).join('') || '<p class="crm-empty">या दिवशी काम नाही.</p>'}</div>
         <div class="crm-acts"><button type="button" class="admin-btn-secondary" id="tm-close">बंद</button></div>`;
+      _teamPay($('tm-pay'), members);
       $('tm-close').onclick = _close;
       $('tm-day').onchange = e => { day = e.target.value || today; draw(); };
       $('tm-all')?.addEventListener('click', () => { by = ''; draw(); });

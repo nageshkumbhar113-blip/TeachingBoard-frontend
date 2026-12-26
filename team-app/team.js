@@ -775,12 +775,50 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
     draw();
   }
 
+  // 🎯 my target and pay this month (GET /crm/my-pay): the sale credited to me, minus refunds
+  const rs = n => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+  const monName = m => new Date(m + '-15T00:00:00+05:30').toLocaleDateString('mr-IN-u-nu-latn', { month: 'long', year: 'numeric' });
+  const monAdd = (m, n) => { const [y, k] = m.split('-').map(Number); return new Date(Date.UTC(y, k - 1 + n, 1)).toISOString().slice(0, 7); };
+  function payBox(p) {
+    if (!p) return '';
+    const R = p.rules, done = p.sale >= p.target, inc = p.pay.incentive;
+    return `<div class="tp">
+      <div class="tp-m"><button type="button" id="tp-prev" aria-label="मागचा महिना">◀</button><b>🎯 ${esc(monName(p.month))}</b><button type="button" id="tp-next" aria-label="पुढचा महिना"${p.current ? ' disabled' : ''}>▶</button></div>
+      <div class="tp-n"><b>${rs(p.sale)}</b><span>/ ${rs(p.target)} target</span><i>${p.pct}%</i></div>
+      <span class="dk-prog light"><i style="width:${Math.min(100, p.pct)}%${done ? ';background:var(--ok)' : ''}"></i></span>
+      <p class="tp-l">${done ? `🎉 Target पूर्ण!${p.sale > p.target ? ` ${rs(p.sale - p.target)} जास्त sale` : ''}`
+        : p.current ? `अजून <b>${rs(p.left)}</b> बाकी · ${p.daysLeft} दिवस उरले → रोज ${rs(Math.ceil(p.left / Math.max(1, p.daysLeft)))}` : `${rs(p.left)} कमी राहिले`}</p>
+      <div class="tp-pay">
+        <span>Base<b>${rs(p.pay.base)}</b></span><span>Incentive<b>${rs(inc)}</b></span><span class="t">💰 ${p.current ? 'आतापर्यंतचं' : 'एकूण'} income<b>${rs(p.pay.total)}</b></span>
+      </div>
+      <p class="tp-s">✅ ${p.n} payment${p.refund ? ` · ↩️ refund ${rs(p.refund)} वजा` : ''} · 📅 पूर्ण कामाचे दिवस <b>${p.days}/${R.days}</b> (रोज ${R.calls} calls)</p>
+      <details><summary>Income कसं मोजतात?</summary><ul>
+        <li>Base ${rs(R.base)}: महिन्यात ${R.days} दिवस काम, रोज किमान ${R.calls} calls.</li>
+        <li>${rs(p.target)} च्या वरच्या sale वर ${p.target < R.upto ? `${R.pct1}% (${rs(R.upto)} पर्यंत), त्यापुढे ${R.pct2}%` : `${R.pct2}%`} incentive.</li>
+        <li>तुम्ही "काय झालं" नोंदवल्यापासून 7 दिवसांत त्या पालकाने pay केलं की ती sale तुमची.</li>
+        <li>Refund झाला तर ती रक्कम वजा होते. हा अंदाज आहे; अंतिम पगार Admin ठरवतात.</li></ul></details>
+      ${p.sales.length ? `<details><summary>माझ्या sales (${p.sales.length})</summary>${p.sales.map(x => `<div class="tp-r"><span>${new Date(x.at).toLocaleDateString('mr-IN-u-nu-latn', { day: 'numeric', month: 'short' })} · ${esc(x.name || '—')} <small>${esc(x.cls)}</small></span><b>${rs(x.amount)}${x.refund ? `<small> ↩️ −${rs(x.refund)}</small>` : ''}</b></div>`).join('')}</details>` : ''}
+    </div>`;
+  }
+  function wirePay(p) {
+    const box = $('tp-box'); if (!box || !p) return;
+    box.innerHTML = payBox(p);
+    const go = n => async () => {
+      box.querySelectorAll('.tp-m button').forEach(b => { b.disabled = true; });
+      try { const q = await crm('/crm/my-pay?month=' + monAdd(p.month, n)); if (box.isConnected) wirePay(q); }
+      catch (e) { toast(e.message, true); if (box.isConnected) wirePay(p); }
+    };
+    $('tp-prev').onclick = go(-1); $('tp-next').onclick = go(1);
+  }
+
   // 📊 my day
   async function mine() {
     shell('<p class="empty">⏳</p>', 'माझं काम');
-    const m = await crm('/crm/my');
+    const [m, pay] = await Promise.all([crm('/crm/my'), crm('/crm/my-pay').catch(() => null)]);
     const c = m.counts || {}, n = k => c[k] || 0;
-    shell(`<div class="stats">
+    shell(`<div id="tp-box"></div>
+      <div class="h2">आजचं काम</div>
+      <div class="stats">
         <div class="big" style="--c:#0e7490"><span class="n">${n('attempt')}</span><span class="t">📞 Call</span></div>
         <div class="big" style="--c:#15803d"><span class="n">${n('talk') + n('next') + n('paying')}</span><span class="t">✅ बोललो</span></div>
         <div class="big" style="--c:#128c4a"><span class="n">${n('wa') + n('sms')}</span><span class="t">💬 Messages</span></div>
@@ -794,6 +832,7 @@ const _ORD = { 1: '1ली', 2: '2री', 3: '3री', 4: '4थी' };
       </div>
       <p class="mt" style="margin:14px 2px">आज (${esc(m.day)}) · ${esc(me?.name || '')}</p>
       <button type="button" class="btn ghost" id="lo" style="width:100%">🚪 Logout</button>`, 'माझं काम');
+    wirePay(pay);
     $('lo').onclick = () => { rq('/team/device-token', { method: 'PATCH', body: { token: '' } }).catch(() => {}); pushFor = ''; logout(); };   // 🔔 no pushes after logout
   }
 
